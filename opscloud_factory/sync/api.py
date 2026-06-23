@@ -1,9 +1,9 @@
 """Sync agent interface called by the `opsedge-sync` service.
 
 Endpoints:
-    GET  /api/method/frappe_iot.sync.api.get_pending_records
-    POST /api/method/frappe_iot.sync.api.mark_synced
-    POST /api/method/frappe_iot.sync.api.log_sync_result
+    GET  /api/method/opscloud_factory.sync.api.get_pending_records
+    POST /api/method/opscloud_factory.sync.api.mark_synced
+    POST /api/method/opscloud_factory.sync.api.log_sync_result
 
 All endpoints require API key authentication (configured in frappe.conf).
 """

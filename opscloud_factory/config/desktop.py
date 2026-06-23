@@ -6,11 +6,11 @@ import frappe
 def get_data():
     return [
         {
-            "module_name": "Frappe IOT",
+            "module_name": "OpsCloud Factory",
             "color": "grey",
             "icon": "octicon octicon-cpu",
             "type": "module",
-            "label": "Frappe IOT",
+            "label": "OpsCloud Factory",
         }
     ]
 

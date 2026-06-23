@@ -1,7 +1,7 @@
 """Webhook receivers for ThingsBoard and ERPNext document events.
 
 ThingsBoard HTTP Integration posts to:
-    https://<site>/api/method/frappe_iot.iot.webhooks.<method_name>
+    https://<site>/api/method/opscloud_factory.iot.webhooks.<method_name>
 
 Auth: validate the X-OpsEdge-Token header against frappe.conf.opsedge_webhook_token.
 """

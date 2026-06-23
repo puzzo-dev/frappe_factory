@@ -1,4 +1,4 @@
-"""ThingsBoard REST API client for Frappe IOT.
+"""ThingsBoard REST API client for OpsCloud Factory.
 
 All ThingsBoard calls go through this module. Never call the TB API directly
 from a DocType controller.

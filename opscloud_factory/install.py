@@ -17,5 +17,5 @@ def create_default_factory_configuration():
 
 
 def create_workspace():
-    # Creates Frappe IOT workspace in Frappe desk
+    # Creates OpsCloud Factory workspace in Frappe desk
     pass
