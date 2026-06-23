@@ -1,12 +1,20 @@
-# OpsCloud Factory
+# Frappe Factory
 
-IoT integration app for Frappe v15. Provides factory telemetry ingestion, ThingsBoard integration, plant floor design, and edge-to-cloud sync for the OpsEdge Workstation.
+IoT-powered factory management for **ERPNext v16**. Provides factory telemetry ingestion, ThingsBoard integration, plant floor design, and edge-to-cloud sync for the OpsEdge Workstation.
+
+## v16 Differences
+
+- Job Card quantity updates use `set_manufactured_qty()` (not `total_completed_qty`).
+- Telemetry receivers emit `update_workstation_status` realtime events so ERPNext's native Visual Plant Floor updates live.
+- Job Card `is_paused` state is synced to ThingsBoard attributes.
+- Machine Detail Drawer shows `manufactured_qty`, `pending_qty`, and `is_paused`.
+- `ERPNextBridge` handles version-aware API calls between v15 and v16.
 
 ## Module Overview
 
-- **IOT** (`opscloud_factory/iot/`) — ThingsBoard REST client, webhook receivers, and production-lag checks.
-- **Sync** (`opscloud_factory/sync/`) — Endpoints consumed by the `opsedge-sync` service for edge-to-cloud data sync.
-- **Plant Floor Designer** (`opscloud_factory/page/plant_floor_designer/`) — Desk page for designing and viewing live factory floor layouts.
+- **IOT** (`frappe_factory/iot/`) — ThingsBoard REST client, webhook receivers, and production-lag checks.
+- **Sync** (`frappe_factory/sync/`) — Endpoints consumed by the `opsedge-sync` service for edge-to-cloud data sync.
+- **Plant Floor Designer** (`frappe_factory/page/plant_floor_designer/`) — Desk page for designing and viewing live factory floor layouts.
 
 ## Doctypes
 
@@ -24,7 +32,7 @@ IoT integration app for Frappe v15. Provides factory telemetry ingestion, Things
 ## Install
 
 ```bash
-bench --site opscloud.local install-app opscloud_factory
+bench --site opscloud.local install-app frappe_factory
 bench --site opscloud.local migrate
 ```
 
