@@ -45,15 +45,18 @@ gets = [('Symbol pack', 'Rice milling, 8 symbols, plus the 20 general ones'),
         ('Tag templates', '61, e.g. motor current, roll gap, head rice yield, moisture'),
         ('Alarm definitions', '18 starter rules with cause and action filled in'),
         ('Downtime reasons', '22: roll change, screen blinding, choke, power dip'),
+        ('Positions', 'Intake clerk, mill operator, quality engineer, plant engineer, shift supervisor'),
+        ('Checks and records', '5 checks, 3 records and a round, e.g. paddy moisture, head rice, metal test'),
+        ('Kiosks', 'Mill floor, quality bench, maintenance'),
         ('KPIs', 'Head rice yield, broken %, milling recovery, kWh per tonne'),
         ('Starter layout', 'A milling line you rearrange to match your floor')]
 gl = ''.join(f'<div style="display:grid;grid-template-columns:124px minmax(0,1fr);gap:8px;padding:8px 0;font-size:13px;line-height:1.45"><span style="color:var(--ink-gray-6)">{a}</span><span style="color:var(--ink-gray-8)">{b}</span></div>' for a, b in gets)
 
 body = f'''<div class="body" style="max-width:1040px;margin:0 auto;width:100%;gap:24px">
 {steps()}
-<div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font-size:20px;font-weight:600;color:var(--ink-gray-9)">What does Abuja rice mill make?</h2><p class="ps">The template fills in symbols, machines, tags, alarms and downtime reasons for that industry. You can change all of it later.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font-size:20px;font-weight:600;color:var(--ink-gray-9)">What does Abuja rice mill make?</h2><p class="ps">The template fills in machines, tags, alarms, positions, checks and kiosks for that industry. You can change all of it later.</p></div>
 <div style="display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start">
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">{tc}</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">{tc}<div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start;justify-content:center;padding:14px"><span style="font-size:14px;font-weight:600;color:var(--ink-gray-9)">Not on the list?</span><span class="qs" style="line-height:1.45">A bakery, a paint factory, anything else. Name the jobs people do and what they check, and the kiosks are made from that.</span>{go("Set up a new type of factory", "BlankPositions.dc.html")}</div></div>
 <section class="card" style="display:flex;flex-direction:column;gap:6px"><h3 class="h3">Rice milling sets up</h3><div class="divy">{gl}</div>
 <p class="qs" style="margin:6px 0 0">Templates are records (Process Template). I-Varse ships these five; a company can save any plant as its own template.</p></section>
 </div>

@@ -18,6 +18,14 @@ The app has three levels, and a person's role decides which one they open on: ma
 
 ![Building a kiosk from blocks](design/screens/KioskEdit.png)
 
+The same job title means different work in each type of factory, so each plant sets up its own positions, checks and kiosks. How to build that is in [design/README.md](design/README.md#positions-checks-and-kiosks).
+
+![Quality engineer in water, poultry and oil, compared](design/screens/PositionCompare.png)
+
+![A quality engineer's kiosk at a poultry farm](design/screens/KioskQAPoultry.png)
+
+![Building a check](design/screens/CheckEditPoultry.png)
+
 ![Units for production, Koyo 1](design/screens/SettingsUnits.png)
 
 ![Layout editor with a pipe selected](design/screens/LayoutConnection.png)

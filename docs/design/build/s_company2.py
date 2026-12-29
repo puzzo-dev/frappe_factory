@@ -39,7 +39,7 @@ def levels_table():
     C = 'grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1.5fr)'
     G = [('Management', 'Opens on the Dashboard of every plant', [('Operations Manager', 'Every plant', 'Runs and sets up all plants, plant pages and kiosks'), ('Operations Executive', 'Every plant', 'The same rights as an Operations Manager')]),
          ('Plant', 'Opens on the plant they are assigned to', [('Factory Manager', 'Their plant', 'The plant head: runs it, sets it up, approves flows, layouts and deviations'), ('Floor Supervisor', 'Their plant, no setup', 'Alarms, trips, runs, stops and handover; proposes flow and layout changes'), ('Storekeeper', 'Resources at their plant', 'Refills, stock and material requests')]),
-         ('Kiosk', 'Opens on the tablets they are assigned to', [('Maintenance Technician', 'Their kiosks', 'Plant engineers and technicians: equipment, readings, jobs, spare parts'), ('Quality Inspector', 'Their kiosks', 'Samples, held lots, QA release'), ('Machine Operator', 'Their kiosks', 'Counts, stop reasons, rejects')])]
+         ('Kiosk', 'Opens on the tablets they are assigned to', [('Maintenance Technician', 'Their kiosks', 'Plant engineer, farm technician: equipment, readings, jobs, spare parts'), ('Quality Inspector', 'Their kiosks', 'Quality engineer: checks, held product, QA release'), ('Machine Operator', 'Their kiosks', 'Filling operator, house attendant: counts, stops, records')])]
     o = ''
     for g, d, rs in G:
         o += f'<section style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;align-items:baseline;gap:8px"><h3 class="h3">{g}</h3><span class="qs">{d}</span></div><div class="list" style="margin:0"><div class="lh" style="{C};margin:0"><span>Role</span><span>Opens on</span><span>Can do</span></div>' + ''.join(f'<div class="lr" style="{C};margin:0;cursor:default;min-height:44px"><span class="t1">{a}</span><span class="c qs" style="color:var(--ink-gray-7);white-space:normal">{b}</span><span class="c qs" style="color:var(--ink-gray-7);white-space:normal;line-height:1.4">{c}</span></div>' for a, b, c in rs) + '</div></section>'
@@ -50,6 +50,7 @@ def roles_panel():
 {section('How it works', [
   row('Two management roles', 'Both start with the same rights. To limit one of them, take rights away from that role in Frappe.', '<span class="qs">Frappe Role Permissions Manager</span>'),
   row('More than one role', 'The person opens on the highest level they have and can go down from there.', '<span class="qs">Highest wins</span>'),
+  row('Role and position', 'The role decides rights and is the same everywhere. The position is the job title at one plant, and decides what the person checks, records and sees on a kiosk.', go('Positions', 'CoPositions.dc.html', None, 'ghost')),
   row('More than one plant', 'A plant head with two or more plants opens on the last one and switches between theirs only.', '<span class="qs">Frappe User Permission on Plant</span>'),
   row('Kiosk roles in a browser', 'They are sent to their kiosk. Add Floor Supervisor if someone also needs the plant pages.', '<span class="qs">Kiosk only</span>'),
   row('System Manager', 'Frappe&#39;s own role, for connector keys and system settings. It does not change where a person opens.', '<span class="qs">No level</span>')])}
@@ -62,18 +63,18 @@ def users():
           ('AK', 'Adaeze K.', 'adaeze.k@koyo.ng', 'Operations Executive', 'All 6 plants', ('Management', 'gray')),
           ('NE', 'Ngozi E.', 'ngozi.e@koyo1.ng', 'Factory Manager', 'Koyo 1', ('Koyo 1', 'gray')),
           ('ID', 'Ifeoma D.', 'ifeoma.d@koyo.ng', 'Factory Manager', 'Poultry farm', ('Poultry farm', 'gray')),
-          ('MA', 'Musa A.', 'musa.a@koyo1.ng', 'Floor Supervisor', 'Koyo 1', ('Koyo 1', 'gray')),
-          ('IK', 'Ibrahim K.', 'ibrahim.k@koyo1.ng', 'Maintenance Technician', 'Koyo 1', ('Kiosk T-05', 'gray')),
-          ('GO', 'Grace O.', 'grace.o@koyo1.ng', 'Quality Inspector', 'Koyo 1', ('Kiosk T-06', 'gray')),
-          ('KE', 'Kemi E.', 'kemi.e@koyo1.ng', 'Machine Operator', 'Koyo 1', ('Kiosk T-02', 'gray')),
-          ('YB', 'Yusuf B.', 'yusuf.b@koyo1.ng', 'Machine Operator', 'Koyo 1', ('Kiosk T-03, no PIN yet', 'amber')),
+          ('MA', 'Musa A.', 'musa.a@koyo1.ng', 'Floor Supervisor<br>Shift supervisor', 'Koyo 1', ('Koyo 1', 'gray')),
+          ('IK', 'Ibrahim K.', 'ibrahim.k@koyo1.ng', 'Maintenance Technician<br>Plant engineer', 'Koyo 1', ('Kiosk T-05', 'gray')),
+          ('GO', 'Grace O.', 'grace.o@koyo1.ng', 'Quality Inspector<br>Quality engineer', 'Koyo 1', ('Kiosk T-06', 'gray')),
+          ('KE', 'Kemi E.', 'kemi.e@koyo1.ng', 'Machine Operator<br>Filling operator', 'Koyo 1', ('Kiosk T-02', 'gray')),
+          ('YB', 'Yusuf B.', 'yusuf.b@koyo1.ng', 'Machine Operator<br>Filling operator', 'Koyo 1', ('Kiosk T-03, no PIN yet', 'amber')),
           ('AO', 'Ade O.', 'ade.o@koyo.ng', 'Factory Manager', 'None', ('Nowhere yet, needs a plant', 'amber'))]
     ur = ''.join(f'<div class="lr" style="{UC};margin:0;cursor:default;min-height:48px"><span style="display:flex;align-items:center;gap:8px;min-width:0"><span class="av">{a}</span><span class="c"><div class="t1">{n}</div><div class="m tab">{e}</div></span></span><span class="c qs" style="color:var(--ink-gray-7);white-space:normal">{r}</span><span class="c qs">{p}</span><span>{bd(*b)}</span><span style="color:var(--ink-gray-4);display:flex">{ic("more","i s35")}</span></div>' for a, n, e, r, p, b in us)
     return f'''{title('Users and roles', 'Frappe users with Frappe Factory roles. The role sets the level a person opens on; the plant or kiosk they are assigned to sets which one.', btn("Invite user","plus") )}
 {rtabs(0)}
 <div style="display:flex;flex-direction:column;gap:20px;padding-top:20px">
 <div style="display:flex;gap:8px;align-items:center"><span class="in muted" style="width:240px">{ic("search")}<span class="grow">Search users</span></span>{fsel("Plant", ['All plants', 'Koyo 1', 'Plant B', 'Plant D', 'Oil mill', 'Rice mill', 'Poultry farm'])}{fsel("Role", ['Any role'] + [r for r, _ in roles])}</div>
-<div class="list" style="margin:0"><div class="lh" style="{UC};margin:0"><span>User</span><span>Roles</span><span>Plants</span><span>Opens on</span><span></span></div>{ur}</div>
+<div class="list" style="margin:0"><div class="lh" style="{UC};margin:0"><span>User</span><span>Role and position</span><span>Plants</span><span>Opens on</span><span></span></div>{ur}</div>
 {api_note}
 {section('Rules', [
   row('Restart and QA release need different people', 'Only a Quality Inspector releases a line, on the quality kiosk. The same person cannot also restart it, even with both roles.', SW_ON),
@@ -96,7 +97,7 @@ def templates():
     def sets(a, b, href=None, link='Edit'):
         l = f'<a href="{href}" style="font-size:13px">{link}</a>' if href else ''
         return f'<div style="display:grid;grid-template-columns:170px minmax(0,1fr) 92px;gap:12px;padding:10px 0;font-size:14px;line-height:1.45"><span style="color:var(--ink-gray-6)">{a}</span><span style="color:var(--ink-gray-8)">{b}</span><span style="text-align:right">{l}</span></div>'
-    return f'''{title('Process templates', 'What a new plant starts with for its industry. Editing a template changes new plants only; each plant keeps its own copy.', f'{btn("Import")}<button type="button" class="btn solid">New template</button>')}
+    return f'''{title('Process templates', 'What a new plant starts with for its industry. Editing a template changes new plants only. A plant that already uses it is offered the update and keeps its own changes.', f'{btn("Import")}<button type="button" class="btn solid">New template</button>')}
 <div style="display:flex;flex-direction:column;gap:24px;padding-top:20px">
 <div class="list" style="margin:0"><div class="lh" style="{TC};margin:0"><span>Template</span><span>Version</span><span>Used by</span><span></span></div>{tl}</div>
 <section style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="margin:0;font-size:14px;font-weight:600;color:var(--ink-gray-8)">Sachet and bottled water · sets up</h3>{btn("Duplicate","copy","ghost")}</div>
@@ -109,7 +110,9 @@ def templates():
 {sets('Interlocks', '3 quality-related: lead high-high, turbidity high, UV intensity low')}
 {sets('Quality hold templates', 'QHT-003 lead trip · QHT-004 turbidity trip', 'QHTemplate.dc.html', 'Edit')}
 {sets('Downtime reasons', '18: film change or splice, jaw jam, seal temperature low, power dip and more', 'Downtime.dc.html', 'Open')}
-{sets('Kiosk views', 'Line (filling and packing), Maintenance, Quality')}
+{sets('Positions', 'Filling operator, quality engineer, plant engineer, shift supervisor, storekeeper. Each with its areas, checks and records.', 'SettingsPositions.dc.html', 'See at Koyo 1')}
+{sets('Checks and records', '6 checks, 3 records and a round, with limits, samples and timing', 'SettingsChecks.dc.html', 'See at Koyo 1')}
+{sets('Kiosks', 'Line, Maintenance and Quality, built from the 12 general blocks', 'SettingsKiosks.dc.html', 'See at Koyo 1')}
 {sets('KPIs', 'OEE, bags per hour, litres of treated water per bag, rejects %, diesel per 1,000 bags')}
 </div></section></div>'''
 

@@ -1,6 +1,6 @@
 # frappe-ui standards, checked on every board
 
-29 Dec 2026, on all 205 boards: 167 desktop, 19 kiosk, 19 phone. Rules come from frappe-ui's own skill (`SKILL.md`, `CORE.md`, `DATA.md`), its component source and recipes, `ui-design`, `review-ui-states` and `frappe-app-dev`.
+29 Dec 2026, on all 231 boards: 189 desktop, 23 kiosk, 19 phone. Rules come from frappe-ui's own skill (`SKILL.md`, `CORE.md`, `DATA.md`), its component source and recipes, `ui-design`, `review-ui-states` and `frappe-app-dev`.
 
 ## What was wrong
 
@@ -10,35 +10,35 @@ Colours, type, buttons and the sidebar already followed frappe-ui. Page structur
 
 | Standard | Result |
 | --- | --- |
-| Colours come from tokens, no fixed values | 205 of 205 boards. The six app logos in the app switcher keep their own colours |
-| Text is 12 px or larger, badges and avatars aside | 25,876 of 25,876 |
-| Contrast of 4.5 to 1, light and dark | 51,240 of 51,240, disabled controls aside |
-| One primary action per screen or dialog | 205 of 205 |
-| Buttons use the library's heights | 1,238 of 1,238 |
-| Page header with breadcrumb left and actions right | 182 of 182 desktop and phone boards. Kiosks have their own top bar; the level map and the three log in pages have none, like Frappe's own log in page |
+| Colours come from tokens, no fixed values | 231 of 231 boards. The six app logos in the app switcher keep their own colours |
+| Text is 12 px or larger, badges and avatars aside | 29,227 of 29,227 |
+| Contrast of 4.5 to 1, light and dark | 57,902 of 57,902, disabled controls aside |
+| One primary action per screen or dialog | 231 of 231 |
+| Buttons use the library's heights | 1,458 of 1,458 |
+| Page header with breadcrumb left and actions right | 208 of 208 desktop and phone boards. Kiosks have their own top bar; the level map and the three log in pages have none, like Frappe's own log in page |
 | One sidebar | One component on 161 boards: management links on 34, plant links on 115, the edge box's 6 on 12. Which links show depends on the person's level and on what the plant page setup turned on |
 | No number cards or number strips on lists | 0 on 28 list boards |
-| Alerts are neutral, with colour in the icon only | 104 of 104 on desktop and phone |
-| A status always has the same badge colour | 1,042 badges, no conflicts |
-| Dialogs are named, modal and can be closed | 61 of 61 |
-| Tabs and segments say which one is selected | 102 of 102 |
+| Alerts are neutral, with colour in the icon only | 116 of 116 on desktop and phone |
+| A status always has the same badge colour | 1,150 badges, no conflicts |
+| Dialogs are named, modal and can be closed | 68 of 68 |
+| Tabs and segments say which one is selected | 113 of 113 |
 
 ## Behaviour
 
 | Standard | Result |
 | --- | --- |
-| Every control does something | 2,551 pressed, none dead, no script errors |
-| Every link opens a real screen | 4,022 of 4,022. One goes to the API reference in this repository |
-| Every button, link and field has a name for screen readers | 7,867 of 7,867 |
+| Every control does something | 2,980 pressed, none dead, no script errors |
+| Every link opens a real screen | 4,610 of 4,610. One goes to the API reference in this repository |
+| Every button, link and field has a name for screen readers | 9,009 of 9,009 |
 | List search, with an empty state and Clear when nothing matches | 25 of 25 |
-| List headers sort up, down and back | 104 of 104 |
+| List headers sort up, down and back | 112 of 112 |
 | Select mode, bulk action, toast with Undo | 6 of 6 |
 | Select opens a listbox, Escape closes it, focus returns | 123 of 123 |
 | Menus move with the arrow keys and close on Escape | 129 of 129 |
 | Dialogs take focus and close on Escape | 88 of 88 |
 | A missing required field is named under the field | 32 of 32 |
-| Light and dark, kept between screens | 205 of 205 |
-| Touch targets: 48 px on kiosks, 40 px on phones | 528 of 528 measured. 5 inline ones could not be measured |
+| Light and dark, kept between screens | 231 of 231 |
+| Touch targets: 48 px on kiosks, 40 px on phones | 583 of 583 measured. 5 inline ones could not be measured |
 | A connection can be picked, drawn, moved with its machine, removed and brought back, in all 7 layout editors | All pass |
 | Each person opens on their own level, sees only their own menu, and a kiosk never leads out | All pass, 5 log ins and every kiosk board |
 | Both management roles get the same buttons and links on every board that isn't a kiosk or the edge box | 168 of 168 |

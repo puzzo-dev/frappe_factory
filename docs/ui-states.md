@@ -19,7 +19,20 @@ The states each flow can be in, beyond the main screens. Each one is a board on 
 | `SetupKoyo`, `SetupPoultry` | What one plant changed against its template. |
 | `SetupCopy` | Copying a setup to other plants: they keep what else they changed, and readings they do not have are left out and listed. |
 | `SetupReset` | Going back to the template says what goes back, what stays, and that this version is kept in the history. |
-| `KioskEdit`, `KioskEditPoultry` | A kiosk being built from blocks, with the tablet beside it. |
+| `SetupUpdate` | A new template version beside a plant's own changes: what is added, what stays, and the safety limit that is always taken. |
+| `KioskEdit`, `KioskEditPoultry`, `KioskEditQA`, `KioskEditQAPoultry`, `KioskEditBlank` | A kiosk being built from blocks, with the tablet beside it. |
+| `KioskPreview` | One tablet as each position on it sees it, and what is hidden from them. |
+
+## Positions and checks
+
+| Board | State |
+| --- | --- |
+| `CheckEdit` | A check whose limits come from the ERPNext item, shown locked. |
+| `CheckLocked` | A check tied to an interlock. It can be made stricter, never looser. |
+| `RecordEdit` | A record: no limits, but it can call someone when it adds up. |
+| `BlankPositions`, `BlankChecks`, `BlankKiosks`, `BlankFinish` | Setting up a type of factory that has no template, step by step. |
+| `KioskTwoPositions` | Someone with two positions picks one after the PIN. |
+| `KioskEggFailed` | A check failed: what was held, who was told, and what to do next. |
 
 ## Units
 

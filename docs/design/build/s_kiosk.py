@@ -27,12 +27,12 @@ def topbar(user=None, kiosk=('K1', 'Filling hall · F1 – F5', 'Koyo 1 · table
 def topbar_right():
     return '<span class="tab" style="font-size:20px;font-weight:600;color:var(--ink-gray-9)">08:46</span><span class="bd green" style="height:24px;font-size:13px"><span class="dot g"></span>Online</span>'
 
-def kpage(name, body, overlay=''):
+def kpage(name, body, overlay='', css=''):
     ov = (closer('kd') + f'<div class="ff ffov" style="position:absolute;inset:0;display:block;min-height:0;background:transparent;font-size:16px"><label for="kd" class="overlay" aria-label="Close"></label>{overlay}</div>') if overlay else ''
-    return page(name, f'<div style="position:relative;height:100vh"><div class="ff" style="flex-direction:column;font-size:16px">{body}</div>{ov}</div>', {"$preview": {"width": W_, "height": H_}}, helmet_extra=KCSS)
+    return page(name, f'<div style="position:relative;height:100vh"><div class="ff" style="flex-direction:column;font-size:16px">{body}</div>{ov}</div>', {"$preview": {"width": W_, "height": H_}}, helmet_extra=KCSS + css)
 
 # ---------------- Sign in: Frappe user + PIN
-people = [('KE', 'Kemi E.', 'kemi.e@koyo1.ng', 'Machine Operator', True), ('SI', 'Sani I.', 'sani.i@koyo1.ng', 'Machine Operator', True), ('YB', 'Yusuf B.', 'yusuf.b@koyo1.ng', 'Machine Operator', False), ('GO', 'Grace O.', 'grace.o@koyo1.ng', 'Quality Inspector', True), ('MA', 'Musa A.', 'musa.a@koyo1.ng', 'Floor Supervisor', True)]
+people = [('KE', 'Kemi E.', 'kemi.e@koyo1.ng', 'Filling operator', True), ('SI', 'Sani I.', 'sani.i@koyo1.ng', 'Filling operator', True), ('YB', 'Yusuf B.', 'yusuf.b@koyo1.ng', 'Filling operator', False), ('GO', 'Grace O.', 'grace.o@koyo1.ng', 'Quality engineer', True), ('MA', 'Musa A.', 'musa.a@koyo1.ng', 'Shift supervisor', True)]
 def ptile(i, a, n, e, r, pin):
     sel_ = i == 0
     return f'<button type="button" class="ptl{" on" if sel_ else ""}" data-gk="who" data-v="{a}"><span class="av" style="width:56px;height:56px;flex:0 0 56px;font-size:18px">{a}</span><span style="font-size:16px;font-weight:500;color:var(--ink-gray-9)">{n}</span><span class="qs tab" style="font-size:13px">{e}</span><span class="qs" style="font-size:13px">{r}</span>{"" if pin else bd("No PIN yet","amber")}</button>'
@@ -50,7 +50,7 @@ login = f'''{topbar()}
 <div style="display:flex;gap:10px"><span style="color:var(--ink-amber-7);display:flex;margin-top:2px">{ic("lock","i s35")}</span><span>Yusuf B. has not signed in here yet. The first time takes the Frappe login once, then a new PIN on this screen.</span></div></div>
 <span class="qs" style="font-size:14px">Not listed? The plant head adds your Frappe user to this kiosk in Plant settings → Kiosks.</span></div>
 <div style="border-left:1px solid var(--outline-gray-1);background:var(--surface-gray-1);padding:28px 32px;display:flex;flex-direction:column;align-items:center;gap:18px">
-<span class="av" style="width:64px;height:64px;flex:0 0 64px;font-size:20px">{mp(0, "KE")}</span><div style="text-align:center;display:flex;flex-direction:column;gap:2px"><div style="font-size:18px;font-weight:600;color:var(--ink-gray-9)">{mp(1, "Kemi E.")}</div><div class="qs tab" style="font-size:14px">{mp(2, "kemi.e@koyo1.ng")} · {mp(3, "Machine Operator")}<br><span style="color:var(--ink-green-7)">Frappe login on this kiosk until 1 Dec</span></div><div style="font-size:14px;color:var(--ink-gray-7);margin-top:6px">Enter your 6-digit PIN</div></div>
+<span class="av" style="width:64px;height:64px;flex:0 0 64px;font-size:20px">{mp(0, "KE")}</span><div style="text-align:center;display:flex;flex-direction:column;gap:2px"><div style="font-size:18px;font-weight:600;color:var(--ink-gray-9)">{mp(1, "Kemi E.")}</div><div class="qs tab" style="font-size:14px">{mp(2, "kemi.e@koyo1.ng")} · {mp(3, "Filling operator")}<br><span style="color:var(--ink-green-7)">Frappe login on this kiosk until 1 Dec</span></div><div style="font-size:14px;color:var(--ink-gray-7);margin-top:6px">Enter your 6-digit PIN</div></div>
 <div style="display:flex;gap:12px">{dots}</div>
 <div style="display:grid;grid-template-columns:repeat(3,72px);gap:12px">{keys}</div>
 <a href="KioskLine.dc.html" class="kb solid" style="width:240px">Sign in</a>
@@ -90,13 +90,13 @@ ol = ''.join(f'<a href="{h}" style="text-decoration:none;display:grid;grid-templ
 openk = f"""<div style="position:relative;flex:1;background:var(--surface-gray-1)">
 <div style="position:absolute;inset:0;display:grid;place-items:center">
 <div class="dialog" role="region" aria-labelledby="ok-t" style="position:relative;width:560px;display:flex;flex-direction:column">
-<div style="padding:24px 28px 0;display:flex;flex-direction:column;gap:6px"><h1 id="ok-t" style="margin:0;font-size:24px;font-weight:600;color:var(--ink-gray-9)">Open kiosk</h1><p class="ps" style="font-size:15px">Musa A. · musa.a@koyo1.ng · Floor Supervisor. Signed in with name and PIN. Only the kiosks assigned to Musa are listed.</p></div>
+<div style="padding:24px 28px 0;display:flex;flex-direction:column;gap:6px"><h1 id="ok-t" style="margin:0;font-size:24px;font-weight:600;color:var(--ink-gray-9)">Open kiosk</h1><p class="ps" style="font-size:15px">Musa A. · musa.a@koyo1.ng · Shift supervisor. Signed in with name and PIN. Only the kiosks assigned to Musa are listed.</p></div>
 <div style="padding:20px 28px;display:flex;flex-direction:column;gap:18px">
 <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;color:var(--ink-gray-6)">Kiosk</span>{ol}</div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">{field('Shift', sel('Morning · 06:00 – 14:00', 'out'))}{field('Production run', sel('RUN-0412 · from WO-0412', 'out'), hint='From ERPNext. Hidden when ERPNext is not linked.')}</div>
 <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:var(--surface-green-2);font-size:14px"><span style="color:var(--ink-green-7);display:flex">{ic("check")}</span><span style="color:var(--ink-gray-8)">This tablet is registered as T-02 for Filling hall T-02.</span></div>
 </div>
-<div style="padding:16px 28px 24px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--outline-gray-1)"><span class="qs" style="font-size:13px;max-width:280px">Opens full screen. Leaving full screen needs a Floor Supervisor's name and PIN. Closing writes every log-in to the shift.</span><span style="display:flex;gap:10px"><a href="KioskLogin.dc.html" class="kb">Cancel</a><a href="KioskLogin.dc.html" class="kb solid">Open kiosk</a></span></div>
+<div style="padding:16px 28px 24px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--outline-gray-1)"><span class="qs" style="font-size:13px;max-width:280px">Opens full screen. Leaving full screen needs a shift supervisor's name and PIN. Closing writes every log-in to the shift.</span><span style="display:flex;gap:10px"><a href="KioskLogin.dc.html" class="kb">Cancel</a><a href="KioskLogin.dc.html" class="kb solid">Open kiosk</a></span></div>
 </div></div></div>"""
 write('KioskOpen.dc.html', kpage('Open kiosk', openk))
 
@@ -143,9 +143,9 @@ mal = ''.join([
   kal('3', AMB, 'Diesel runway under 48 h', '41 h left · acknowledged by Musa A.', ''),
   kal('3', AMB, 'F9 jaw temperature low', 'Shelved by Musa A. while MNT-0088 is open', bd('Shelved', 'violet')),
 ])
-maint = f'''{topbar(('IK', 'Ibrahim K.', 'Maintenance Technician'), ('K1', 'Maintenance · Koyo 1', 'Koyo 1 · tablet T-05 · session KS-0224'))}
+maint = f'''{topbar(('IK', 'Ibrahim K.', 'Plant engineer'), ('K1', 'Maintenance · Koyo 1', 'Koyo 1 · tablet T-05 · session KS-0224'))}
 <div style="flex:1;overflow:auto;padding:18px 24px 24px;display:flex;flex-direction:column;gap:16px">
-<div style="display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;background:var(--surface-red-2);border:1px solid var(--outline-red-3)"><span style="color:var(--ink-red-7);display:flex">{ic("octagon","i")}</span><div style="flex:1"><div style="font-size:16px;font-weight:600;color:var(--ink-gray-9)">Filling stopped by the lead interlock at 08:14 · TRIP-0007</div><div style="font-size:14px;color:var(--ink-gray-7)">No maintenance step is open on this trip. Do not touch key KS-401: the Floor Supervisor resets it after QA release.</div></div><span class="tab" style="font-size:20px;font-weight:600;color:var(--ink-red-7)">32 min</span></div>
+<div style="display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;background:var(--surface-red-2);border:1px solid var(--outline-red-3)"><span style="color:var(--ink-red-7);display:flex">{ic("octagon","i")}</span><div style="flex:1"><div style="font-size:16px;font-weight:600;color:var(--ink-gray-9)">Filling stopped by the lead interlock at 08:14 · TRIP-0007</div><div style="font-size:14px;color:var(--ink-gray-7)">No maintenance step is open on this trip. Do not touch key KS-401: the shift supervisor resets it after QA release.</div></div><span class="tab" style="font-size:20px;font-weight:600;color:var(--ink-red-7)">32 min</span></div>
 <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">{eq}</div>
 <div style="display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px">
 {card('My jobs', '3 open · assigned to Ibrahim K.', jobs)}
@@ -178,7 +178,7 @@ checks = ''.join([
   chk('Seal and leak', '10 sachets per filler · squeeze test', '06:30 pass', '10:30'),
   chk('Coliform plate', 'Daily · 2 sachets to the lab', 'yesterday pass', '11:00'),
 ])
-qa = f'''{topbar(('GO', 'Grace O.', 'Quality Inspector'), ('K1', 'Quality lab · Koyo 1', 'Koyo 1 · tablet T-06 · session KS-0225'))}
+qa = f'''{topbar(('GO', 'Grace O.', 'Quality engineer'), ('K1', 'Quality lab · Koyo 1', 'Koyo 1 · tablet T-06 · session KS-0225'))}
 <div style="flex:1;overflow:auto;padding:18px 24px 24px;display:flex;flex-direction:column;gap:16px">
 <div style="display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;background:var(--surface-red-2);border:1px solid var(--outline-red-3)"><span style="color:var(--ink-red-7);display:flex">{ic("flask","i")}</span><div style="flex:1"><div style="font-size:16px;font-weight:600;color:var(--ink-gray-9)">TRIP-0007 is waiting for you: sample 2 is due now</div><div style="font-size:14px;color:var(--ink-gray-7)">Sample 1 at 08:36 read 2.1 µg/L. Take sample 2 at SP-1, at least 10 min later. The line stays stopped until you release it.</div></div><a href="KioskSample.dc.html" class="kb solid" style="height:48px">Record sample 2</a></div>
 <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">{qa_tiles}</div>
@@ -232,7 +232,7 @@ samp = f'''<div style="display:grid;grid-template-columns:minmax(0,1fr) 300px;ga
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px">
 <div style="padding:12px 14px;border-radius:12px;background:var(--surface-gray-1);display:flex;flex-direction:column;gap:2px"><span class="qs" style="font-size:13px">Taken at</span><span class="tab" style="font-size:16px;color:var(--ink-gray-9)">08:47 · 11 min after sample 1</span></div>
 <button type="button" class="kb" style="height:auto;min-height:48px;padding:12px 14px;justify-content:flex-start">{ic("upload")}Photo of the meter</button></div>
-{pin_confirm('GO', 'Grace O.', 'grace.o@koyo1.ng', 'Quality Inspector')}
+{pin_confirm('GO', 'Grace O.', 'grace.o@koyo1.ng', 'Quality engineer')}
 </div>
 <div style="display:flex;flex-direction:column;gap:10px">{klabel('Result')}{numpad('1.8', 'µg/L', 'Pass for release: under 3 µg/L.')}<div style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:var(--surface-green-2)"><span style="color:var(--ink-green-7);display:flex">{ic("check")}</span><span style="font-size:15px;color:var(--ink-gray-9)">Under 3 · passes</span></div></div>
 </div>'''
@@ -245,7 +245,7 @@ rj = f'''<div style="display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:
 <div style="display:flex;flex-direction:column;gap:8px">{klabel('Filler', 'your fillers on this kiosk')}{chips(['F1', 'F2', 'F3', 'F4', 'F5'], ['F3'], 5, 52)}</div>
 <div style="display:flex;flex-direction:column;gap:8px">{klabel('Why rejected')}{chips(['Seal leak', 'Under-fill', 'Over-fill', 'Film misprint', 'No date code', 'Other'], ['Seal leak'], 3, 52)}</div>
 <div style="display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:12px;background:var(--surface-gray-1);font-size:14px;line-height:1.5;color:var(--ink-gray-7)"><span><b style="font-weight:500;color:var(--ink-gray-9)">Counted in sachets.</b> 24 sachets is 1 bag and 4 sachets. Rejects are taken off good output for this run.</span><span>F3 so far this run: 46 sachets rejected, 3,920 good.</span></div>
-{pin_confirm('KE', 'Kemi E.', 'kemi.e@koyo1.ng', 'Machine Operator')}
+{pin_confirm('KE', 'Kemi E.', 'kemi.e@koyo1.ng', 'Filling operator')}
 </div>
 <div style="display:flex;flex-direction:column;gap:10px">{klabel('How many')}{numpad('24', 'sachets', 'Whole sachets only.')}</div></div>'''
 write('KioskRejects.dc.html', kpage('Kiosk · log rejects', line, kdialog('Log rejects', 'Filling hall T-02 · RUN-0412 · found while clearing the line after the trip', rj,
@@ -260,7 +260,7 @@ flt = f'''<div style="display:flex;flex-direction:column;gap:16px">
 <div style="display:flex;flex-direction:column;gap:8px">{klabel('Is it still running?')}{chips(['Still running', 'Stopped'], ['Still running'], 2, 48)}</div>
 <div style="display:flex;flex-direction:column;gap:8px">{klabel('Note')}<span class="in" style="height:48px;font-size:15px"><span class="grow">ΔP 1.3 bar, backwash valve stiff</span></span></div></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><button type="button" class="kb" style="height:48px;justify-content:flex-start">{ic("upload")}Add a photo</button><span class="qs" style="font-size:13px;line-height:1.45;align-self:center">Linked alarm: DP-102 carbon filter ΔP high, 07:52. It is acknowledged when you save.</span></div>
-{pin_confirm('IK', 'Ibrahim K.', 'ibrahim.k@koyo1.ng', 'Maintenance Technician')}
+{pin_confirm('IK', 'Ibrahim K.', 'ibrahim.k@koyo1.ng', 'Plant engineer')}
 </div>'''
 write('KioskFault.dc.html', kpage('Kiosk · report a fault', maint, kdialog('Report a fault', 'Maintenance · Koyo 1 · creates a maintenance job you can start now', flt,
   'Creates job MNT-0092 in the maintenance queue. "Stopped" also opens a Machine Stop. With ERPNext the job is mirrored to a Maintenance Visit on the asset.', '<a href="KioskMaint.dc.html" class="kb solid">Report fault</a>', 900, 'KioskMaint.dc.html')))
@@ -280,7 +280,7 @@ spr = f'''<div style="display:flex;flex-direction:column;gap:16px">
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
 <div style="display:flex;flex-direction:column;gap:8px">{klabel('Needed by')}{chips(['Now', 'Today 10:00', 'Tomorrow'], ['Today 10:00'], 3, 48)}</div>
 <div style="display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:12px;background:var(--surface-amber-2);font-size:14px;line-height:1.5;color:var(--ink-gray-8)"><span>The jaw heater is out of stock here. Main store Lagos has 3.</span></div></div>
-{pin_confirm('IK', 'Ibrahim K.', 'ibrahim.k@koyo1.ng', 'Maintenance Technician')}
+{pin_confirm('IK', 'Ibrahim K.', 'ibrahim.k@koyo1.ng', 'Plant engineer')}
 </div>'''
 write('KioskSpare.dc.html', kpage('Kiosk · request a spare part', maint, kdialog('Request a spare part', 'Maintenance · Koyo 1 · the storekeeper is told on WhatsApp', spr,
   'With ERPNext: Material Request MR-0195 (Material Transfer, Main store Lagos → Koyo 1 store). Without ERPNext: a Spare Part Request in Frappe Factory.', '<a href="KioskMaint.dc.html" class="kb solid">Send request</a>', 900, 'KioskMaint.dc.html')))
@@ -301,7 +301,7 @@ dec = f'''<div style="display:flex;flex-direction:column;gap:16px">
 {dopt('Rework', 'Not offered for sealed sachets.', dis=True)}
 {dopt('Scrap', 'Cut and drain; film to recycling.', on=True)}</div>
 <div style="display:flex;flex-direction:column;gap:8px">{klabel('Reason', 'shown on the hold and the trip report')}<span class="in" style="height:48px;font-size:15px"><span class="grow">Sample S-3 at 6.8 µg/L, above the 5 µg/L limit</span></span></div>
-{pin_confirm('GO', 'Grace O.', 'grace.o@koyo1.ng', 'Quality Inspector')}
+{pin_confirm('GO', 'Grace O.', 'grace.o@koyo1.ng', 'Quality engineer')}
 </div>'''
 write('KioskDecide.dc.html', kpage('Kiosk · decide a held lot', qa, kdialog('Decide lot L2 · QH-0031', 'Held since the trip at 08:14 · store bay 3, pallet H-0332 and loose crate C-7', dec,
   'Scrap: with ERPNext a Material Issue moves 156 bags + 14 sachets of PW-50CL to the Scrap warehouse and the batch stays disabled. Every decision is signed.', '<a href="KioskQA.dc.html" class="kb solid">Save decision</a>', 900, 'KioskQA.dc.html')))

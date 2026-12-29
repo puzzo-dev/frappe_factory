@@ -44,7 +44,7 @@ def over(name, p, active, panel, title='Plant settings'):
     if d['bg']:
         import plantpage as PP, s_industry
         bg, props, js, extra = PP.SHELLS[d['bg'] + '.dc.html'], KM_, 'return {};', ''
-        own = {'Plant page': 'SettingsPlantPagePoultry.dc.html', 'Units': 'SettingsUnitsPoultry.dc.html', 'Kiosks': 'KioskEditPoultry.dc.html'}
+        own = {'Plant page': 'SettingsPlantPagePoultry.dc.html', 'Units': 'SettingsUnitsPoultry.dc.html', 'Kiosks': 'SettingsKiosksPoultry.dc.html', 'Positions': 'SettingsPositionsPoultry.dc.html', 'Checks and records': 'SettingsChecksPoultry.dc.html'}
         for k, f in PANEL_FILE.items(): nv = nv.replace(f'href="{f}"', f'href="{own.get(k, "Settings.dc.html")}"')
     else:
         import s_main as M
@@ -54,77 +54,144 @@ def over(name, p, active, panel, title='Plant settings'):
     write(name, page(title, f'<div style="position:relative">{bg}{dlg}</div>', props, js, extra + SDCSS))
 
 # ================= Kiosks at this plant
-def kiosks_panel():
-    ks = [('Filling hall T-02', 'F1 to F5', 'Machine operators', 'Line', 2, 'KioskEdit.dc.html'), ('Filling hall T-03', 'F6 to F10', 'Machine operators', 'Line', 0, 'KioskEdit.dc.html'),
-          ('Maintenance T-05', 'All equipment', 'Plant engineers', 'Maintenance', 0, 'KioskEdit.dc.html'), ('Quality lab T-06', 'Analysers and holds', 'Quality inspectors', 'Quality', 1, 'KioskEdit.dc.html')]
-    t = table('minmax(0,1.2fr) minmax(0,1fr) 108px 130px 60px', ['Kiosk', 'Who works on it', 'Started from', 'Setup', ''], [dict(cells=[two(a, b), f'<span class="c qs">{c}</span>', f'<span class="c qs">{v}</span>', f'<span>{bd(f"{n} change{chr(115) if n > 1 else str()}", "blue") if n else bd("Same as template", "gray")}</span>', go('Edit', h, None, 'ghost')]) for a, b, c, v, n, h in ks], h=56)
-    return ptitle('Kiosks', 'The tablets at Koyo 1. Each one is built from blocks for the people who work on it, and only they can sign in.', '<button type="button" class="btn solid">New kiosk</button>') + f'''<div style="display:flex;flex-direction:column;gap:32px;padding-top:24px">{t}
+KS = {
+ 'Koyo 1': [('Filling hall T-02', 'F1 to F5', 'Filling operators, quality engineer', 'Line', 2, 'KioskEdit.dc.html'), ('Filling hall T-03', 'F6 to F10', 'Filling operators', 'Line', 0, 'KioskEdit.dc.html'),
+            ('Maintenance T-05', 'All equipment', 'Plant engineers', 'Maintenance', 0, 'KioskEdit.dc.html'), ('Quality lab T-06', 'Analysers and holds', 'Quality engineer', 'Quality', 1, 'KioskEditQA.dc.html')],
+ 'Poultry farm': [('Houses T-01', 'H1 to H4', 'House attendants, quality engineer, farm technician', 'Houses', 3, 'KioskEditPoultry.dc.html'), ('Flock and egg lab T-02', 'Houses, eggs, feed and water', 'Quality engineer', 'Quality', 2, 'KioskEditQAPoultry.dc.html')]}
+def kiosks_panel(p='Koyo 1'):
+    t = table('minmax(0,1.1fr) minmax(0,1.2fr) 108px 130px 60px', ['Kiosk', 'Positions on it', 'Started from', 'Setup', ''], [dict(cells=[two(a, b), f'<span class="c qs" style="white-space:normal;line-height:1.4">{c}</span>', f'<span class="c qs">{v}</span>', f'<span>{bd(f"{n} change{chr(115) if n > 1 else str()}", "blue") if n else bd("Same as template", "gray")}</span>', go('Edit', h, None, 'ghost')]) for a, b, c, v, n, h in KS[p]], h=56)
+    pos = 'SettingsPositions.dc.html' if p == 'Koyo 1' else 'SettingsPositionsPoultry.dc.html'
+    return ptitle('Kiosks', f'The tablets at {p}. Each one is built from blocks for the positions that use it, and only those people can sign in.', '<button type="button" class="btn solid">New kiosk</button>') + f"""<div style="display:flex;flex-direction:column;gap:32px;padding-top:24px">{t}
 {section('Rules for every kiosk here', [
+  row('What each position does', 'Checks, records, and jobs are set on the position, so they follow the person to any tablet.', go('Open positions', pos)),
   row('Frappe login on the kiosk', 'Asked once, then only the PIN until it runs out.', o('7 days', ['1 day', '7 days', '30 days'], 110)),
   row('Sign out when idle', 'After no taps.', o('10 min', ['5 min', '10 min', '30 min'], 110)),
   row('Leaving full screen', 'Needs a shift supervisor’s name and PIN. A kiosk never opens the plant pages or management.', bd('Always on', 'gray')),
-  row('Register a tablet', 'On the tablet, enter this code once. It then opens its kiosk and nothing else.', f'<span style="display:flex;gap:8px;align-items:center"><span class="tab" style="font-size:14px" data-x="tcode">T-9KQ-41R</span>{btn("New tablet code")}</span>')])}</div>'''
+  row('Register a tablet', 'On the tablet, enter this code once. It then opens its kiosk and nothing else.', f'<span style="display:flex;gap:8px;align-items:center"><span class="tab" style="font-size:14px" data-x="tcode">T-9KQ-41R</span>{btn("New tablet code")}</span>')])}</div>"""
 
 # ================= Kiosk builder
+# The twelve kinds of block. A block is a kind plus settings; no kind belongs to one industry.
+KINDS = [('Message', 'octagon', 'Alarms and trips people must see', 4), ('Machines and areas', 'factory', 'State and two numbers for each one', 4), ('Readings', 'gauge', 'Any tag, with its limits', 2), ('Count', 'bars', 'A number a machine or a person adds up', 2),
+         ('Check', 'flask', 'Tests against limits, and when they are due', 2), ('Record', 'pen', 'Something that happened, written down', 1), ('Round', 'check-list', 'A list to tick off on a walk', 2), ('Jobs', 'clipboard', 'Maintenance and planned work', 2),
+         ('Stop reasons', 'clock', 'Asks why a machine stopped', 4), ('Held product', 'shield', 'Lots waiting for a decision', 2), ('Layout', 'layout', 'The live drawing, or part of it', 4), ('Call', 'phone', 'Calls a person or sounds the siren', 1)]
+KI = {k: i for k, i, _, _ in KINDS}
 def tileset(items): return '<div style="display:grid;grid-template-columns:repeat(%d,minmax(0,1fr));gap:6px">' % len(items) + ''.join(f'<span style="display:flex;flex-direction:column;gap:2px;padding:8px;border-radius:8px;background:var(--surface-gray-1);min-width:0"><span class="qs c" style="font-size:12px">{a}</span><b class="c" style="font-size:14px;font-weight:600;color:var(--ink-gray-8)">{b}</b></span>' for a, b in items) + '</div>'
 def chipset(items, n=4): return f'<div style="display:grid;grid-template-columns:repeat({n},minmax(0,1fr));gap:6px">' + ''.join(f'<span class="c" style="padding:8px;border-radius:8px;background:var(--surface-gray-1);font-size:12px;color:var(--ink-gray-7)">{a}</span>' for a in items) + '</div>'
-def lines(items): return '<div class="divy">' + ''.join(f'<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-size:12px"><span class="c" style="color:var(--ink-gray-8)">{a}</span><span class="qs" style="font-size:12px">{b}</span></div>' for a, b in items) + '</div>'
+def lines(items): return '<div class="divy">' + ''.join(f'<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-size:12px"><span class="c" style="color:var(--ink-gray-8)">{a}</span><span class="qs" style="font-size:12px;white-space:nowrap">{b}</span></div>' for a, b in items) + '</div>'
+say = lambda t: f'<span class="c" style="font-size:13px;color:var(--ink-gray-8)">{t}</span>'
+CK = {'k': ['Fill volume', 'Lead at SP-1', 'Seal and leak', 'Coliform plate', 'Date code and seal'], 'p': ['Egg quality', 'Drinking water', 'Feed batch', 'House swab', 'Cracked and dirty eggs', 'Bird weight'], 'b': ['Core temperature', 'Loaf weight', 'Crust and shape', 'Metal detector']}
+RC = {'k': ['Rejects', 'Machine fault', 'Customer complaint'], 'p': ['Dead birds', 'Dead bird examination', 'Vaccination', 'Machine fault'], 'b': ['Burnt loaves', 'Machine fault']}
+AR = {'k': ['F1', 'F2', 'F3', 'F4', 'F5'], 'p': ['H1', 'H2', 'H3', 'H4'], 'b': ['O1', 'O2', 'O3']}
+def kset(kind, c, name):
+    """At most three settings for each kind, whatever the industry."""
+    chips = lambda xs: inp(' '.join(f'<span class="chip" style="height:20px">{x}</span>' for x in xs), 'out')
+    return {'Message': [('Shows', ['Trips and P1 alarms', 'Every alarm on this kiosk', 'Supervisor messages too'])],
+     'Machines and areas': [('Machines or areas', chips(AR[c])), ('Main number', {'k': ['Count', 'Rate per hour', 'Run time'], 'p': ['Temperature', 'Lay rate', 'Birds', 'Ammonia'], 'b': ['Temperature', 'Loaves', 'Time left']}[c]), ('Second number', {'k': ['Rate per hour', 'Rejects', 'Run time'], 'p': ['Lay rate', 'Deaths today', 'Feed per bird'], 'b': ['Time left', 'Loaves', 'Belt speed']}[c])],
+     'Readings': [('Tags', chips({'k': ['AT-401', 'AT-302', 'AT-303', 'UV-301'], 'p': ['Feed', 'Water'], 'b': ['O1 zone 1', 'O1 zone 2']}[c])), ('Shows', ['Value and limits', 'Value and small trend'])],
+     'Count': [('Counts', {'k': ['Bag', 'Sachet'], 'p': ['Tray', 'Egg', 'Bird'], 'b': ['Loaf', 'Tray of 12']}[c]), ('Split by', {'k': ['Nothing', 'Filler'], 'p': ['House', 'Egg size', 'Nothing'], 'b': ['Oven', 'Nothing']}[c]), ('Counted by', ['The person', 'A machine tag'] if c != 'k' else ['A machine tag', 'The person'])],
+     'Check': [('Checks', ['All checks for the position', *CK[c]]), ('Shows', ['What is due, then what is done', 'Only what is due'])],
+     'Record': [('Record', ([r for r in RC[c] if r.split()[0].lower()[:4] in name.lower()] or [r for r in RC[c] if 'fault' in r and 'fault' in name.lower()] or RC[c])[:1] + RC[c])],
+     'Round': [('List', {'k': ['Treatment round', 'Start-up list'], 'p': ['Daily round', 'Cleaning after a flock'], 'b': ['Clean-down', 'Start-up list']}[c]), ('Starts', ['Every shift', 'Every morning', 'When someone starts it'])],
+     'Jobs': [('Whose jobs', ['The person signed in', 'Everyone in the position', 'All on this kiosk']), ('Kind', ['All', 'Maintenance', 'Planned work'] if c != 'p' else ['Flock plan', 'Maintenance', 'All'])],
+     'Stop reasons': [('Ask after', ['2 min', '1 min', '5 min']), ('Reasons', ['From Plant settings, 8 reasons', 'Pick for this kiosk'])],
+     'Held product': [('Shows', ['Lots this person can decide', 'Every lot on hold'])],
+     'Layout': [('Layout', {'k': ['Treatment and filling', 'Utilities and power'], 'p': ['Layer houses and egg room', 'Feed mill'], 'b': ['Bakery line']}[c]), ('Part shown', ['Only this kiosk’s machines', 'All of it'])],
+     'Call': [('Calls', ['The supervisor on shift', 'The plant head', 'A person you pick']), ('Also', ['WhatsApp message', 'WhatsApp and the siren light', 'Nothing else'])]}[kind]
 KE = {
- 'Koyo 1': dict(f='KioskEdit', ini='K1', name='Filling hall T-02', who='Machine operators', live='KioskLine', tpl='Line, from Sachet and bottled water v3', changes=2, href='Main.dc.html', sel='Machines',
-   people=['Kemi E.', 'Sani I.', 'Yusuf B.'], blocks=[
-    ('Plant message', 'octagon', 1, 4, 'Shows a trip or a P1 alarm at the top', '<span class="c" style="font-size:13px;color:var(--ink-gray-8)">Line stopped by the lead interlock at 08:14</span>', 0),
-    ('Machines', 'factory', 1, 4, 'State, count and rate of each machine', tileset([(f'F{i}', n) for i, n in ((1, '3,890'), (2, '3,850'), (3, '3,920'), (4, '3,780'), (5, '3,880'))]), 0),
-    ('Stop reasons', 'clock', 1, 4, 'Asks why a machine stopped', chipset(['Power dip', 'Jaw jam', 'Film change or splice', 'No film']), 1),
-    ('Log rejects', 'x', 1, 1, 'Counts by machine and cause', '', 0), ('Record a sample', 'flask', 1, 1, 'Weight and seal checks', '', 0), ('Report a fault', 'wrench', 1, 1, 'Opens a maintenance job', '', 0), ('Call supervisor', 'phone', 1, 1, 'WhatsApp and the siren light', '', 0),
-    ('Count and plan', 'bars', 0, 2, 'Bags so far against the plan', tileset([('Bags', '1,743'), ('Plan to now', '2,490')]), 1),
-    ('Readings', 'gauge', 0, 2, 'Any tag, with its limits', tileset([('T4 level', '0 %'), ('Jaw temperature', '148 °C')]), 0),
-    ('Checklist', 'check-list', 0, 2, 'Rounds and start-up checks', lines([('Film loaded', 'done'), ('Date code checked', 'due')]), 0),
-    ('My jobs', 'clipboard', 0, 2, 'Maintenance jobs for this person', '', 0), ('Held product', 'shield', 0, 2, 'Lots waiting for a decision', '', 0), ('Layout', 'layout', 0, 4, 'A live layout of the plant', '', 0)],
-   conf=[('Machines', '<span class="chip" style="height:20px">F1</span> <span class="chip" style="height:20px">F2</span> <span class="chip" style="height:20px">F3</span> <span class="chip" style="height:20px">F4</span> <span class="chip" style="height:20px">F5</span>'), ('Count shown in', ['Sachet', 'Bag', 'Bag and sachets']), ('Second number', ['Rate per hour', 'Rejects', 'Run time'])]),
- 'Poultry farm': dict(f='KioskEditPoultry', ini='PF', name='Houses T-01', who='House attendants', live='KioskPoultry', tpl='Houses, from Poultry farm v1', changes=3, href='PoultryFarm.dc.html', sel='Houses',
-   people=['Bisi A.', 'Tope M.', 'Amaka F.'], blocks=[
-    ('Plant message', 'octagon', 1, 4, 'Shows a trip or a P1 alarm at the top', '<span class="c" style="font-size:13px;color:var(--ink-gray-8)">House H3 is at 31.8 °C. Check the pad pump</span>', 0),
-    ('Houses', 'home', 1, 4, 'Birds, climate and lay rate of each house', tileset([('H1', '24.6 °C'), ('H2', '25.1 °C'), ('H3', '31.8 °C'), ('H4', 'Empty')]), 0),
-    ('Egg collection', 'package', 1, 2, 'Trays by house and size', tileset([('H1', '118 trays'), ('H2', '112 trays')]), 0),
-    ('Daily round', 'check-list', 1, 2, 'Feed, water, litter and birds', lines([('Drinkers flowing', 'done'), ('Litter dry', 'due')]), 1),
-    ('Log dead birds', 'x', 1, 1, 'By house and cause', '', 0), ('Weigh birds', 'gauge', 1, 1, 'Sample weight by house', '', 1), ('Report a fault', 'wrench', 1, 1, 'Opens a maintenance job', '', 0), ('Call supervisor', 'phone', 1, 1, 'WhatsApp and the siren light', '', 0),
-    ('Feed and water', 'droplet', 0, 2, 'Used today by house', tileset([('Feed', '1.1 t'), ('Water', '3.4 m³')]), 0),
-    ('Vaccines due', 'cal', 0, 2, 'From the flock plan', lines([('ND + IB, H1', '24 Nov')]), 1),
-    ('Machines', 'factory', 0, 4, 'State, count and rate of each machine', '', 0), ('Readings', 'gauge', 0, 2, 'Any tag, with its limits', '', 0), ('My jobs', 'clipboard', 0, 2, 'Maintenance jobs for this person', '', 0)],
-   conf=[('Houses', '<span class="chip" style="height:20px">H1</span> <span class="chip" style="height:20px">H2</span> <span class="chip" style="height:20px">H3</span> <span class="chip" style="height:20px">H4</span>'), ('Main number', ['Temperature', 'Lay rate', 'Birds', 'Ammonia']), ('Second number', ['Lay rate', 'Humidity', 'Ammonia'])]),
+ 'KioskEdit': dict(p='Koyo 1', c='k', ini='K1', name='Filling hall T-02', live='KioskLine', tpl='Line view, from Sachet and bottled water v3', changes=2, href='Main.dc.html', back='SettingsKiosks', sel='Fillers',
+   pos=[('Filling operator', 'Kemi E., Sani I., Yusuf B.'), ('Quality engineer', 'Grace O.'), ('Shift supervisor', 'Musa A.')], blocks=[
+    ('Plant message', 'Message', 4, say('Line stopped by the lead interlock at 08:14'), 0),
+    ('Fillers', 'Machines and areas', 4, tileset([(f'F{i}', n) for i, n in ((1, '3,890'), (2, '3,850'), (3, '3,920'), (4, '3,780'), (5, '3,880'))]), 0),
+    ('Why it stopped', 'Stop reasons', 4, chipset(['Power dip', 'Jaw jam', 'Film change or splice', 'No film']), 1),
+    ('Log rejects', 'Record', 1, '', 0), ('Date code and seal', 'Check', 1, '', 0), ('Report a fault', 'Record', 1, '', 0), ('Call supervisor', 'Call', 1, '', 0)]),
+ 'KioskEditQA': dict(p='Koyo 1', c='k', ini='K1', name='Quality lab T-06', live='KioskQA', tpl='Quality view, from Sachet and bottled water v3', changes=1, href='Main.dc.html', back='SettingsKiosks', sel='Routine checks',
+   pos=[('Quality engineer', 'Grace O., Funmi T.')], blocks=[
+    ('Plant message', 'Message', 4, say('TRIP-0007 is waiting for you: sample 2 is due now'), 0),
+    ('Water analysers', 'Readings', 4, tileset([('Lead after UV', '2.0 µg/L'), ('Conductivity', '186 µS/cm'), ('Turbidity', '0.21 NTU'), ('UV intensity', '96%')]), 0),
+    ('Held product', 'Held product', 2, lines([('L1 · 100 bags', 'waiting'), ('L2 · 156 bags', 'failed'), ('L3 · 2.3 m³', 'reprocess')]), 0),
+    ('Routine checks', 'Check', 2, lines([('Lead at SP-1', 'paused'), ('Fill volume', '09:30'), ('Seal and leak', '10:30'), ('Coliform plate', '11:00')]), 1),
+    ('Record a sample', 'Check', 1, '', 0), ('Log a complaint', 'Record', 1, '', 0), ('Report a fault', 'Record', 1, '', 0), ('Call supervisor', 'Call', 1, '', 0)]),
+ 'KioskEditPoultry': dict(p='Poultry farm', c='p', ini='PF', name='Houses T-01', live='KioskPoultry', tpl='Houses view, from Poultry farm v1', changes=3, href='PoultryFarm.dc.html', back='SettingsKiosksPoultry', sel='Houses', preview=1,
+   pos=[('House attendant', 'Bisi A., Tope M., Uche N.'), ('Quality engineer', 'Uche N.'), ('Farm technician', 'Amaka F.')], blocks=[
+    ('Plant message', 'Message', 4, say('House H3 is at 31.8 °C. Check the pad pump'), 0),
+    ('Houses', 'Machines and areas', 4, tileset([('H1', '24.6 °C'), ('H2', '25.1 °C'), ('H3', '31.8 °C'), ('H4', 'Empty')]), 0),
+    ('Egg collection', 'Count', 2, tileset([('H1', '118 trays'), ('H2', '112 trays')]), 0),
+    ('Daily round', 'Round', 2, lines([('Drinkers flowing', 'done'), ('Litter dry', 'due')]), 1),
+    ('Log dead birds', 'Record', 1, '', 0), ('Weigh birds', 'Check', 1, '', 1), ('Report a fault', 'Record', 1, '', 0), ('Call supervisor', 'Call', 1, '', 0)]),
+ 'KioskEditQAPoultry': dict(p='Poultry farm', c='p', ini='PF', name='Flock and egg lab T-02', live='KioskQAPoultry', tpl='Quality view, from Poultry farm v1', changes=2, href='PoultryFarm.dc.html', back='SettingsKiosksPoultry', sel='Checks today',
+   pos=[('Quality engineer', 'Uche N.')], blocks=[
+    ('Plant message', 'Message', 4, say('QH-0032 is waiting for you: check eggs from House H3'), 0),
+    ('Flock health', 'Machines and areas', 4, tileset([('H1', '1 dead'), ('H2', '0 dead'), ('H3', '2 dead'), ('H4', 'Empty')]), 0),
+    ('Checks today', 'Check', 2, lines([('Egg quality, H3', 'now'), ('Drinking water', '10:00'), ('Feed batch FB-118', 'before use'), ('House swab, H4', '30 Nov')]), 1),
+    ('Held eggs', 'Held product', 2, lines([('H3 · 41 trays', 'waiting')]), 0),
+    ('Vaccines due', 'Jobs', 2, lines([('ND + IB, H1', '24 Nov'), ('Fowl pox, H2', '2 Dec')]), 1), ('Examine a dead bird', 'Record', 1, '', 0), ('Log a vaccination', 'Record', 1, '', 0)]),
+ 'KioskEditBlank': dict(p='Lagos bakery', c='b', ini='LB', name='Ovens', live=None, tpl='Built from positions, no template', changes=0, href='BlankPositions.dc.html', back='BlankKiosks', sel='Ovens', new=1,
+   pos=[('Oven operator', 'Added when you invite people'), ('Shift supervisor', 'Added when you invite people')], blocks=[
+    ('Plant message', 'Message', 4, say('Oven O2 is 12 °C under its set point'), 0),
+    ('Ovens', 'Machines and areas', 4, tileset([('O1', '221 °C'), ('O2', '208 °C'), ('O3', 'Off')]), 0),
+    ('Loaves baked', 'Count', 2, tileset([('O1', '640'), ('O2', '512')]), 0),
+    ('Checks', 'Check', 2, lines([('Core temperature, O1', 'now'), ('Crust and shape, O1', 'now')]), 0),
+    ('Log burnt loaves', 'Record', 1, '', 0), ('Report a fault', 'Record', 1, '', 0), ('Call supervisor', 'Call', 1, '', 0)]),
 }
-def builder(p):
-    d = KE[p]; j = lambda s: re.sub(r'\W', '', s).lower()
-    left = lambda on: ''.join(f'<div style="display:grid;grid-template-columns:16px minmax(0,1fr) 28px;gap:10px;align-items:center;min-height:44px;padding:4px 0"><span style="color:var(--ink-gray-6);display:flex">{ic(i)}</span><span class="c"><div class="t1" style="font-size:13px">{n}</div><div class="m" style="font-size:12px">{t}</div></span><button type="button" class="sw" role="switch" aria-label="Show {n}" data-exp="b{j(n)}"{' data-on="1"' if v else ""}></button></div>' for n, i, v, w, t, h, c in d['blocks'] if v == on)
-    def blk(n, i, v, w, t, h, c):
-        head_ = f'<span style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--ink-gray-8);min-width:0"><span style="color:var(--ink-gray-6);display:flex">{ic(i, "i s35")}</span><span class="c">{n}</span></span>'
-        return f'<div data-show="b{j(n)}=open" style="grid-column:span {w};min-width:0;display:grid"><button type="button" class="kblk{" on" if n == d["sel"] else ""}" data-gk="bsel" data-v="{n}" aria-label="Select {n}">{head_}{h}</button></div>'
-    prev = ''.join(blk(*b) for b in d['blocks'])
-    def conf(n, t, c):
-        if n == d['sel']:
-            f = field(d['conf'][0][0], inp(d['conf'][0][1], 'out')) + ''.join(field(a, o(b[0], b, 0).replace('width:0px', 'width:100%;box-sizing:border-box')) for a, b in d['conf'][1:])
-        elif n == 'Stop reasons': f = field('Ask after', o('2 min', ['1 min', '2 min', '5 min'], 0).replace('width:0px', 'width:100%;box-sizing:border-box')) + field('Reasons', o('From Plant settings, 8 reasons', ['From Plant settings, 8 reasons', 'Pick for this kiosk'], 0).replace('width:0px', 'width:100%;box-sizing:border-box'))
-        else: f = field('Label on the kiosk', inp(n, 'out'))
-        return f'''<div data-show="bsel={n}" style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 class="h3" style="font-size:15px">{n}</h2>{bd("Changed here", "blue") if c else bd("Template", "gray")}</div><span class="qs">{t}</span></div>{f}
-{field('Width', '<span style="display:flex">' + tabbtn('Quarter', 'Half', 'Full', group='w' + j(n), on=2 if dict((b[0], b[3]) for b in d['blocks'])[n] == 4 else 1 if dict((b[0], b[3]) for b in d['blocks'])[n] == 2 else 0) + '</span>')}</div>'''
-    right = ''.join(conf(b[0], b[4], b[6]) for b in d['blocks'])
-    ppl = ''.join(f'<span class="chip" style="height:24px">{x}</span>' for x in d['people'])
-    b1, b2 = left(1), left(0)
-    n_on = sum(1 for b in d['blocks'] if b[2])
-    head = header(crumb(('Plants', 'Plants.dc.html'), (p, d['href']), ('Kiosks', 'SettingsKiosks.dc.html' if p == 'Koyo 1' else 'SettingsPlantPagePoultry.dc.html'), (d['name'], None)), f'{go("Open the kiosk", d["live"] + ".dc.html")}{btn(icon="more", kind="ghost", attrs="More actions").replace("<button", "<button data-menu=" + chr(34) + "kioskmore" + chr(34), 1)}<button type="button" class="btn solid" data-act="savekiosk">Save</button>')
-    body = f'''<div style="display:flex;flex:1;min-height:0">
-<div style="flex:0 0 17rem;width:17rem;border-right:1px solid var(--outline-gray-1);overflow:auto;padding:16px;display:flex;flex-direction:column;gap:20px;box-sizing:border-box"><section><h2 class="h3">On this kiosk</h2><div class="divy" style="margin-top:6px">{b1}</div></section><section><h2 class="h3">More blocks</h2><div class="divy" style="margin-top:6px">{b2}</div></section></div>
+FULLW = lambda v, opts: o(v, opts, 0).replace('width:0px', 'width:100%;box-sizing:border-box')
+KBLK = '.kblk{appearance:none;font:inherit;letter-spacing:inherit;text-align:left;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:10px;border:1px solid var(--outline-gray-2);background:var(--surface-base);cursor:pointer;min-width:0;width:100%;box-sizing:border-box}.kblk:hover{border-color:var(--outline-gray-3)}.kblk.on{border-color:var(--ink-gray-9);box-shadow:inset 0 0 0 1px var(--ink-gray-9)}'
+def tablet(ini, name, inner, tall=False): return f"""<div style="border-radius:16px;border:1px solid var(--outline-gray-2);background:var(--surface-base);overflow:hidden">
+<div style="height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid var(--outline-gray-1)"><span style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink-gray-9)"><span class="logo" style="width:22px;height:22px;flex-basis:22px;font-size:10px">{ini}</span>{name}</span><span class="qs tab" style="font-size:12px">08:46</span></div>
+<div style="padding:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">{inner}</div></div>"""
+def bhead(n, k): return f'<span style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--ink-gray-8);min-width:0"><span style="color:var(--ink-gray-6);display:flex">{ic(KI[k], "i s35")}</span><span class="c">{n}</span></span>'
+def builder(key):
+    d = KE[key]; p = d['p']; j = lambda s: re.sub(r'\W', '', s).lower(); new_ = d.get('new'); many = len(d['pos']) > 1
+    names = [b[0] for b in d['blocks']]
+    B = [(n, k, 1, w, h, c) for n, k, w, h, c in d['blocks']] + [(k if k not in names else 'Another ' + k.lower(), k, 0, w, say(t) if w > 1 else '', 0) for k, i, t, w in KINDS]
+    desc = {k: t for k, i, t, w in KINDS}
+    left = lambda on: ''.join(f'<div style="display:grid;grid-template-columns:16px minmax(0,1fr) 28px;gap:10px;align-items:center;min-height:44px;padding:4px 0"><span style="color:var(--ink-gray-6);display:flex">{ic(KI[k])}</span><span class="c"><div class="t1" style="font-size:13px">{n}</div><div class="m" style="font-size:12px;white-space:normal;line-height:1.35">{k if on else desc[k]}</div></span><button type="button" class="sw" role="switch" aria-label="Show {n}" data-exp="b{j(n)}"{' data-on="1"' if v else ""}></button></div>' for n, k, v, w, h, c in B if v == on)
+    prev = ''.join(f'<div data-show="b{j(n)}=open" style="grid-column:span {w};min-width:0;display:grid"><button type="button" class="kblk{" on" if n == d["sel"] else ""}" data-gk="bsel" data-v="{n}" aria-label="Select {n}">{bhead(n, k)}{h}</button></div>' for n, k, v, w, h, c in B)
+    def conf(n, k, v, w, h, c):
+        f = field('Name on the kiosk', inp(n, 'out')) + ''.join(field(a, b if isinstance(b, str) else FULLW(b[0], list(dict.fromkeys(b)))) for a, b in kset(k, d['c'], n))
+        if many: f += field('Shown to', FULLW('Everyone on this kiosk', ['Everyone on this kiosk'] + [x + 's only' for x, _ in d['pos']]))
+        lk = ('SettingsChecks' if d['c'] == 'k' else 'SettingsChecksPoultry') + '.dc.html' if d['c'] != 'b' else 'BlankChecks.dc.html'
+        more_ = f'<a href="{lk}" class="lnk" style="font-size:13px">{"Edit checks and records" if k in ("Check", "Record") else "Edit rounds"}</a>' if k in ('Check', 'Record', 'Round') else ''
+        return f"""<div data-show="bsel={n}" style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 class="h3" style="font-size:15px">{n}</h2>{"" if new_ else bd("Changed here", "blue") if c else bd("Template", "gray") if v else ""}</div><span class="qs" style="line-height:1.45">{k + ". " if n != k else ""}{desc[k]}.</span></div>{f}
+{field('Width', '<span style="display:flex">' + tabbtn('Quarter', 'Half', 'Full', group='w' + j(n), on=2 if w == 4 else 1 if w == 2 else 0) + '</span>')}{more_}</div>"""
+    right = ''.join(conf(*b) for b in B)
+    ppl = '<div class="divy">' + ''.join(f'<div style="display:flex;flex-direction:column;gap:2px;padding:8px 0;font-size:13px"><span style="color:var(--ink-gray-8);font-weight:500">{x}</span><span class="qs">{y}</span></div>' for x, y in d['pos']) + '</div>'
+    pv = go('Preview by position', 'KioskPreview.dc.html') if d.get('preview') else ''
+    acts = f'<button type="button" class="btn solid" data-act="saveblank">Save</button>' if new_ else f'{pv}{go("Open the kiosk", d["live"] + ".dc.html")}{btn(icon="more", kind="ghost", attrs="More actions").replace("<button", "<button data-menu=" + chr(34) + "kioskmore" + chr(34), 1)}<button type="button" class="btn solid" data-act="savekiosk">Save</button>'
+    head = header(crumb(('Plants', 'Plants.dc.html'), (p, d['href']), ('Kiosks', d['back'] + '.dc.html'), (d['name'], None)), acts)
+    body = f"""<div style="display:flex;flex:1;min-height:0">
+<div style="flex:0 0 17rem;width:17rem;border-right:1px solid var(--outline-gray-1);overflow:auto;padding:16px;display:flex;flex-direction:column;gap:20px;box-sizing:border-box"><section><h2 class="h3">On this kiosk</h2><div class="divy" style="margin-top:6px">{left(1)}</div></section><section><h2 class="h3">Add a block</h2><div class="divy" style="margin-top:6px">{left(0)}</div></section></div>
 <div style="flex:1;min-width:0;overflow:auto;background:var(--surface-gray-1);padding:20px 24px;display:flex;flex-direction:column;gap:12px">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="qs">{d["tpl"].split(", ")[0]} view{d["tpl"][d["tpl"].index(", "):]}. {d["changes"]} changes here</span><span class="qs">{d["who"]}</span></div>
-<div style="border-radius:16px;border:1px solid var(--outline-gray-2);background:var(--surface-base);overflow:hidden">
-<div style="height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid var(--outline-gray-1)"><span style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink-gray-9)"><span class="logo" style="width:22px;height:22px;flex-basis:22px;font-size:10px">{d["ini"]}</span>{d["name"]}</span><span class="qs tab" style="font-size:12px">08:46</span></div>
-<div style="padding:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">{prev}</div></div>
-<span class="qs" style="line-height:1.5">Blocks fill the row from the left. Every action still needs the person’s own role, so adding a block never gives anyone a new right.</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="qs">{d["tpl"]}</span><span class="qs">{"Not live yet" if new_ else f'{d["changes"]} change{"s" if d["changes"] > 1 else ""} here'}</span></div>
+{tablet(d["ini"], d["name"], prev)}
+<span class="qs" style="line-height:1.5">These 12 kinds of block fit any factory. What makes them yours is the name, the checks, and the settings. Only a new kind, such as a camera view, needs a developer.</span></div>
 <aside class="panel" style="flex-basis:19rem;width:19rem"><div style="padding:16px;display:flex;flex-direction:column;gap:20px">{right}
-<section style="display:flex;flex-direction:column;gap:10px;padding-top:16px;border-top:1px solid var(--outline-gray-1)"><h3 class="h3">Who can sign in</h3><div class="chips" style="display:flex;flex-wrap:wrap;gap:6px">{ppl}</div><div>{btn("Add user", "plus", "ghost")}</div><span class="qs" style="line-height:1.5">They land on this kiosk after their name and PIN.</span></section>
-</div></aside></div>'''
-    kw = {} if p == 'Koyo 1' else dict(plant=('PF', 'Poultry farm'), plant_href='PoultryFarm.dc.html', layout_href='LayoutPoultry.dc.html', counts={'Alarms': '2', 'Quality holds': '1', 'Downtime': ''})
-    write(d['f'] + '.dc.html', page('Kiosk setup', shell('Settings.dc.html', head, body, **kw), KM_, helmet_extra='.kblk{appearance:none;font:inherit;letter-spacing:inherit;text-align:left;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:10px;border:1px solid var(--outline-gray-2);background:var(--surface-base);cursor:pointer;min-width:0;width:100%;box-sizing:border-box}.kblk:hover{border-color:var(--outline-gray-3)}.kblk.on{border-color:var(--ink-gray-9);box-shadow:inset 0 0 0 1px var(--ink-gray-9)}'))
+<section style="display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--outline-gray-1)"><h3 class="h3">Positions on this kiosk</h3>{ppl}<div>{btn("Add position", "plus", "ghost")}</div><span class="qs" style="line-height:1.5">A block never gives a right. That comes from the person’s Frappe role.</span></section>
+</div></aside></div>"""
+    if new_: sh = shell('AddPlant.dc.html', head, body, scope='company')
+    else: sh = shell('Settings.dc.html', head, body, **({} if p == 'Koyo 1' else dict(plant=('PF', 'Poultry farm'), plant_href='PoultryFarm.dc.html', layout_href='LayoutPoultry.dc.html', counts={'Alarms': '2', 'Quality holds': '1', 'Downtime': ''})))
+    write(key + '.dc.html', page('Kiosk setup', sh, KM_, helmet_extra=KBLK))
+
+# ================= One tablet, seen by each position on it
+def preview():
+    d = KE['KioskEditPoultry']; bl = {b[0]: b for b in d['blocks']}
+    ck = ('Checks today', 'Check', 2, lines([('Egg quality, H3', 'now'), ('Drinking water', '10:00')]), 0); jb = ('My jobs', 'Jobs', 2, lines([('H3 · pad pump and float', 'in progress')]), 0)
+    ex = ('Examine a dead bird', 'Record', 1, '', 0); sp = ('Request a spare part', 'Record', 1, '', 0)
+    hm = ('Houses', 'Machines and areas', 4, tileset([('H1 fans', '4 of 6'), ('H2 fans', '4 of 6'), ('H3 fans', '6 of 6'), ('H4 fans', 'Off')]), 0); fl = ('Houses', 'Machines and areas', 4, tileset([('H1', '1 dead'), ('H2', '0 dead'), ('H3', '2 dead'), ('H4', 'Empty')]), 0)
+    V = [('House attendant', 'Bisi A., Tope M., Uche N.', 'Machine Operator', [bl[x] for x in ('Plant message', 'Houses', 'Egg collection', 'Daily round', 'Log dead birds', 'Weigh birds', 'Report a fault', 'Call supervisor')], ['Temperature and lay rate of each house', 'Eggs to collect and the daily round'], ['Checks for eggs, water, and feed', 'Maintenance jobs']),
+         ('Quality engineer', 'Uche N.', 'Quality Inspector', [bl['Plant message'], fl, ck, bl['Daily round'], ex, bl['Weigh birds'], bl['Report a fault'], bl['Call supervisor']], ['Deaths in each house instead of temperature', 'The checks due for this position'], ['Egg collection', 'Maintenance jobs']),
+         ('Farm technician', 'Amaka F.', 'Maintenance Technician', [bl['Plant message'], hm, jb, bl['Daily round'], sp, bl['Report a fault'], bl['Call supervisor']], ['Fans running in each house', 'Jobs assigned to them'], ['Egg collection and dead birds', 'Checks'])]
+    st = lambda b: f'<div class="kblk" style="grid-column:span {b[2]};cursor:default">{bhead(b[0], b[1])}{b[3]}</div>'
+    ul = lambda xs, i: ''.join(f'<div style="display:flex;gap:8px;padding:5px 0;font-size:13px;line-height:1.45;color:var(--ink-gray-7)"><span style="color:var(--ink-gray-6);display:flex;margin-top:2px">{ic(i, "i s35")}</span>{x}</div>' for x in xs)
+    def pane(n, who_, role, bs, sees, hid):
+        return f"""<div style="display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start">{tablet('PF', 'Houses T-01 · ' + n, ''.join(st(b) for b in bs))}
+<div style="display:flex;flex-direction:column;gap:20px"><section><h2 class="h3">{n}</h2><p class="qs" style="margin:4px 0 0;line-height:1.5">{who_}</p></section>
+<section><h3 class="h3">Different here</h3>{ul(sees, 'eye')}</section><section><h3 class="h3">Not shown</h3>{ul(hid, 'x')}</section>
+<section><h3 class="h3">Rights</h3><p class="qs" style="margin:4px 0 0;line-height:1.5">From the Frappe role {role}. The tablet only shows what this role may do.</p></section></div></div>"""
+    body = f"""<div class="body" style="max-width:1080px;margin:0 auto;width:100%;gap:20px"><div style="display:flex;justify-content:space-between;align-items:center;gap:16px"><p class="ps" style="font-size:14px;line-height:1.5;max-width:620px">One tablet, three positions. Each person sees their own work after their PIN, and nobody has to pick from a long list.</p>{tabbtn(*[v[0] for v in V], group='pas')}</div>
+{views('pas', *[(v[0], pane(*v)) for v in V])}
+{alert('gray', 'users', 'Someone with two positions', 'Uche N. is a house attendant and the quality engineer, so the tablet asks which one after the PIN.', go('See that screen', 'KioskTwoPositions.dc.html'))}</div>"""
+    head = header(crumb(('Plants', 'Plants.dc.html'), ('Poultry farm', 'PoultryFarm.dc.html'), ('Kiosks', 'SettingsKiosksPoultry.dc.html'), ('Houses T-01', 'KioskEditPoultry.dc.html'), ('Preview', None)), go('Back to editing', 'KioskEditPoultry.dc.html'))
+    write('KioskPreview.dc.html', page('Preview by position', shell('Settings.dc.html', head, body, plant=('PF', 'Poultry farm'), plant_href='PoultryFarm.dc.html', layout_href='LayoutPoultry.dc.html', counts={'Alarms': '2', 'Quality holds': '1', 'Downtime': ''}), KM_, helmet_extra=KBLK + 'div.kblk:hover{border-color:var(--outline-gray-2)}'))
 
 # ================= A plant engineer's kiosk at the oil mill, and the houses kiosk at the poultry farm
 def banner(tone, icon, t, m, act=''):
@@ -160,7 +227,7 @@ def kiosks_live():
     ht = ''.join(f'<div style="display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:14px;border:1px solid {"var(--outline-amber-3)" if c == "amber" else "var(--outline-gray-2)"}"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:18px;font-weight:600;color:var(--ink-gray-9)">{n}</span>{bd(s, c)}</div><div style="display:flex;align-items:center;gap:12px"><svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true">{I.poultry_house()}</svg><span style="display:flex;flex-direction:column;gap:3px"><b class="tab" style="font-size:18px;font-weight:600;color:{"var(--ink-amber-8)" if c == "amber" else "var(--ink-gray-9)"}">{t}</b><span class="qs" style="font-size:14px">{b}</span><span class="qs" style="font-size:14px">{l}</span></span></div></div>' for n, b, t, l, s, c in hs)
     eg = ''.join(f'<div style="display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--outline-gray-1)"><b style="font-size:16px;font-weight:600;color:var(--ink-gray-9)">{n}</b><span class="qs" style="font-size:14px">last round {a}</span><span style="display:flex;align-items:center;gap:10px"><button type="button" class="kb" style="width:48px;padding:0;font-size:20px" aria-label="One tray less, {n}" data-st="{n}t" data-by="-1">−</button><b class="tab" style="min-width:64px;text-align:center;font-size:20px;font-weight:600;color:var(--ink-gray-9)" data-kv="{n}t">{v}</b><button type="button" class="kb" style="width:48px;padding:0;font-size:20px" aria-label="One tray more, {n}" data-st="{n}t" data-by="1">+</button></span></div>' for n, v, a in (('H1', '118', '116'), ('H2', '112', '113'), ('H3', '99', '108')))
     ck = ''.join(f'<label class="chk" style="min-height:52px;font-size:16px;border-top:1px solid var(--outline-gray-1)"><span class="cb{" on" if d_ else ""}"></span><span>{a}</span></label>' for a, d_ in (('Drinkers flowing in every house', 1), ('Feed lines full', 1), ('Litter dry', 0), ('Dead birds removed', 0)))
-    top = K.topbar(('BA', 'Bisi A.', 'House attendant'), ('PF', 'Houses · Poultry farm', 'Poultry farm · tablet T-01 · session KS-0077'))
+    top = K.topbar(('UN', 'Uche N.', 'House attendant'), ('PF', 'Houses · Poultry farm', 'Poultry farm · tablet T-01 · session KS-0077')).replace('<a href="KioskLogin.dc.html" class="kb"', '<a href="KioskTwoPositions.dc.html" class="kb" style="height:48px;font-size:15px;margin-left:8px">Switch position</a><a href="KioskLogin.dc.html" class="kb"', 1)
     body = f'''{top}<div style="flex:1;overflow:auto;padding:18px 24px 20px;display:flex;flex-direction:column;gap:16px">
 {banner('amber', 'alert-t', 'House H3 is at 31.8 °C', 'All 6 fans and the cooling pad are on. Check the pad pump and the drinkers.', bs(0, 'Checked'))}
 <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">{ht}</div>
@@ -170,4 +237,4 @@ def kiosks_live():
 
 if __name__ == '__main__':
     over('SettingsPlantPage.dc.html', 'Koyo 1', 'Plant page', page_panel('Koyo 1')); over('SettingsPlantPagePoultry.dc.html', 'Poultry farm', 'Plant page', page_panel('Poultry farm'))
-    over('SettingsKiosks.dc.html', 'Koyo 1', 'Kiosks', kiosks_panel()); builder('Koyo 1'); builder('Poultry farm'); kiosks_live()
+    over('SettingsKiosks.dc.html', 'Koyo 1', 'Kiosks', kiosks_panel()); over('SettingsKiosksPoultry.dc.html', 'Poultry farm', 'Kiosks', kiosks_panel('Poultry farm')); [builder(k) for k in KE]; preview(); kiosks_live()

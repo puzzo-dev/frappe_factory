@@ -3,13 +3,13 @@ from ui import *
 from s_plantbg import plant_bg
 
 NAV = [
-  ('Plant', [('General','factory'),('Units','gauge'),('Plant page','layout'),('Kiosks','cpu'),('Shifts','clock'),('Downtime reasons','clipboard')]),
+  ('Plant', [('General','factory'),('Units','gauge'),('Plant page','layout'),('Positions','users'),('Checks and records','flask'),('Kiosks','cpu'),('Shifts','clock'),('Downtime reasons','clipboard')]),
   ('Data', [('Connector','radio'),('Data retention','server')]),
   ('Alerts', [('Notifications','bell'),('WhatsApp','msg')]),
   ('Control', [('Commands','zap')]),
-  ('Access', [('People and roles','users')]),
+  ('Access', [('People and roles','user')]),
 ]
-PANEL_FILE = {'Plant page': 'SettingsPlantPage.dc.html', 'Kiosks': 'SettingsKiosks.dc.html', 'Units': 'SettingsUnits.dc.html', 'General': 'SettingsGeneral.dc.html', 'Shifts': 'SettingsShifts.dc.html', 'Downtime reasons': 'SettingsReasons.dc.html', 'Connector': 'Settings.dc.html',
+PANEL_FILE = {'Plant page': 'SettingsPlantPage.dc.html', 'Kiosks': 'SettingsKiosks.dc.html', 'Positions': 'SettingsPositions.dc.html', 'Checks and records': 'SettingsChecks.dc.html', 'Units': 'SettingsUnits.dc.html', 'General': 'SettingsGeneral.dc.html', 'Shifts': 'SettingsShifts.dc.html', 'Downtime reasons': 'SettingsReasons.dc.html', 'Connector': 'Settings.dc.html',
               'Data retention': 'SettingsRetention.dc.html', 'Notifications': 'SettingsNotify.dc.html', 'WhatsApp': 'SettingsWhatsApp.dc.html', 'Commands': 'SettingsCommands.dc.html', 'People and roles': 'SettingsPeople.dc.html'}
 ptitle = sd_title
 def nav(active):
@@ -241,11 +241,11 @@ def whatsapp_panel():
       section('Replies', [row('Acknowledge by reply', 'Replying ACK to an alarm message acknowledges it as that person, if their number is on their Frappe user.', SWON)]))
 
 def people_panel():
-    C = 'grid-template-columns:minmax(0,1fr) minmax(0,1fr) 120px'
-    us = [('Ngozi E.', 'Factory Manager', '—'), ('Musa A.', 'Floor Supervisor', 'T-02, T-03'), ('Bola N.', 'Floor Supervisor', 'T-02, T-03'), ('Grace O.', 'Quality Inspector', 'T-06, T-02'),
-          ('Ibrahim K.', 'Maintenance Technician', 'T-05'), ('Kemi E.', 'Machine Operator', 'T-02'), ('Yusuf B.', 'Machine Operator', 'T-03'), ('Halima S.', 'Storekeeper', '—')]
-    return ptitle('People and roles', 'Frappe users with access to Koyo 1, through a User Permission on this plant. Roles are set on the user.', btn('Add person', 'plus')) + wrap(
-      simple_list(C, ['User', 'Role', 'Kiosks'], us),
+    C = 'grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 100px'
+    us = [('Ngozi E.', 'Plant head', 'Factory Manager', '—'), ('Musa A.', 'Shift supervisor', 'Floor Supervisor', 'T-02, T-03'), ('Bola N.', 'Shift supervisor', 'Floor Supervisor', 'T-02, T-03'), ('Grace O.', 'Quality engineer', 'Quality Inspector', 'T-06, T-02'),
+          ('Ibrahim K.', 'Plant engineer', 'Maintenance Technician', 'T-05'), ('Kemi E.', 'Filling operator', 'Machine Operator', 'T-02'), ('Yusuf B.', 'Filling operator', 'Machine Operator', 'T-03'), ('Halima S.', 'Storekeeper', 'Storekeeper', '—')]
+    return ptitle('People and roles', 'Who works at Koyo 1. The position says what they do here; the Frappe role says what they are allowed to do.', btn('Add person', 'plus')) + wrap(
+      simple_list(C, ['User', 'Position', 'Frappe role', 'Kiosks'], us),
       '<div class="qs" style="line-height:1.5">Tunde B. (Operations Manager) and Adaeze K. (Operations Executive) see every plant, so they are not listed. Roles are set in App settings by management.</div>')
 
 for f, n, p in [('SettingsGeneral.dc.html', 'General', general_panel), ('SettingsShifts.dc.html', 'Shifts', shifts_panel), ('SettingsReasons.dc.html', 'Downtime reasons', reasons_panel),
