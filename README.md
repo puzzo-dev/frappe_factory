@@ -2,7 +2,22 @@
 
 ![Version](https://img.shields.io/badge/version-4.1.0-blue)
 
-IoT-powered factory management for **Frappe v15**. Provides factory telemetry ingestion, ThingsBoard integration, plant floor design, and edge-to-cloud sync for the OpsEdge Workstation.
+IoT-powered factory management (MES + SCADA layer) for **Frappe v15 / v16**.
+
+Provides plant-floor telemetry, live mimics, alarms, production runs, downtime, quality holds, and edge-to-cloud sync. Designed to run as a focused operations app.
+
+## Deployment model (recommended)
+
+**Default: Standalone Frappe Factory on the edge + remote ERPNext**
+
+- The OpsEdge box (or local server) runs plain Frappe + `frappe_factory` only.
+- ERPNext (accounting, stock valuation, costing, company masters) lives remotely — OpsCloud, head office, or the customer’s existing ERPNext instance.
+- Integration is via API key + secret (same pattern as Frappe Helpdesk and CRM).
+- Same-site install (Factory + ERPNext together) remains fully supported when the customer prefers it.
+
+This keeps sensitive company data off the physical factory box while still giving head office live visibility and proper financial documents.
+
+See `docs/decisions.md` (section **29 Dec 2026 · Default deployment model**) and `docs/architecture.md` for the full rationale and sync contract.
 
 Versioning: `MAJOR.MINOR.PATCH` — major for features, minor for major fixes, patch for minor fixes.
 
@@ -14,6 +29,7 @@ Versioning: `MAJOR.MINOR.PATCH` — major for features, minor for major fixes, p
 - Audit log (`OpsEdge Audit Log`) for all webhook/scheduler/sync actions
 - Optional bulk telemetry insert and deduplication
 - Dedicated system user for scheduler tasks
+- Edge box holds only plant-relevant data (no full company ledger by default)
 
 ## Auto-versioning
 
