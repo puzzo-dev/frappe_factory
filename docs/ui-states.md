@@ -115,7 +115,8 @@ The states each flow can be in, beyond the main screens. Each one is a board on 
 
 | Board | State |
 | --- | --- |
-| `Settings` | The default: Frappe Factory on the plant's own box, ERPNext on another site. |
+| `Settings` | The default: Frappe Factory on the plant's own box, with one link to OpsCloud for ERPNext and the all-plants pages. |
+| `SettingsOtherERP` | The same box linked to another ERPNext: no all-plants pages, and no backup place set. |
 | `ConnUnsaved` | A changed field shows a save bar; closing asks before discarding. |
 | `ConnTestFailed` | Test now fails: the message says which side did not answer. |
 | `ConnERPDown` | No internet: the plant carries on and records for ERPNext wait on the box. |
@@ -123,9 +124,9 @@ The states each flow can be in, beyond the main screens. Each one is a board on 
 | `SettingsSyncProblem` | A record ERPNext rejected is kept with its reason, fixed and sent again under the same number. |
 | `SettingsSameSite` | Frappe Factory and ERPNext on one site, with who can reach what. |
 | `SettingsPlantSite` | A full site at the plant that copies chosen records to OpsCloud. |
-| `SettingsCloud` | A cloud site with an edge box at the plant: broker, credentials and pairing. |
-| `ConnUplinkDown` | Cloud site, uplink down: the buffer fills on the box and screens say how old the data is. |
-| `ConnCodeExpired` | Cloud site: an unused pairing code expires after 24 h; a new one is one click. |
+| `SettingsCloud` | The plant runs on OpsCloud, with an edge box at the plant: broker, credentials and pairing. |
+| `ConnUplinkDown` | On OpsCloud, uplink down: the buffer fills on the box and screens say how old the data is. |
+| `ConnCodeExpired` | On OpsCloud: an unused pairing code expires after 24 h; a new one is one click. |
 
 ## Edge box
 

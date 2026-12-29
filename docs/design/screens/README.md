@@ -132,17 +132,18 @@ Rendered from the boards in `../boards`, in canvas order. Open them live on the 
 | 19.6 · Plant settings, WhatsApp | [SettingsWhatsApp.png](SettingsWhatsApp.png) |
 | 19.7 · Plant settings, Commands | [SettingsCommands.png](SettingsCommands.png) |
 | 19.8 · Plant settings, People and roles | [SettingsPeople.png](SettingsPeople.png) |
-| 20.1 · Connector, the plant’s own box with ERPNext remote (recommended) | [Settings.png](Settings.png) |
+| 20.1 · Connector, the plant’s own box linked to OpsCloud (recommended) | [Settings.png](Settings.png) |
 | 20.2 · Connector, unsaved change | [ConnUnsaved.png](ConnUnsaved.png) |
 | 20.3 · Connector, ERPNext did not answer the test | [ConnTestFailed.png](ConnTestFailed.png) |
 | 20.4 · Connector, no internet, records wait | [ConnERPDown.png](ConnERPDown.png) |
 | 20.5 · Connector, ERPNext refused the key | [ConnKeyRefused.png](ConnKeyRefused.png) |
 | 20.6 · Connector, ERPNext rejected a record | [SettingsSyncProblem.png](SettingsSyncProblem.png) |
-| 20.7 · Connector, same site as ERPNext | [SettingsSameSite.png](SettingsSameSite.png) |
-| 20.8 · Connector, plant site with OpsCloud | [SettingsPlantSite.png](SettingsPlantSite.png) |
-| 20.9 · Connector, cloud site with an edge box | [SettingsCloud.png](SettingsCloud.png) |
-| 20.10 · Connector, cloud site, uplink down | [ConnUplinkDown.png](ConnUplinkDown.png) |
-| 20.11 · Connector, cloud site, pairing code expired | [ConnCodeExpired.png](ConnCodeExpired.png) |
+| 20.7 · Connector, own box linked to another ERPNext | [SettingsOtherERP.png](SettingsOtherERP.png) |
+| 20.8 · Connector, same site as ERPNext | [SettingsSameSite.png](SettingsSameSite.png) |
+| 20.9 · Connector, plant site with OpsCloud | [SettingsPlantSite.png](SettingsPlantSite.png) |
+| 20.10 · Connector, on OpsCloud with an edge box | [SettingsCloud.png](SettingsCloud.png) |
+| 20.11 · Connector, on OpsCloud, uplink down | [ConnUplinkDown.png](ConnUplinkDown.png) |
+| 20.12 · Connector, on OpsCloud, pairing code expired | [ConnCodeExpired.png](ConnCodeExpired.png) |
 | 21.1 · Kiosk, open a session | [KioskOpen.png](KioskOpen.png) |
 | 21.2 · Kiosk, name and PIN | [KioskLogin.png](KioskLogin.png) |
 | 21.3 · Kiosk, first sign-in | [KioskFirstSignIn.png](KioskFirstSignIn.png) |

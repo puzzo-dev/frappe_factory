@@ -78,7 +78,7 @@ def prog(d, p, u):
     fd = f'{d:,}' if isinstance(d, int) else f'{d}'; fp = f'{p:,}' if isinstance(p, int) else f'{p}'
     return f'<span style="display:flex;flex-direction:column;gap:6px;min-width:0"><span class="tab" style="display:flex;justify-content:space-between;gap:8px"><span style="color:var(--ink-gray-8)">{fd} <span class="qs">of {fp} {u}</span></span><span class="qs">{pct}%</span></span><span class="bar"><i style="width:{pct}%"></i></span></span>'
 pr = [row(PC, [c2(t, m), plant_link(p), prog(d, pl, u), f'<span class="qs">{due}</span>', f'<span>{bd(*st)}</span>', f'<span style="color:var(--ink-gray-4);display:flex">{ic("ext","i s35")}</span>'], 'RunDetail.dc.html' if m.startswith('WO-0412') else None, 56) for t, m, p, d, pl, u, due, st in wos]
-co('CoProduction.dc.html', 'CoProduction.dc.html', crumb(('Production', None)), f'{bd("From ERPNext · synced 1 min ago","gray")}{btn("Open in ERPNext","ext","ghost")}',
+co('CoProduction.dc.html', 'CoProduction.dc.html', crumb(('Production', None)), f'{bd("From ERPNext on this site","gray")}{btn("Open in ERPNext","ext","ghost")}',
    kpis(('Work orders open', '14', '3 due today · 1 overdue', ''), ('Completed today', '6', 'stock posted to ERPNext', ''), ('Plan attainment', '81%', 'good output ÷ plan so far', ''), ('Material shortages', '2', 'antiscalant, bleaching earth', 'var(--ink-amber-7)')) +
    f'<section style="display:flex;flex-direction:column;gap:12px">{toolbar("Search work orders", "<div class=seg><span class=on>Open</span><span>Completed</span></div>", "Each plant counts in its own pack unit")}{lst(PC, ["Item and work order", "Plant", "Progress", "Planned", "Status", ""], pr)}</section>')
 

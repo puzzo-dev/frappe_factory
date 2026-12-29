@@ -109,7 +109,7 @@ def production(name, scope, extra=''):
     st = fsel('Status', ['Any status', 'Running', 'Stopped by trip', 'Completed'])
     so = fsel('Status', ['Any status', 'In process', 'Not started', 'Stopped by trip', 'Overdue'])
     v = views('view', ('Runs', bar(tb(), [*pf(scope), *([fsel('Shift', ['All shifts', 'Morning', 'Afternoon', 'Night'])] if not c else []), st], 'Search', '81% of plan today' if c else '84% of plan this week') + run_view(scope)),
-              ('Work orders', bar(tb(), [*pf(scope), so], 'Search', 'From ERPNext, 1 min ago') + order_view(scope)))
+              ('Work orders', bar(tb(), [*pf(scope), so], 'Search', 'From ERPNext' if scope == 'company' else 'From ERPNext, 1 min ago') + order_view(scope)))
     t = 'Production' if c else 'Production runs'
     list_page(name, t, name, crumbs(scope, t), EXPORT + (go('Open in ERPNext', 'CompanyERPNext.dc.html', 'ext') if c else solid('Start run', 'plus')), v + extra, 'plant' if extra else scope)
 production('Runs.dc.html', 'plant'); production('RunStart.dc.html', 'plant', '<i data-open="runstart" hidden></i>'); production('CoProduction.dc.html', 'company')

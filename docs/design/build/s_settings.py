@@ -37,10 +37,10 @@ def option(title, desc, on):
     return f'<label style="display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;padding:12px;border-radius:10px;border:1px solid {"var(--ink-gray-9)" if on else "var(--outline-gray-2)"};cursor:pointer"><span class="rd{" on" if on else ""}" style="margin-top:2px"></span><span style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:500;color:var(--ink-gray-8)">{title}</span><span style="font-size:13px;line-height:1.5;color:var(--ink-gray-6)">{desc}</span></span></label>'
 
 # ---------------- Connector: where this plant's Frappe Factory runs, what it links to, how live data comes in
-SETUPS = [('box', 'Settings.dc.html', "On the plant's own box", 'Frappe Factory runs at the plant, so every screen, alarm and kiosk works without the internet. ERPNext stays on its own site and is linked with an API key.', True),
-          ('same', 'SettingsSameSite.dc.html', 'On the same site as ERPNext', 'One site for both apps, so there is no link to look after. That site also holds the company accounts, so it needs more protection.', False),
-          ('central', 'SettingsPlantSite.dc.html', 'Plant site with OpsCloud', 'A full site at the plant, with ERPNext on it if you need it. Chosen records are copied to OpsCloud. For very poor internet.', False),
-          ('cloud', 'SettingsCloud.dc.html', 'In the cloud, with an edge box', 'The box at the plant only reads machines, sounds alarms and sends data out. Office screens need the internet; kiosks keep working.', False)]
+SETUPS = [('box', 'Settings.dc.html', "On the plant's own box", 'Frappe Factory runs at the plant, so every screen, alarm and kiosk works without the internet. It links by API key to OpsCloud, or to an ERPNext you already run.', True),
+          ('same', 'SettingsSameSite.dc.html', 'On the same site as ERPNext', 'One site on your own server for both apps, so there is no link to look after. It also holds the company accounts, so it needs more protection.', False),
+          ('central', 'SettingsPlantSite.dc.html', 'Plant site with OpsCloud', 'A full site at the plant, with its own ERPNext if you need it. Chosen records are copied to OpsCloud. For very poor internet.', False),
+          ('cloud', 'SettingsCloud.dc.html', 'On OpsCloud, with an edge box', 'The box at the plant only reads machines, sounds alarms and sends data out. Office screens need the internet; kiosks keep working.', False)]
 def rcard(href, title, desc, on, rec=False):
     tag = f'<span style="margin:-3px 0 -3px 8px;display:inline-flex;vertical-align:middle">{bd("Recommended", "gray")}</span>' if rec else ''
     return f'<a href="{href}" style="text-decoration:none;color:inherit;display:grid"{" aria-current=true" if on else ""}>{option(title + tag, desc, on)}</a>'
@@ -82,30 +82,39 @@ def live_data(uplink=False):
 BOX_PAGE = row('Edge box page', 'https://opsedge-k1.local · for checking the box itself, on the plant network only', go_('Open', 'EdgeStatus.dc.html', 'ext'))
 KEY = lambda a: f'<span style="display:flex;gap:8px;align-items:center">{a}</span>'
 
-def box_sections(problem=False):
+def erp_link(other=False):
+    cards = ('<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-top:8px">'
+             + rcard('Settings.dc.html', 'OpsCloud', 'ERPNext with Frappe Factory and the company&#39;s other apps. One link posts records and fills the all-plants pages.', not other, True)
+             + rcard('SettingsOtherERP.dc.html', 'Another ERPNext', 'An ERPNext you already run. Records are posted there. It has no all-plants pages.', other) + '</div>')
+    host = 'erp.koyo.ng' if other else 'erp.ivarse.ng'
+    rows = [row('Site', 'The box calls out to it. Nothing calls into the plant.', KEY(f'<span class="qs tab" style="color:var(--ink-gray-8)">{host}</span>' + ('' if other else go_('What is posted', 'CompanyERPNext.dc.html')))),
+            row('Link status', 'Last posted 08:45 · 0 records waiting · work orders checked 1 min ago', bd('Connected', 'green', 'g')),
+            row('API key', 'Belongs to one ERPNext user who can only do what Frappe Factory posts. Replacing it affects this plant alone.', KEY('<span class="qs tab">Ends in a4f2 · made 3 Nov</span>' + btn('Replace key')))]
+    if other:
+        rows += [row('All-plants pages', 'They come with Frappe Factory on OpsCloud, and this ERPNext doesn&#39;t have it. Everything at Koyo 1 works the same.', bd('Not available', 'gray')),
+                 row('Nightly backup', 'Backups go to OpsCloud by default, and this plant isn&#39;t linked to it.', bd('Not set', 'amber'))]
+    else:
+        rows += [row('Show Koyo 1 on the all-plants pages', 'They use the records Koyo 1 already posts here, plus its status every 15 s. Readings stay on the box.', '<span class="sw on"></span>'),
+                 row('Nightly backup', 'The box copies its records here each night over the same link, encrypted.', bd('Done 02:00', 'green', 'g'))]
+    return f'<section><h3 style="margin:0;font-size:14px;font-weight:600;color:var(--ink-gray-8)">ERPNext</h3>{cards}<div class="divy">{"".join(rows)}</div></section>'
+
+def box_sections(problem=False, other=False):
     return f'''{section("This plant's box", [
   row('Address', 'Screens and tablets open this on the plant network. It is not on the internet.', ro('https://koyo1.factory.local')),
   row('Status', 'OpsEdge K1 · v0.4.2 · Frappe Factory and the machine reader on one box', bd('Running', 'green', 'g')),
   row('Disk encryption', 'A stolen box cannot be read without its key.', bd('On', 'green', 'g')),
   row('Open from outside the plant', 'Uses an outbound tunnel, so no port is opened at the plant. Leave it off unless someone needs it.', '<span class="sw"></span>'),
   BOX_PAGE])}
-{section('ERPNext', [
-  row('Site', 'The box calls ERPNext. ERPNext never calls into the plant.', KEY('<span class="qs tab" style="color:var(--ink-gray-8)">erp.ivarse.ng</span>' + go_('ERPNext settings', 'CompanyERPNext.dc.html'))),
-  row('Link status', 'Last posted 08:45 · 0 records waiting · work orders checked 1 min ago', bd('Connected', 'green', 'g')),
-  row('API key', 'Belongs to one ERPNext user who can only do what Frappe Factory posts. Replacing it affects this plant alone.', KEY('<span class="qs tab">Ends in a4f2 · made 3 Nov</span>' + btn('Replace key')))])}
+{erp_link(other)}
 {posted('ERPNext', problem)}
 {holds('What the box holds', 'Kept here', ['Koyo 1 only', 'Runs', 'Stops and trips', 'Samples and holds', 'Alarms', 'Readings', 'Layouts', 'Released work orders'],
        'Never here', ['Other plants', 'Company accounts', 'Costs and prices', 'Customers', 'Payroll'],
        'What happens on the floor is recorded here first and then posted. Items, BOMs and work orders released to Koyo 1 come from ERPNext and are read-only here.')}
-{section('OpsCloud', [
-  row("Show Koyo 1 on the all-plants pages", 'Sends the plant&#39;s status and closed shift summaries to factory.ivarse.ng. Readings stay on the box.', '<span class="sw on"></span>'),
-  row('Last sent', 'Status goes out when it changes, and at least every 15 s.', fact('4 s ago')),
-  row('Nightly backup', 'The box copies its records to OpsCloud each night when it is online, encrypted.', bd('Done 02:00', 'green', 'g'))])}
 {live_data()}'''
 
 def same_sections():
     return f'''{section('The shared site', [
-  row('Address', 'Frappe Factory and ERPNext are both installed here.', ro('https://erp.ivarse.ng')),
+  row('Address', 'Frappe Factory and ERPNext are both installed here, so the all-plants pages are here too.', ro('https://erp.koyo.ng')),
   row('ERPNext', 'Version 15.42 on this site. Runs, stops and stock are saved together, so there is no key and nothing to queue.', bd('Linked', 'green', 'g')),
   row('Open from outside the office', 'Uses an outbound tunnel instead of an open port.', '<span class="sw"></span>'),
   row('If the plant loses this site', 'The box keeps reading, alarms sound and tablets queue what is entered. Other screens wait for the site.', bd('Kiosks keep working', 'gray'))])}
@@ -125,21 +134,21 @@ def uplink_section(to):
   BOX_PAGE])
 
 def cloud_sections():
-    return f'''{section('Cloud site', [
-  row('Address', 'Koyo 1&#39;s records are kept here, next to the company&#39;s other cloud plants.', ro('https://factory.ivarse.ng')),
-  row('ERPNext', 'Linked from the cloud site, so nothing about ERPNext is stored at the plant.', KEY('<span class="qs tab" style="color:var(--ink-gray-8)">erp.ivarse.ng</span>' + go_('ERPNext settings', 'CompanyERPNext.dc.html'))),
+    return f'''{section('OpsCloud', [
+  row('Address', 'ERPNext, Frappe Factory and the company&#39;s other apps on one site. Koyo 1&#39;s records are kept here.', ro('https://erp.ivarse.ng')),
+  row('ERPNext', 'Already on this site. Runs, stops and stock are saved together, so there is no key and nothing to queue.', bd('Linked', 'green', 'g')),
   row('Kiosks', 'OpsKiosk on the edge box serves the tablets and queues what they enter while the internet is down.', bd('4 tablets', 'gray'))])}
-{uplink_section('the cloud site')}
+{uplink_section('OpsCloud')}
 {live_data(True)}'''
 
 def central_sections():
     return f'''{section('Plant site', [
   row('Address', 'Reachable on the plant network only. It is not on the internet.', ro('https://koyo1.factory.local')),
-  row('ERPNext', 'On this plant site, or on another site through its API.', pick('On this plant site', 200)),
+  row('ERPNext', 'A separate ERPNext on this plant site, or the one on OpsCloud.', pick('On this plant site', 200)),
   row('Disk encryption', 'With ERPNext here the disk also holds this plant&#39;s stock and accounts.', bd('On', 'green', 'g')),
   BOX_PAGE])}
 {section('OpsCloud', [
-  row('Site', 'Collects every plant for the all-plants pages and head office.', ro('https://factory.ivarse.ng')),
+  row('Site', 'ERPNext with Frappe Factory and the company&#39;s other apps. Head office and the all-plants pages are here.', ro('https://erp.ivarse.ng')),
   row('Pair with OpsCloud', 'Run bench --site koyo1.factory.local pair-cloud with this code.', KEY(f'{ro("K1-S4P-8LD", 140)}{btn("New code")}')),
   row('Link status', 'Last confirmed 4 s ago · 0 records waiting', bd('In sync', 'green', 'g')),
   row('Nightly backup', 'The box copies its records to OpsCloud each night when it is online, encrypted.', bd('Done 02:00', 'green', 'g'))])}
@@ -149,10 +158,10 @@ def central_sections():
 {live_data()}'''
 
 def connector_panel(mode='box'):
-    body = {'box': box_sections, 'problem': lambda: box_sections(True), 'same': same_sections, 'central': central_sections, 'cloud': cloud_sections}[mode]()
+    body = {'box': box_sections, 'problem': lambda: box_sections(True), 'other': lambda: box_sections(False, True), 'same': same_sections, 'central': central_sections, 'cloud': cloud_sections}[mode]()
     return f'''{sd_title("Connector", "Where Koyo 1 runs, what it links to and how its live data comes in.", btn("Test now", "refresh"))}
 <div style="display:flex;flex-direction:column;gap:32px;padding-top:24px">{REJECTED if mode == "problem" else ""}
-{setups('box' if mode == 'problem' else mode)}
+{setups('box' if mode in ('problem', 'other') else mode)}
 {body}
 </div>'''
 
@@ -181,6 +190,7 @@ def build(name, active, panel):
     write(name, page('Plant settings', f'<div style="position:relative">{bg}{dlg}</div>', M.props, M.js, M.extra + SDCSS))
 
 build('Settings.dc.html', 'Connector', connector_panel())
+build('SettingsOtherERP.dc.html', 'Connector', connector_panel('other'))
 build('SettingsSameSite.dc.html', 'Connector', connector_panel('same'))
 build('SettingsPlantSite.dc.html', 'Connector', connector_panel('central'))
 build('SettingsCloud.dc.html', 'Connector', connector_panel('cloud'))
@@ -227,7 +237,7 @@ def retention_panel():
                                                    row('1-minute averages', 'Reports and long trends.', dd('2 years', 120)),
                                                    row('Compress after', 'Older chunks shrink about 10×.', dd('7 days', 120))]),
       section('Records', [row('Alarms and trips', 'Kept with their audit trail.', dd('Forever', 120)), row('Kiosk sessions', 'Log-ins, stop reasons, samples.', dd('5 years', 120))]),
-      '<div class="qs">Using 41 GB of 400 GB on OpsEdge K1. Readings never leave the box; ERPNext and OpsCloud get records and shift summaries.</div>')
+      '<div class="qs">Using 41 GB of 400 GB on OpsEdge K1. Readings never leave the box; OpsCloud gets records, status and shift summaries.</div>')
 
 def notify_panel():
     C = 'grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 64px 84px 64px'
