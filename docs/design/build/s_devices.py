@@ -18,7 +18,7 @@ for n, d, i, (st, sc, dot), seen, act in devs:
 devlist = f'''<div style="flex:0 0 19rem;width:19rem;border-right:1px solid var(--outline-gray-1);display:flex;flex-direction:column;min-height:0">
 <div style="padding:12px;display:flex;gap:8px"><span class="in muted" style="flex:1">{ic("search")}<span class="grow">Search devices</span></span></div>
 <div style="display:flex;flex-direction:column">{dl}</div>
-<p class="qs" style="padding:12px;margin:0">6 devices · 132 tags · read by OpsEdge K1 and sent to the cloud every 2 s</p></div>'''
+<p class="qs" style="padding:12px;margin:0">6 devices · 132 tags · read and kept by OpsEdge K1 · screens update every 2 s</p></div>'''
 
 TC = 'grid-template-columns:minmax(0,1.3fr) 150px 64px 92px 72px 104px 72px 28px'
 tags = [

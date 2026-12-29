@@ -48,5 +48,5 @@ phead = header('<div class="crumb"><span class="cur">Plants</span></div>', go('A
 PCSS = '.pc{display:flex;flex-direction:column;gap:12px;color:inherit}.pc:hover{background:var(--surface-gray-1)}.pic{width:36px;height:36px;flex:0 0 36px;border-radius:8px;background:var(--surface-gray-2);color:var(--ink-gray-7);display:grid;place-items:center;font-weight:600;font-size:13px}.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}'
 pbody = f'''<div class="body lst" style="gap:20px">{bar(tabbtn("Cards", "Table", group="pv"), (fsel("Status", ["Any status", "Running", "Alert", "Tripped", "Offline"]),), "Search plants", "6 plants")}
 {views("pv", ("Cards", f'<div class="gr" data-list="cards" data-none="grid|No plants match|Change or clear the search">{cards}</div>'), ("Table", pt))}
-{sect("Connections", ctable(), go("Plants and sites", "CompanyTB.dc.html", None, "ghost"), "how each plant's data reaches this site")}</div>'''
+{sect("Connections", ctable(), go("Plants and sites", "CompanyTB.dc.html", None, "ghost"), "where each plant's Frappe Factory runs")}</div>'''
 write('Plants.dc.html', page('Plants', shell('Plants.dc.html', phead, pbody, scope='company'), KM, helmet_extra=PCSS))

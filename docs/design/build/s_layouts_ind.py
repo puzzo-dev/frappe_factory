@@ -57,5 +57,5 @@ editor('LayoutPlantD.dc.html', WATER + GEN,
        sel_box(pd_plain, 436, 26, 68, 68, 'AT-401 · lead analyser'), S.analyser(), 'AT-401', 'Analyser · water pack v3', 'AT-401 · Lead analyser',
        [('value', 'EDGE-D1 · AT401.PV', 'number · µg/L', True, '1.4 at 05:34'), ('alert', 'EDGE-D1 · AT401.HI', 'bool', True, 'Off'), ('trip', 'EDGE-D1 · AT401.HIHI', 'bool', True, 'Off')],
        'Treatment and filling', 'Plant D', 'PlantD.dc.html', 'Draft · v3', 'Live: v2', 46,
-       '<span style="color:var(--ink-gray-6);display:flex">' + ic("info","i s35") + '</span><span style="color:var(--ink-gray-8)">Edge offline</span><span class="qs">you can edit; live values return when it syncs</span>',
+       '<span style="color:var(--ink-gray-6);display:flex">' + ic("info","i s35") + '</span><span style="color:var(--ink-gray-8)">No link to the plant</span><span class="qs">you can edit; live values return with the link</span>',
        dict(plant=('PD', 'Plant D'), plant_href='PlantD.dc.html', counts=CT('Plant D'), layout_href='LayoutPlantD.dc.html', foot='<span class="dot o"></span>Edge offline since 05:34'), top=110, pos=('440', '30'), feeds='<span class="qs">Instrument on the line · feeds nothing</span>')

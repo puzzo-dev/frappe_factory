@@ -36,65 +36,124 @@ def section(title, rows):
 def option(title, desc, on):
     return f'<label style="display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;padding:12px;border-radius:10px;border:1px solid {"var(--ink-gray-9)" if on else "var(--outline-gray-2)"};cursor:pointer"><span class="rd{" on" if on else ""}" style="margin-top:2px"></span><span style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:500;color:var(--ink-gray-8)">{title}</span><span style="font-size:13px;line-height:1.5;color:var(--ink-gray-6)">{desc}</span></span></label>'
 
-ALERT = []
-def delivery(problem):
-    if problem:
-        alert = f'''<div class="alert" style="align-items:flex-start"><span style="color:var(--ink-amber-7);display:flex">{ic("alert-t")}</span><div style="display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.5;color:var(--ink-gray-8)"><b style="font-weight:600">1 record rejected by this site</b><span>Message 48,214, stop reason K1-DT-004417 from tablet T-02, was rejected: its work order WO-0409 was cancelled here at 09:12. It is kept, not dropped, and the messages after it went through. Fix it and resend it with the same number.</span><span style="display:flex;gap:8px;padding-top:4px">{btn("Open the record")}<button type="button" class="btn solid">Pick another work order and resend</button></span></div></div>'''
-        rows = [row('Sent and confirmed', 'Every message has a number. Everything up to this number has arrived here, with no gaps.', '<span class="tab" style="font-size:14px">up to 48,250 · no gaps</span>'),
-                row('Rejected', 'Records this site could not accept. Kept here to fix and resend, never dropped.', '<span class="tab" style="font-size:14px;color:var(--ink-amber-8)">1 open</span>'),
-                row('Repeats ignored', 'Sent again by the plant after a lost reply; already saved, so nothing was saved twice.', '<span class="tab" style="font-size:14px">3 today</span>'),
-                row('Daily check', 'Counts and fingerprints of today&#39;s records compared at 00:05.', bd('Matched','green','g'))]
-        ALERT[:] = [alert]; return alert + section('Delivery to this site', rows)
-    rows = [row('Sent and confirmed', 'Every message has a number. Everything up to this number has arrived here, with no gaps.', '<span class="tab" style="font-size:14px">up to 48,213 · no gaps</span>'),
-            row('Repeats ignored', 'Sent again by the plant after a lost reply; already saved, so nothing was saved twice.', '<span class="tab" style="font-size:14px">3 today</span>'),
-            row('Rejected', 'Records this site could not accept. Kept here to fix and resend, never dropped.', '<span class="tab" style="font-size:14px">0</span>'),
-            row('Daily check', 'Counts and fingerprints of each day&#39;s records compared at 00:05. Last: 25 Nov.', bd('Matched','green','g'))]
-    return section('Delivery to this site', rows)
+# ---------------- Connector: where this plant's Frappe Factory runs, what it links to, how live data comes in
+SETUPS = [('box', 'Settings.dc.html', "On the plant's own box", 'Frappe Factory runs at the plant, so every screen, alarm and kiosk works without the internet. ERPNext stays on its own site and is linked with an API key.', True),
+          ('same', 'SettingsSameSite.dc.html', 'On the same site as ERPNext', 'One site for both apps, so there is no link to look after. That site also holds the company accounts, so it needs more protection.', False),
+          ('central', 'SettingsPlantSite.dc.html', 'Plant site with OpsCloud', 'A full site at the plant, with ERPNext on it if you need it. Chosen records are copied to OpsCloud. For very poor internet.', False),
+          ('cloud', 'SettingsCloud.dc.html', 'In the cloud, with an edge box', 'The box at the plant only reads machines, sounds alarms and sends data out. Office screens need the internet; kiosks keep working.', False)]
+def rcard(href, title, desc, on, rec=False):
+    tag = f'<span style="margin:-3px 0 -3px 8px;display:inline-flex;vertical-align:middle">{bd("Recommended", "gray")}</span>' if rec else ''
+    return f'<a href="{href}" style="text-decoration:none;color:inherit;display:grid"{" aria-current=true" if on else ""}>{option(title + tag, desc, on)}</a>'
+def setups(cur):
+    return ('<section style="display:flex;flex-direction:column;gap:10px"><h3 style="margin:0;font-size:14px;font-weight:600;color:var(--ink-gray-8)">Where Frappe Factory runs</h3>'
+            '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">' + ''.join(rcard(h, t, d, k == cur, r) for k, h, t, d, r in SETUPS) + '</div>'
+            '<span class="qs">Chosen when the plant is added. Changing it later moves the plant&#39;s records, so do it between shifts.</span></section>')
+ro = lambda v, w=280: f'<span class="in out" style="width:{w}px"><span class="grow tab">{v}</span></span>'
+pick = lambda v, w=120: f'<span class="in out" style="width:{w}px"><span class="grow">{v}</span>{ic("chev-d","i s35")}</span>'
+fact = lambda v, ink='': f'<span class="tab" style="font-size:14px{";color:" + ink if ink else ""}">{v}</span>'
+chips = lambda xs: ''.join(f'<span class="chip" style="height:22px;font-size:12px">{t}</span>' for t in xs)
+go_ = lambda t, h, i=None: f'<a class="btn" href="{h}">{ic(i) if i else ""}{t}</a>'
 
-def plant_site_sections(problem=False):
-    chip = lambda t, tone='gray': f'<span class="chip" style="height:22px;font-size:12px">{t}</span>'
-    on_site = ''.join(chip(t) for t in ['Koyo 1 only', 'Kiosk sessions', 'Stop reasons', 'Rejects', 'Samples', 'Runs', 'Alarms', 'Live screens'])
-    off_site = ''.join(chip(t) for t in ['Other plants', 'ERPNext and stock', 'Costs and prices', 'Company reports', 'Users outside Koyo 1', 'API keys'])
-    return f'''{section('Plant site', [
-  row('Address', 'Reachable on the plant network only. Not published to the internet.', '<span class="in out" style="width:280px"><span class="grow tab">https://koyo1.factory.local</span></span>'),
-  row('Sync with this site', ('Last confirmed 4 s ago · 0 records waiting up · 1 rejected' if problem else 'Last confirmed 4 s ago · 0 records waiting up · masters 1 min old'), (bd('1 rejected','amber') if problem else bd('In sync','green','g'))),
-  row('Pair the plant site', 'Run bench --site koyo1.factory.local pair-cloud with this code.', '<span style="display:flex;gap:8px;align-items:center"><span class="in out" style="width:140px"><span class="grow tab">K1-S4P-8LD</span></span><button type="button" class="btn">New code</button></span>'),
-])}
-{delivery(problem)}
-<section style="display:flex;flex-direction:column;gap:10px"><h3 style="margin:0;font-size:14px;font-weight:600;color:var(--ink-gray-8)">What the plant site holds</h3>
-<div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:10px;align-items:start;font-size:14px"><span class="qs" style="padding-top:3px">Kept at the plant</span><span style="display:flex;flex-wrap:wrap;gap:6px">{on_site}</span>
-<span class="qs" style="padding-top:3px">Never sent there</span><span style="display:flex;flex-wrap:wrap;gap:6px">{off_site}</span></div>
-<span class="qs" style="line-height:1.6">Floor records are created at the plant and sent here; masters (users, profiles, work orders, alarm definitions) are made here and copied there read-only. Each record has one owner site and a plant-prefixed name, so a record sent twice is saved once.</span></section>
-{section('Who can use it', [
-  row('Roles allowed on the plant site', 'Floor roles only. Factory Manager and System Manager work on this cloud site; the plant site has no Desk for anyone else.', '<span class="qs" style="color:var(--ink-gray-8)">Operator, Inspector, Technician, Supervisor</span>'),
-  row('Sign-in', 'Frappe login checked by this site every 7 days, PIN each time. No passwords are stored at the plant.', bd('Frappe login + PIN','gray')),
-  row('Keep confirmed records at the plant', 'Deleted from the plant site this long after this site confirms them.', f'<span class="in out" style="width:120px"><span class="grow">30 days</span>{ic("chev-d","i s35")}</span>'),
-  row('Disk encryption', 'The plant server disk is encrypted; backups are taken here, not at the plant.', bd('On','green','g')),
-])}'''
+def holds(title, a, kept, b, never, note):
+    q = lambda t, xs: f'<span class="qs" style="padding-top:3px">{t}</span><span style="display:flex;flex-wrap:wrap;gap:6px">{chips(xs)}</span>'
+    return f'''<section style="display:flex;flex-direction:column;gap:10px"><h3 style="margin:0;font-size:14px;font-weight:600;color:var(--ink-gray-8)">{title}</h3>
+<div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:10px;align-items:start;font-size:14px">{q(a, kept)}{q(b, never)}</div>
+<span class="qs" style="line-height:1.6">{note}</span></section>'''
 
-def connector_panel(mode='cloud'):
-    cloud = mode == 'cloud'
-    return f'''{sd_title("Connector", "How Koyo 1's live data reaches Frappe Factory.", btn("Test now", "refresh"))}
-<div style="display:flex;flex-direction:column;gap:32px;padding-top:24px">{delivery(True) and ALERT[0] if mode == "site_problem" else ""}
-<section style="display:flex;flex-direction:column;gap:8px">
-<a href="Settings.dc.html" style="text-decoration:none;color:inherit">{option('Deployment 1 · Edge box + this cloud site', 'One Frappe Factory site, this one. The edge box reads the PLCs, sounds the siren and sends everything here through its uplink. OpsKiosk on the plant server keeps kiosks working on the LAN when the internet drops; it keeps only a cache and a queue, never a copy of the records.', cloud)}</a>
-<a href="SettingsPlantSite.dc.html" style="text-decoration:none;color:inherit">{option('Deployment 2 · Edge box + plant site + this cloud site', 'A small Frappe Factory site at the plant runs the kiosks and floor screens on the LAN and syncs with this site. It holds only this plant&#39;s floor records, and each record is owned by one site, so nothing is edited in two places.', not cloud)}</a>
-<a href="CompanyTB.dc.html" style="text-decoration:none;color:inherit">{option('ThingsBoard', 'Use an existing ThingsBoard server instead of an edge box. Frappe Factory pulls telemetry and alarms through the ThingsBoard API.', False)}</a>
-</section>
-{'' if cloud else plant_site_sections(mode == 'site_problem').replace(ALERT[0] if ALERT else '@@', '')}
-{section('Uplink · edge box to this site', [
-  row('Broker', 'The MQTT broker this site listens on. The edge box connects out to it, so the plant needs no open ports.', f'<span class="in out" style="width:280px"><span class="grow tab">mqtts://mqtt.koyo.ng:8883</span></span>'),
-  row('Client ID', 'One per plant. Topics are factory/koyo-1/…', '<span class="in out" style="width:280px"><span class="grow tab">opsedge-koyo-1</span></span>'),
-  row('Credentials', 'Username and password for this plant only, limited to its own topics. Shown once.', f'<span style="display:flex;gap:8px;align-items:center"><span class="qs tab">opsedge-koyo-1 · ••••••</span>{btn("Reset")}</span>'),
-  row('Pair the edge box', 'Run opsedge pair with this code on the edge box. It downloads the broker, client ID and credentials above.', f'<span style="display:flex;gap:8px;align-items:center"><span class="in out" style="width:140px"><span class="grow tab">K1-7QF-2M9</span></span>{btn("New code")}</span>'),
+REJECTED = f'''<div class="alert" style="align-items:flex-start"><span style="color:var(--ink-amber-7);display:flex">{ic("alert-t")}</span><div style="display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.5;color:var(--ink-gray-8)"><b style="font-weight:600">ERPNext rejected 1 record</b><span>Stop K1-DT-004417 from tablet T-02 was not accepted because its work order WO-0409 was cancelled in ERPNext at 09:12. It stays on the plant&#39;s box, and everything after it went through. Pick another work order and it is sent again under the same number.</span><span style="display:flex;gap:8px;padding-top:4px">{btn("Open the record")}<button type="button" class="btn solid">Pick another work order and resend</button></span></div></div>'''
+def posted(to, problem=False):
+    n, w = ('48,250', '1 open') if problem else ('48,213', '0')
+    return section(f'Records sent to {to}', [
+      row('Sent and confirmed', f'Every record has its own number. Everything up to this one has arrived in {to}, with no gaps.', fact(f'up to {n} · no gaps')),
+      row('Waiting on the box', 'Kept here until they are confirmed, then sent in order. Nothing is dropped when the internet is down.', fact('0')),
+      row('Rejected', f'Records {to} could not accept. Kept here to fix and send again.', fact(w, 'var(--ink-amber-8)' if problem else '')),
+      row('Repeats ignored', 'Sent again after a lost reply. The number was already there, so nothing was saved twice.', fact('3 today')),
+      row('Daily check', f'At 00:05 the box compares each day&#39;s records with {to}.', bd('Matched', 'green', 'g'))])
+
+def live_data(uplink=False):
+    src = ('<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-top:8px">'
+           + rcard('SettingsCloud.dc.html' if uplink else 'Settings.dc.html', 'Direct from the machines', 'The edge box reads the PLCs and meters itself over Modbus, OPC UA and MQTT.', True)
+           + rcard('CompanyTB.dc.html', 'ThingsBoard', 'Use a ThingsBoard server you already have. Its telemetry and alarms come in through its API.', False) + '</div>')
+    rows = [row('Local broker', 'Mosquitto on OpsEdge K1. The installer sets it up; there is nothing to configure.', bd('Running', 'green', 'g')),
+            row('Update open screens every', 'Interlocked tags are always sent the moment they change.', pick('2 s'))]
+    if uplink: rows.insert(1, row('Buffer', 'Readings kept on the box while the uplink is down, then sent in order.', pick('7 days')))
+    return f'<section><h3 style="margin:0;font-size:14px;font-weight:600;color:var(--ink-gray-8)">Live data</h3>{src}<div class="divy">{"".join(rows)}</div></section>'
+
+BOX_PAGE = row('Edge box page', 'https://opsedge-k1.local · for checking the box itself, on the plant network only', go_('Open', 'EdgeStatus.dc.html', 'ext'))
+KEY = lambda a: f'<span style="display:flex;gap:8px;align-items:center">{a}</span>'
+
+def box_sections(problem=False):
+    return f'''{section("This plant's box", [
+  row('Address', 'Screens and tablets open this on the plant network. It is not on the internet.', ro('https://koyo1.factory.local')),
+  row('Status', 'OpsEdge K1 · v0.4.2 · Frappe Factory and the machine reader on one box', bd('Running', 'green', 'g')),
+  row('Disk encryption', 'A stolen box cannot be read without its key.', bd('On', 'green', 'g')),
+  row('Open from outside the plant', 'Uses an outbound tunnel, so no port is opened at the plant. Leave it off unless someone needs it.', '<span class="sw"></span>'),
+  BOX_PAGE])}
+{section('ERPNext', [
+  row('Site', 'The box calls ERPNext. ERPNext never calls into the plant.', KEY('<span class="qs tab" style="color:var(--ink-gray-8)">erp.ivarse.ng</span>' + go_('ERPNext settings', 'CompanyERPNext.dc.html'))),
+  row('Link status', 'Last posted 08:45 · 0 records waiting · work orders checked 1 min ago', bd('Connected', 'green', 'g')),
+  row('API key', 'Belongs to one ERPNext user who can only do what Frappe Factory posts. Replacing it affects this plant alone.', KEY('<span class="qs tab">Ends in a4f2 · made 3 Nov</span>' + btn('Replace key')))])}
+{posted('ERPNext', problem)}
+{holds('What the box holds', 'Kept here', ['Koyo 1 only', 'Runs', 'Stops and trips', 'Samples and holds', 'Alarms', 'Readings', 'Layouts', 'Released work orders'],
+       'Never here', ['Other plants', 'Company accounts', 'Costs and prices', 'Customers', 'Payroll'],
+       'What happens on the floor is recorded here first and then posted. Items, BOMs and work orders released to Koyo 1 come from ERPNext and are read-only here.')}
+{section('OpsCloud', [
+  row("Show Koyo 1 on the all-plants pages", 'Sends the plant&#39;s status and closed shift summaries to factory.ivarse.ng. Readings stay on the box.', '<span class="sw on"></span>'),
+  row('Last sent', 'Status goes out when it changes, and at least every 15 s.', fact('4 s ago')),
+  row('Nightly backup', 'The box copies its records to OpsCloud each night when it is online, encrypted.', bd('Done 02:00', 'green', 'g'))])}
+{live_data()}'''
+
+def same_sections():
+    return f'''{section('The shared site', [
+  row('Address', 'Frappe Factory and ERPNext are both installed here.', ro('https://erp.ivarse.ng')),
+  row('ERPNext', 'Version 15.42 on this site. Runs, stops and stock are saved together, so there is no key and nothing to queue.', bd('Linked', 'green', 'g')),
+  row('Open from outside the office', 'Uses an outbound tunnel instead of an open port.', '<span class="sw"></span>'),
+  row('If the plant loses this site', 'The box keeps reading, alarms sound and tablets queue what is entered. Other screens wait for the site.', bd('Kiosks keep working', 'gray'))])}
+{holds('Who can reach what', 'On this site', ['Koyo 1 records', 'Company accounts', 'Costs and prices', 'Customers', 'Payroll'],
+       'On the edge box', ['Readings', 'Local alarms', 'Tablet entries waiting'],
+       'Anyone who gets into this site can get at company data. Keep the server in the office or a data centre, not on the factory floor, and give floor staff kiosk roles only.')}
+{uplink_section('this site')}
+{live_data(True)}'''
+
+def uplink_section(to):
+    return section(f'Uplink · edge box to {to}', [
+  row('Broker', 'The box connects out to it, so the plant needs no open ports.', ro('mqtts://mqtt.koyo.ng:8883')),
+  row('Client ID', 'One per plant. Topics are factory/koyo-1/…', ro('opsedge-koyo-1')),
+  row('Credentials', 'Username and password for this plant only, limited to its own topics. Shown once.', KEY(f'<span class="qs tab">opsedge-koyo-1 · ••••••</span>{btn("Reset")}')),
+  row('Pair the edge box', 'Run opsedge pair with this code on the edge box. It downloads the broker, client ID and credentials above.', KEY(f'{ro("K1-7QF-2M9", 140)}{btn("New code")}')),
   row('Uplink status', 'OpsEdge K1 · v0.4.2 · connected 3 h 12 min · 0 messages waiting', bd('Connected','green','g')),
-  row('Edge box page', 'https://opsedge-k1.local · reachable on the plant network only', f'<a class="btn" href="EdgeStatus.dc.html">{ic("ext")}Open</a>'),
-])}
-{section('On the edge box', [
-  row('Local broker', 'Mosquitto on OpsEdge K1 for the agent and the uplink. Set up by the edge installer; nothing to configure.', bd('Running','green','g')),
-  row('Buffer', 'Readings kept on the box while the uplink is down, then sent in order.', f'<span class="in out" style="width:120px"><span class="grow">7 days</span>{ic("chev-d","i s35")}</span>'),
-  row('Live update interval', 'How often open screens refresh. Interlocked tags are always sent on change.', f'<span class="in out" style="width:120px"><span class="grow">2 s</span>{ic("chev-d","i s35")}</span>'),
-])}
+  BOX_PAGE])
+
+def cloud_sections():
+    return f'''{section('Cloud site', [
+  row('Address', 'Koyo 1&#39;s records are kept here, next to the company&#39;s other cloud plants.', ro('https://factory.ivarse.ng')),
+  row('ERPNext', 'Linked from the cloud site, so nothing about ERPNext is stored at the plant.', KEY('<span class="qs tab" style="color:var(--ink-gray-8)">erp.ivarse.ng</span>' + go_('ERPNext settings', 'CompanyERPNext.dc.html'))),
+  row('Kiosks', 'OpsKiosk on the edge box serves the tablets and queues what they enter while the internet is down.', bd('4 tablets', 'gray'))])}
+{uplink_section('the cloud site')}
+{live_data(True)}'''
+
+def central_sections():
+    return f'''{section('Plant site', [
+  row('Address', 'Reachable on the plant network only. It is not on the internet.', ro('https://koyo1.factory.local')),
+  row('ERPNext', 'On this plant site, or on another site through its API.', pick('On this plant site', 200)),
+  row('Disk encryption', 'With ERPNext here the disk also holds this plant&#39;s stock and accounts.', bd('On', 'green', 'g')),
+  BOX_PAGE])}
+{section('OpsCloud', [
+  row('Site', 'Collects every plant for the all-plants pages and head office.', ro('https://factory.ivarse.ng')),
+  row('Pair with OpsCloud', 'Run bench --site koyo1.factory.local pair-cloud with this code.', KEY(f'{ro("K1-S4P-8LD", 140)}{btn("New code")}')),
+  row('Link status', 'Last confirmed 4 s ago · 0 records waiting', bd('In sync', 'green', 'g')),
+  row('Nightly backup', 'The box copies its records to OpsCloud each night when it is online, encrypted.', bd('Done 02:00', 'green', 'g'))])}
+{posted('OpsCloud')}
+{holds('What is copied to OpsCloud', 'Copied', ['Plant status', 'Shift summaries', 'Runs', 'Stops and trips', 'Quality results'], 'Stays here', ['Readings', 'Kiosk sign-ins', 'Alarm settings'],
+       'Each record is edited only on the site that made it, and its number starts with the plant code. So a record sent twice is saved once.')}
+{live_data()}'''
+
+def connector_panel(mode='box'):
+    body = {'box': box_sections, 'problem': lambda: box_sections(True), 'same': same_sections, 'central': central_sections, 'cloud': cloud_sections}[mode]()
+    return f'''{sd_title("Connector", "Where Koyo 1 runs, what it links to and how its live data comes in.", btn("Test now", "refresh"))}
+<div style="display:flex;flex-direction:column;gap:32px;padding-top:24px">{REJECTED if mode == "problem" else ""}
+{setups('box' if mode == 'problem' else mode)}
+{body}
 </div>'''
 
 def commands_panel():
@@ -105,7 +164,7 @@ def commands_panel():
 <section><h3 style="margin:0 0 2px;font-size:14px;font-weight:600;color:var(--ink-gray-8)">Three switches</h3><div class="divy">
 {sw('1 · Commands for this plant', 'Turned on here by a Factory Manager. Every command is logged with who, when and the value.', False, '<span class="sw"></span>')}
 {sw('2 · The tag is writable', 'Set per tag in Devices and tags. 0 of 132 tags are writable.', False, '<a href="Devices.dc.html" style="font-size:13px">Open tags</a>')}
-{sw('3 · The edge allows writes', 'allow_write in the OpsEdge K1 config file on the plant PC. Only someone at the plant can change it.', False, '<span class="qs tab">allow_write = false</span>')}
+{sw('3 · The edge allows writes', 'allow_write in the OpsEdge K1 config file on the box. Only someone at the plant can change it.', False, '<span class="qs tab">allow_write = false</span>')}
 </div></section>
 {section('When commands are on', [
   row('Confirm every command', 'Show the current value, the new value and the tag before sending.', '<span class="sw on dis"></span>'),
@@ -122,8 +181,10 @@ def build(name, active, panel):
     write(name, page('Plant settings', f'<div style="position:relative">{bg}{dlg}</div>', M.props, M.js, M.extra + SDCSS))
 
 build('Settings.dc.html', 'Connector', connector_panel())
-build('SettingsPlantSite.dc.html', 'Connector', connector_panel('site'))
-build('SettingsSyncProblem.dc.html', 'Connector', connector_panel('site_problem'))
+build('SettingsSameSite.dc.html', 'Connector', connector_panel('same'))
+build('SettingsPlantSite.dc.html', 'Connector', connector_panel('central'))
+build('SettingsCloud.dc.html', 'Connector', connector_panel('cloud'))
+build('SettingsSyncProblem.dc.html', 'Connector', connector_panel('problem'))
 build('SettingsCommands.dc.html', 'Commands', commands_panel())
 
 def dd(v, w=140):
@@ -161,12 +222,12 @@ def reasons_panel():
                         row('Auto reasons win', 'Trips and power dips set the reason themselves; operators can add a note.', SWON)]))
 
 def retention_panel():
-    return ptitle('Data retention', 'How long Koyo 1 keeps its readings on the edge box and in the cloud.') + wrap(
-      section('On the edge box · TimescaleDB', [row('Raw readings', 'Every value at full speed. Trends use them up to this age.', dd('7 days', 120)),
+    return ptitle('Data retention', 'How long Koyo 1 keeps its readings and records on the plant\'s own box.') + wrap(
+      section('Readings · TimescaleDB on OpsEdge K1', [row('Raw readings', 'Every value at full speed. Trends use them up to this age.', dd('90 days', 120)),
                                                    row('1-minute averages', 'Reports and long trends.', dd('2 years', 120)),
                                                    row('Compress after', 'Older chunks shrink about 10×.', dd('7 days', 120))]),
       section('Records', [row('Alarms and trips', 'Kept with their audit trail.', dd('Forever', 120)), row('Kiosk sessions', 'Log-ins, stop reasons, samples.', dd('5 years', 120))]),
-      '<div class="qs">Using 38 GB of 200 GB on the plant PC. Cloud keeps 1-minute averages only.</div>')
+      '<div class="qs">Using 41 GB of 400 GB on OpsEdge K1. Readings never leave the box; ERPNext and OpsCloud get records and shift summaries.</div>')
 
 def notify_panel():
     C = 'grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 64px 84px 64px'

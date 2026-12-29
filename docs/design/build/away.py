@@ -33,7 +33,7 @@ V = {  # device, protocol, tags, seen, state
  'Poultry farm': [['OpsEdge P1', 'Edge box, v0.4.2', '74', '10 s ago', 'Online'], ['House controllers H1 to H4', 'Modbus RTU', '56', '10 s ago', 'Online'], ['Egg counter', 'MQTT', '6', '4 s ago', 'Online']]}
 F = {'Plant B': 'T1 raw>P-101>MMF-101>CF-201>HP pump>RO-1>T2 permeate>Bottle filler>Shrink wrapper', 'Plant D': 'T1 raw>P-101>MMF-101>CF-201>RO-1>AT-401>UV-301>T4 verify>F1 to F6', 'Oil mill': 'Seed silo>Cleaner>Cooker>EX-1, EX-2, EX-3>Filter press>Neutralizer>Bleacher>Deodorizer>Bottling',
      'Rice mill': 'Intake pit>Pre-cleaner>Dryer D-1>S-1, S-2>Destoner>Husker H-1>Separator>W-1, W-2>Grader>Color sorter>Bagger B-1', 'Poultry farm': 'Maize silo>Hammer mill>Mixer>Feed bin FB-1>H1 to H4>Egg grader>Packer>Cold room'}
-S_ = {'Plant B': ('Chidi O.', 'Ngozi E.', 'ThingsBoard'), 'Plant D': ('Kunle A.', 'Peter I.', 'Edge box and cloud site'), 'Oil mill': ('Femi A.', 'Ruth K.', 'Edge box and cloud site'), 'Rice mill': ('Sule M.', 'Halima S.', 'Edge box and plant site'), 'Poultry farm': ('Amaka F.', 'John U.', 'Edge box and cloud site')}
+S_ = {'Plant B': ('Chidi O.', 'Ngozi E.', 'ThingsBoard'), 'Plant D': ('Kunle A.', 'Peter I.', "On the plant's own box"), 'Oil mill': ('Femi A.', 'Ruth K.', 'In the cloud, with an edge box'), 'Rice mill': ('Sule M.', 'Halima S.', 'Plant site with OpsCloud'), 'Poultry farm': ('Amaka F.', 'John U.', "On the plant's own box")}
 def views(p):
     v = lists(p); a, c, conn = S_[p]; f = F[p].split('>')
     v['Resources'] = ('Resources', 'minmax(0,1.4fr) 130px 130px 130px 100px', ['Item', 'On hand', 'Use', 'Time left', 'Status'], [r[:4] + [b(r[4])] for r in R[p]])

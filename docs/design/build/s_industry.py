@@ -232,15 +232,15 @@ pd += ''.join([
 ] + [put(S.filler(False), 65 + i*110, 250, f'F{i+1}', 'no data') for i in range(6)])
 pd_svg = (f'<div style="position:relative"><svg viewBox="0 0 860 400" width="100%" role="img" aria-label="Sachet water line at Plant D, drawn with its last values from 05:34: raw tank, pump, media and cartridge filters, RO, lead analyser, UV, permeate tank and six fillers. No live data." style="display:block" class="dim">{pd}</svg>'
           f'<div style="position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 18px;border-radius:12px;background:var(--surface-elevation-2);box-shadow:var(--shadow-2xl);text-align:center">'
-          f'<span style="font-weight:600;color:var(--ink-gray-9)">No live data since 05:34</span><span class="qs" style="max-width:320px;line-height:1.5">The edge box at Plant D stopped reporting. It keeps recording locally and sends the gap when the link returns. Values shown are the last received.</span>'
+          f'<span style="font-weight:600;color:var(--ink-gray-9)">No live data since 05:34</span><span class="qs" style="max-width:320px;line-height:1.5">Plant D runs on its own box, so screens and kiosks there keep working. Seen from outside, nothing has arrived since 05:34; the gap fills in when the link returns.</span>'
           f'<span style="display:flex;gap:8px;margin-top:4px"><a href="Devices.dc.html" class="btn">{ic("cpu")}Edge health</a><a href="AssetFlow.dc.html" class="btn ghost">Process flow</a></span></div></div>')
 
 write('PlantD.dc.html', plant_screen(
   'Plant D', 'PD', 'PlantD.dc.html', 'Treatment and filling',
-  ('Offline', 'gray', 'var(--surface-gray-1)', 'var(--outline-gray-2)', 'No data for 3 h 12 min. Last heartbeat 05:34 over Starlink; the edge kept 4 G as backup but it shows no signal. The site supervisor was told on WhatsApp at 05:44.'),
+  ('Offline', 'gray', 'var(--surface-gray-1)', 'var(--outline-gray-2)', 'No news for 3 h 12 min. Last heard at 05:34 over Starlink; the 4G backup shows no signal either. The site supervisor was told on WhatsApp at 05:44.'),
   [('Lead · AT-401', '1.4', 'µg/L', 'at 05:34 · trip at 8', False), ('Bags so far', '—', '', 'last count 1,120 at 05:34', False), ('Raw water T1', '62', '%', 'at 05:34', False),
-   ('Treated water T2', '48', '%', 'at 05:34', False), ('Diesel', '35', '%', 'at 05:34', False), ('Edge buffer', '3 h 12 min', '', 'waiting to sync', True)],
+   ('Treated water T2', '48', '%', 'at 05:34', False), ('Diesel', '35', '%', 'at 05:34', False), ('Not here yet', '3 h 12 min', '', 'kept on the plant&#39;s box', True)],
   pd_svg, 'Sachet line v2 · 6 fillers · last values, not live',
   [],
   [('Raw water T1', '— at 05:34', '62%', False), ('Sachet film', '— at 05:34', '40%', False), ('Diesel', '— at 05:34', '35%', True)],
-  [('Bags this shift', '—', 'last count 1,120 bags at 05:34'), ('Uptime this shift', 'Unknown', 'until the gap syncs'), ('Production run', 'RUN-0309', 'Pure water · 50 cl sachet')], 'LayoutPlantD.dc.html', live='<span class="dot o"></span>Offline since 05:34', foot='<span class="dot o"></span>Edge offline since 05:34'))
+  [('Bags this shift', '—', 'last count 1,120 bags at 05:34'), ('Uptime this shift', 'Unknown', 'until the link returns'), ('Production run', 'RUN-0309', 'Pure water · 50 cl sachet')], 'LayoutPlantD.dc.html', live='<span class="dot o"></span>Offline since 05:34', foot='<span class="dot o"></span>No link since 05:34'))

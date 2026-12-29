@@ -112,7 +112,7 @@ h = right_panel(L, f"""<span class="av" style="width:64px;height:64px;flex:0 0 6
 <label class="fl"><span class="lab">Frappe user</span><span class="in" style="height:48px;font-size:16px;color:var(--ink-gray-7)">yusuf.b@koyo1.ng</span></label>
 <label class="fl"><span class="lab">Frappe password</span><span class="in focus" style="height:48px;font-size:16px">••••••••</span></label></div>
 <span class="kb solid" style="width:300px">Next: choose your PIN</span>
-<span class="qs" style="font-size:13px;line-height:1.5;max-width:300px">Checked by Frappe Factory, so this step needs the internet. Your login then lasts 7 days on this kiosk; each sign-in after that is your name and PIN.</span>
+<span class="qs" style="font-size:13px;line-height:1.5;max-width:300px">Checked by Frappe Factory on this plant&#39;s own box, so it works without the internet. Your login then lasts 7 days on this kiosk; each sign-in after that is your name and PIN.</span>
 {kbtn('Pick another name', 'KioskLogin.dc.html')}""")
 h = pick_tile(h, 'Kemi E.', 'Yusuf B.')
 save('KioskFirstSignIn.dc.html', h, 'Kiosk · first sign-in: Frappe login, then choose a PIN', 'Kiosk session', 'A user signs in with their Frappe login once every 7 days on the kiosk; their PIN is asked every time.')
@@ -126,16 +126,16 @@ h = overlay(K, f'''<div style="padding:28px 28px 8px;display:flex;flex-direction
 save('KioskIdle.dc.html', h, 'Kiosk · idle warning', 'Kiosk session', 'After 9.5 min without a tap the kiosk warns, then logs out at 10 min.')
 
 h = sub(K, '<span class="dot g"></span>Online</span>', '<span class="dot o"></span>Working locally</span>')
-h = into_body(h, notice('amber', 'wifi-off', 'No internet since 08:43 · working locally', 'OpsKiosk keeps working on the plant network: live values and alarms come from OpsEdge, the siren works, and sign-in uses the PINs it already holds. 2 entries are waiting and go to Frappe Factory in order when the internet returns; ERPNext postings wait until then.', big=True))
-save('KioskOffline.dc.html', h, 'Kiosk · local mode, no internet', 'Kiosk session', 'Internet down: OpsKiosk keeps working on the LAN with OpsEdge; entries queue for Frappe Factory.')
+h = into_body(h, notice('amber', 'wifi-off', 'No internet since 08:43 · everything here still works', 'Frappe Factory runs on this plant&#39;s own box, so your entries are saved as usual, sign-in works and alarms still sound. Only ERPNext waits: 2 records are sent in order when the internet returns.', big=True))
+save('KioskOffline.dc.html', h, 'Kiosk · local mode, no internet', 'Kiosk session', 'Internet down: the kiosk saves to the box at the plant; only records for ERPNext wait.')
 
 R = load('KioskRejects.dc.html')
 h = sub(R, '<a href="KioskLine.dc.html" class="kb solid">Save rejects</a>', '<button type="button" class="kb" disabled aria-busy="true" style="cursor:progress">Saving… try 2 of 5</button>')
 h = sub(h, 'Saved as Kemi E.', 'Not saved yet · Kemi E.')
-h = sub(h, '<div class="kb', notice('amber', 'refresh', 'The server did not answer', 'Trying again every 10 s. Your 24 sachets stay on this screen until they are saved; you can leave the dialog and they will still be sent.') + '<div class="kb', 1) if False else h
+h = sub(h, '<div class="kb', notice('amber', 'refresh', 'The plant&#39;s box did not answer', 'Trying again every 10 s. Your 24 sachets stay on this screen until they are saved; you can leave the dialog and they will still be sent.') + '<div class="kb', 1) if False else h
 i = h.find('How many');
 h = h[:i] + h[i:]
-h = sub(h, 'Whole sachets only.', 'Whole sachets only.</span>' + '<div style="margin-top:8px">' + notice('amber', 'refresh', 'The server did not answer', 'Trying again every 10 s. Nothing is lost: the 24 sachets stay here until they are saved.') + '</div><span>')
+h = sub(h, 'Whole sachets only.', 'Whole sachets only.</span>' + '<div style="margin-top:8px">' + notice('amber', 'refresh', 'The plant&#39;s box did not answer', 'Trying again every 10 s. Nothing is lost: the 24 sachets stay here until they are saved.') + '</div><span>')
 save('KioskSaveRetry.dc.html', h, 'Kiosk · save failed, retrying', 'Kiosk session', 'A save that fails keeps the entry and retries; the button shows the attempt.')
 
 save_close = overlay(K, f'''{dhead("Close the Filling hall T-02 kiosk", "Musa A. · Floor Supervisor · ends session KS-0221 for the morning shift", "KioskLine.dc.html")}
@@ -277,15 +277,23 @@ addplant('AddPlantDetails.dc.html', 1, [], 'Name the plant', 'One plant is one f
   '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:760px">' + f2('Plant name', 'Abuja rice mill', True) + f2('Code', 'RM2', True) + f2('Address', 'Plot 7, Idu Industrial Area, Abuja') + s2('Time zone', 'Africa/Lagos · UTC+01:00') + s2('ERPNext warehouse', 'Abuja · Stores') + s2('Factory Manager', 'Tunde B.') + '</div>',
   'Cancel', 'Continue', 'AddPlant.dc.html', 'Step 1: the plant\'s name, code, place and warehouse.')
 
-pair_card = f"""<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px">
-<div class="card" style="display:flex;flex-direction:column;gap:12px"><h3 class="h3">Pair the edge box</h3>
+def where_card(t, d, on=False, rec=False):
+    tag = f'<span style="margin:-3px 0 -3px 8px;display:inline-flex;vertical-align:middle">{bd("Recommended", "gray")}</span>' if rec else ''
+    return f'<label style="display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;padding:14px;border-radius:12px;border:1px solid {"var(--ink-gray-9)" if on else "var(--outline-gray-2)"};cursor:pointer"><span class="rd{" on" if on else ""}" style="margin-top:2px"></span><span style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:500;color:var(--ink-gray-8)">{t}{tag}</span><span class="qs" style="line-height:1.5">{d}</span></span></label>'
+pair_card = f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+{where_card("On the plant's own box", 'Works without the internet and holds no company accounts. ERPNext is linked from its own site.', True, True)}
+{where_card('On the same site as ERPNext', 'One site for both apps. It also holds the company accounts, so keep it off the factory floor.')}
+{where_card('Plant site with OpsCloud', 'A full site at the plant that copies chosen records to OpsCloud. For very poor internet.')}
+{where_card('In the cloud, with an edge box', 'The box only reads machines and sends data out. Office screens need the internet.')}</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px">
+<div class="card" style="display:flex;flex-direction:column;gap:12px"><h3 class="h3">Pair the box</h3>
 <p class="ps" style="font-size:14px">On the box at the plant, run this, or type the code on its own page:</p>
 <div class="inset tab" style="font-size:15px;padding:12px">opsedge pair RM2-4KD-9XT</div>
-<span class="qs">The code works for 24 h. It carries the broker, client ID and credentials.</span></div>
+<span class="qs" style="line-height:1.5">The code works for 24 h. It brings the plant&#39;s name, template and settings, and needs the internet this once.</span></div>
 <div class="card" style="display:flex;flex-direction:column;gap:12px"><h3 class="h3">Waiting for the box</h3>
 <div style="display:flex;align-items:center;gap:10px"><span class="dot o"></span><span style="font-size:14px;color:var(--ink-gray-8)">Not paired yet</span></div>
 <span class="qs" style="line-height:1.5">You can finish the wizard without the box. The plant shows as Never connected until it pairs, and its alarms start once data arrives.</span></div></div>"""
-addplant('AddPlantEdge.dc.html', 3, [1, 2], 'Connect the edge box', 'Frappe Factory runs in the cloud; the box at the plant connects out to it.', pair_card, 'Back', 'Continue', 'AddPlantLayout.dc.html', 'Step 3: pair the plant\'s edge box with a code.')
+addplant('AddPlantEdge.dc.html', 3, [1, 2], 'Where will Abuja rice mill run?', 'Pick a setup, then pair the box. You can link ERPNext now or later; the plant works without it.', pair_card, 'Back', 'Continue', 'AddPlantLayout.dc.html', 'Step 3: choose where the plant runs, then pair its box with a code.')
 
 lay = f"""<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
 <div class="card" style="display:flex;flex-direction:column;gap:8px;border:2px solid var(--ink-gray-9)"><h3 class="h3">Use the rice milling starter layout</h3><p class="ps">A milling line with 16 symbols, bound to the template's tag names. Move them to match the floor.</p></div>
@@ -294,62 +302,81 @@ lay = f"""<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr))
 addplant('AddPlantLayout.dc.html', 4, [1, 2, 3], 'Pick a starting layout', 'The plant screen shows this layout with live values. You can edit it any time.', lay, 'Back', 'Create plant', 'AddPlantDone.dc.html', 'Step 4: the first layout, from the template, another plant or blank.')
 
 done = f"""<div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:40px 0;text-align:center"><span style="width:48px;height:48px;border-radius:24px;background:var(--surface-green-2);color:var(--ink-green-7);display:grid;place-items:center">{ic("check")}</span>
-<h2 class="h2" style="font-size:20px">Abuja rice mill is set up</h2><p class="ps" style="font-size:14px;max-width:460px">16 machines, 61 tags, 18 alarm definitions and 22 downtime reasons from the rice milling template. It shows as Never connected until its edge box pairs.</p>
-<span style="display:flex;gap:8px">{a_btn("Open the plant", "PlantConnecting.dc.html", "solid")}{a_btn("Invite people", "SettingsPeople.dc.html")}</span></div>"""
+<h2 class="h2" style="font-size:20px">Abuja rice mill is set up</h2><p class="ps" style="font-size:14px;max-width:460px">16 machines, 61 tags, 18 alarm definitions and 22 downtime reasons from the rice milling template. It shows as Never connected until its box pairs. Link ERPNext when you want work orders and stock.</p>
+<span style="display:flex;gap:8px">{a_btn("Open the plant", "PlantConnecting.dc.html", "solid")}{a_btn("Link ERPNext", "CompanyERPNext.dc.html")}{a_btn("Invite people", "SettingsPeople.dc.html")}</span></div>"""
 i = AP.index('<div class="body" style="max-width:1040px'); j = AP.index('>', i) + 1; e = balanced(AP, i)
 save('AddPlantDone.dc.html', AP[:j] + stepper(5, [1, 2, 3, 4]) + done + AP[e - 6:], 'New plant · done', 'Add plant', 'Finished: what was created and what happens next.')
 
 # ======================================================================= Plant settings · Connector
-C = load('Settings.dc.html')
+C = load('Settings.dc.html'); CL = load('SettingsCloud.dc.html')
 PANEL = '<div style="display:flex;flex-direction:column;gap:32px;padding-top:24px">'
 def in_panel(h, snip):
     if PANEL not in h: FAIL.append('panel'); return h
     return h.replace(PANEL, PANEL + snip, 1)
-UPL = '<span class="bd green "><span class="dot g"></span>Connected</span>'
-h = in_panel(C, notice('red', 'alert-c', 'Test failed at 08:47', 'The site reached mqtt.koyo.ng, but OpsEdge K1 did not answer the test message within 10 s. The box may be off, or its plant LAN may be down. Its own page shows why.', a_btn('Open edge page', 'EdgeStatus.dc.html', 'ghost', 'ext')))
+OKB = '<span class="bd green "><span class="dot g"></span>Connected</span>'
+LINK = 'Last posted 08:45 · 0 records waiting · work orders checked 1 min ago'
+WAIT = 'Waiting on the box</span>'
+def waiting(h, n):
+    i = h.index(WAIT); j = h.index('>0</span>', i); return h[:j] + '>' + n + '</span>' + h[j + 9:]
+h = sub(sub(C, OKB, '<span class="bd amber "><span class="dot a"></span>No answer</span>'), LINK, 'Last posted 08:45 · 2 records waiting · tested 08:47')
+h = in_panel(waiting(h, '2'), notice('red', 'alert-c', 'ERPNext did not answer the test at 08:47', 'The box is running and can reach the internet, but erp.ivarse.ng did not answer within 10 s. Work at the plant carries on. 2 records wait on the box and are sent when ERPNext answers.', a_btn('ERPNext settings', 'CompanyERPNext.dc.html', 'ghost')))
 save('ConnTestFailed.dc.html', h, 'Connector · test failed', 'Connector', 'Test now fails: the message says which side did not answer.')
 
-h = sub(C, UPL, '<span class="bd red "><span class="dot r"></span>Down 14 min</span>')
+h = sub(sub(C, OKB, '<span class="bd amber "><span class="dot a"></span>No internet</span>'), LINK, 'Last posted 08:33 · 37 records waiting · trying again every 30 s')
+h = sub(h, '4 s ago</span>', '08:33</span>')
+h = in_panel(waiting(h, '37'), notice('amber', 'wifi-off', 'No internet at Koyo 1 since 08:33', 'Screens, kiosks and alarms run from the plant&#39;s own box, so nothing stops here. 37 records wait and go to ERPNext in order when the link returns. New work orders arrive then too.'))
+save('ConnERPDown.dc.html', h, 'Connector · no internet, records wait', 'Connector', 'No internet: the plant carries on and records for ERPNext wait on the box.')
+
+h = sub(sub(C, OKB, '<span class="bd red "><span class="dot r"></span>Key refused</span>'), LINK, 'Last posted 08:41 · 5 records waiting · stopped until there is a new key')
+h = in_panel(waiting(h, '5'), notice('red', 'lock', 'ERPNext refused Koyo 1&#39;s API key at 08:41', 'The key ending in a4f2 was replaced on ERPNext, or its user was turned off. The plant keeps working and 5 records wait. Make a new key on that ERPNext user and enter it here.', '<button type="button" class="btn solid">Replace key</button>'))
+save('ConnKeyRefused.dc.html', h, 'Connector · ERPNext refused the key', 'Connector', 'A refused key stops posting for this plant only; entering a new one sends what waited.')
+
+h = sub(CL, OKB, '<span class="bd red "><span class="dot r"></span>Down 14 min</span>')
 h = sub(h, 'OpsEdge K1 · v0.4.2 · connected 3 h 12 min · 0 messages waiting', 'OpsEdge K1 · last message 08:33 · the box is buffering, about 8,400 messages waiting')
-h = in_panel(h, notice('amber', 'wifi-off', 'The uplink from Koyo 1 is down', 'Since 08:33. The box keeps reading and buffers up to 7 days; screens show values from 08:33. An offline alarm is raised after 5 min.'))
-save('ConnUplinkDown.dc.html', h, 'Connector · uplink down', 'Connector', 'The uplink is down: the buffer fills on the box and screens say how old the data is.')
+h = in_panel(h, notice('amber', 'wifi-off', 'The uplink from Koyo 1 is down', 'Since 08:33. This plant runs in the cloud, so screens show values from 08:33. The box keeps reading, sounds alarms and holds up to 7 days; kiosks queue what is entered.'))
+save('ConnUplinkDown.dc.html', h, 'Connector · cloud setup, uplink down', 'Connector', 'Cloud setup, uplink down: the buffer fills on the box and screens say how old the data is.')
 
-h = sub(C, '<span class="in out" style="width:140px"><span class="grow tab">K1-7QF-2M9</span></span>', '<span class="in out" style="width:140px;color:var(--ink-gray-5);text-decoration:line-through"><span class="grow tab">K1-7QF-2M9</span></span>')
+h = sub(CL, '<span class="grow tab">K1-7QF-2M9</span>', '<span class="grow tab" style="color:var(--ink-gray-5);text-decoration:line-through">K1-7QF-2M9</span>')
 h = in_panel(h, notice('amber', 'clock', 'The pairing code expired', 'K1-7QF-2M9 was made yesterday at 08:12 and was never used. Codes work for 24 h. Make a new one and run opsedge pair on the box.', '<button type="button" class="btn solid">New code</button>'))
-save('ConnCodeExpired.dc.html', h, 'Connector · pairing code expired', 'Connector', 'An unused pairing code expires after 24 h; a new one is one click.')
+save('ConnCodeExpired.dc.html', h, 'Connector · cloud setup, pairing code expired', 'Connector', 'An unused pairing code expires after 24 h; a new one is one click.')
 
-h = sub(C, 'mqtts://mqtt.koyo.ng:8883', 'mqtts://mqtt2.koyo.ng:8883')
+h = sub(C, 'https://koyo1.factory.local</span>', 'https://plant1.koyo.local</span>')
 k = h.find('<div class="sdp"'); e = balanced(h, k)
-bar = '<div style="position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-top:1px solid var(--outline-gray-1);background:var(--surface-base)"><span style="font-size:14px;color:var(--ink-gray-8)">Unsaved: broker address changed. The box reconnects to the new broker when you save.</span><span style="display:flex;gap:8px"><button type="button" class="btn ghost">Discard</button><button type="button" class="btn solid">Save</button></span></div>'
+bar = '<div style="position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-top:1px solid var(--outline-gray-1);background:var(--surface-base)"><span style="font-size:14px;color:var(--ink-gray-8)">Unsaved: the plant&#39;s address changed. Screens and tablets open the new one after you save.</span><span style="display:flex;gap:8px"><button type="button" class="btn ghost">Discard</button><button type="button" class="btn solid">Save</button></span></div>'
 h = h[:e - 6] + bar + h[e - 6:]
 save('ConnUnsaved.dc.html', h, 'Connector · unsaved changes', 'Connector', 'A changed field shows a save bar; closing asks before discarding.')
 
 # ======================================================================= Edge box
 ES = load('EdgeStatus.dc.html')
-h = sub(ES, '>Connected</span><span class="d">for 3 h 12 min</span>', '><span style="color:var(--ink-red-7)">Down</span></span><span class="d">since 08:33, retrying every 30 s</span>')
-h = sub(h, '>0</span><span class="d">messages waiting, holds 7 days</span>', '>8,412</span><span class="d">messages waiting, holds 7 days</span>')
-h = into_body(h, notice('amber', 'wifi-off', 'Cannot reach mqtt.koyo.ng', 'DNS works, the broker port does not answer from the plant LAN. Readings and local alarms carry on; everything is buffered and sent in order when it connects.', '<button type="button" class="btn">Try GSM backup</button>'))
-h = sub(h, 'Sending to mqtt.koyo.ng · 0 waiting', 'Retrying mqtt.koyo.ng · 8,412 waiting')
-h = sub(h, 'Uplink connected', 'Uplink down')
-save('EdgeUplinkDown.dc.html', h, 'Edge box · uplink down', 'Edge box', 'Uplink down on the box itself: the buffer grows, local work carries on.')
+h = sub(ES, '>Connected</span><span class="d">for 3 h 12 min</span>', '><span style="color:var(--ink-red-7)">Down</span></span><span class="d">since 08:33, trying every 30 s</span>')
+h = sub(h, '>0</span><span class="d">for ERPNext</span>', '>37</span><span class="d">for ERPNext</span>')
+h = into_body(h, notice('amber', 'wifi-off', 'Cannot reach erp.ivarse.ng', 'The internet connection at the plant is down. Frappe Factory, the kiosks and alarms run on this box and carry on; records for ERPNext wait here and are sent in order when it connects.', '<button type="button" class="btn">Try GSM backup</button>'))
+h = sub(h, 'erp.ivarse.ng · 0 waiting · last posted 08:45', 'Trying erp.ivarse.ng again · 37 waiting')
+h = sub(h, '<span class="dot g"></span> ERPNext connected', '<span class="dot r"></span> ERPNext link down')
+save('EdgeUplinkDown.dc.html', h, 'Edge box · no link to ERPNext', 'Edge box', 'No internet, seen from the box: records for ERPNext wait, the plant carries on.')
 
 h = sub(ES, '<span style="color:var(--ink-gray-8)">08:46:12 WAT · synced to pool.ntp.org 4 min ago</span><span><span class="bd green ">OK</span>', '<span style="color:var(--ink-gray-8)">08:46:12 WAT · not synced for 3 days · may be 4 min off</span><span><span class="bd red ">Not synced</span>')
-h = into_body(h, notice('red', 'clock', 'Uploads are paused until the clock is synced', 'Readings with a wrong time would put stops and trips in the wrong shift, so they wait on the box. Allow UDP 123 to pool.ntp.org, or set the plant router as the time server.', '<button type="button" class="btn">Set time server</button>'))
-save('EdgeClockUnsynced.dc.html', h, 'Edge box · clock not synced', 'Edge box', 'With the clock unsynced the box keeps reading but holds uploads.')
+h = into_body(h, notice('red', 'clock', 'Posting to ERPNext is paused until the clock is synced', 'A wrong time would put stops and trips in the wrong shift, so records wait on this box. Allow UDP 123 to pool.ntp.org, or set the plant router as the time server.', '<button type="button" class="btn">Set time server</button>'))
+h = sub(h, '<span class="dot g"></span> ERPNext connected', '<span class="dot a"></span> Posting paused')
+h = sub(h, '>Connected</span><span class="d">for 3 h 12 min</span>', '>Paused</span><span class="d">until the clock is synced</span>')
+h = sub(h, '>0</span><span class="d">for ERPNext</span>', '>12</span><span class="d">for ERPNext</span>')
+h = sub(h, 'erp.ivarse.ng · 0 waiting · last posted 08:45', 'Paused · 12 waiting')
+save('EdgeClockUnsynced.dc.html', h, 'Edge box · clock not synced', 'Edge box', 'With the clock unsynced the box keeps reading but holds back records for ERPNext.')
 
 EP = load('EdgePair.dc.html')
 k = EP.find('<div class="body"'); j = EP.index('>', k) + 1; e = balanced(EP, k)
 unp = f"""<div style="max-width:560px;margin:24px auto 0;display:flex;flex-direction:column;gap:16px"><div style="display:flex;flex-direction:column;gap:16px">
-<h2 class="h2" style="font-size:18px">Pair this box with Frappe Factory</h2><p class="ps" style="font-size:14px">Get a code from Frappe Factory → Plant settings → Connector, then type it here. The box downloads its broker, client ID and credentials.</p>
+<h2 class="h2" style="font-size:18px">Set up this box for a plant</h2><p class="ps" style="font-size:14px">Get a code from Frappe Factory → Plants → Add plant, then type it here. The box installs that plant&#39;s Frappe Factory with its template, and runs it from then on without needing the internet.</p>
 <label class="fl"><span class="lab">Pairing code</span><span class="in focus" style="height:40px;font-size:16px"><span class="grow tab">RM2-</span></span></label>
 <button type="button" class="btn solid" style="height:36px;justify-content:center">Pair</button>
-<span class="qs">Network is up: eth0 192.168.20.14 by DHCP, internet reachable. Readings start once paired.</span></div></div>"""
+<span class="qs">Network is up: eth0 192.168.20.14 by DHCP, internet reachable. The internet is needed for this step only.</span></div></div>"""
 h = EP[:j] + unp + EP[e - 6:]
-h = sub(h, 'Uplink connected', 'Not paired')
+h = sub(h, '<span class="dot g"></span> ERPNext connected', '<span class="dot o"></span> Not paired')
+h = sub(sub(sub(h, '>OpsEdge K1</span>', '>OpsEdge</span>'), '>Koyo 1 · edge box</span>', '>New box</span>'), '>K1</span>', '>OE</span>')
 save('EdgeUnpaired.dc.html', h, 'Edge box · first boot, not paired', 'Edge box', 'First boot: the only job is to enter the pairing code.')
 
 EL = load('EdgeLogs.dc.html')
-h = into_body(EL, notice('blue', 'refresh', 'Installing OpsEdge 0.4.3 · step 3 of 4', 'Buffer was empty, so the update started at 09:00. Agent restarted on 0.4.3 and is reading; uplink restarting now. If any service fails to start, the box goes back to 0.4.2 by itself.'))
+h = into_body(EL, notice('blue', 'refresh', 'Installing OpsEdge 0.4.3 · step 3 of 4', 'Nothing was waiting for ERPNext, so the update started at 09:00. The agent is back on 0.4.3 and reading; the ERPNext link is restarting now. If any service fails to start, the box goes back to 0.4.2 by itself.'))
 h = sub(h, '<button type="button" class="btn solid">Install 0.4.3</button>', '<button type="button" class="btn" disabled aria-busy="true">Installing 0.4.3</button>')
 save('EdgeUpdating.dc.html', h, 'Edge box · update installing', 'Edge box', 'An update in progress, with the automatic rollback stated.')
 

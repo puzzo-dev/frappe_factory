@@ -222,7 +222,7 @@
    "y": 2264,
    "w": 1440,
    "h": 900,
-   "title": "3.3 · New plant, step 3: edge box",
+   "title": "3.3 · New plant, step 3: where it runs",
    "expand": "fill",
    "is_interactive": true
   },
@@ -1167,61 +1167,97 @@
    "y": 21984,
    "w": 1440,
    "h": 900,
-   "title": "20.1 · Connector, deployment 1: edge box and cloud site",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "SettingsPlantSite.dc.html": {
-   "x": 0,
-   "y": 21984,
-   "w": 1440,
-   "h": 900,
-   "title": "20.2 · Connector, deployment 2: edge box, plant site and cloud site",
+   "title": "20.1 · Connector, the plant’s own box with ERPNext remote (recommended)",
    "expand": "fill",
    "is_interactive": true
   },
   "ConnUnsaved.dc.html": {
-   "x": 1520,
+   "x": 0,
    "y": 21984,
    "w": 1440,
    "h": 900,
-   "title": "20.3 · Connector, unsaved change",
+   "title": "20.2 · Connector, unsaved change",
    "expand": "fill",
    "is_interactive": true
   },
   "ConnTestFailed.dc.html": {
+   "x": 1520,
+   "y": 21984,
+   "w": 1440,
+   "h": 900,
+   "title": "20.3 · Connector, ERPNext did not answer the test",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ConnERPDown.dc.html": {
+   "expand": "fill",
+   "is_interactive": true,
    "x": 3040,
    "y": 21984,
    "w": 1440,
    "h": 900,
-   "title": "20.4 · Connector, test failed",
-   "expand": "fill",
-   "is_interactive": true
+   "title": "20.4 · Connector, no internet, records wait"
   },
-  "ConnUplinkDown.dc.html": {
+  "ConnKeyRefused.dc.html": {
+   "expand": "fill",
+   "is_interactive": true,
    "x": 4560,
    "y": 21984,
    "w": 1440,
    "h": 900,
-   "title": "20.5 · Connector, uplink down",
-   "expand": "fill",
-   "is_interactive": true
+   "title": "20.5 · Connector, ERPNext refused the key"
   },
-  "ConnCodeExpired.dc.html": {
+  "SettingsSyncProblem.dc.html": {
    "x": 6080,
    "y": 21984,
    "w": 1440,
    "h": 900,
-   "title": "20.6 · Connector, pairing code expired",
+   "title": "20.6 · Connector, ERPNext rejected a record",
    "expand": "fill",
    "is_interactive": true
   },
-  "SettingsSyncProblem.dc.html": {
+  "SettingsSameSite.dc.html": {
+   "expand": "fill",
+   "is_interactive": true,
    "x": 7600,
    "y": 21984,
    "w": 1440,
    "h": 900,
-   "title": "20.7 · Connector, a record was rejected",
+   "title": "20.7 · Connector, same site as ERPNext"
+  },
+  "SettingsPlantSite.dc.html": {
+   "x": 9120,
+   "y": 21984,
+   "w": 1440,
+   "h": 900,
+   "title": "20.8 · Connector, plant site with OpsCloud",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SettingsCloud.dc.html": {
+   "expand": "fill",
+   "is_interactive": true,
+   "x": 10640,
+   "y": 21984,
+   "w": 1440,
+   "h": 900,
+   "title": "20.9 · Connector, cloud site with an edge box"
+  },
+  "ConnUplinkDown.dc.html": {
+   "x": 12160,
+   "y": 21984,
+   "w": 1440,
+   "h": 900,
+   "title": "20.10 · Connector, cloud site, uplink down",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ConnCodeExpired.dc.html": {
+   "x": 13680,
+   "y": 21984,
+   "w": 1440,
+   "h": 900,
+   "title": "20.11 · Connector, cloud site, pairing code expired",
    "expand": "fill",
    "is_interactive": true
   },
@@ -1275,7 +1311,7 @@
    "y": 23144,
    "w": 1180,
    "h": 820,
-   "title": "21.6 · Kiosk, working without internet",
+   "title": "21.6 · Kiosk, no internet at the plant",
    "expand": "fill",
    "is_interactive": true
   },
@@ -1419,7 +1455,7 @@
    "y": 25304,
    "w": 1440,
    "h": 900,
-   "title": "23.6 · Edge box, uplink down",
+   "title": "23.6 · Edge box, no link to ERPNext",
    "expand": "fill",
    "is_interactive": true
   },
@@ -1626,12 +1662,16 @@
   "SettingsCommands.dc.html",
   "SettingsPeople.dc.html",
   "Settings.dc.html",
-  "SettingsPlantSite.dc.html",
   "ConnUnsaved.dc.html",
   "ConnTestFailed.dc.html",
+  "ConnERPDown.dc.html",
+  "ConnKeyRefused.dc.html",
+  "SettingsSyncProblem.dc.html",
+  "SettingsSameSite.dc.html",
+  "SettingsPlantSite.dc.html",
+  "SettingsCloud.dc.html",
   "ConnUplinkDown.dc.html",
   "ConnCodeExpired.dc.html",
-  "SettingsSyncProblem.dc.html",
   "KioskOpen.dc.html",
   "KioskLogin.dc.html",
   "KioskFirstSignIn.dc.html",
@@ -1674,7 +1714,7 @@
   "sample": {
    "x": -1520,
    "y": -280,
-   "text": "Built on frappe-ui, in light and dark. Every row is one flow: the screen first, then its states. Every button, menu, tab, filter and link works, so click through from any board; the theme and the sidebar’s width stay as you set them. The sidebar is one component: company items, or the plant switcher and plant items inside a plant. Lists, records, settings and dialogs each use one shared pattern. Koyo 1 at 08:46 on 22 Nov, 32 min after the lead trip, is the main story; the other plants are sample data. Production runs and the Manufacturing half of the Dashboard need ERPNext linked. Desktop boards are 1440 × 900, kiosk boards 1180 × 820, phone boards 390 × 844. Units: a sachet is 50 cl, a bag is 20 sachets, each Koyo filler is rated 2,000 sachets an hour.",
+   "text": "Built on frappe-ui, in light and dark. Every row is one flow: the screen first, then its states. Every button, menu, tab, filter and link works, so click through from any board; the theme and the sidebar’s width stay as you set them. The sidebar is one component: company items, or the plant switcher and plant items inside a plant. Lists, records, settings and dialogs each use one shared pattern. Koyo 1 at 08:46 on 22 Nov, 32 min after the lead trip, is the main story; the other plants are sample data. Production runs and the Manufacturing half of the Dashboard need ERPNext linked. Each plant runs on its own box by default, with ERPNext on another site; Setup · connector shows that first, then the three other setups. Desktop boards are 1440 × 900, kiosk boards 1180 × 820, phone boards 390 × 844. Units: a sachet is 50 cl, a bag is 20 sachets, each Koyo filler is rated 2,000 sachets an hour.",
    "size": "m",
    "w": 900
   },

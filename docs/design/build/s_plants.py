@@ -4,7 +4,7 @@ plants = [
   ('K1', 'Koyo 1', 'Sachet water · Koyo · pilot', 'Tripped', 'Lead interlock stopped filling at 08:14. Recovery 2 of 7 steps done.', '1,743 bags this shift', 'Main.dc.html'),
   ('OM', 'Oil mill', 'Edible oil · Ibadan · sample', 'Alert', 'Expeller EX-3 tripped on overload. EX-1 and EX-2 carry the line at 67 %.', '6.1 t oil this shift', 'OilMill.dc.html'),
   ('PB', 'Plant B', 'Bottled water · sample', 'Alert', 'RO salt rejection under the alert limit. Production continues.', '14,200 bottles today', 'PlantB.dc.html'),
-  ('PD', 'Plant D', 'Sachet water · sample', 'Offline', 'No data for 3 h. The plant keeps recording and syncs when the link returns.', 'Last seen 05:34', 'PlantD.dc.html'),
+  ('PD', 'Plant D', 'Sachet water · sample', 'Offline', 'No news for 3 h. The plant keeps running on its own box and catches up when the link returns.', 'Last seen 05:34', 'PlantD.dc.html'),
   ('RM', 'Rice mill', 'Rice milling · Kano · sample', 'Running', 'All 16 machines running. Head rice yield 64.5 %.', '21.6 t milled this shift', 'RiceMill.dc.html'),
   ('PF', 'Poultry farm', 'Layer farm · Ogun · sample', 'Alert', 'House H3 at 31.8 °C with all tunnel fans on. Lay rate 84 % in H3.', '9,870 eggs today · 329 trays', 'PoultryFarm.dc.html'),
 ]
@@ -27,12 +27,12 @@ for ini, name, meta, st, note, foot, href in plants:
 cards += f'<a href="AddPlant.dc.html" class="btn ghost" style="height:auto;min-height:160px;flex-direction:column;border:1px dashed var(--outline-gray-2);border-radius:12px;color:var(--ink-gray-6)">{ic("plus")}Add plant</a>'
 
 CC = 'grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr) 140px 110px'
-rows_ = [('Koyo 1', 'Deployment 1 · edge box + cloud site', 'OpsEdge K1 · v0.4.2', '2 s ago', ('Live', 'green')), ('Oil mill', 'Deployment 1 · edge box + cloud site', 'OpsEdge O1 · v0.4.2', '2 s ago', ('Live', 'green')),
-         ('Plant B', 'ThingsBoard', 'tb.koyo.ng · rule chain', '5 s ago', ('Live', 'green')), ('Rice mill', 'Deployment 2 · edge box + plant site (trial)', 'OpsEdge R1 · v0.4.1', '2 s ago', ('Live', 'green')),
-         ('Poultry farm', 'Deployment 1 · edge box + cloud site', 'OpsEdge P1 · v0.4.2', '10 s ago', ('Live', 'green')), ('Plant D', 'Deployment 1 · edge box + cloud site', 'OpsEdge D1 · v0.4.0', '05:34 · 3 h 12 min', ('Offline', 'gray'))]
+rows_ = [('Koyo 1', 'Own box, ERPNext remote', 'OpsEdge K1 · v0.4.2', '2 s ago', ('Live', 'green')), ('Oil mill', 'Cloud site, edge box at the plant', 'OpsEdge O1 · v0.4.2', '2 s ago', ('Live', 'green')),
+         ('Plant B', 'Cloud site, data from ThingsBoard', 'None · tb.koyo.ng', '5 s ago', ('Live', 'green')), ('Rice mill', 'Plant site with OpsCloud', 'OpsEdge R1 · v0.4.1', '2 s ago', ('Live', 'green')),
+         ('Poultry farm', 'Own box, ERPNext remote', 'OpsEdge P1 · v0.4.2', '10 s ago', ('Live', 'green')), ('Plant D', 'Own box, ERPNext remote', 'OpsEdge D1 · v0.4.0', '05:34 · 3 h 12 min', ('Offline', 'gray'))]
 conn = '<div class="list"><div class="lh" style="' + CC + '"><span>Plant</span><span>Setup</span><span>Edge box</span><span>Last data</span><span>State</span></div>' + ''.join(f'<div class="lr" style="{CC};min-height:48px;cursor:default"><span class="t1">{a}</span><span class="qs" style="color:var(--ink-gray-7)">{b}</span><span class="qs tab">{c}</span><span class="tab">{d}</span><span>{bd(*e)}</span></div>' for a, b, c, d, e in rows_) + '</div>'
 head = header(f'<div class="crumb"><span class="cur">Plants</span></div>', f'<div class="seg"><span class="on">Cards</span><span>Table</span></div>')
 body = f'''<div class="body"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div style="display:flex;align-items:baseline;gap:8px"><h2 class="h2">Your plants</h2><span class="qs">6 plants · open one to see it live</span></div><span class="in muted" style="width:240px">{ic("search")}<span class="grow">Search plants</span></span></div>
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px">{cards}</div>
-<section style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2 class="h2">Connections</h2><span class="qs">How each plant's data reaches this site</span></div>{conn}</section></div>'''
+<section style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2 class="h2">Connections</h2><span class="qs">Where each plant's Frappe Factory runs</span></div>{conn}</section></div>'''
 write('Plants.dc.html', page('Plants', shell('Plants.dc.html', head, body, scope='company'), {"$preview": {"width": 1440, "height": 900}}))

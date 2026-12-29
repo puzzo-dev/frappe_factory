@@ -1,9 +1,21 @@
 # Screen design sources
 
-- `boards/`: the 165 finished boards (`*.dc.html`) and `canvas.json`, the same files as [Frappe Factory screens](https://claude.ai/artifact/8NiCgasgTHvjFr3z7civXz). 132 are desktop, 16 kiosk and 17 phone.
+- `boards/`: the 169 finished boards (`*.dc.html`) and `canvas.json`, the same files as [Frappe Factory screens](https://claude.ai/artifact/8NiCgasgTHvjFr3z7civXz). 136 are desktop, 16 kiosk and 17 phone.
 - `screens/`: a picture of every board. `../images/screens/` holds the ones [screens.md](../screens.md) shows.
 - `review/`: the frappe-ui standards with a result for each, in [standards.md](review/standards.md), and the scripts that check them.
 - `build/`: the Python that generates every board.
+
+## Where a plant runs
+
+The screens follow the deployment decision of 29 Dec 2026 on `v15-dev`: Frappe Factory runs on the plant's own box and ERPNext stays on another site, linked with an API key. Plant settings → Connector shows that first, then the three other setups: same site as ERPNext, plant site with OpsCloud, and cloud site with an edge box.
+
+The docs leave these open or disagree, so the screens keep the docs' default:
+
+- The all-plants pages need a central site. They assume OpsCloud is on, sending only plant status and closed shift summaries.
+- `decisions.md` on `v15-dev` lists Alarm Definitions and Downtime Reasons as pulled from ERPNext. An earlier decision keeps them per plant, and the screens still edit them in Frappe Factory.
+- An earlier decision tests two setups, both with a cloud site that holds every record. The new default keeps the records at the plant.
+- The docs don't say how a new box gets its Frappe Factory site. The screens use one pairing code from Add plant.
+- `trd.md` backs the box up to OpsCloud each night, which the screens show. It doesn't say where a plant without OpsCloud backs up.
 
 ## Build
 

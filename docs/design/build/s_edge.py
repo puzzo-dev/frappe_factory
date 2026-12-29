@@ -1,5 +1,5 @@
 """OpsEdge local UI: served by the edge box on the plant network (https://opsedge-k1.local).
-For setting up and checking the box only. Tags, alarms and layouts are edited in Frappe Factory, never here."""
+For setting up and checking the box only; the plant's own Frappe Factory runs on the same box. Tags, alarms and layouts are edited in Frappe Factory, never here."""
 from ff import *
 from ui import *
 
@@ -12,7 +12,7 @@ def side(active):
 <div style="display:flex;align-items:center;gap:8px;height:40px;margin:4px 0 6px;padding:0 6px"><span class="logo" aria-hidden="true" style="background:var(--surface-gray-10)">K1</span>
 <span style="display:flex;flex-direction:column;min-width:0;flex:1"><span style="font-weight:500;color:var(--ink-gray-9);line-height:1.1">OpsEdge K1</span><span style="font-size:13px;color:var(--ink-gray-7);margin-top:3px;line-height:1.1">Koyo 1 · edge box</span></span></div>
 <div class="sgrp" style="margin-top:8px">{items}</div>
-<div class="side-foot" style="flex-direction:column;align-items:flex-start;gap:6px"><span><span class="dot g"></span> Uplink connected</span><span style="display:flex;gap:6px;align-items:center;white-space:nowrap">Ibrahim K. · <a href="EdgeLogin.dc.html">Log out</a></span></div></nav>'''
+<div class="side-foot" style="flex-direction:column;align-items:flex-start;gap:6px"><span><span class="dot g"></span> ERPNext connected</span><span style="display:flex;gap:6px;align-items:center;white-space:nowrap">Ibrahim K. · <a href="EdgeLogin.dc.html">Log out</a></span></div></nav>'''
 
 def head(title, sub, acts=''):
     return f'<header class="ph"><div style="display:flex;flex-direction:column;gap:2px"><div class="crumb"><span class="cur">{title}</span></div></div><div class="acts"><span class="qs" style="margin-right:4px">{sub}</span>{acts}</div></header>'
@@ -24,7 +24,7 @@ def epage(fname, title, sub, body, acts=''):
     write(fname, page('OpsEdge · ' + title, html, {"$preview": {"width": 1440, "height": 900}}))
 
 def kv(rows):
-    return '<div style="display:flex;flex-direction:column">' + ''.join(f'<div style="display:grid;grid-template-columns:180px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:40px;border-bottom:1px solid var(--outline-gray-1);font-size:14px"><span class="qs">{a}</span><span style="color:var(--ink-gray-8)">{b}</span><span>{c}</span></div>' for a, b, c in rows) + '</div>'
+    return '<div style="display:flex;flex-direction:column">' + ''.join(f'<div style="display:grid;grid-template-columns:180px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:40px;padding:6px 0;border-bottom:1px solid var(--outline-gray-1);font-size:14px"><span class="qs">{a}</span><span style="color:var(--ink-gray-8)">{b}</span><span>{c}</span></div>' for a, b, c in rows) + '</div>'
 def card(title, inner, right=''):
     return sect(title, inner, right)
 def tbl(cols, heads, rows):
@@ -42,26 +42,26 @@ login = f'''<div class="ff" style="display:grid;place-items:center;background:va
 write('EdgeLogin.dc.html', page('OpsEdge · Log in', login, {"$preview": {"width": 1440, "height": 900}}))
 
 # ---------------- Status
-status = f'''{strip(('Uplink', 'Connected', 'for 3 h 12 min'), ('Buffer', '0', 'messages waiting, holds 7 days'), ('Devices', '6 of 6', '132 tags'), ('Config', 'v41', '22 Nov, 07:58'))}
+status = f'''{strip(('Frappe Factory', 'Running', 'koyo1.factory.local'), ('ERPNext link', 'Connected', 'for 3 h 12 min'), ('Waiting', '0', 'for ERPNext'), ('Devices', '6 of 6', '132 tags'), ('Config', 'v41', '22 Nov, 07:58'))}
 <div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px">
-{card('Services', kv([("opsedge-agent", "Reading 6 devices · 1,204 values a minute", bd("Running","green","g")), ("opsedge-uplink", "Sending to mqtt.koyo.ng · 0 waiting", bd("Running","green","g")), ("mosquitto", "Local broker · 3 clients", bd("Running","green","g")), ("timescaledb", "Raw readings · 41 GB of 400 GB", bd("Running","green","g")), ("local alarms", "4 active · siren silenced 08:15 · stack light red", bd("Running","green","g")), ("opskiosk", "OpsKiosk · 3 tablets · 0 entries waiting · roster synced 40 s ago", bd("Running","green","g")),  ("web", "This page", bd("Running","green","g"))]), btn("Restart all", "refresh"))}
-{card('Box', kv([("Clock", "08:46:12 WAT · synced to pool.ntp.org 4 min ago", bd("OK","green")), ("Disk", "41% used", ""), ("Memory", "6.1 of 16 GB", ""), ("CPU", "18%", ""), ("Power", "UPS online · 92% · on generator mains", ""), ("Version", "OpsEdge 0.4.2 · up to date", "")]))}
+{card('Services', kv([("frappe-factory", "Koyo 1 · 6 people signed in", bd("Running","green","g")), ("opsedge-agent", "Reading 6 devices · 1,204 values a minute", bd("Running","green","g")), ("erpnext-link", "erp.ivarse.ng · 0 waiting · last posted 08:45", bd("Running","green","g")), ("mosquitto", "Local broker · 3 clients", bd("Running","green","g")), ("mariadb", "Koyo 1&#39;s records · 2.1 GB", bd("Running","green","g")), ("timescaledb", "Readings · 41 GB of 400 GB", bd("Running","green","g")), ("local alarms", "4 active · siren silenced 08:15 · stack light red", bd("Running","green","g")), ("opskiosk", "OpsKiosk · 4 tablets · saves straight to this box", bd("Running","green","g")),  ("web", "This page", bd("Running","green","g"))]), btn("Restart all", "refresh"))}
+{card('Box', kv([("Clock", "08:46:12 WAT · synced to pool.ntp.org 4 min ago", bd("OK","green")), ("Disk", "41% used · encrypted", ""), ("Memory", "6.1 of 16 GB", ""), ("CPU", "18%", ""), ("Power", "UPS online · 92% · on generator mains", ""), ("Version", "OpsEdge 0.4.2 · up to date", "")]))}
 </div>
-{sect('Values sent', spark([1180,1204,1199,1210,1204,1202,1190,1205,1204,1201,1204,1203], 1160, 60, "var(--ink-gray-8)", 1100, 1250), sub='per minute, last hour')}
+{sect('Values read', spark([1180,1204,1199,1210,1204,1202,1190,1205,1204,1201,1204,1203], 1160, 60, "var(--ink-gray-8)", 1100, 1250), sub='per minute, last hour')}
 {NOTE}'''
-epage('EdgeStatus.dc.html', 'Status', 'Paired with frappe.koyo.ng · Koyo 1', status, btn('Test uplink', 'refresh'))
+epage('EdgeStatus.dc.html', 'Status', 'Runs Koyo 1', status, btn('Test ERPNext link', 'refresh') + go('Open Koyo 1', 'Main.dc.html', 'ext'))
 
 # ---------------- Pairing and network
 pair = f'''<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px">
-{card('Pairing', kv([("Site", "frappe.koyo.ng", bd("Paired","green","g")), ("Plant", "Koyo 1 · K1", ""), ("Broker", "mqtts://mqtt.koyo.ng:8883", ""), ("Client ID", '<span class="tab">opsedge-koyo-1</span>', ""), ("Paired", "3 Nov 2026 by Tunde B.", ""), ("Certificate", "Renews by itself · expires 3 Feb 2027", "")]) + f'<div style="display:flex;gap:8px;padding-top:4px">{btn("Pair again")}{btn("Unpair", kind="ghost")}</div><span class="qs" style="line-height:1.5">To pair, get a code from Frappe Factory → Plant settings → Connector and enter it here, or run <span class="tab">opsedge pair &lt;code&gt;</span>. The broker, client ID and credentials come with the code.</span>')}
-{card('Network', kv([("Plant LAN", "eth0 · 192.168.10.20 · static", bd("Up","green")), ("PLC network", "eth1 · 10.0.1.20 · static", bd("Up","green")), ("Internet", "eth0 via 192.168.10.1 · 38 ms to broker", bd("Up","green")), ("Backup link", "GSM modem · MTN · used if the LAN is down", bd("Standby","gray")), ("Proxy", "None", ""), ("Name", "opsedge-k1.local", "")]) + f'<div style="display:flex;gap:8px;padding-top:4px">{btn("Edit network","pen")}</div>')}
+{card('Pairing', kv([("Plant", "Koyo 1 · K1", bd("Paired","green","g")), ("Its site", "https://koyo1.factory.local · on this box", ""), ("ERPNext", "erp.ivarse.ng · API key ends in a4f2", bd("Connected","green","g")), ("OpsCloud", "factory.ivarse.ng · plant status only", bd("Connected","green","g")), ("Paired", "3 Nov 2026 by Tunde B.", ""), ("Certificate", "Renews by itself · expires 3 Feb 2027", "")]) + f'<div style="display:flex;gap:8px;padding-top:4px">{btn("Pair again")}{btn("Unpair", kind="ghost")}</div><span class="qs" style="line-height:1.5">To pair, get a code when you add the plant in Frappe Factory and enter it here, or run <span class="tab">opsedge pair &lt;code&gt;</span>. The ERPNext key is set in Frappe Factory → Plant settings → Connector.</span>')}
+{card('Network', kv([("Plant LAN", "eth0 · 192.168.10.20 · static", bd("Up","green")), ("PLC network", "eth1 · 10.0.1.20 · static", bd("Up","green")), ("Internet", "eth0 via 192.168.10.1 · 38 ms · outgoing only", bd("Up","green")), ("Backup link", "GSM modem · MTN · used if the LAN is down", bd("Standby","gray")), ("Proxy", "None", ""), ("Name", "opsedge-k1.local", "")]) + f'<div style="display:flex;gap:8px;padding-top:4px">{btn("Edit network","pen")}</div>')}
 </div>
-{card('Uplink sessions · last 7 days', tbl('grid-template-columns:160px 160px 120px minmax(0,1fr)', ['Connected', 'Until', 'Length', 'Why it ended'], [
-  ('22 Nov · 05:16', 'now', '3 h 30 min', '—'), ('22 Nov · 05:12', '22 Nov · 05:16', '4 min', 'Broker unreachable · ISP outage · 288 messages buffered, all sent'),
+{card('Link to ERPNext · last 7 days', tbl('grid-template-columns:160px 160px 120px minmax(0,1fr)', ['Connected', 'Until', 'Length', 'Why it ended'], [
+  ('22 Nov · 05:16', 'now', '3 h 30 min', '—'), ('22 Nov · 05:12', '22 Nov · 05:16', '4 min', 'ISP outage · 6 records waited, all posted'),
   ('19 Nov · 02:00', '22 Nov · 05:12', '3 days 3 h', 'Certificate renewed, reconnected'), ('17 Nov · 14:31', '19 Nov · 02:00', '1 day 11 h', 'Box rebooted for update 0.4.2'),
   ('16 Nov · 09:02', '17 Nov · 14:31', '1 day 5 h', 'Plant LAN switch replaced · 22 min on GSM backup')]))}
 {NOTE}'''
-epage('EdgePair.dc.html', 'Pairing and network', 'How this box reaches the plant and the cloud', pair)
+epage('EdgePair.dc.html', 'Pairing and network', 'How this box reaches the plant and ERPNext', pair)
 
 # ---------------- Devices
 DC = 'grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 92px 92px 92px 110px'
@@ -111,16 +111,16 @@ epage('EdgeScan.dc.html', 'Scan', 'Find devices on the plant networks', scan)
 
 # ---------------- Logs and update
 LC = 'grid-template-columns:96px 120px minmax(0,1fr)'
-logs = [('08:46:11', bd('Info','gray'), 'uplink · batch 4,211 sent · 1,204 values'), ('08:41:02', bd('Warning','amber'), 'agent · PLC-2 · F9.COUNT stale for 3 polls'),
+logs = [('08:46:11', bd('Info','gray'), 'erpnext · posted 2 stops and 1 job card'), ('08:41:02', bd('Warning','amber'), 'agent · PLC-2 · F9.COUNT stale for 3 polls'),
         ('08:14:00', bd('Info','gray'), 'local alarms · AT-401 lead trip · stack light on'), ('07:58:30', bd('Info','gray'), 'config · v41 applied · 132 tags · 18 alarm definitions'),
         ('07:40:08', bd('Info','gray'), 'agent · power source changed grid → generator · ATS-1 · 8 s gap'), ('06:02:15', bd('Info','gray'), 'agent · power source changed generator → grid · ATS-1 · 6 s gap'),
-        ('05:32:10', bd('Info','gray'), 'agent · F9 put in maintenance · MNT-0088 · polling slowed to 10 s'), ('05:16:02', bd('Info','gray'), 'uplink · reconnected · 288 buffered messages sent in order'),
-        ('05:12:44', bd('Error','red'), 'uplink · broker unreachable 4 min · messages buffered'), ('03:00:00', bd('Info','gray'), 'timescaledb · compression job · 7-day-old chunks · 4.1 GB → 0.4 GB'),
+        ('05:32:10', bd('Info','gray'), 'agent · F9 put in maintenance · MNT-0088 · polling slowed to 10 s'), ('05:16:02', bd('Info','gray'), 'erpnext · reconnected · 6 waiting records posted in order'),
+        ('05:12:44', bd('Error','red'), 'erpnext · no answer for 4 min · records kept here'), ('03:00:00', bd('Info','gray'), 'timescaledb · compression job · 7-day-old chunks · 4.1 GB → 0.4 GB'),
         ('02:14:51', bd('Warning','amber'), 'agent · DSE-7320 · 3 timeouts in a row, then OK'), ('00:00:05', bd('Info','gray'), 'clock · chrony in sync · offset 3 ms')]
 logsb = f'''<div style="display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start">
-{card('Recent events', '<div style="display:flex;gap:4px">' + fsel("Service", ['All services', 'agent', 'uplink', 'local alarms', 'config', 'timescaledb', 'clock']) + fsel("Level", ['Any level', 'Info', 'Warning', 'Error']) + '</div>' + tbl(LC, ['Time', 'Level', 'Event'], logs), btn('Download logs','download','ghost'))}
+{card('Recent events', '<div style="display:flex;gap:4px">' + fsel("Service", ['All services', 'agent', 'erpnext', 'local alarms', 'config', 'timescaledb', 'clock']) + fsel("Level", ['Any level', 'Info', 'Warning', 'Error']) + '</div>' + tbl(LC, ['Time', 'Level', 'Event'], logs), btn('Download logs','download','ghost'))}
 <div style="display:flex;flex-direction:column;gap:32px">
-{card('Update', kv([("Installed", "OpsEdge 0.4.2", ""), ("Available", "0.4.3 · signed by I-Varse", bd("Available","blue")), ("Rule", "Installs only when the buffer is empty", "")]) + f'<div style="display:flex;gap:8px">{btn("Install 0.4.3", kind="solid")}{btn("Release notes", kind="ghost")}</div><span class="qs">Keeps 0.4.2 and rolls back by itself if a service does not start.</span>')}
-{card('Services', f'<div style="display:flex;gap:8px;flex-wrap:wrap">{btn("Restart agent","refresh")}{btn("Restart uplink","refresh")}{btn("Reboot box", kind="ghost")}</div><span class="qs">Restarting the agent pauses readings for about 5 s. PLC interlocks are not affected.</span>')}
+{card('Update', kv([("Installed", "OpsEdge 0.4.2", ""), ("Available", "0.4.3 · signed by I-Varse", bd("Available","blue")), ("Rule", "Installs only when nothing is waiting for ERPNext", "")]) + f'<div style="display:flex;gap:8px">{btn("Install 0.4.3", kind="solid")}{btn("Release notes", kind="ghost")}</div><span class="qs">Keeps 0.4.2 and rolls back by itself if a service does not start.</span>')}
+{card('Services', f'<div style="display:flex;gap:8px;flex-wrap:wrap">{btn("Restart agent","refresh")}{btn("Restart ERPNext link","refresh")}{btn("Reboot box", kind="ghost")}</div><span class="qs">Restarting the agent pauses readings for about 5 s. PLC interlocks are not affected. Rebooting also stops Frappe Factory and the kiosks for about 2 minutes.</span>')}
 </div></div>'''
 epage('EdgeLogs.dc.html', 'Logs and update', 'Last 24 h', logsb)

@@ -9,7 +9,7 @@ The states each flow can be in, beyond the main screens. Each one is a board on 
 | `KioskLocked` | Five wrong PINs lock that user on every kiosk at the plant for 15 min. |
 | `KioskFirstSignIn` | First sign-in on a kiosk: Frappe login (online), then choose a PIN. Repeated every 7 days. |
 | `KioskIdle` | After 9.5 min without a tap the kiosk warns, then logs out at 10 min. |
-| `KioskOffline` | Internet down: OpsKiosk keeps working on the plant network with OpsEdge; entries queue for Frappe Factory. |
+| `KioskOffline` | Internet down: the kiosk saves to the plant's own box as usual; only records for ERPNext wait. |
 | `KioskSaveRetry` | A save that fails keeps the entry and retries; the button shows the attempt. |
 | `KioskClosing` | Closing the kiosk session: a supervisor reviews the shift totals and open items. |
 
@@ -99,7 +99,7 @@ The states each flow can be in, beyond the main screens. Each one is a board on 
 | Board | State |
 | --- | --- |
 | `AddPlantDetails` | Step 1: the plant's name, code, place and warehouse. |
-| `AddPlantEdge` | Step 3: pair the plant's edge box with a code. |
+| `AddPlantEdge` | Step 3: choose where the plant runs, its own box first, then pair the box with a code. |
 | `AddPlantLayout` | Step 4: the first layout, from the template, another plant or blank. |
 | `AddPlantDone` | Finished: what was created and what happens next. |
 
@@ -115,17 +115,24 @@ The states each flow can be in, beyond the main screens. Each one is a board on 
 
 | Board | State |
 | --- | --- |
-| `ConnTestFailed` | Test now fails: the message says which side did not answer. |
-| `ConnUplinkDown` | The uplink is down: the buffer fills on the box and screens say how old the data is. |
-| `ConnCodeExpired` | An unused pairing code expires after 24 h; a new one is one click. |
+| `Settings` | The default: Frappe Factory on the plant's own box, ERPNext on another site. |
 | `ConnUnsaved` | A changed field shows a save bar; closing asks before discarding. |
+| `ConnTestFailed` | Test now fails: the message says which side did not answer. |
+| `ConnERPDown` | No internet: the plant carries on and records for ERPNext wait on the box. |
+| `ConnKeyRefused` | ERPNext refuses the API key: posting stops for this plant only, until a new key is entered. |
+| `SettingsSyncProblem` | A record ERPNext rejected is kept with its reason, fixed and sent again under the same number. |
+| `SettingsSameSite` | Frappe Factory and ERPNext on one site, with who can reach what. |
+| `SettingsPlantSite` | A full site at the plant that copies chosen records to OpsCloud. |
+| `SettingsCloud` | A cloud site with an edge box at the plant: broker, credentials and pairing. |
+| `ConnUplinkDown` | Cloud site, uplink down: the buffer fills on the box and screens say how old the data is. |
+| `ConnCodeExpired` | Cloud site: an unused pairing code expires after 24 h; a new one is one click. |
 
 ## Edge box
 
 | Board | State |
 | --- | --- |
-| `EdgeUplinkDown` | Uplink down on the box itself: the buffer grows, local work carries on. |
-| `EdgeClockUnsynced` | With the clock unsynced the box keeps reading but holds uploads. |
+| `EdgeUplinkDown` | No internet, seen from the box: records for ERPNext wait, the plant carries on. |
+| `EdgeClockUnsynced` | With the clock unsynced the box keeps reading but holds back records for ERPNext. |
 | `EdgeUnpaired` | First boot: the only job is to enter the pairing code. |
 | `EdgeUpdating` | An update in progress, with the automatic rollback stated and Install switched off until it ends. |
 | `EdgeDeviceOffline` | One device stops answering: which port, since when, and what still works. |
@@ -149,8 +156,6 @@ The states each flow can be in, beyond the main screens. Each one is a board on 
 | `ListEmpty` | Empty: says the plants are reporting, so empty means calm, not broken. |
 | `ListNoResults` | No results for a search or filter, with a way out. |
 | `ListFailed` | A failed load says what failed and that alarms are still being raised. |
-| `SettingsPlantSite` | Connector with deployment 2 chosen: plant site address, sync, what it holds and never holds, who can use it. |
-| `SettingsSyncProblem` | Deployment 2: a record the cloud rejected is kept, shown with its reason, fixed and resent with the same number. |
 
 ## Phone
 
