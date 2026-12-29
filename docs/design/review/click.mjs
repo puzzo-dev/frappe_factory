@@ -9,8 +9,8 @@ for(const n of names.filter((_,i)=>only.length||i%N==K)){ const b=await boot(`${
  d.querySelectorAll('button button,button a,button input').forEach(a=>o.nested.push('b:'+lab(a)));
  const els=[...d.querySelectorAll('button,[role=button]')]; 
  for(const e of els){ if(!e.isConnected||e.disabled||e.closest('a[href]')) continue; o.n++; const l=lab(e); if(/^\d$/.test(l)){ for(const x of ['Clear','Backspace','Delete last digit','Delete','Back']){ const q=[...d.querySelectorAll('button')].find(z=>lab(z)===x&&z.classList.contains('key')); if(q) for(let i=0;i<6;i++){q.click(); await tick(1);} } } const before=snap();
-   try{ if(e.namespaceURI.includes('svg')){ e.dispatchEvent(new W.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true})); } else e.click(); await tick(1);}catch(x){o.errs.push(l+': '+x.message)}
-   if(!b.nav&&snap()===before&&!(e.classList.contains('on')||e.getAttribute('aria-selected')==='true')) o.dead.push(l);
+   try{ if(e.namespaceURI.includes('svg')){ e.dispatchEvent(new W.KeyboardEvent('keydown',{key:e.classList.contains('cn')?'Enter':'ArrowRight',bubbles:true})); } else e.click(); await tick(1);}catch(x){o.errs.push(l+': '+x.message)}
+   if(!b.nav&&snap()===before&&!(e.classList.contains('on')||e.classList.contains('sel')||e.getAttribute('aria-selected')==='true')) o.dead.push(l);
    if(/Publish|sidebar/.test(l)&&0) {}
    await clean(); }
  for(const i of d.querySelectorAll('input,textarea')){ const p=Object.getOwnPropertyDescriptor(i.tagName==='TEXTAREA'?W.HTMLTextAreaElement.prototype:W.HTMLInputElement.prototype,'value').set; o.n++; p.call(i,'zz9'); i.dispatchEvent(new W.Event('input',{bubbles:true})); await tick(1); if(i.isConnected&&i.value!=='zz9'&&!/^[XY]$/.test(i.getAttribute('aria-label'))) o.dead.push('input '+lab(i)); }

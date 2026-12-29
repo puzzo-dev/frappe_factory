@@ -3,13 +3,13 @@ from ui import *
 from s_plantbg import plant_bg
 
 NAV = [
-  ('Plant', [('General','factory'),('Shifts','clock'),('Downtime reasons','clipboard')]),
+  ('Plant', [('General','factory'),('Units','gauge'),('Plant page','layout'),('Kiosks','cpu'),('Shifts','clock'),('Downtime reasons','clipboard')]),
   ('Data', [('Connector','radio'),('Data retention','server')]),
   ('Alerts', [('Notifications','bell'),('WhatsApp','msg')]),
   ('Control', [('Commands','zap')]),
   ('Access', [('People and roles','users')]),
 ]
-PANEL_FILE = {'General': 'SettingsGeneral.dc.html', 'Shifts': 'SettingsShifts.dc.html', 'Downtime reasons': 'SettingsReasons.dc.html', 'Connector': 'Settings.dc.html',
+PANEL_FILE = {'Plant page': 'SettingsPlantPage.dc.html', 'Kiosks': 'SettingsKiosks.dc.html', 'Units': 'SettingsUnits.dc.html', 'General': 'SettingsGeneral.dc.html', 'Shifts': 'SettingsShifts.dc.html', 'Downtime reasons': 'SettingsReasons.dc.html', 'Connector': 'Settings.dc.html',
               'Data retention': 'SettingsRetention.dc.html', 'Notifications': 'SettingsNotify.dc.html', 'WhatsApp': 'SettingsWhatsApp.dc.html', 'Commands': 'SettingsCommands.dc.html', 'People and roles': 'SettingsPeople.dc.html'}
 ptitle = sd_title
 def nav(active):
@@ -193,8 +193,8 @@ def general_panel():
       '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">' + field('Plant name', inp('Koyo 1', 'out'), req=True) + field('Code', inp('K1', 'out'), req=True) +
       field('Industry', sel('Sachet water', 'out'), hint='Set from the Process Template when the plant was added.') + field('ERPNext warehouse', sel('Koyo 1 · Stores', 'out')) +
       field('Time zone', sel('Africa/Lagos · UTC+01:00', 'out')) + field('Address', inp('Plot 14, Ogere Industrial Layout', 'out')) + '</div>',
-      section('Units', [row('Pack unit', 'A bag is 20 sachets of 50 cl. Machine rates stay in sachets.', dd('Bag · 20 sachets', 180)),
-                        row('Show the machine unit too', 'For example 1,743 bags · 34,860 sachets.', SWON)]),
+      section('Units', [row('Products', 'Counted in sachets, packed in bags of 20, planned in bags.', go('Production units', 'SettingsUnits.dc.html')),
+                        row('Readings', 'Pressure in bar, flow in m³/h, temperature in °C and 9 more.', go('Units for readings', 'SettingsUnitsReadings.dc.html'))]),
       section('Status', [row('Plant is active', 'Turning it off hides the plant from lists and stops alarms. History is kept.', SWON)]))
 
 def shifts_panel():
@@ -242,11 +242,11 @@ def whatsapp_panel():
 
 def people_panel():
     C = 'grid-template-columns:minmax(0,1fr) minmax(0,1fr) 120px'
-    us = [('Musa A.', 'Floor Supervisor', 'T-02, T-03'), ('Bola N.', 'Floor Supervisor', 'T-02, T-03'), ('Grace O.', 'Quality Inspector', 'T-06, T-02'),
+    us = [('Ngozi E.', 'Factory Manager', '—'), ('Musa A.', 'Floor Supervisor', 'T-02, T-03'), ('Bola N.', 'Floor Supervisor', 'T-02, T-03'), ('Grace O.', 'Quality Inspector', 'T-06, T-02'),
           ('Ibrahim K.', 'Maintenance Technician', 'T-05'), ('Kemi E.', 'Machine Operator', 'T-02'), ('Yusuf B.', 'Machine Operator', 'T-03'), ('Halima S.', 'Storekeeper', '—')]
     return ptitle('People and roles', 'Frappe users with access to Koyo 1, through a User Permission on this plant. Roles are set on the user.', btn('Add person', 'plus')) + wrap(
       simple_list(C, ['User', 'Role', 'Kiosks'], us),
-      '<div class="qs" style="line-height:1.5">Tunde B. (Factory Manager) sees every plant and is not listed. Roles, invites and kiosk profiles for all plants are in App settings.</div>')
+      '<div class="qs" style="line-height:1.5">Tunde B. (Operations Manager) and Adaeze K. (Operations Executive) see every plant, so they are not listed. Roles are set in App settings by management.</div>')
 
 for f, n, p in [('SettingsGeneral.dc.html', 'General', general_panel), ('SettingsShifts.dc.html', 'Shifts', shifts_panel), ('SettingsReasons.dc.html', 'Downtime reasons', reasons_panel),
                 ('SettingsRetention.dc.html', 'Data retention', retention_panel), ('SettingsNotify.dc.html', 'Notifications', notify_panel), ('SettingsWhatsApp.dc.html', 'WhatsApp', whatsapp_panel),

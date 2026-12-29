@@ -9,7 +9,18 @@ def tok(s):
     for a, b in TOK.items(): s = s.replace(a, b)
     return s
 svg = tok(svg)
+from conn import conn
+def _lines():
+    c = lambda d, a, b, st='run', w='Water', **k: conn(d, a, b, 'pipe', st, w, **k)
+    B, C = '{{s.cB}}', '{{s.cC}}'; X = [70 + 84 * i for i in range(10)]
+    return ''.join([c('M50 110 H76', 'Borehole', 'T1'), c('M140 110 H170', 'T1', 'P-101'), c('M198 110 H220', 'P-101', 'MMF-101'), c('M254 110 H284', 'MMF-101', 'CF-102'), c('M318 110 H372', 'CF-102', 'CF-201'), c('M394 110 H414', 'CF-201', 'P-201'), c('M446 110 H476', 'P-201', 'RO-201'),
+      c('M626 110 H802 V230', 'RO-201', 'T2'), c('M600 74 V36 H700', 'RO-201', 'Drain'), c('M770 300 H744', 'T2', 'P-301'), c('M716 300 H594', 'P-301', 'CF-301'), c('M572 300 H550', 'CF-301', 'UV-301'), c('M500 300 H414', 'UV-301', 'XV-301'),
+      c('M394 300 H372', 'XV-301', 'T4', B), c('M308 320 H286', 'T4', 'P-401', B), c('M258 320 H230 V500 H70 V516 M230 500 H826 V516 ' + ' '.join(f'M{x} 500 V516' for x in X[1:8]), 'P-401', 'F1 – F10', B), c('M742 503 V516', 'P-401', 'F9', 'off'),
+      c('M404 308 V392', 'XV-301', 'T5', C), c('M340 340 V422 H380', 'T4', 'T5', C), c('M444 440 H562', 'T5', 'P-501', C), c('M586 440 H604', 'P-501', 'IX-501', C), c('M630 437 H900 V8 H108 V56', 'IX-501', 'T1', C, 'Recovered water', ret=True)])
+_a = svg.index('<g fill="none" stroke="var(--outline-gray-3)" stroke-width="4"'); _b = svg.index('</g>', svg.index('class="flow"')) + 4
+svg = svg[:_a] + _lines() + svg[_b:]
 js = tok(src[src.index('    const st = this.props.plantState'):src.index('  }\n}\n</script>')])
+js = js.replace('runB: 1, runC: 0, dose: 1', "cB: 'run', cC: 'idle', dose: 1").replace('runB: 0, runC: 1, dose: 0.3', "cB: 'idle', cC: 'run', dose: 0.3"); assert 'runB' not in js
 js = js.replace("ink: state === 'red' ? red : state === 'amber' ? amber : 'var(--ink-gray-9)',", "ink: state === 'red' ? 'var(--ink-red-7)' : state === 'amber' ? 'var(--ink-amber-8)' : 'var(--ink-gray-9)',")
 js = js.replace("ink: warn ? amber :", "ink: warn ? 'var(--ink-amber-8)' :").replace('pbText: \'var(--surface-base)\'', "pbText: '#fff'")
 # alarms: badge class, link, and whether somebody has acknowledged

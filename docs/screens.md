@@ -4,19 +4,33 @@ Frappe Factory screen designs, built on frappe-ui. Live, clickable version: [Fra
 
 Production runs, run detail and the Manufacturing half of the Dashboard need ERPNext linked; everything else works standalone. Each plant runs on its own box by default, linked to ERPNext on another site by address and API key. The other setups are in Plant settings → Connector. The main story is Koyo 1 at 08:46 on 22 Nov, 32 minutes after the lead interlock tripped. Koyo 1 is the real pilot; every other plant is sample data. Plant B (bottled water through ThingsBoard), Plant D (no link to the plant, last values shown), the rice mill, oil mill and poultry farm show the same plant screen drawn from other industry symbol packs, and each plant has its own layout editor. Every board is linked, and every button, menu, tab, filter and form field works. Inside another plant, the sidebar opens that plant’s own records. Tag addresses and protocols on Devices and tags are sample values until the PLC protocol is chosen.
 
-Every desktop screen uses one Sidebar component. At the top is the app menu (brand and user), opening Apps on this site, Open kiosk, Switch to Desk, help, theme, settings and log out, as in Frappe CRM and Helpdesk. Below it come the company items, or, inside a plant, the plant switcher and plant items. It stays fixed and only scrolls if its own items outgrow the screen; the page body scrolls under a fixed header. Desktop boards are 1440 × 900. Phone boards are 390 × 844. Floor kiosks are a 1180 × 820 tablet with no sidebar, by design, in three views: line, maintenance and quality. A kiosk sign-in is the user's own Frappe login; the Kiosk Profile assignment decides who may open it.
+Every desktop screen uses one Sidebar component. At the top is the app menu (brand and user), opening profile, notifications, theme, apps, help and log out, as in Frappe CRM and Helpdesk. App settings shows only to an operations manager and Kiosk PIN only to a shift supervisor. Below it come the management items, or, inside a plant, the plant items. Only management has the plant switcher. It stays fixed and only scrolls if its own items outgrow the screen; the page body scrolls under a fixed header. Desktop boards are 1440 × 900. Phone boards are 390 × 844. Floor kiosks are a 1180 × 820 tablet with no sidebar, by design, built from blocks; the line, maintenance and quality views are the starting points. A kiosk sign-in is the user's own Frappe login; the Kiosk Profile assignment decides who may open it.
 
 Units: a sachet is 50 cl and a bag is 20 sachets (10 L). Each Koyo filler is rated at 2,000 sachets (100 bags) an hour, to be confirmed on site. Machine rates and rejects are in sachets, output and plans in bags, and held product in both.
 
-### Company
+### Three levels
+
+The app has three levels, and a person's role decides which one they open on: management sees every plant, a plant head or shift supervisor opens on their one plant, and engineers, inspectors and operators open on their kiosk. Who opens where and why is in [design/README.md](design/README.md#three-levels).
+
+![Three levels, and who opens where](design/screens/LevelMap.png)
+
+![What each plant and kiosk changed, seen by management](design/screens/CoSetups.png)
+
+![Building a kiosk from blocks](design/screens/KioskEdit.png)
+
+![Units for production, Koyo 1](design/screens/SettingsUnits.png)
+
+![Layout editor with a pipe selected](design/screens/LayoutConnection.png)
+
+### Management
 
 ## 0 · Dashboard · factory and manufacturing
 
 ![Dashboard · factory and manufacturing](images/screens/00-Dashboard.png)
 
-## 1 · App menu open (apps, Desk, kiosk)
+## 1 · App menu open (apps and Desk)
 
-![App menu open (apps, Desk, kiosk)](images/screens/01-DashboardMenu.png)
+![App menu open (apps and Desk)](images/screens/01-DashboardMenu.png)
 
 ## 2 · Plants
 
@@ -56,7 +70,7 @@ Units: a sachet is 50 cl and a bag is 20 sachets (10 L). Each Koyo filler is rat
 
 ![Reports](images/screens/11-CoReports.png)
 
-### Company settings
+### App settings
 
 ## 12 · Settings · General
 

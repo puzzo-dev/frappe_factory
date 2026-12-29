@@ -13,6 +13,7 @@ def lists(p):
      'HoldList': ('Quality holds', '100px minmax(0,1.4fr) minmax(0,1fr) 130px 100px minmax(0,1fr)', ['Hold', 'Why', 'Product', 'Held since', 'Status', 'Now'], [[h[0], h[1], h[4], h[6], b(h[7]), h[8]] for h in D.HOLDS if h[3] == p]),
      'Runs': ('Production runs', 'minmax(0,1.4fr) 110px 130px 170px 80px 80px 110px', ['Product', 'Run', 'Started', 'Good output', 'Rejects', 'OEE', 'Status'], [[r[1], r[0], r[5], f'{n(r[6])} of {n(r[7])} {r[8]}', r[9], r[10], b(r[11])] for r in D.RUNS if r[3] == p]),
      'Downtime': ('Downtime', '90px 90px minmax(0,1fr) minmax(0,1.3fr) 120px 110px', ['Start', 'Lost', 'Where', 'Reason', 'Type', 'Logged by'], [[s[0], s[1], s[4], s[5] or b('Needs a reason'), b(s[6]), s[7]] for s in D.STOPS if s[3] == p])}
+U_ = {'Plant B': 'Bottle 75 cl, pack of 12, planned in packs', 'Plant D': 'Sachet 50 cl, bag of 20, planned in bags', 'Oil mill': 'Bottle, jerrycan and kilogram, planned in tonnes', 'Rice mill': 'Kilogram, bag of 50 kg, planned in bags', 'Poultry farm': 'Egg, tray of 30, planned in trays; feed in tonnes'}
 R = {  # item, on hand, use, time left, state
  'Plant B': [['Bottles 75 cl', '9,800', '1,900 /h', '5.1 h', 'Low'], ['Caps', '42,000', '1,900 /h', '22 h', 'OK'], ['Antiscalant', '61 L', '1.9 L/h', '32 h', 'Low'], ['Raw water T1', '71%', '7.4 m³/h', '11 h', 'OK']],
  'Plant D': [['Sachet film 320 mm', '18 rolls', 'last known', 'at 05:34', 'Stale'], ['Raw water T1', '62%', 'last known', 'at 05:34', 'Stale'], ['Diesel', '35%', 'last known', 'at 05:34', 'Stale']],
@@ -43,7 +44,7 @@ def views(p):
     v['Devices'] = ('Devices and tags', 'minmax(0,1.2fr) minmax(0,1.4fr) 80px 120px 100px', ['Device', 'Connection', 'Tags', 'Last data', 'Status'], [d[:4] + [b(d[4])] for d in V[p]])
     v['AssetFlow'] = ('Process flow', '60px minmax(0,1fr) minmax(0,1fr)', ['Step', 'Asset', 'Feeds into'], [[str(i + 1), x, f[i + 1] if i + 1 < len(f) else 'End of the line'] for i, x in enumerate(f)])
     v['AlarmDefs'] = ('Alarm definitions', 'minmax(0,1.4fr) 150px 130px 80px 80px', ['Definition', 'Tag', 'Normal', 'Priority', 'On'], [[t[1], t[0], t[3], 'P2' if i == 0 else 'P3', b('On')] for i, t in enumerate(T_[p])])
-    v['Settings'] = ('Plant settings', '200px minmax(0,1fr)', ['Setting', 'Value'], [['Data comes from', conn], ['Shifts', '06:00, 14:00 and 22:00' if p != 'Poultry farm' else '06:00 and 18:00'], ['Supervisors', f'{a}, {c}'], ['Time zone', 'Africa/Lagos, UTC+01:00'], ['Commands', 'Off, monitor only']])
+    v['Settings'] = ('Plant settings', '200px minmax(0,1fr)', ['Setting', 'Value'], [['Data comes from', conn], ['Units', U_[p]], ['Shifts', '06:00, 14:00 and 22:00' if p != 'Poultry farm' else '06:00 and 18:00'], ['Supervisors', f'{a}, {c}'], ['Time zone', 'Africa/Lagos, UTC+01:00'], ['Commands', 'Off, monitor only']])
     return v
 def counts(p):
     c = lambda x, f: str(sum(1 for r in x if f(r)) or '')

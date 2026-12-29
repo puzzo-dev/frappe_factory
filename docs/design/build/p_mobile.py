@@ -1,5 +1,5 @@
 """Phone screens (390 x 844) on frappe-ui's MobileShell: a 52px header, one scroll area, a bottom nav of four, panes as separate routes.
-For the people docs/prd.md puts on phones: Factory Manager, Floor Supervisor and Storekeeper."""
+Management has Home, every plant and all alarms. A plant head, supervisor or storekeeper opens on their own plant."""
 from ui import *
 from p_records import act, trend_svg
 import data as D
@@ -15,15 +15,22 @@ button.mrow{appearance:none;border:0;background:none;padding:0;font:inherit;font
 .rop{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 4px;font-size:16px;color:var(--ink-gray-8);width:100%}.rop .rd{width:20px;height:20px;flex-basis:20px}.phone .btn.md2{height:44px;font-size:16px}
 .phone .kdlg{left:0;right:0;top:auto;bottom:0;transform:none;width:100%;max-height:88%;border-radius:16px 16px 0 0}.phone .kdlg .fg{grid-template-columns:1fr}.phone .kdlg .btn{height:44px;font-size:16px;flex:1}.phone .kdlg .btn.ico{flex:0 0 44px}.phone .kdlg .df{padding:20px 16px 20px}.phone .kdlg>.dh,.phone .kdlg .db{padding-left:16px;padding-right:16px}
 .phone .kpop{left:0!important;right:0;top:auto!important;bottom:0;width:100%!important;max-height:70%;border-radius:16px 16px 0 0;padding:8px 8px 20px}.phone .kpop button,.phone .kpop a{min-height:48px;font-size:16px;padding:0 12px}.phone .kscrim{background:#00000059}.phone .ktoast{left:16px;right:16px;bottom:76px;max-width:none;font-size:15px}.phone .ktoast button{height:40px}.phone .lf .btn{height:40px}'''
+from ff import LV
 NAV = [('MHome.dc.html', 'gauge', 'Home'), ('MPlants.dc.html', 'factory', 'Plants'), ('MAlarms.dc.html', 'bell', 'Alarms'), ('MYou.dc.html', '', 'You')]
+NAVP = [('MPlant.dc.html', 'factory', 'Plant'), ('MAlarmsPlant.dc.html', 'bell', 'Alarms'), ('MHandover.dc.html', 'clipboard', 'Handover'), ('MYou.dc.html', '', 'You')]
+SAME = {'MPlants.dc.html': 'MPlant.dc.html', 'MAlarms.dc.html': 'MAlarmsPlant.dc.html'}
 def nav(active, n=5):
-    o = ''
-    for h, i, l in NAV:
-        g = '<span class="av">TB</span>' if not i else ic(i, 'i s6'); c = '<span class="cn" aria-label="5 not acknowledged">5</span>' if l == 'Alarms' and n else ''
-        o += f'<a href="{h}"{" class=on aria-current=page" if h == active else ""}>{g}{c}<span>{l}</span></a>'
-    return f'<nav class="mn" aria-label="Main">{o}</nav>'
+    """Management has Home and every plant; a plant head or supervisor has their own plant."""
+    def bar_(items, act, k):
+        o = ''
+        for h, i, l in items:
+            g = '<span class="av">{{ui.ui}}</span>' if not i else ic(i, 'i s6'); c = f'<span class="cn" aria-label="{k} not acknowledged">{k}</span>' if l == 'Alarms' and k else ''
+            o += f'<a href="{h}"{" class=on aria-current=page" if h == act else ""}>{g}{c}<span>{l}</span></a>'
+        return f'<nav class="mn" aria-label="Main">{o}</nav>'
+    return LV('co', bar_(NAV, active, n)) + LV('pl', bar_(NAVP, SAME.get(active, active), n and 1), True)
 def screen(name, title, body, active='', back='', right='', bar_='', tight=False, props=None):
     l = f'<a class="btn ghost" href="{back}" aria-label="Back">{ic("chev-l")}</a>' if back else ''
+    if back == 'MPlants.dc.html': l = LV('co', l)
     foot = f'<div class="mbar">{bar_}</div>' if bar_ else nav(active, 0 if name == 'MAlarmsNone.dc.html' else 5)
     write(name, page(title, f'<div class="ff ph1"><header class="mh"><span class="l">{l}</span><h1>{title}</h1><span class="rr">{right}</span></header><main class="ms"><div class="mp{" t" if tight else ""}">{body}</div></main>{foot}</div>', props or PM, helmet_extra=MCSS))
 CH = f'<span class="ch">{ic("chev-r", "i s35")}</span>'
@@ -62,11 +69,14 @@ plant('Koyo 1'); plant('Plant D', True)
 def al(a, tab): 
     i, p, t, tg, v, lim, pl, st, wh, at, ago, h = a[:12]; un = st == 'Unacknowledged'
     return (prio(p), f'<b style="font-weight:600">{t}</b>' if un else t, f'{pl} · {v}, {lim}', f'<span class="tab">{at.split(" · ")[-1]}</span>' + (bd('New', 'red') if un else f'<span>{wh}</span>'), 'MAlarm.dc.html' if un and i == 'ALM-2294' else 'MTrip.dc.html' if 'Trip' in (h or '') else 'MAlarm.dc.html', f'{pl} P{p} {tg}', tab)
-def alarms(name, on='Active', body='', n=len(D.ALARMS), new='5 new'):
+K1A = [a for a in D.ALARMS if a[6] == 'Koyo 1']
+def alarms(name, on='Active', body='', n=len(D.ALARMS), new='5 new', plant=False):
     tb = tabbtn(('Active', n), ('Shelved', len(D.SHELVED)), 'History', on=['Active', 'Shelved', 'History'].index(on), group='tab', attrs=' data-list="L"')
-    fb = f'<div style="display:flex;gap:8px;align-items:center">{fsel("Plant", PLANT_OPTS)}{fsel("Priority", ["All priorities", "P1", "P2", "P3"])}<span class="sp" style="flex:1"></span><span class="qs" data-count>{new}</span></div>'
+    fb = f'<div style="display:flex;gap:8px;align-items:center">{'' if plant else fsel("Plant", PLANT_OPTS)}{fsel("Priority", ["All priorities", "P1", "P2", "P3"])}<span class="sp" style="flex:1"></span><span class="qs" data-count>{new}</span></div>'
     screen(name, 'Alarms', tb + search('Search alarms', 200).replace('width:200px', 'width:100%') + fb + (body or rows([al(a, 'Active') for a in D.ALARMS] + [al(a, 'Shelved') for a in D.SHELVED] + [al(a, 'History') for a in D.HISTORY], 'alarms', 'bell|No alarms match|Change or clear the filters')), 'MAlarms.dc.html', tight=True)
-alarms('MAlarms.dc.html'); 
+alarms('MAlarms.dc.html')
+alarms('MAlarmsPlant.dc.html', n=len(K1A), new='1 new', plant=True, body=rows([al(a, 'Active') for a in K1A] + [al(a, 'Shelved') for a in D.SHELVED if a[6] == 'Koyo 1'] + [al(a, 'History') for a in D.HISTORY if a[6] == 'Koyo 1'], 'alarms', 'bell|No alarms match|Change or clear the filters'))
+
 SK = '<div class="list" aria-busy="true">' + ''.join(f'<div class="lr"><span class="sk" style="width:26px;height:20px"></span><span style="flex:1;display:flex;flex-direction:column;gap:8px"><span class="sk" style="width:{w}%"></span><span class="sk" style="width:{w-20}%;height:10px"></span></span><span class="sk" style="width:40px"></span></div>' for w in (72, 58, 80, 64, 70, 54)) + '</div>'
 alarms('MAlarmsLoading.dc.html', body=SK, n='', new='Loading'); alarms('MAlarmsNone.dc.html', body=empty('check', 'No active alarms', 'All 6 plants are reporting. The last alarm closed at 13:05 yesterday.'), n=0, new='')
 # ---- Alarm
@@ -111,8 +121,8 @@ screen('MResources.dc.html', 'Resources', sect('Power and water', kv(('Generator
 screen('MRefill.dc.html', 'Antiscalant', f'''{g2(("Runs out in", "22 h", "Reorder at 48 h", "var(--ink-amber-8)"), ("On hand", "38 <small>L</small>", "1.7 L/h in use"))}{sect("Log a refill", field("Amount", inp("25", "out", right="<span class=qs>L</span>"), req=True) + field("From batch", sel("ANTI-2611 · 2 drums in store", "out")) + field("Note", '<span class="in out ta muted" data-area><span class="grow">Optional</span></span>'), gap=16)}{sect("Last refills", kv(("20 Nov, 09:10", "25 L, Halima S."), ("17 Nov, 14:32", "25 L, Halima S."), ("14 Nov, 08:05", "25 L, Musa A.")))}''', back='MResources.dc.html', right=f'<button type="button" class="btn ghost" aria-label="Request materials">{ic("package")}</button>', bar_='<button type="button" class="btn solid" data-act="mrefill">Save refill</button>')
 # ---- You
 def tog(l, d, on): return f'<div class="mrow" style="min-height:60px"><span><span style="display:block">{l}</span><span class="qs" style="display:block;margin-top:2px;font-size:13px">{d}</span></span><span class="sw{" on" if on else ""}" style="flex-shrink:0"></span></div>'
-you = f'''<div style="display:flex;align-items:center;gap:12px"><span class="av" style="width:48px;height:48px;flex:0 0 48px;font-size:16px">TB</span><span class="c"><div style="font-size:17px;font-weight:600;color:var(--ink-gray-9)">Tunde B.</div><div class="qs" style="margin-top:3px">Factory Manager</div></span></div>
+you = f'''<div style="display:flex;align-items:center;gap:12px"><span class="av" style="width:48px;height:48px;flex:0 0 48px;font-size:16px">{{{{ui.ui}}}}</span><span class="c"><div style="font-size:17px;font-weight:600;color:var(--ink-gray-9)">{{{{ui.un}}}}</div><div class="qs" style="margin-top:3px">{{{{ui.ur}}}}</div></span></div>
 {sect("Alarms on this phone", '<div class="divy">' + tog("Priority 1 and trips", "Sound, even in silent mode", 1) + tog("Priority 2", "Sound during your shift", 1) + tog("Priority 3", "In the app only", 0) + '</div>', gap=4)}
-{sect("Account", f'<div class="divy"><button type="button" class="mrow" data-act="mprofile">{ic("users")}<span>Profile</span>{CH}</button><button type="button" class="mrow" data-act="mtheme">{ic("moon")}<span>Theme</span><span class="qs">{{{{ui.themeName}}}}</span></button><button type="button" class="mrow" data-act="mpin">{ic("lock")}<span>Kiosk PIN</span>{CH}</button><button type="button" class="mrow" data-act="mapps">{ic("grid")}<span>Switch app</span>{CH}</button><button type="button" class="mrow" data-act="mhelp">{ic("info")}<span>Help and docs</span>{CH}</button></div>', gap=4)}
+{sect("Account", f'<div class="divy"><button type="button" class="mrow" data-act="mprofile">{ic("users")}<span>Profile</span>{CH}</button><button type="button" class="mrow" data-act="mtheme">{ic("moon")}<span>Theme</span><span class="qs">{{{{ui.themeName}}}}</span></button>{LV("s", f'<button type="button" class="mrow" data-act="mpin">{ic("lock")}<span>Kiosk PIN</span>{CH}</button>')}<button type="button" class="mrow" data-act="mapps">{ic("grid")}<span>Switch app</span>{CH}</button><button type="button" class="mrow" data-act="mhelp">{ic("info")}<span>Help and docs</span>{CH}</button></div>', gap=4)}
 <button type="button" class="btn md2" data-act="mout">Log out</button>'''
-screen('MYou.dc.html', 'You', you, 'MYou.dc.html')
+screen('MYou.dc.html', 'You', you, 'MYou.dc.html'); screen('MYouSupervisor.dc.html', 'You', you + '<i data-lv="s" hidden></i>', 'MYou.dc.html')

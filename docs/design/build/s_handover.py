@@ -15,7 +15,7 @@ summary = f'''<section style="display:flex;flex-direction:column;gap:12px"><div 
 {fig('Rejects','1.4%','500 sachets')}
 </div>
 <div class="list" style="margin:0">
-<a href="Trip.dc.html" class="lr" style="grid-template-columns:20px minmax(0,1fr) auto;color:inherit;margin:0 -12px;min-height:56px"><span style="color:var(--ink-red-7);display:flex">{ic("octagon")}</span><span class="c"><div class="t1">TRIP-0007 is still open</div><div class="m">Lead interlock at 08:14 · recovery 2 of 6 steps done</div></span>{bd("Tripped","s-red")}</a>
+<a href="Trip.dc.html" class="lr" style="grid-template-columns:20px minmax(0,1fr) auto;color:inherit;margin:0 -12px;min-height:56px"><span style="color:var(--ink-red-7);display:flex">{ic("octagon")}</span><span class="c"><div class="t1">TRIP-0007 is still open</div><div class="m">Lead interlock at 08:14 · recovery 2 of 7 steps done</div></span>{bd("Tripped","s-red")}</a>
 <a href="Downtime.dc.html" class="lr" style="grid-template-columns:20px minmax(0,1fr) auto;color:inherit;margin:0 -12px;min-height:56px"><span style="color:var(--ink-amber-8);display:flex">{ic("clock")}</span><span class="c"><div class="t1">3 stops have no reason</div><div class="m">07:40 all fillers · 05:32 F7 · 01:18 F3 (night shift)</div></span>{bd("Needs a reason","amber")}</a>
 <a href="Resources.dc.html" class="lr" style="grid-template-columns:20px minmax(0,1fr) auto;color:inherit;margin:0 -12px;min-height:56px"><span style="color:var(--ink-amber-8);display:flex">{ic("droplet")}</span><span class="c"><div class="t1">Antiscalant 22 h · diesel 41 h</div><div class="m">Both under their reorder point · MR-0193 raised for antiscalant</div></span>{bd("Low","amber")}</a>
 </div></section>'''

@@ -74,7 +74,7 @@ panel = f'''<aside class="panel"><div style="padding:16px;display:flex;flex-dire
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">{field('Carries', sel('Treated water', 'out'))}{field('Return link', sel('No', 'out'))}</div>
 <div style="display:flex;flex-direction:column;gap:6px"><h3 class="h3">Downstream of P-401</h3><span class="qs" style="line-height:1.5">XV-402 and fillers F1 – F10: 11 assets.</span></div>
 <div style="display:flex;flex-direction:column;gap:8px"><h3 class="h3">What uses this</h3><div class="divy" style="font-size:13px;line-height:1.45">
-<div style="padding:8px 0"><b style="font-weight:500;color:var(--ink-gray-8)">Generated layout.</b> <span class="qs">Pipes and the order of symbols come from these links.</span></div>
+<div style="padding:8px 0"><b style="font-weight:500;color:var(--ink-gray-8)">Generated layout.</b> <span class="qs">Connections and the order of symbols come from these links. Each one shows running, off or blocked from the machines it joins.</span></div>
 <div style="padding:8px 0"><b style="font-weight:500;color:var(--ink-gray-8)">Starved and blocked stops.</b> <span class="qs">If P-401 stops, the fillers' stops are logged as starved, not as their own fault.</span></div>
 <div style="padding:8px 0"><b style="font-weight:500;color:var(--ink-gray-8)">Alarm flood control.</b> <span class="qs">After an upstream trip, alarms on downstream assets are held for 60 s.</span></div>
 <div style="padding:8px 0"><b style="font-weight:500;color:var(--ink-gray-8)">Quality hold tracing.</b> <span class="qs">A fault at AT-401 holds product from every filler downstream of XV-301.</span></div></div></div>

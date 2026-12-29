@@ -35,7 +35,7 @@ shelved_row = f'''<div class="lr" style="{COLS};min-height:56px;opacity:.75">
 </div>'''
 
 trend = [3.1,3.0,3.2,3.4,3.3,3.6,3.9,4.2,4.6,5.2,5.8,6.1,6.0,6.1]
-chart = spark(trend, 280, 64, 'var(--ink-gray-8)', 0, 9, lines=((5, 'var(--ink-amber-7)'), (8, 'var(--ink-red-7)')))
+chart = spark(trend, 262, 64, 'var(--ink-gray-8)', 0, 9, lines=((5, 'var(--ink-amber-7)'), (8, 'var(--ink-red-7)')))
 
 panel = f'''<aside class="panel" aria-label="Selected alarm">
 <div style="display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 16px;border-bottom:1px solid var(--outline-gray-1)">

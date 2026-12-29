@@ -5,6 +5,7 @@ from tree import *
 import kit_wire as W, kit_editor, away
 from where import HERE, RAW as SRC, BOARDS as OUT
 JS = open(HERE + '/kit.js').read(); LYJS = open(HERE + '/kit_layout.js').read(); CSS = open(HERE + '/kit.css').read()
+import conn; CSS += conn.EDCSS
 CHROME = open(HERE + '/kit_chrome.html').read()
 CHEV = 'm6 9 6 6 6-6'
 WARN = collections.defaultdict(list)
@@ -143,7 +144,7 @@ class Kit:
             if not n.find(lambda x: x.tag == 'svg'): n.add(parse(IC('chev-d', 'i s35')).c[0])
             if lab: lab.tag = 'div'
             return
-        i = s.node('i'); pw = val and set(val) == {'•'}
+        i = s.node('i', id=n.a.pop('data-id', None)); pw = val and set(val) == {'•'}
         s.d[i] = '' if (ph or (n.has('muted') and 'data-val' not in gr.a)) else ('demo1234' if pw else val)
         a = {'value': '{{k.%s.v}}' % i, 'onChange': '{{k.%s.f}}' % i, 'aria-label': lt or ph or (n.a.get('aria-label') or 'Value'), 'class': 'grow'}
         if ph or n.has('muted'): a['placeholder'] = ph or val
@@ -172,7 +173,7 @@ class Kit:
         for x in r.all(lambda x: 'data-gk' in x.a): g = s.group(x.a.pop('data-gk')); s.option(x, g, un(x.a.pop('data-v', '') or x.t()), 'radio')
         for x in r.all(lambda x: 'data-mp' in x.a): g = s.group(x.a.pop('data-mp')); i = s.node('mp', g=g, m=json.loads(un(x.a.pop('data-vals'))), d=un(x.t())); x.c = ['{{k.%s.v}}' % i]
         for x in r.all(lambda x: 'data-exp' in x.a):
-            g = s.group(x.a.pop('data-exp')); s.d[g] = False; i = s.node('t', id=g); s.cls(x, f'k.{g}.c'); x.a.update(onClick='{{k.%s.f}}' % g); x.a['aria-expanded'] = '{{k.%s.s}}' % g
+            g = s.group(x.a.pop('data-exp')); s.d[g] = x.a.pop('data-on', None) is not None; i = s.node('t', id=g); s.cls(x, f'k.{g}.c'); x.a.update(onClick='{{k.%s.f}}' % g); x.a['aria-expanded'] = '{{k.%s.s}}' % g
         for x in r.all(lambda x: 'data-show' in x.a):
             g, v = un(x.a.pop('data-show')).split('=', 1); k = s.group(g)
             if v == 'open' or g == 'events': s.d.setdefault(k, g == 'events'); s.n.setdefault(k, dict(t='t')); val = '{{k.%s.on}}' % k; i = s.node('p', g=k, **{'in': 'true'}); s.n[i]['b'] = 1
@@ -218,7 +219,7 @@ class Kit:
                 if x.inside(lambda u: u.tag == 'a'): x.a.pop('onClick')
                 if s.b == 'Trends' and lab and 'events' in lab.t(): g = s.group('events'); s.n[g] = dict(t='t'); s.d[g] = True; x.a['class'] = 'sw {{k.%s.c}}' % g; x.a['onClick'] = '{{k.%s.f}}' % g; x.a['aria-checked'] = '{{k.%s.s}}' % g
         rg = {}
-        for x in r.all(lambda x: x.has('rd') and not skip(x)):
+        for x in r.all(lambda x: x.has('rd') and not skip(x) and 'onClick' not in x.a):
             if x.inside(lambda u: u.tag == 'a' and 'href' in u.a): continue
             box = x
             for u in x.up():
@@ -286,6 +287,11 @@ def walk_text(self):
 N.walk_text = walk_text
 from ff import ic as IC
 
+# people: one operations manager, one executive, a plant head per plant, the shift supervisor at Koyo 1
+PPL = {'m': ['TB', 'Tunde B.', 'tunde.b@koyo.ng'], 'x': ['AK', 'Adaeze K.', 'adaeze.k@koyo.ng'], 's': ['MA', 'Musa A.', 'musa.a@koyo1.ng']}
+HEAD = {'K1': ['NE', 'Ngozi E.', 'ngozi.e@koyo1.ng'], 'PB': ['CO', 'Chidi O.', 'chidi.o@koyo.ng'], 'PD': ['KA', 'Kunle A.', 'kunle.a@koyo.ng'], 'OM': ['ZU', 'Zainab U.', 'zainab.u@koyo.ng'], 'RM': ['SM', 'Sule M.', 'sule.m@koyo.ng'], 'PF': ['ID', 'Ifeoma D.', 'ifeoma.d@koyo.ng']}
+LOGIN = [['tunde', 'Dashboard.dc.html', 'm'], ['adaeze', 'DashboardExec.dc.html', 'x'], ['ngozi', 'Main.dc.html', 'h'], ['musa', 'MainSupervisor.dc.html', 's'], ['kemi', 'LoginKiosk.dc.html', 'h'], ['ibrahim', 'LoginKiosk.dc.html', 'h'], ['new', 'LoginNoPlant.dc.html', 'h']]
+LEVEL = {b: 'm' for b in ('MHome', 'MPlants', 'MPlantOffline', 'MAlarms', 'MAlarmsLoading', 'MAlarmsNone', 'MYou')}
 AWAY = """<div class="body lst"><div class="fbar"><span class="qs">{{pl.cnt}}</span><span class="sp"></span><span class="in" style="width:200px">""" + IC('search') + """<input class="grow" type="search" placeholder="Search" aria-label="Search" value="{{pl.q}}" onChange="{{pl.qf}}"></span></div><sc-if value="{{pl.some}}" hint-placeholder-val="{{ false }}"><div class="list"><div class="lh" style="{{pl.g}}"><sc-for list="{{pl.hd}}" as="ph" hint-placeholder-count="0"><span>{{ph.l}}</span></sc-for></div><sc-for list="{{pl.r}}" as="pr" hint-placeholder-count="0"><div class="lr" style="{{pl.g}}"><sc-for list="{{pr.cells}}" as="pc" hint-placeholder-count="0"><span class="c"><sc-if value="{{pc.bd}}" hint-placeholder-val="{{ false }}"><span class="bd {{pc.c}}">{{pc.x}}</span></sc-if><sc-if value="{{pc.tx}}" hint-placeholder-val="{{ true }}"><span class="{{pc.hd}}">{{pc.x}}</span></sc-if></span></sc-for></div></sc-for></div></sc-if><sc-if value="{{pl.nil}}" hint-placeholder-val="{{ false }}"><div class="empty"><span class="eic">""" + IC('check', 'i s6') + """</span><span class="et">Nothing here for {{pl.n}}</span><span class="es">Records show up as the plant sends them.</span></div></sc-if><sc-if value="{{pl.none}}" hint-placeholder-val="{{ false }}"><div class="empty"><span class="eic">""" + IC('search', 'i s6') + """</span><span class="et">No matches</span><span class="ea"><button type="button" class="btn" onClick="{{pl.qc}}">Clear search</button></span></div></sc-if></div>"""
 def plant_scope(root, board):
     sd = root.find(lambda x: x.has('side') and x.a.get('aria-label') == 'Plant')
@@ -295,7 +301,8 @@ def plant_scope(root, board):
     if bn != 'K1': return {'me': bn}
     if board not in away.BOARDS: return {'me': 'K1'}
     c = {}
-    sw.kids()[0].c = ['{{pl.b}}']; sw.kids()[1].c = ['{{pl.n}}']
+    pc = sd.find(lambda x: x.has('pchip'))
+    for q in (sw, pc): q.kids()[0].c = ['{{pl.b}}']; q.kids()[1].c = ['{{pl.n}}']
     for a in links:
         l = a.find(lambda x: x.has('lbl')).t(); q = a.find(lambda x: x.has('cnt')); kk = {'Alarms': 'a', 'Interlock trips': 't', 'Quality holds': 'h', 'Downtime': 'd'}.get(l)
         if l == 'Plant': a.a['href'] = '{{pl.h}}'
@@ -349,10 +356,16 @@ def wire(board):
     for x in root.all(lambda x: x.has('side')): k.cls(x, 'ui.mini')
     top = [x for x in root.c if isinstance(x, N)]; assert len(top) == 1 or board, board
     size = json.loads(re.search(r"data-props='(.*?)'", h)[1].replace('&#39;', "'")); pv = size.get('$preview', {}); w = [pv.get('width', 1440), pv.get('height', 900)]
-    cl = 'kroot phone' if w[0] < 600 else 'kroot kio' if board.startswith('Kiosk') and w[0] < 1300 else 'kroot'; body = f'<div class="{cl}" data-theme="{{{{ui.theme}}}}" onKeyDown="{{{{ui.key}}}}">' + finish(inner(root)).strip() + CHROME + '</div>'
+    lv = root.find(lambda x: 'data-lv' in x.a); co = root.find(lambda x: x.has('side') and x.a.get('aria-label') == 'Company') is not None; psd = root.find(lambda x: x.has('side') and x.a.get('aria-label') == 'Plant') is not None
+    lvl = 'm' if co else LEVEL.get(board, 'h')
+    if lv is not None: lvl = lv.a['data-lv']; lv.drop()
+    if co or psd: size['who'] = {"editor": "enum", "options": ["As you came"] + (['Operations manager', 'Operations executive'] if co else ['Plant head', 'Shift supervisor', 'Operations manager', 'Operations executive']), "default": "As you came", "section": "Signed in as"}
+    cl = 'kroot phone' if w[0] < 600 else 'kroot kio' if board.startswith('Kiosk') and w[0] < 1300 else 'kroot'; body = f'<div class="{cl} {{{{ui.ro}}}}" data-theme="{{{{ui.theme}}}}" onKeyDown="{{{{ui.key}}}}" onClick="{{{{ui.went}}}}">' + finish(inner(root)).strip() + CHROME + '</div>'
     size.setdefault('theme', {"editor": "enum", "options": ["Saved", "Light", "Dark"], "default": "Saved", "section": "Look"})
     ov = re.search(r'open_(\w+): !s\.closed_', h)
-    K = dict(d=k.d, n=k.n, at=k.at, dlg=k.dlg, w=w); 
+    K = dict(d=k.d, n=k.n, at=k.at, dlg=k.dlg, w=w, lv=lvl, ppl=PPL, head=HEAD); 
+    if co: K['co'] = 1
+    if board.startswith('Login'): K['login'] = LOGIN
     if k.open: K['open'] = k.open
     K.update(pl)
     if k.ly: K['ly'] = k.ly

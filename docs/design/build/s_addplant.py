@@ -38,7 +38,9 @@ for name, desc, pic, used, on in templates:
 <div style="display:flex;align-items:flex-start;gap:10px"><span class="rd{" on" if on else ""}" style="margin-top:2px"></span><span style="display:flex;flex-direction:column;gap:3px;flex:1"><span style="font-weight:600;color:var(--ink-gray-9)">{name}</span><span class="qs" style="line-height:1.45">{desc}</span></span></div>
 {pic}{u}</label>'''
 
-gets = [('Symbol pack', 'Rice milling, 8 symbols, plus the 15 general ones'),
+gets = [('Symbol pack', 'Rice milling, 8 symbols, plus the 20 general ones'),
+        ('Production units', 'Kilogram by scale, bag of 50, 25 or 10 kg; planned in bags, husk and bran in tonnes'),
+        ('Readings shown in', '%, °C, t/h, A, kW; moisture to 1 decimal'),
         ('Asset types', '14: pre-cleaner, destoner, husker, whitener, color sorter and more'),
         ('Tag templates', '61, e.g. motor current, roll gap, head rice yield, moisture'),
         ('Alarm definitions', '18 starter rules with cause and action filled in'),

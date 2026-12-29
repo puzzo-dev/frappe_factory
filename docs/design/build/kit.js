@@ -21,16 +21,18 @@
     const undo = () => this.setState({ x: before || {}, toast: null });
     for (const a of list || []) {
       const op = a[0], p = s(a[1]), q = s(a[2]);
-      if (op === 'toast') this.say(p, a[2], a[3] ? undo : null);
+      if (op === 'toast') this.say(p.replace(/\$u/g, this.chrome().un), a[2], a[3] ? undo : null);
+      else if (op === 'login') { const e = String(this.val(p) || '').toLowerCase(), t = KIT.login.find((x) => e.includes(x[0])) || KIT.login[0]; this.store('ff.who', JSON.stringify({ v: t[2], t: Date.now() })); this.run([['go', t[1]]]); }
       else if (op === 'set') this.put({ [p]: Array.isArray(a[2]) ? a[2].map(s) : q });
       else if (op === 'st' && row) this.put({ [row + 's']: [p, q], ...(a[3] ? { [row + 't']: a[3] } : {}) });
       else if (op === 'rm' && row) this.put({ [row + 'x']: true });
-      else if (op === 'dlg') this.setState({ dlg: p, dr: row, df: (KIT.dlg[p].f || []).map((x) => x.v || ''), bad: null, pop: null, menu: false, apps: false });
+      else if (op === 'dlg') this.setState({ dlg: p, dr: row, df: p === 'profile' ? [this.chrome().un, this.chrome().ue, '+234 803 000 0001', 'English'] : (KIT.dlg[p].f || []).map((x) => x.v || ''), bad: null, pop: null, menu: false, apps: false });
       else if (op === 'add') { const L = KIT.at[p] || p; this.setState((o) => ({ more: Object.assign({}, o.more, { [L]: [a[2].map(s), ...((o.more || {})[L] || [])] }) })); }
       else if (op === 'theme') { this.keepv('theme', this.theme() === 'dark' ? 'light' : 'dark'); }
       else if (op === 'feed') this.setState((o) => ({ feed: [{ t: p, w: '08:47' }, ...(o.feed || [])] }));
       else if (op === 'go') { const e = document.querySelector(`a[href="${p}"]`); if (e) e.click(); }
       else if (op === 'place') { const id = 'n' + (((this.state || {}).made || []).length + 1); this.setState((o) => ({ sel: id, fit: false, made: [...(o.made || []), { id, g: a[2], n: p, x: KIT.ly.vw / 2 + ((o.made || []).length % 5) * 32 - 40, y: KIT.ly.vh / 2 + 16 }] })); this.say(p + ' placed. Drag it, or use the arrow keys', 'ok'); }
+      else if (op === 'wire') this.setState({ wire: { k: p }, tool: 'Connect' });
       else if (op === 'lyrm') this.layout().rm();
       else if (op === 'zoom') this.setState((o) => ({ z: Math.min(2, Math.max(0.5, (o.z || 1.25) + p)), fit: false }));
       else if (op === 'fit') this.setState({ z: 1, fit: true });
@@ -51,6 +53,7 @@
   key(e) {
     const s = this.state || {}, k = e.key;
     if (k === 'Escape') {
+      if (KIT.ly && !s.pop && !s.dlg && this.layout().wiring) { this.setState({ wire: null, tool: 'Select' }); return; }
       if (s.pop) this.setState({ pop: null }); else if (s.dlg) this.setState({ dlg: null }); else if (s.menu || s.apps) this.setState({ menu: false, apps: false });
       else if (KIT.ov && !s['closed_' + KIT.ov]) this.setState({ ['closed_' + KIT.ov]: true }); else { const a = document.querySelector('a.overlay'); if (a) a.click(); }
       return;
@@ -120,6 +123,11 @@
   }
   /* inside another plant, a sidebar link opens that plant's own records */
   ctx() { if (this.cx === undefined) { let c = null; try { c = JSON.parse(this.store('ff.plant') || 'null'); } catch (e) { c = null; } this.cx = c && KIT.pl && KIT.pl[c.p] && Date.now() - c.t < 10000 ? c.p : ''; } return this.cx; }
+  /* who is signed in: it decides the level. It travels with a click from screen to screen; a board opened on its own shows its own person */
+  who() {
+    const f = { 'Operations manager': 'm', 'Operations executive': 'x', 'Plant head': 'h', 'Shift supervisor': 's' }[this.props.who]; if (f) return f;
+    if (this.wh === undefined) { let c = null; try { c = JSON.parse(this.store('ff.who') || 'null'); } catch (e) { c = null; } const ok = c && Date.now() - c.t < 10000 && (KIT.lv === 'm' && KIT.co ? 'mx' : 'mxhs').includes(c.v); this.wh = ok ? c.v : KIT.lv || 'h'; } return this.wh;
+  }
   plant() {
     if (!KIT.ph && !KIT.me) return {};
     const c = this.ctx(), p = c ? KIT.pl[c] : KIT.ph, S = this.state || {}, o = { keep: () => this.store('ff.plant', JSON.stringify({ p: KIT.me || c, t: Date.now() })) };
@@ -131,6 +139,9 @@
   }
   chrome() {
     const S = this.state || {}, th = this.theme(), p = S.pop, u = {}, mini = this.saved('mini', '') === '1';
+    const w = this.who(), pb = (KIT.pl && this.ctx()) ? KIT.pl[this.ctx()].b : KIT.me || 'K1', me = w === 'h' ? KIT.head[pb] || KIT.head.K1 : KIT.ppl[w];
+    Object.assign(u, { m: w === 'm', x: w === 'x', h: w === 'h', s: w === 's', co: 'mx'.includes(w), pl: 'hs'.includes(w), full: 'mh'.includes(w), act: w !== 'x', runs: pb !== 'PF', ui: me[0], un: me[1], ur: { m: 'Operations Manager', x: 'Operations Executive', h: 'Factory Manager', s: 'Floor Supervisor' }[w], ue: me[2], ro: w === 'x' ? 'ro' : '' });
+    u.went = () => this.store('ff.who', JSON.stringify({ v: this.who(), t: Date.now() }));
     u.theme = th; u.themeName = th === 'dark' ? 'Dark' : 'Light'; u.setTheme = () => this.run([['theme']]); u.key = (e) => this.key(e); u.dens = this.props.density === 'Relaxed' ? 'relaxed' : '';
     u.mini = mini ? 'mini' : ''; u.miniL = mini ? 'Expand' : 'Collapse'; u.miniF = () => this.keepv('mini', mini ? '' : '1');
     const q = p ? (p.q || '').toLowerCase() : '';

@@ -99,7 +99,7 @@ def right_panel(h, inner):
 
 h = right_panel(L, f"""<span class="av" style="width:64px;height:64px;flex:0 0 64px;font-size:20px">KE</span>
 <div style="font-size:18px;font-weight:600;color:var(--ink-gray-9)">Kemi E.</div>
-{notice('red', 'lock', 'Too many wrong PINs', 'Kemi E. is locked on every kiosk at Koyo 1 for 15 minutes, until 09:02. A Factory Manager can unlock the user early in App settings → Kiosks.')}
+{notice('red', 'lock', 'Too many wrong PINs', 'Kemi E. is locked on every kiosk at Koyo 1 for 15 minutes, until 09:02. A Factory Manager can unlock the user early in Plant settings → Kiosks.')}
 <button type="button" class="kb solid" style="width:240px" disabled>Sign in</button>""")
 save('KioskLocked.dc.html', h, 'Kiosk · locked after wrong PINs', 'Kiosk session', 'Five wrong PINs lock that user on every kiosk at the plant for 15 min.')
 
@@ -165,7 +165,7 @@ def blank_canvas(h, inner):
 
 h = blank_canvas(LE, f"""<div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;max-width:380px">
 <span style="width:48px;height:48px;border-radius:12px;border:1px dashed var(--outline-gray-3);display:grid;place-items:center;color:var(--ink-gray-6)">{ic("layout")}</span>
-<h2 class="h2">An empty layout</h2><p class="ps" style="font-size:14px">Drag symbols from the left, or draw it from Koyo 1's Process Flow: 25 assets are placed and piped for you, then you move them.</p>
+<h2 class="h2">An empty layout</h2><p class="ps" style="font-size:14px">Place symbols from the left and join them port to port, or draw it from Koyo 1's Process Flow: 25 assets are placed and connected for you, then you move them.</p>
 <span style="display:flex;gap:8px">{a_btn("Draw from flow", "LayoutFromFlow.dc.html", "solid", "pipe")}{a_btn("Import SVG", "LayoutEditor.dc.html", "", "upload")}</span></div>""")
 h = sub(h, '<span class="bd gray ">Draft · v13</span><span class="qs">Live: v12</span>', '<span class="bd gray ">Draft · v1</span><span class="qs">Not published</span>')
 h = re.sub(r'<span style="color:var\(--ink-gray-8\)">2 problems</span><span class="qs">[^<]*</span>', '<span style="color:var(--ink-gray-8)">Nothing placed yet</span><span class="qs">0 symbols</span>', h, count=1)
@@ -176,7 +176,7 @@ h = re.sub(r'<div style="position:absolute;left:50%;top:16px;transform:translate
 h = re.sub(r'(aria-label="(?:Undo|Redo|Zoom in|Zoom out)")', r'\1 disabled', h).replace('<button type="button" class="btn ghost">Fit</button>', '')
 save('LayoutEmpty.dc.html', h, 'Layout editor · empty layout', 'Layout editor', 'A new layout: start from the Process Flow or by dragging symbols.')
 
-h = on_canvas(LE, notice('blue', 'pipe', 'Drawn from Process Flow v4', '25 symbols placed and 26 pipes drawn in flow order. Positions are a first pass: move them to match the floor, then Publish. Utilities (G-1) are left out.', a_btn('Undo', 'LayoutEmpty.dc.html', 'ghost')))
+h = on_canvas(LE, notice('blue', 'pipe', 'Drawn from Process Flow v4', '25 symbols placed and 26 connections drawn in flow order. Positions are a first pass: move them to match the floor, then Publish. Utilities (G-1) are left out.', a_btn('Undo', 'LayoutEmpty.dc.html', 'ghost')))
 save('LayoutFromFlow.dc.html', h, 'Layout editor · drawn from flow', 'Layout editor', 'Generated from the Process Flow; a notice says what was placed and what to check.')
 
 h = cut(LE, '<div style="flex:0 0 15rem;width:15rem;border-right')
@@ -198,13 +198,13 @@ h = re.sub(r'<text x="664" y="202"[^>]*>P-401</text>', '', h, count=1)
 save('LayoutPreview.dc.html', h, 'Layout editor · preview', 'Layout editor', 'Preview shows the draft as operators will see it, with live values, before publishing.')
 
 h = overlay(LE, f"""{dhead('Publish v13?', 'Treatment and filling · Koyo 1 · replaces v12 on the plant screen and the kiosks', 'LayoutEditor.dc.html')}
-{kv([('Added', 'XV-402 diverter · bound to PLC-1 ZS-402'), ('Moved', 'P-401 and T4, 40 px right'), ('Bindings', 'P-401 fault not bound yet'), ('Seen by', 'Plant screen, 3 kiosks, the Plant B copy is not affected')])}
+{kv([('Added', 'XV-402 diverter · bound to PLC-1 ZS-402'), ('Moved', 'P-401 and T4, 40 px right'), ('Connections', '1 new pipe, P-401 to XV-402, already in Process flow v4'), ('Bindings', 'P-401 fault not bound yet'), ('Seen by', 'Plant screen, 3 kiosks, the Plant B copy is not affected')])}
 <div style="padding:12px 20px 0">{notice('amber', 'alert-t', '1 problem left', 'P-401 fault has no tag, so a P-401 fault will not show on the layout. You can publish anyway.')}</div>
 {dfoot('v12 stays in the history and can be restored.', a_btn('Back to editing', 'LayoutEditor.dc.html', 'ghost'), a_btn('Publish v13', 'LayoutPublished.dc.html', 'solid'))}""", 'LayoutEditor.dc.html', 580, 110)
 save('LayoutPublishConfirm.dc.html', h, 'Layout editor · publish', 'Layout editor', 'Publishing shows what changed and any problems left.')
 
 h = sub(LE, '<span class="bd gray ">Draft · v13</span><span class="qs">Live: v12</span>', '<span class="bd green ">Live · v13</span><span class="qs">Published 09:12</span>')
-h = on_canvas(h, notice('green', 'check', 'v13 is live', 'Published by Tunde B. at 09:12. The plant screen and the three kiosks show it from now. v12 is in the history.'))
+h = on_canvas(h, notice('green', 'check', 'v13 is live', 'Published by Ngozi E. at 09:12. The plant screen and the three kiosks show it from now. v12 is in the history.'))
 save('LayoutPublished.dc.html', h, 'Layout editor · published', 'Layout editor', 'Published: the version is live and the previous one is kept.')
 
 h = overlay(LE, f"""{dhead('Someone else published first', 'Bola N. published v13 at 08:40. Your draft started from v12.', 'LayoutEditor.dc.html')}
@@ -222,7 +222,7 @@ def fix_dead_end(h):
 F = load('AssetFlow.dc.html')
 PROP = re.search(r'<div class="alert gray" role="status">.*?Approve as v5</button></span></div>', F, re.S).group(0)
 MAY = 'You edit directly. Other roles propose changes through the Process Flow workflow.'
-h = overlay(sub(sub(F, PROP, ''), MAY, 'Changes you make go to the Factory Manager for approval.'), f"""{dhead('Propose a change to the process flow', 'Kemi E. · Machine Operator · goes to Tunde B. for approval (Process Flow workflow)', 'AssetFlow.dc.html')}
+h = overlay(sub(sub(F, PROP, ''), MAY, 'Changes you make go to the Factory Manager for approval.'), f"""{dhead('Propose a change to the process flow', 'Kemi E. · Machine Operator · goes to Ngozi E. for approval (Process Flow workflow)', 'AssetFlow.dc.html')}
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:16px 20px 0">
 <label class="fl"><span class="lab">Asset</span><span class="in out"><span class="grow">XV-402 · diverter</span>{ic("chev-d","i s35")}</span></label>
 <label class="fl"><span class="lab">Feeds into</span><span class="in out"><span class="grow">F1 – F10, <b>F11</b></span></span></label></div>
@@ -233,7 +233,7 @@ save('FlowProposing.dc.html', h, 'Process flow · propose a change', 'Process fl
 import ui
 PA = re.compile(r'<div class="alert gray" role="status">.*?</span></span>.*?</div>(?:</div>)?', re.S)
 PROP = re.search(r'<div class="alert gray" role="status">.*?Approve as v5</button></span></div>', F, re.S).group(0)
-h = sub(F, PROP, ui.alert('red', 'x', 'Tunde B. rejected v5 at 09:20', 'F11 will be fed from its own line, not XV-402. v4 stays live.', a_btn('Propose again', 'FlowProposing.dc.html')))
+h = sub(F, PROP, ui.alert('red', 'x', 'Ngozi E. rejected v5 at 09:20', 'F11 will be fed from its own line, not XV-402. v4 stays live.', a_btn('Propose again', 'FlowProposing.dc.html')))
 save('FlowRejected.dc.html', h, 'Process flow · proposal rejected', 'Process flow', 'A rejected proposal keeps the reason and leaves the live version unchanged.')
 
 h = sub(F, PROP, ui.alert('gray', 'lock', 'You can view the process flow', 'Your role cannot propose changes at Koyo 1. A Factory Manager can add it to the Process Flow workflow.'))
@@ -274,7 +274,7 @@ def addplant(name, cur, done, title, sub_, content, back='Back', nxt='Continue',
 f2 = lambda l, v, req=False: f'<label class="fl"><span class="lab">{l}{" <span style=color:var(--ink-red-7)>*</span>" if req else ""}</span><span class="in out"><span class="grow">{v}</span></span></label>'
 s2 = lambda l, v: f2(l, v).replace('</span></span></label>', '</span>' + ic('chev-d', 'i s35') + '</span></label>')
 addplant('AddPlantDetails.dc.html', 1, [], 'Name the plant', 'One plant is one factory. Everything else in this wizard can be changed later in Plant settings.',
-  '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:760px">' + f2('Plant name', 'Abuja rice mill', True) + f2('Code', 'RM2', True) + f2('Address', 'Plot 7, Idu Industrial Area, Abuja') + s2('Time zone', 'Africa/Lagos · UTC+01:00') + s2('ERPNext warehouse', 'Abuja · Stores') + s2('Factory Manager', 'Tunde B.') + '</div>',
+  '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:760px">' + f2('Plant name', 'Abuja rice mill', True) + f2('Code', 'RM2', True) + f2('Address', 'Plot 7, Idu Industrial Area, Abuja') + s2('Time zone', 'Africa/Lagos · UTC+01:00') + s2('ERPNext warehouse', 'Abuja · Stores') + s2('Factory Manager', 'Ngozi E.') + '</div>',
   'Cancel', 'Continue', 'AddPlant.dc.html', 'Step 1: the plant\'s name, code, place and warehouse.')
 
 def where_card(t, d, on=False, rec=False):
@@ -348,14 +348,14 @@ def s3_rows(desc, badge, now=True):
             SS.row('How often', 'Runs just after midnight. Weekly runs on Sundays, monthly on the 1st.', SS.pick('Daily')),
             SS.row('Include files', 'Photos and certificates go along with the records. Readings are not part of this backup.', '<span class="sw on"></span>'),
             SS.row('Encrypt the copy', 'Covers the records and files. The site&#39;s settings file goes along unencrypted and holds the key, so keep the bucket private.', '<span class="sw on"></span>'),
-            SS.row('If a copy fails', 'Frappe emails the error to this address.', SS.fact('tunde.b@koyo.ng'))]
+            SS.row('If a copy fails', 'Frappe emails the error to this address.', SS.fact('ngozi.e@koyo1.ng'))]
 h = no_factory([SS.row('Offsite copy', 'The only copy of Koyo 1&#39;s records is on this box. Frappe can send one to Amazon S3, or to other storage that works the same way.', '<span class="bd amber "><span class="dot a"></span>Not set up</span>')],
                notice('amber', 'alert-t', 'Koyo 1 has no backup outside the plant', 'Frappe Factory isn&#39;t installed on erp.ivarse.ng, so there is no nightly backup there. If this box is lost, records that were not posted to ERPNext are lost with it.', '<button type="button" class="btn solid">Set up backup</button>'))
 save('ConnNoFactory.dc.html', h, 'Connector · Frappe Factory not on the ERPNext site, no backup', 'Connector', 'The linked ERPNext has no Frappe Factory, which is optional. Posting works; the box needs a backup of its own.')
 h = no_factory(s3_rows('Today at 00:04 · 212 MB · the next one runs tonight', '<span class="bd green "><span class="dot g"></span>Done 00:04</span>'))
 save('ConnBackup.dc.html', h, 'Connector · box backed up to S3 storage', 'Connector', 'Without Frappe Factory on ERPNext, Frappe backs the box up to S3 storage each night.')
 h = no_factory(s3_rows('Yesterday at 00:04 · 211 MB · nothing arrived last night', '<span class="bd red "><span class="dot r"></span>Failed</span>', False),
-               notice('red', 'alert-c', 'Last night&#39;s backup did not reach the bucket', 'The newest copy there is from 21 Nov at 00:04. Records since then are only on this box. Frappe emailed the error to tunde.b@koyo.ng, and the next try is tonight.', '<button type="button" class="btn solid">Back up now</button>'))
+               notice('red', 'alert-c', 'Last night&#39;s backup did not reach the bucket', 'The newest copy there is from 21 Nov at 00:04. Records since then are only on this box. Frappe emailed the error to ngozi.e@koyo1.ng, and the next try is tonight.', '<button type="button" class="btn solid">Back up now</button>'))
 save('ConnBackupFailed.dc.html', h, 'Connector · backup to S3 storage failed', 'Connector', 'Last night the copy did not arrive: how old the newest one is, and a way to run it now.')
 
 h = sub(CL, OKB, '<span class="bd red "><span class="dot r"></span>Down 14 min</span>')
@@ -440,8 +440,8 @@ save('DevicesBadTag.dc.html', h, 'Devices · bad quality tag', 'Devices and tags
 h = into_body(DV, notice('blue', 'search', '2 devices found by OpsEdge K1', 'From the scan at 08:40: 10.0.1.12 (Modbus TCP, registers 40001–40120) and opc.tcp://10.0.1.40:4840 (Siemens S7-1200, 46 nodes). Add them and pick their tags here.', '<button type="button" class="btn">Review 2</button><button type="button" class="btn ghost">Dismiss</button>'))
 save('DevicesSuggestions.dc.html', h, 'Devices · scan suggestions', 'Devices and tags', 'Devices the edge box found arrive as suggestions to review.')
 
-rows = [('v41', '22 Nov · 07:58', 'Tunde B.', 'AT-401 alert 5.0 µg/L, deadband 0.3', 'Applied 07:58:30'), ('v40', '20 Nov · 16:10', 'Tunde B.', 'Added LT-901 diesel level (MQTT)', 'Applied 16:10:41'),
-        ('v39', '18 Nov · 09:02', 'Ibrahim K.', 'DP-102 poll 5 s', 'Applied 09:03:02'), ('v38', '14 Nov · 12:20', 'Tunde B.', 'IL-01 trip mirror for AT-401', 'Applied 12:20:15')]
+rows = [('v41', '22 Nov · 07:58', 'Ngozi E.', 'AT-401 alert 5.0 µg/L, deadband 0.3', 'Applied 07:58:30'), ('v40', '20 Nov · 16:10', 'Ngozi E.', 'Added LT-901 diesel level (MQTT)', 'Applied 16:10:41'),
+        ('v39', '18 Nov · 09:02', 'Ibrahim K.', 'DP-102 poll 5 s', 'Applied 09:03:02'), ('v38', '14 Nov · 12:20', 'Ngozi E.', 'IL-01 trip mirror for AT-401', 'Applied 12:20:15')]
 tbl = '<div style="padding:12px 20px 0"><div class="list"><div class="lh" style="grid-template-columns:56px 130px 100px minmax(0,1fr) 120px"><span>Version</span><span>Saved</span><span>By</span><span>Change</span><span>On the box</span></div>' + ''.join(f'<div class="lr" style="grid-template-columns:56px 130px 100px minmax(0,1fr) 120px;min-height:44px;cursor:default"><span class="tab">{a}</span><span class="tab qs">{b}</span><span>{c}</span><span class="c qs" style="color:var(--ink-gray-7)">{d}</span><span class="qs">{e}</span></div>' for a, b, c, d, e in rows) + '</div></div>'
 h = overlay(DV, dhead('Config versions · OpsEdge K1', 'Every save to devices, tags or alarm definitions makes a version. The box applies each one whole.', 'Devices.dc.html') + tbl + dfoot('Restoring an old version makes it the newest one.', a_btn('Close', 'Devices.dc.html', 'ghost'), '<button type="button" class="btn">Restore v40</button>'), 'Devices.dc.html', 760, 110)
 save('DevicesConfigHistory.dc.html', h, 'Devices · config versions', 'Devices and tags', 'The history of config versions sent to the box, with restore.')

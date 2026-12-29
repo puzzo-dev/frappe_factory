@@ -55,7 +55,7 @@ def link(label, href): return f'<a class="lnk" href="{href}">{label}</a>'
 def go(label, href, icon=None, kind='', attrs=''): return f'<a href="{href}" class="btn {kind}"{attrs}>{ic(icon) if icon else ""}{label}</a>'
 def solid(label, icon=None, attrs=''): return f'<button type="button" class="btn solid"{attrs}>{ic(icon) if icon else ""}{label}</button>'
 def person(ini, name): return f'<span class="who"><span class="av">{ini}</span><span class="c">{name}</span></span>'
-INI = {'Musa A.': 'MA', 'Tunde B.': 'TB', 'Grace O.': 'GO', 'Bola N.': 'BN', 'Ibrahim K.': 'IK', 'Kemi E.': 'KE', 'Sani I.': 'SI', 'Femi A.': 'FA', 'Halima S.': 'HS', 'Chidi O.': 'CO', 'Amaka F.': 'AF', 'Sule M.': 'SM', 'Funmi T.': 'FT', 'Ade O.': 'AO', 'Yusuf B.': 'YB', 'Kunle A.': 'KA'}
+INI = {'Ngozi E.': 'NE', 'Adaeze K.': 'AK', 'Ifeoma D.': 'ID', 'Zainab U.': 'ZU', 'Musa A.': 'MA', 'Tunde B.': 'TB', 'Grace O.': 'GO', 'Bola N.': 'BN', 'Ibrahim K.': 'IK', 'Kemi E.': 'KE', 'Sani I.': 'SI', 'Femi A.': 'FA', 'Halima S.': 'HS', 'Chidi O.': 'CO', 'Amaka F.': 'AF', 'Sule M.': 'SM', 'Funmi T.': 'FT', 'Ade O.': 'AO', 'Yusuf B.': 'YB', 'Kunle A.': 'KA'}
 def who(name): return person(INI.get(name, name[:2].upper()), name) if name and name in INI else f'<span class="qs c">{name or "—"}</span>'
 
 # ---- list

@@ -2,6 +2,33 @@
 
 The states each flow can be in, beyond the main screens. Each one is a board on the design canvas (`docs/design/boards/<Name>.dc.html`), built by `docs/design/build` from its base screen, and on the canvas it sits to the right of that screen. From the 23 Nov 2026 UI review (Frappe `ui-design` and `review-ui-states`).
 
+## Levels and log in
+
+| Board | State |
+| --- | --- |
+| `Login` | One log in page for everyone. The role decides the level that opens. |
+| `LoginKiosk` | A kiosk role logs in from a browser and is sent to their tablet. |
+| `LoginNoPlant` | A plant role with no plant assigned: who can assign one. |
+| `DashboardExec` | An operations executive sees every plant, with no action buttons. |
+| `MainManager` | Management opens a plant: the same page, with All plants and the switcher. |
+| `MainSupervisor` | A shift supervisor on their plant: no Setup and no plant settings. |
+
+## Plant page and kiosk setups
+
+| Board | State |
+| --- | --- |
+| `SetupKoyo`, `SetupPoultry` | What one plant changed against its template. |
+| `SetupCopy` | Copying a setup to other plants: they keep what else they changed, and readings they do not have are left out and listed. |
+| `SetupReset` | Going back to the template says what goes back, what stays, and that this version is kept in the history. |
+| `KioskEdit`, `KioskEditPoultry` | A kiosk being built from blocks, with the tablet beside it. |
+
+## Units
+
+| Board | State |
+| --- | --- |
+| `SettingsUnitAdd` | Adding a unit and what it equals. |
+| `SettingsUnitInUse` | A unit in use can't be deleted; it lists what uses it. |
+
 ## Kiosk session
 
 | Board | State |
@@ -80,6 +107,9 @@ The states each flow can be in, beyond the main screens. Each one is a board on 
 | --- | --- |
 | `LayoutEmpty` | A new layout: start from the Process Flow or by dragging symbols. |
 | `LayoutFromFlow` | Generated from the Process Flow; a notice says what was placed and what to check. |
+| `LayoutConnection` | A pipe selected: kind, what it carries, what its state follows, and its four states. |
+| `LayoutConnect` | Drawing a pipe from one symbol's port to another's. |
+| `LayoutLooseEnd` | A pipe that ends nowhere is listed as a problem before publishing. |
 | `LayoutPreview` | Preview shows the draft as operators will see it, with live values, before publishing. |
 | `LayoutPublishConfirm` | Publishing shows what changed and any problems left. |
 | `LayoutPublished` | Published: the version is live and the previous one is kept. |
@@ -166,6 +196,8 @@ The states each flow can be in, beyond the main screens. Each one is a board on 
 | `MPlantOffline` | A plant with no data: the last values with their time, and what the box is doing meanwhile. |
 | `MAlarmsLoading` | Loading: rows keep their shape. |
 | `MAlarmsNone` | No active alarms, with when the last one closed. |
+| `MAlarmsPlant` | A plant head's alarms: their plant only. |
+| `MYouSupervisor` | A shift supervisor's own page, with their kiosk PIN. |
 
 ## Shared by every list
 

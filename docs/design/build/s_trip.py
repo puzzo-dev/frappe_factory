@@ -134,11 +134,11 @@ panel = f'''<aside class="panel" aria-label="Trip details"><div style="padding:1
 <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--ink-gray-7)">IX-501 resin used</span><span class="tab" style="color:var(--ink-gray-8)">12%</span></div><span class="bar"><i style="width:12%"></i></span>
 <span class="qs">At the current inflow T5 is full in 1 h 10 min.</span></div></div>
 <div style="display:flex;flex-direction:column;gap:8px"><h3 class="h3">On this trip</h3>
-<div style="display:flex;align-items:center;gap:8px"><span class="avs"><span class="av md">MA</span><span class="av md">GO</span><span class="av md">TB</span></span><span class="qs">Musa A., Grace O., Tunde B.</span></div></div>
+<div style="display:flex;align-items:center;gap:8px"><span class="avs"><span class="av md">MA</span><span class="av md">GO</span><span class="av md">NE</span></span><span class="qs">Musa A., Grace O., Ngozi E.</span></div></div>
 <div style="display:flex;flex-direction:column;gap:10px"><h3 class="h3">Activity</h3><div class="tline">
 <div class="ev"><span class="ic">{ic('flask')}</span><span><b>Grace O.</b> logged sample 1, 2.1 µg/L <span class="w">· 08:40</span></span></div>
 <div class="ev"><span class="ic">{ic('check')}</span><span><b>Musa A.</b> marked T4 rinsed <span class="w">· 08:38</span></span></div>
-<div class="ev"><span class="ic">{ic('msg')}</span><span><b>WhatsApp</b> to Tunde B. (Factory Manager), read <span class="w">· 08:15</span></span></div>
+<div class="ev"><span class="ic">{ic('msg')}</span><span><b>WhatsApp</b> to Ngozi E. (Factory Manager), read <span class="w">· 08:15</span></span></div>
 <div class="ev"><span class="ic">{ic('check')}</span><span><b>Musa A.</b> acknowledged the trip alarm <span class="w">· 08:15</span></span></div>
 <div class="ev"><span class="ic" style="background:var(--surface-red-2);color:var(--ink-red-7)">{ic('octagon')}</span><span>PLC tripped IL-01 <span class="w">· 08:14</span></span></div>
 </div></div>

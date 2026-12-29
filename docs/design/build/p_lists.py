@@ -48,7 +48,7 @@ alarms('AlarmsHistory.dc.html', on='History')
 K = D.KOYO(D.ALARMS, 6)
 def swap(rows, id_, state, by=None): return [tuple(list(r[:7]) + [state, r[8] if by is None else by] + list(r[9:])) if r[0] == id_ else r for r in rows]
 alarms('AlarmsCleared.dc.html', note=alert('amber', 'bell', 'AT-401 lead trip cleared at 08:41, but nobody has acknowledged it', 'It stays here and keeps escalating until someone does.', btn('Acknowledge')), active=swap(K, 'ALM-2291', 'Cleared', ''))
-alarms('AlarmsEscalated.dc.html', note=alert('red', 'siren', 'T4 failed verification went up to Tunde B.', 'Its response time is 15 min. Musa A. was told at 08:41 and Tunde B. at 08:46, both on WhatsApp.', go('Open alarm', 'AlarmDetail.dc.html')), active=swap(K, 'ALM-2294', 'Escalated'))
+alarms('AlarmsEscalated.dc.html', note=alert('red', 'siren', 'T4 failed verification went up to Ngozi E.', 'Its response time is 15 min. Musa A. was told at 08:41 and Ngozi E. at 08:46, both on WhatsApp.', go('Open alarm', 'AlarmDetail.dc.html')), active=swap(K, 'ALM-2294', 'Escalated'))
 alarms('AlarmsFlood.dc.html', note=alert('red', 'alert-t', '23 alarms in 10 minutes', '19 follow from the 08:14 trip, so they are held under it. The 4 that need action are listed here.', go('See the 19 held', 'Trip.dc.html')), count='<b style="font-weight:500;color:var(--ink-red-7)">23 in 10 min</b> · 1 not acknowledged')
 alarms('AlarmsNone.dc.html', active=[], count='Last one cleared at 10:05', override=empty('bell', 'No active alarms at Koyo 1', 'DP-102 carbon filter ΔP high was the last. It cleared at 10:05 and Ibrahim K. acknowledged it.', go('Open history', 'AlarmsHistory.dc.html')))
 # company list, shown as the example of every list's loading, empty, no match and failed state

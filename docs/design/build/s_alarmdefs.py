@@ -34,7 +34,7 @@ def chipx(t):
 
 dialog = f'''<label for="dlg" class="overlay" aria-label="Close"></label>
 <div class="dialog" role="dialog" aria-labelledby="dlg-t" style="left:50%;top:40px;transform:translateX(-50%);width:640px">
-<div style="padding:20px 24px 0;display:flex;justify-content:space-between;align-items:flex-start"><div style="display:flex;flex-direction:column;gap:4px"><h2 id="dlg-t" style="margin:0;font-size:20px;font-weight:600;color:var(--ink-gray-9)">AT-401 Lead · high</h2><span class="qs">ALD-0012 · Koyo 1 · changed 3 Nov by Tunde B.</span></div>{close_btn("dlg")}</div>
+<div style="padding:20px 24px 0;display:flex;justify-content:space-between;align-items:flex-start"><div style="display:flex;flex-direction:column;gap:4px"><h2 id="dlg-t" style="margin:0;font-size:20px;font-weight:600;color:var(--ink-gray-9)">AT-401 Lead · high</h2><span class="qs">ALD-0012 · Koyo 1 · changed 3 Nov by Ngozi E.</span></div>{close_btn("dlg")}</div>
 <div style="padding:20px 24px;display:flex;flex-direction:column;gap:22px;max-height:660px;overflow:auto">
 <section style="display:flex;flex-direction:column;gap:12px"><h3 class="h3">When it raises</h3>
 <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:12px">

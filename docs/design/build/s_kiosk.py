@@ -48,7 +48,7 @@ login = f'''{topbar()}
 <div style="display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:12px;background:var(--surface-gray-1);font-size:14px;line-height:1.5;color:var(--ink-gray-7)">
 <div style="display:flex;gap:10px"><span style="color:var(--ink-gray-6);display:flex;margin-top:2px">{ic("info","i s35")}</span><span>Signing in takes both: your Frappe login on this kiosk, renewed every 7 days, and your own PIN every time. A PIN on its own signs no one in, so every stop reason, sample and approval is recorded against you.</span></div>
 <div style="display:flex;gap:10px"><span style="color:var(--ink-amber-7);display:flex;margin-top:2px">{ic("lock","i s35")}</span><span>Yusuf B. has not signed in here yet. The first time takes the Frappe login once, then a new PIN on this screen.</span></div></div>
-<span class="qs" style="font-size:14px">Not listed? A Factory Manager adds your Frappe user to this kiosk in App settings → Kiosks.</span></div>
+<span class="qs" style="font-size:14px">Not listed? The plant head adds your Frappe user to this kiosk in Plant settings → Kiosks.</span></div>
 <div style="border-left:1px solid var(--outline-gray-1);background:var(--surface-gray-1);padding:28px 32px;display:flex;flex-direction:column;align-items:center;gap:18px">
 <span class="av" style="width:64px;height:64px;flex:0 0 64px;font-size:20px">{mp(0, "KE")}</span><div style="text-align:center;display:flex;flex-direction:column;gap:2px"><div style="font-size:18px;font-weight:600;color:var(--ink-gray-9)">{mp(1, "Kemi E.")}</div><div class="qs tab" style="font-size:14px">{mp(2, "kemi.e@koyo1.ng")} · {mp(3, "Machine Operator")}<br><span style="color:var(--ink-green-7)">Frappe login on this kiosk until 1 Dec</span></div><div style="font-size:14px;color:var(--ink-gray-7);margin-top:6px">Enter your 6-digit PIN</div></div>
 <div style="display:flex;gap:12px">{dots}</div>
@@ -96,7 +96,7 @@ openk = f"""<div style="position:relative;flex:1;background:var(--surface-gray-1
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">{field('Shift', sel('Morning · 06:00 – 14:00', 'out'))}{field('Production run', sel('RUN-0412 · from WO-0412', 'out'), hint='From ERPNext. Hidden when ERPNext is not linked.')}</div>
 <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:var(--surface-green-2);font-size:14px"><span style="color:var(--ink-green-7);display:flex">{ic("check")}</span><span style="color:var(--ink-gray-8)">This tablet is registered as T-02 for Filling hall T-02.</span></div>
 </div>
-<div style="padding:16px 28px 24px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--outline-gray-1)"><span class="qs" style="font-size:13px;max-width:280px">Opens full screen. Leaving full screen needs a Floor Supervisor's name and PIN. Closing writes every log-in to the shift.</span><span style="display:flex;gap:10px"><a href="Dashboard.dc.html" class="kb">Cancel</a><a href="KioskLogin.dc.html" class="kb solid">Open kiosk</a></span></div>
+<div style="padding:16px 28px 24px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--outline-gray-1)"><span class="qs" style="font-size:13px;max-width:280px">Opens full screen. Leaving full screen needs a Floor Supervisor's name and PIN. Closing writes every log-in to the shift.</span><span style="display:flex;gap:10px"><a href="KioskLogin.dc.html" class="kb">Cancel</a><a href="KioskLogin.dc.html" class="kb solid">Open kiosk</a></span></div>
 </div></div></div>"""
 write('KioskOpen.dc.html', kpage('Open kiosk', openk))
 
@@ -183,7 +183,7 @@ qa = f'''{topbar(('GO', 'Grace O.', 'Quality Inspector'), ('K1', 'Quality lab ·
 <div style="display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;background:var(--surface-red-2);border:1px solid var(--outline-red-3)"><span style="color:var(--ink-red-7);display:flex">{ic("flask","i")}</span><div style="flex:1"><div style="font-size:16px;font-weight:600;color:var(--ink-gray-9)">TRIP-0007 is waiting for you: sample 2 is due now</div><div style="font-size:14px;color:var(--ink-gray-7)">Sample 1 at 08:36 read 2.1 µg/L. Take sample 2 at SP-1, at least 10 min later. The line stays stopped until you release it.</div></div><a href="KioskSample.dc.html" class="kb solid" style="height:48px">Record sample 2</a></div>
 <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">{qa_tiles}</div>
 <div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px">
-{card('QH-0031 · held product', '256 bags, 14 loose sachets and 2.3 m³ · opened by TRIP-0007', lots, '<a href="QualityHold.dc.html" class="kb" style="height:48px;font-size:15px">Open hold</a>', 'var(--outline-amber-3)')}
+{card('QH-0031 · held product', '256 bags, 14 loose sachets and 2.3 m³ · opened by TRIP-0007', lots, '<a href="KioskDecide.dc.html" class="kb" style="height:48px;font-size:15px">Open hold</a>', 'var(--outline-amber-3)')}
 {card('Routine checks', 'From the plant quality plan · lead check paused during the trip', checks)}
 </div>
 </div>

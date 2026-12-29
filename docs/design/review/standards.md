@@ -1,6 +1,6 @@
 # frappe-ui standards, checked on every board
 
-29 Dec 2026, on all 171 boards: 138 desktop, 16 kiosk, 17 phone. Rules come from frappe-ui's own skill (`SKILL.md`, `CORE.md`, `DATA.md`), its component source and recipes, `ui-design`, `review-ui-states` and `frappe-app-dev`.
+29 Dec 2026, on all 205 boards: 168 desktop, 18 kiosk, 19 phone. Rules come from frappe-ui's own skill (`SKILL.md`, `CORE.md`, `DATA.md`), its component source and recipes, `ui-design`, `review-ui-states` and `frappe-app-dev`.
 
 ## What was wrong
 
@@ -10,41 +10,43 @@ Colours, type, buttons and the sidebar already followed frappe-ui. Page structur
 
 | Standard | Result |
 | --- | --- |
-| Colours come from tokens, no fixed values | 171 of 171 boards. The six app logos in the app switcher keep their own colours |
-| Text is 12 px or larger, badges and avatars aside | 20,518 of 20,518 |
-| Contrast of 4.5 to 1, light and dark | 40,582 of 40,582, disabled controls aside |
-| One primary action per screen or dialog | 171 of 171 |
-| Buttons use the library's heights | 934 of 934 |
-| Page header with breadcrumb left and actions right | 155 of 155 desktop and phone boards. Kiosks have their own top bar |
-| One sidebar | The same 11 company links on 29 boards, the same 15 plant links on 95, the edge box's 6 on 12 |
+| Colours come from tokens, no fixed values | 205 of 205 boards. The six app logos in the app switcher keep their own colours |
+| Text is 12 px or larger, badges and avatars aside | 25,944 of 25,944 |
+| Contrast of 4.5 to 1, light and dark | 51,376 of 51,376, disabled controls aside |
+| One primary action per screen or dialog | 205 of 205 |
+| Buttons use the library's heights | 1,240 of 1,240 |
+| Page header with breadcrumb left and actions right | 183 of 183 desktop and phone boards. Kiosks have their own top bar; the level map and the three log in pages have none, like Frappe's own log in page |
+| One sidebar | One component on 162 boards: management links on 35, plant links on 115, the edge box's 6 on 12. Which links show depends on the person's level and on what the plant page setup turned on |
 | No number cards or number strips on lists | 0 on 28 list boards |
-| Alerts are neutral, with colour in the icon only | 87 of 87 on desktop and phone |
-| A status always has the same badge colour | 904 badges, no conflicts |
-| Dialogs are named, modal and can be closed | 45 of 45 |
-| Tabs and segments say which one is selected | 84 of 84 |
+| Alerts are neutral, with colour in the icon only | 104 of 104 on desktop and phone |
+| A status always has the same badge colour | 1,038 badges, no conflicts |
+| Dialogs are named, modal and can be closed | 61 of 61 |
+| Tabs and segments say which one is selected | 103 of 103 |
 
 ## Behaviour
 
 | Standard | Result |
 | --- | --- |
-| Every control does something | 2,194 pressed, none dead, no script errors |
-| Every link opens a real screen | 3,277 of 3,277. One goes to the API reference in this repository |
-| Every button, link and field has a name for screen readers | 6,212 of 6,212 |
-| List search, with an empty state and Clear when nothing matches | 24 of 24 |
-| List headers sort up, down and back | 81 of 81 |
+| Every control does something | 2,562 pressed, none dead, no script errors |
+| Every link opens a real screen | 4,045 of 4,045. One goes to the API reference in this repository |
+| Every button, link and field has a name for screen readers | 7,898 of 7,898 |
+| List search, with an empty state and Clear when nothing matches | 25 of 25 |
+| List headers sort up, down and back | 105 of 105 |
 | Select mode, bulk action, toast with Undo | 6 of 6 |
-| Select opens a listbox, Escape closes it, focus returns | 103 of 103 |
-| Menus move with the arrow keys and close on Escape | 107 of 107 |
-| Dialogs take focus and close on Escape | 75 of 75 |
-| A missing required field is named under the field | 28 of 28 |
-| Light and dark, kept between screens | 171 of 171 |
-| Touch targets: 48 px on kiosks, 40 px on phones | 470 of 470 measured. 5 inline ones could not be measured |
+| Select opens a listbox, Escape closes it, focus returns | 124 of 124 |
+| Menus move with the arrow keys and close on Escape | 130 of 130 |
+| Dialogs take focus and close on Escape | 88 of 88 |
+| A missing required field is named under the field | 32 of 32 |
+| Light and dark, kept between screens | 205 of 205 |
+| Touch targets: 48 px on kiosks, 40 px on phones | 520 of 520 measured. 5 inline ones could not be measured |
+| A connection can be picked, drawn, moved with its machine, removed and brought back, in all 7 layout editors | All pass |
+| Each person opens on their own level, sees only their own menu, and a kiosk never leads out | All pass, 5 log ins and every kiosk board |
 
 ## Where the design departs from frappe-ui, on purpose
 
 - **Secondary text is gray-6, not gray-5.** frappe-ui's gray-5 reads at 4.2 to 1. This was decided in the UI baseline.
 - **Kiosks are larger and use tinted banners.** They are read from a distance with gloves on, so controls are 48 px or more.
-- **The sidebar has two scopes.** Company items, or a plant switcher and plant items. It is one component.
+- **The sidebar has two scopes.** Management items, or plant items. Management also gets All plants and the switcher inside a plant; plant roles don't. It is one component.
 - **Machinery figures are our own.** frappe-ui has no plant symbols. They follow ISA-101.
-- **Two small setup tables have no sort:** hold template tests and shifts. The kiosk picker in App settings has no header row because it selects what the form beside it shows.
+- **Three small setup tables have no sort:** hold template tests, shifts, and roles and levels. The kiosk picker in App settings has no header row because it selects what the form beside it shows.
 - **Boards are HTML that mirrors the components.** Charts are drawn; the app should use frappe-ui's charts.

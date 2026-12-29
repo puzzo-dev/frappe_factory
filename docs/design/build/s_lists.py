@@ -175,12 +175,12 @@ pl('TripList.dc.html', 'TripList.dc.html', crumb(*K, ('Interlock trips', None)),
 HL = 'grid-template-columns:minmax(0,1.4fr) minmax(0,1.3fr) 120px minmax(0,1.3fr) 24px'
 kholds = [('QH-0031', 'Lead trip TRIP-0007 · 22 Nov', '256 bags + 14 sachets, T5 2.3 m³', ('Open', 'amber'), 'L1 waiting on lab · L2 scrap · L3 reprocess', 'QualityHold.dc.html'),
           ('QH-0030', 'Coliform plate failed · 18 Nov', '40 bags · 800 sachets', ('Closed', 'gray'), 'Scrapped · signed Grace O.', None),
-          ('QH-0029', 'Lead trip TRIP-0006 · 14 Nov', '430 bags · 8,600 sachets', ('Closed', 'gray'), '310 released with deviation (Tunde B.), 120 scrapped', None),
+          ('QH-0029', 'Lead trip TRIP-0006 · 14 Nov', '430 bags · 8,600 sachets', ('Closed', 'gray'), '310 released with deviation (Ngozi E.), 120 scrapped', None),
           ('QH-0028', 'Customer complaint · taste · 6 Nov', '120 bags · 2,400 sachets', ('Closed', 'gray'), 'Released · lab clear', None),
           ('QH-0025', 'Turbidity trip TRIP-0005 · 3 Nov', '180 bags · 3,600 sachets', ('Closed', 'gray'), 'Released · all samples pass', None),
           ('QH-0023', 'UV trip TRIP-0004 · 27 Oct', '64 bags · 1,280 sachets', ('Closed', 'gray'), 'Scrapped · signed Grace O.', None),
           ('QH-0021', 'Seal leak, routine check · 19 Oct', '35 bags · 700 sachets', ('Closed', 'gray'), 'Reworked · resealed and recounted', None),
-          ('QH-0019', 'Date code missing · 11 Oct', '210 bags · 4,200 sachets', ('Closed', 'gray'), 'Released with deviation (Tunde B.)', None)]
+          ('QH-0019', 'Date code missing · 11 Oct', '210 bags · 4,200 sachets', ('Closed', 'gray'), 'Released with deviation (Ngozi E.)', None)]
 khr = [row(HL, [c2(i, t), f'<span class="c tab" style="color:var(--ink-gray-8)">{q}</span>', f'<span>{bd(*s)}</span>', f'<span class="c qs">{n}</span>', f'<span style="color:var(--ink-gray-4);display:flex">{ic("chev-r","i s35")}</span>'], h, 56) for i, t, q, s, n, h in kholds]
 pl('HoldList.dc.html', 'HoldList.dc.html', crumb(*K, ('Quality holds', None)), f'{btn("Hold product","plus")}',
    kpis(('Open', '1', 'QH-0031', 'var(--ink-amber-7)'), ('Held this month', '726 bags', '14,520 sachets · plus T5 water', ''), ('Released', '310 bags', '43% of held', ''), ('Scrapped', '160 bags', 'plus 156 bags in L2 if confirmed', '')) +
@@ -249,6 +249,6 @@ qht_body = f'''<div style="display:grid;grid-template-columns:minmax(0,1fr) 300p
 <aside class="card" style="display:flex;flex-direction:column;gap:12px"><div class="divy" style="font-size:13px">
 <div class="prow"><span>Template</span><span>QHT-003</span></div><div class="prow"><span>Process template</span><span><a href="CompanyTemplates.dc.html">Sachet water v3</a></span></div>
 <div class="prow"><span>Used by</span><span>Koyo 1, Plant B, Plant D</span></div><div class="prow"><span>Last used</span><span><a href="QualityHold.dc.html">QH-0031</a> · today</span></div>
-<div class="prow"><span>Edited</span><span>3 Nov · Tunde B.</span></div></div>
+<div class="prow"><span>Edited</span><span>3 Nov · Ngozi E.</span></div></div>
 <p class="qs" style="margin:0;line-height:1.5">Plants keep their own copy. Push changes to them from here; each plant's Factory Manager accepts.</p>{btn("Push to 3 plants")}</aside></div>'''
 co('QHTemplate.dc.html', 'CoHolds.dc.html', crumb(('Process templates', 'CompanyTemplates.dc.html'), ('Sachet water', 'CompanyTemplates.dc.html'), ('QHT-003 Lead trip', None)), f'{btn("Discard",kind="ghost")}<button type="button" class="btn solid">Save</button>', qht_body)

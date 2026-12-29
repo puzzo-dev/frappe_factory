@@ -2,11 +2,13 @@ from ff import *
 from ui import *
 import symbols as S
 import symbols_ind as I
+import conn as C
 
 head = header(crumb(('Plants','Plants.dc.html'),('Koyo 1','Main.dc.html'),('Symbol library',None)),
   f'{btn("Import SVG","upload","ghost")}<button type="button" class="btn solid">{ic("plus")}New symbol</button>')
 
 packs = [
+  ('Connections', 'Built-in · in every plant · 5', [(m, C.icon48(k)) for k, m, _ in C.KINDS], None),
   ('Rice milling', 'Built-in pack · 8', [(n, f()) for n, f in I.RICE], 'Husker'),
   ('Edible oil', 'Built-in pack · 7', [(n, f()) for n, f in I.OIL], None),
   ('Poultry farm', 'Built-in pack · 12', [(n, f()) for n, f in I.POULTRY], None),
@@ -20,14 +22,14 @@ def card(n, sv, on):
     return f'''<div style="display:flex;flex-direction:column;border-radius:12px;{bord};overflow:hidden;cursor:pointer;background:var(--surface-base)">
 <div style="height:76px;display:grid;place-items:center;background:var(--surface-gray-1)">{S.box(sv, 48)}</div>
 <div style="padding:8px 10px;font-size:13px;font-weight:500;color:var(--ink-gray-8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{n}</div></div>'''
-sections = ''
-for title, meta, items, sel in packs:
-    sections += f'''<section style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:baseline;gap:8px"><h2 class="h3">{title}</h2><span class="qs">{meta}</span></div>
-<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px">{"".join(card(n, sv, n == sel) for n, sv in items)}</div></section>'''
-
-grid = f'''<div style="flex:1;min-width:0;overflow:auto"><div class="body" style="gap:22px">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div style="display:flex;gap:8px;align-items:center"><span class="in muted" style="width:220px">{ic("search")}<span class="grow">Search 49 symbols</span></span>
-<div class="seg"><span class="on">All</span><span>Built-in</span><span>Your company</span></div></div>{fsel("Pack", ['All packs', 'General', 'Rice milling', 'Edible oil', 'Poultry farm', 'Water and beverage'])}</div>
+def grid_(pick):
+    sections = ''
+    for title, meta, items, sel in packs:
+        sections += f'''<section style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:baseline;gap:8px"><h2 class="h3">{title}</h2><span class="qs">{meta}</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px">{"".join(card(n, sv, n == pick) for n, sv in items)}</div></section>'''
+    return f'''<div style="flex:1;min-width:0;overflow:auto"><div class="body" style="gap:22px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div style="display:flex;gap:8px;align-items:center"><span class="in muted" style="width:220px">{ic("search")}<span class="grow">Search 54 symbols</span></span>
+<div class="seg"><span class="on">All</span><span>Built-in</span><span>Your company</span></div></div>{fsel("Pack", ['All packs', 'Connections', 'General', 'Rice milling', 'Edible oil', 'Poultry farm', 'Water and beverage'])}</div>
 <div class="alert" style="background:var(--surface-gray-1);border-color:var(--outline-gray-1)"><span style="color:var(--ink-gray-6);display:flex">{ic("info")}</span><span style="font-size:13px;line-height:1.5;color:var(--ink-gray-7)">A plant uses the general symbols plus its industry pack. Anything missing: upload an SVG, or place a <b style="font-weight:500">Generic machine</b> (a labelled box with state colour and up to three values) and swap it for a drawn symbol later. Your company's symbols are shared by all its plants.</span></div>
 {sections}
 </div></div>'''
@@ -46,7 +48,7 @@ panel = f'''<aside class="panel" style="flex-basis:24rem;width:24rem"><div style
 {big('Running')}
 <div class="seg"><span class="on">Running</span><span>Stopped</span><span>Fault</span></div></div>
 <div style="display:flex;flex-direction:column;gap:6px"><h3 class="h3">States it reads</h3><div class="divy">{sl}</div></div>
-<div style="display:flex;flex-direction:column;gap:6px"><h3 class="h3">Ports</h3><div class="divy">{pl}</div><span class="qs">Pipes and chutes snap to ports in the layout editor.</span></div>
+<div style="display:flex;flex-direction:column;gap:6px"><h3 class="h3">Ports</h3><div class="divy">{pl}</div><span class="qs">Connections snap to ports in the layout editor.</span></div>
 <div class="divy">
 <div class="prow"><span>Version</span><span>v1 · 20 Nov 2026</span></div>
 <div class="prow"><span>Used in</span><span>Rice mill · 1 layout</span></div>
@@ -57,4 +59,18 @@ panel = f'''<aside class="panel" style="flex-basis:24rem;width:24rem"><div style
 </div>
 <div style="display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--outline-gray-1)">{btn("Duplicate to edit","copy")}{btn("Download","download","ghost")}</div></aside>'''
 
-write('Symbols.dc.html', page('Symbol library', shell('Symbols.dc.html', head, f'<div style="display:flex;flex:1;min-height:0">{grid}{panel}</div>'), {"$preview": {"width": 1440, "height": 900}}))
+write('Symbols.dc.html', page('Symbol library', shell('Symbols.dc.html', head, f'<div style="display:flex;flex:1;min-height:0">{grid_('Husker')}{panel}</div>'), {"$preview": {"width": 1440, "height": 900}}))
+
+# ---- a connection selected
+mean = ''.join(f'<div style="display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0">{C.sample("pipe", st, 76, 20)}<span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:500;color:var(--ink-gray-8)">{t}</span><span class="qs" style="line-height:1.4">{d}</span></span></div>' for st, t, d in C.STATES)
+cpanel = f'''<aside class="panel" style="flex-basis:24rem;width:24rem"><div style="padding:16px;display:flex;flex-direction:column;gap:20px;overflow:auto">
+<div style="display:flex;justify-content:space-between;align-items:flex-start"><div style="display:flex;flex-direction:column;gap:4px"><h2 class="h2">Pipe</h2><span class="qs">Connection · Built-in, in every plant</span></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><h3 class="h3">Its four states</h3><div class="divy">{mean}</div><span class="qs" style="line-height:1.5">Each state has its own shape as well as its colour, so it reads in black and white. When a device asks for less motion, the flow marks stay still and the arrows remain.</span></div>
+<div style="display:flex;flex-direction:column;gap:6px"><h3 class="h3">Where the state comes from</h3><div class="divy">
+<div class="prow"><span>By default</span><span>The machine that feeds it, and any valve on the way</span></div>
+<div class="prow"><span>Or a flow tag</span><span>Running above a limit you set</span></div>
+<div class="prow"><span>Or a running tag</span><span>On or off, from the PLC</span></div></div></div>
+<div class="divy"><div class="prow"><span>Joins</span><span>Any two ports, in or out</span></div><div class="prow"><span>Carries</span><span>Water, oil, steam, diesel and more</span></div><div class="prow"><span>Used in</span><span>Every plant · 8 layouts</span></div></div>
+<span class="qs" style="line-height:1.5">A conveyor, elevator or screw with its own motor is a machine: use its symbol, and join it with connections.</span>
+</div></aside>'''
+write('SymbolsConnection.dc.html', page('Symbol library', shell('Symbols.dc.html', head, f'<div style="display:flex;flex:1;min-height:0">{grid_("Pipe")}{cpanel}</div>'), {"$preview": {"width": 1440, "height": 900}}))

@@ -18,8 +18,8 @@ def general():
 {field('Date and number format', sel('22 Nov 2026 · 1,234.50', 'out'))}
 </div>
 {section('Units', [
-  row('Measurement system', 'Metric. Pack units such as a bag of 20 sachets or a tray of 30 eggs come from each Process Template.', f'<span class="in out" style="width:150px"><span class="grow">Metric</span>{ic("chev-d","i s35")}</span>'),
-  row('Show the machine unit next to pack units', 'For example 1,743 bags · 34,860 sachets. Keeps counts from being misread.', SW_ON),
+  row('New plants start with', 'Readings in bar, m³/h, °C and kW. What a plant counts and packs comes from its Process Template, and the plant can change both.', f'<span class="in out" style="width:150px"><span class="grow">Metric</span>{ic("chev-d","i s35")}</span>'),
+  row('Show the machine unit next to packs', 'For example 1,743 bags · 34,860 sachets. A plant can turn it off.', SW_ON),
 ])}
 {section('Shifts', [
   row('Default shift pattern', 'Morning 06–14, Afternoon 14–22, Night 22–06. New plants start with this.', f'<span class="in out" style="width:150px"><span class="grow">3 × 8 h</span>{ic("chev-d","i s35")}</span>'),
@@ -32,25 +32,47 @@ def general():
 </div>'''
 
 # ---------------- Users and roles
+def rtabs(on):
+    t = lambda n, h, o: f'<a href="{h}" class="t{" on" if o else ""}" role="tab" aria-selected="{str(bool(o)).lower()}">{n}</a>'
+    return f'<div class="tabs" role="tablist" style="padding:0;margin-top:16px">{t("Users", "CompanyUsers.dc.html", on == 0)}{t("Roles and levels", "CompanyRoles.dc.html", on == 1)}</div>'
+def levels_table():
+    C = 'grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1.5fr)'
+    G = [('Management', 'Opens on the Dashboard of every plant', [('Operations Manager', 'Every plant', 'Runs and sets up all plants, plant pages and kiosks'), ('Operations Executive', 'Every plant, read only', 'Sees the same screens and exports; changes nothing')]),
+         ('Plant', 'Opens on the plant they are assigned to', [('Factory Manager', 'Their plant', 'The plant head: runs it, sets it up, approves flows, layouts and deviations'), ('Floor Supervisor', 'Their plant, no setup', 'Alarms, trips, runs, stops and handover; proposes flow and layout changes'), ('Storekeeper', 'Resources at their plant', 'Refills, stock and material requests')]),
+         ('Kiosk', 'Opens on the tablets they are assigned to', [('Maintenance Technician', 'Their kiosks', 'Plant engineers and technicians: equipment, readings, jobs, spare parts'), ('Quality Inspector', 'Their kiosks', 'Samples, held lots, QA release'), ('Machine Operator', 'Their kiosks', 'Counts, stop reasons, rejects')])]
+    o = ''
+    for g, d, rs in G:
+        o += f'<section style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;align-items:baseline;gap:8px"><h3 class="h3">{g}</h3><span class="qs">{d}</span></div><div class="list" style="margin:0"><div class="lh" style="{C};margin:0"><span>Role</span><span>Opens on</span><span>Can do</span></div>' + ''.join(f'<div class="lr" style="{C};margin:0;cursor:default;min-height:44px"><span class="t1">{a}</span><span class="c qs" style="color:var(--ink-gray-7);white-space:normal">{b}</span><span class="c qs" style="color:var(--ink-gray-7);white-space:normal;line-height:1.4">{c}</span></div>' for a, b, c in rs) + '</div></section>'
+    return o
+def roles_panel():
+    return f'''{title('Users and roles', 'Three levels. The role decides which one a person opens on.', btn("Invite user","plus"))}{rtabs(1)}
+<div style="display:flex;flex-direction:column;gap:28px;padding-top:24px">{levels_table()}
+{section('How it works', [
+  row('More than one role', 'The person opens on the highest level they have and can go down from there.', '<span class="qs">Highest wins</span>'),
+  row('More than one plant', 'A plant head with two or more plants opens on the last one and switches between theirs only.', '<span class="qs">Frappe User Permission on Plant</span>'),
+  row('Kiosk roles in a browser', 'They are sent to their kiosk. Add Floor Supervisor if someone also needs the plant pages.', '<span class="qs">Kiosk only</span>'),
+  row('System Manager', 'Frappe&#39;s own role, for connector keys and system settings. It does not change where a person opens.', '<span class="qs">No level</span>')])}
+</div>'''
 def users():
-    roles = [('Factory Manager', 2), ('Floor Supervisor', 3), ('Quality Inspector', 2), ('Maintenance Technician', 2), ('Machine Operator', 9)]
-    api_note = '<div class="qs" style="line-height:1.5">API keys are Frappe\'s own, on each User record. A key works as its user, with the same roles and plants: a Floor Supervisor\'s key sees their floor, a Factory Manager\'s sees every plant.</div>'
-    rc = ''.join(f'<span class="chip" style="height:26px"><span class="k">{r}</span>{n}</span>' for r, n in roles)
-    UC = 'grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) 96px 170px 20px'
-    us = [('TB', 'Tunde B.', 'tunde.b@koyo.ng', 'Factory Manager, System Manager', 'All 6 plants', ('—', 'gray')),
-          ('MA', 'Musa A.', 'musa.a@koyo1.ng', 'Floor Supervisor', 'Koyo 1', ('T-02, T-03 · PIN set', 'gray')),
-          ('BN', 'Bola N.', 'bola.n@koyo1.ng', 'Floor Supervisor', 'Koyo 1', ('T-02, T-03 · PIN set', 'gray')),
-          ('GO', 'Grace O.', 'grace.o@koyo1.ng', 'Quality Inspector', 'Koyo 1', ('T-06, T-02 · PIN set', 'gray')),
-          ('IK', 'Ibrahim K.', 'ibrahim.k@koyo1.ng', 'Maintenance Technician', 'Koyo 1', ('T-05 · PIN set', 'gray')),
-          ('KE', 'Kemi E.', 'kemi.e@koyo1.ng', 'Machine Operator', 'Koyo 1', ('T-02 · PIN set', 'gray')),
-          ('YB', 'Yusuf B.', 'yusuf.b@koyo1.ng', 'Machine Operator', 'Koyo 1', ('T-03 · no PIN yet', 'amber')),
-          ('AF', 'Amaka F.', 'amaka.f@koyo.ng', 'Floor Supervisor, Quality Inspector', 'Poultry farm', ('Poultry T-01 · PIN set', 'gray'))]
-    ur = ''.join(f'<div class="lr" style="{UC};margin:0;cursor:default;min-height:48px"><span style="display:flex;align-items:center;gap:8px;min-width:0"><span class="av">{a}</span><span class="c"><div class="t1">{n}</div><div class="m tab">{e}</div></span></span><span class="c qs" style="color:var(--ink-gray-7)">{r}</span><span class="c qs">{p}</span><span>{bd(*b)}</span><span style="color:var(--ink-gray-4);display:flex">{ic("more","i s35")}</span></div>' for a, n, e, r, p, b in us)
-    return f'''{title('Users and roles', 'Frappe users with Frappe Factory roles. Roles give permissions; plants and kiosk assignments limit where they apply.', btn("Invite user","plus") )}
+    roles = [('Operations Manager', 1), ('Operations Executive', 1), ('Factory Manager', 6), ('Floor Supervisor', 4), ('Storekeeper', 2), ('Quality Inspector', 2), ('Maintenance Technician', 4), ('Machine Operator', 11)]
+    api_note = '<div class="qs" style="line-height:1.5">API keys are Frappe\'s own, on each User record. A key works as its user, with the same roles and plants: a Floor Supervisor\'s key sees their plant, an Operations Manager\'s sees every plant.</div>'
+    UC = 'grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 104px minmax(0,1fr) 20px'
+    us = [('TB', 'Tunde B.', 'tunde.b@koyo.ng', 'Operations Manager, System Manager', 'All 6 plants', ('Management', 'gray')),
+          ('AK', 'Adaeze K.', 'adaeze.k@koyo.ng', 'Operations Executive', 'All 6 plants', ('Management, read only', 'gray')),
+          ('NE', 'Ngozi E.', 'ngozi.e@koyo1.ng', 'Factory Manager', 'Koyo 1', ('Koyo 1', 'gray')),
+          ('ID', 'Ifeoma D.', 'ifeoma.d@koyo.ng', 'Factory Manager', 'Poultry farm', ('Poultry farm', 'gray')),
+          ('MA', 'Musa A.', 'musa.a@koyo1.ng', 'Floor Supervisor', 'Koyo 1', ('Koyo 1', 'gray')),
+          ('IK', 'Ibrahim K.', 'ibrahim.k@koyo1.ng', 'Maintenance Technician', 'Koyo 1', ('Kiosk T-05', 'gray')),
+          ('GO', 'Grace O.', 'grace.o@koyo1.ng', 'Quality Inspector', 'Koyo 1', ('Kiosk T-06', 'gray')),
+          ('KE', 'Kemi E.', 'kemi.e@koyo1.ng', 'Machine Operator', 'Koyo 1', ('Kiosk T-02', 'gray')),
+          ('YB', 'Yusuf B.', 'yusuf.b@koyo1.ng', 'Machine Operator', 'Koyo 1', ('Kiosk T-03, no PIN yet', 'amber')),
+          ('AO', 'Ade O.', 'ade.o@koyo.ng', 'Factory Manager', 'None', ('Nowhere yet, needs a plant', 'amber'))]
+    ur = ''.join(f'<div class="lr" style="{UC};margin:0;cursor:default;min-height:48px"><span style="display:flex;align-items:center;gap:8px;min-width:0"><span class="av">{a}</span><span class="c"><div class="t1">{n}</div><div class="m tab">{e}</div></span></span><span class="c qs" style="color:var(--ink-gray-7);white-space:normal">{r}</span><span class="c qs">{p}</span><span>{bd(*b)}</span><span style="color:var(--ink-gray-4);display:flex">{ic("more","i s35")}</span></div>' for a, n, e, r, p, b in us)
+    return f'''{title('Users and roles', 'Frappe users with Frappe Factory roles. The role sets the level a person opens on; the plant or kiosk they are assigned to sets which one.', btn("Invite user","plus") )}
+{rtabs(0)}
 <div style="display:flex;flex-direction:column;gap:20px;padding-top:20px">
-<div style="display:flex;flex-wrap:wrap;gap:6px">{rc}</div>
-<div style="display:flex;gap:8px;align-items:center"><span class="in muted" style="width:240px">{ic("search")}<span class="grow">Search users</span></span>{fsel("Plant", ['All plants', 'Koyo 1', 'Plant B', 'Plant D', 'Oil mill', 'Rice mill', 'Poultry farm'])}{fsel("Role", ['Any role', 'Factory Manager', 'Floor Supervisor', 'Quality Inspector', 'Maintenance Technician', 'Machine Operator'])}</div>
-<div class="list" style="margin:0"><div class="lh" style="{UC};margin:0"><span>User</span><span>Roles</span><span>Plants</span><span>Kiosks and PIN</span><span></span></div>{ur}</div>
+<div style="display:flex;gap:8px;align-items:center"><span class="in muted" style="width:240px">{ic("search")}<span class="grow">Search users</span></span>{fsel("Plant", ['All plants', 'Koyo 1', 'Plant B', 'Plant D', 'Oil mill', 'Rice mill', 'Poultry farm'])}{fsel("Role", ['Any role'] + [r for r, _ in roles])}</div>
+<div class="list" style="margin:0"><div class="lh" style="{UC};margin:0"><span>User</span><span>Roles</span><span>Plants</span><span>Opens on</span><span></span></div>{ur}</div>
 {api_note}
 {section('Rules', [
   row('Restart and QA release need different people', 'The Quality Inspector who releases a line cannot also restart it as Floor Supervisor.', SW_ON),
@@ -72,15 +94,16 @@ def templates():
     tl = ''.join(f'''<div class="lr" style="{TC};margin:0;min-height:56px;{"background:var(--surface-gray-2)" if on else ""}"><span style="display:flex;align-items:center;gap:10px;min-width:0"><span style="display:flex;gap:2px">{"".join(S.box(x, 22) for x in pics)}</span><span class="t1">{n}</span></span><span class="qs">{v}</span><span class="c qs">{u}</span><a href="{lay}" class="btn ghost" style="justify-self:end">{ic("pen")}Edit layout</a></div>''' for n, v, u, lay, pics, on in TEMPLATES)
     def sets(a, b, href=None, link='Edit'):
         l = f'<a href="{href}" style="font-size:13px">{link}</a>' if href else ''
-        return f'<div style="display:grid;grid-template-columns:170px minmax(0,1fr) 80px;gap:12px;padding:10px 0;font-size:14px;line-height:1.45"><span style="color:var(--ink-gray-6)">{a}</span><span style="color:var(--ink-gray-8)">{b}</span><span style="text-align:right">{l}</span></div>'
+        return f'<div style="display:grid;grid-template-columns:170px minmax(0,1fr) 92px;gap:12px;padding:10px 0;font-size:14px;line-height:1.45"><span style="color:var(--ink-gray-6)">{a}</span><span style="color:var(--ink-gray-8)">{b}</span><span style="text-align:right">{l}</span></div>'
     return f'''{title('Process templates', 'What a new plant starts with for its industry. Editing a template changes new plants only; each plant keeps its own copy.', f'{btn("Import")}<button type="button" class="btn solid">New template</button>')}
 <div style="display:flex;flex-direction:column;gap:24px;padding-top:20px">
 <div class="list" style="margin:0"><div class="lh" style="{TC};margin:0"><span>Template</span><span>Version</span><span>Used by</span><span></span></div>{tl}</div>
 <section style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="margin:0;font-size:14px;font-weight:600;color:var(--ink-gray-8)">Sachet and bottled water · sets up</h3>{btn("Duplicate","copy","ghost")}</div>
 <div class="divy">
-{sets('Units of count', 'Machine unit: sachet, 50 cl. Pack unit: bag of 20 sachets (10 L). Stock unit: bag. Rated filler speed 2,000 sachets an hour.')}
+{sets('Production units', 'Sachet 50 cl and bag of 20; bottle 75 cl and pack of 12; litre and m³ for bulk water. Fillers rated 2,000 sachets an hour.', 'SettingsUnits.dc.html', 'See at Koyo 1')}
+{sets('Units for readings', 'bar, m³/h, %, °C, µS/cm, µg/L, NTU, Hz, kW. Tags keep the unit their device sends.', 'SettingsUnitsReadings.dc.html', 'See at Koyo 1')}
 {sets('Starter layout', 'Treatment and filling: borehole, RO, UV, lead analyser, T4 verify, T5 quarantine, 10 fillers', 'LayoutEditor.dc.html', 'Edit layout')}
-{sets('Symbol pack', 'Water and beverage, 7 symbols, plus the 15 general ones', 'Symbols.dc.html', 'Open')}
+{sets('Symbol pack', 'Water and beverage, 7 symbols, plus the 20 general ones', 'Symbols.dc.html', 'Open')}
 {sets('Alarm definitions', '21, with cause and action filled in', 'AlarmDefs.dc.html')}
 {sets('Interlocks', '3 quality-related: lead high-high, turbidity high, UV intensity low')}
 {sets('Quality hold templates', 'QHT-003 lead trip · QHT-004 turbidity trip', 'QHTemplate.dc.html', 'Edit')}
@@ -133,6 +156,7 @@ def tb():
 
 build('CompanyGeneral.dc.html', 'General', general())
 build('CompanyUsers.dc.html', 'Users and roles', users())
+build('CompanyRoles.dc.html', 'Users and roles', roles_panel())
 build('CompanyTemplates.dc.html', 'Process templates', templates())
 build('CompanyWhatsApp.dc.html', 'WhatsApp', whatsapp())
 build('CompanyTB.dc.html', 'ThingsBoard', tb())
@@ -143,7 +167,7 @@ pdots = lambda n, f: ''.join(f'<span style="width:12px;height:12px;border-radius
 pin_panel = f'''<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px"><div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font-size:18px;font-weight:600;color:var(--ink-gray-9)">Kiosk PIN</h2>
 <p class="ps" style="font-size:14px;max-width:560px">Your PIN signs you in on the kiosks you are assigned to, after you tap your name, while your Frappe login on that kiosk is valid (you enter it every 7 days). A PIN on its own signs no one in.</p></div>{close_btn("dlg")}</div>
 <div style="display:flex;flex-direction:column;gap:24px;padding-top:20px">
-<p class="qs" style="margin:0">Set on 3 Nov 2026. Last used at Quality lab T-06 on 22 Nov, 07:12.</p>
+<p class="qs" style="margin:0">Set on 3 Nov 2026. Last used at Filling hall T-02 on 22 Nov, 06:02.</p>
 <section style="display:flex;flex-direction:column;gap:14px"><h3 style="margin:0;font-size:14px;font-weight:600;color:var(--ink-gray-8)">Change your PIN</h3>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
 {field('Your Frappe password', inp('••••••••••', 'focus'), req=True, hint='Proves it is you before the PIN changes.')}
@@ -153,11 +177,11 @@ pin_panel = f'''<div style="display:flex;align-items:flex-start;justify-content:
 <div><button type="button" class="btn solid" disabled>Save PIN</button></div></section>
 <section style="display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font-size:14px;font-weight:600;color:var(--ink-gray-8)">Kiosks you can sign in on</h3>
 <div class="divy" style="font-size:14px">
-<div style="display:flex;justify-content:space-between;padding:10px 0"><span style="color:var(--ink-gray-8)">Quality lab T-06 · Koyo 1</span><span class="qs">Quality view · for deviation approvals</span></div>
-<div style="display:flex;justify-content:space-between;padding:10px 0"><span style="color:var(--ink-gray-8)">Filling hall T-02 · Koyo 1</span><span class="qs">Line view</span></div></div></section>
+<div style="display:flex;justify-content:space-between;padding:10px 0"><span style="color:var(--ink-gray-8)">Filling hall T-03 · Koyo 1</span><span class="qs">Line view · opens and closes the session</span></div>
+<div style="display:flex;justify-content:space-between;padding:10px 0"><span style="color:var(--ink-gray-8)">Filling hall T-02 · Koyo 1</span><span class="qs">Line view · opens and closes the session</span></div></div></section>
 </div>'''
-from p_home import head as dh, body as db
-bg = shell('Dashboard.dc.html', dh, db, scope='company')
+import s_main as SM
+bg = shell('Main.dc.html', SM.head, SM.body)
 dlg = f'''{closer("dlg")}<div class="ff ffov" style="position:absolute;inset:0;display:block;min-height:0;background:transparent"><label for="dlg" class="overlay" aria-label="Close"></label>
-<div class="dialog" role="dialog" aria-label="Kiosk PIN" style="left:50%;top:64px;transform:translateX(-50%);width:760px;max-height:780px;overflow:auto;padding:28px 32px">{pin_panel}</div></div>'''
-write('KioskPin.dc.html', page('Kiosk PIN', f'<div style="position:relative">{bg}{dlg}</div>', {"$preview": {"width": 1440, "height": 900}}))
+<div class="dialog" role="dialog" aria-label="Kiosk PIN" style="left:50%;top:64px;transform:translateX(-50%);width:760px;max-height:780px;overflow:auto;padding:28px 32px">{pin_panel}</div></div><i data-lv="s" hidden></i>'''
+write('KioskPin.dc.html', page('Kiosk PIN', f'<div style="position:relative">{bg}{dlg}</div>', SM.props, SM.js, SM.extra))

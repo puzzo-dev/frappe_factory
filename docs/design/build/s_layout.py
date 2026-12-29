@@ -1,5 +1,6 @@
 from ff import *
-import symbols as S
+import symbols as S, json
+from ui import E_
 
 def place(inner, x, y, s=1.0, label=None, sub=None, lx=None, name=None):
     lab = ''
@@ -13,19 +14,19 @@ P = 'fill="none" stroke="var(--ink-gray-6)" stroke-width="1.5"'
 def T(x, y, t, size=12, w=500, col='var(--ink-gray-8)', anchor='middle'):
     return f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="{size}" font-weight="{w}" fill="{col}">{t}</text>'
 FX = [112 + 66*i for i in range(10)]
-pipes = f'''
-<path d="M78 161 H96 V183 H121" {P}/>
-<path d="M150 170 H246" {P}/>
-<path d="M172 76 V170 M196 76 V170 M220 76 V170" {P}/>
-<path d="M262 170 H305" {P}/>
-<path d="M357 170 H446" {P}/>
-<path d="M400 109 V170" fill="none" stroke="var(--ink-gray-5)" stroke-dasharray="3 3"/>
-<path d="M482 170 H520 V64 H574 V88" {P}/>
-<path d="M590 133 H620 V164 H651" {P}/>
-<path d="M464 188 V210 H512 V226" {P}/>
-<path d="M680 151 H760 V320 H{FX[0]+24}" {P}/>
-{''.join(f'<path d="M{x+24} 320 V354" {P}/>' for x in FX)}
-'''
+from conn import conn, icon48, KINDS
+pipes = ''.join([
+  conn('M76 161 H96 V183 H123', 'T2', 'P-301', carries='Permeate', by='Running while P-301 runs.'),
+  conn('M150 170 H248', 'P-301', 'CF-301', carries='Permeate'),
+] + [conn(f'M{x} 76 V167', f'DP-3{c}', 'CF-301', st='off', carries='Minerals') for x, c in ((172, 'A'), (196, 'B'), (220, 'C'))] + [
+  conn('M260 170 H307', 'CF-301', 'UV-301', carries='Permeate', by='Running while P-301 runs.'),
+  conn('M355 170 H448', 'UV-301', 'XV-301', carries='Treated water', by='Running while P-301 runs.'),
+  '<path d="M400 109 V167" fill="none" stroke="var(--ink-gray-5)" stroke-dasharray="3 3"/>',
+  conn('M480 170 H520 V64 H574 V90', 'XV-301', 'T4', st='off', carries='Treated water', by='Running while P-301 runs and XV-301 points to T4.'),
+  conn('M588 133 H620 V164 H653', 'T4', 'P-401', st='off', carries='Treated water', by='Running while P-401 runs.'),
+  conn('M464 186 V210 H512 V228', 'XV-301', 'T5', carries='Treated water', by='Running while P-301 runs and XV-301 points to T5.'),
+  conn(f'M678 151 H760 V320 H{FX[0]+24} V356 ' + ' '.join(f'M{x+24} 320 V356' for x in FX[1:]), 'P-401', 'F1 – F10', st='off', carries='Treated water', by='Running while P-401 runs.'),
+])
 syms = ''.join([
   place(S.tank_v(0.7), 20, 100, 1.6, 'T2', 'Permeate'),
   place(S.pump(True), 110, 159, 1.0, 'P-301'),
@@ -38,7 +39,7 @@ syms = ''.join([
   place(S.tank_v(0.0), 540, 80, 1.4, 'T4', '2 m³'),
   place(S.pump(False), 640, 140, 1.0, 'P-401'),
   place(S.tank_v(0.46), 488, 220, 1.0, 'T5', 'Quarantine'),
-] + [place(S.filler(i != 8), FX[i], 350, 1.0, f'F{i+1}') for i in range(10)])
+] + [place(S.filler(False), FX[i], 350, 1.0, f'F{i+1}') for i in range(10)])
 
 SEL = '''<g aria-label="Selected P-401">
 <rect x="636" y="136" width="56" height="56" fill="none" stroke="var(--ink-blue-7)" stroke-width="1.25"/>
@@ -66,10 +67,11 @@ cats = [
   ('Instruments', [('Analyser', S.analyser()), ('Level', S.level()), ('Flow meter', S.flow())]),
   ('Packaging', [('Sachet filler', S.filler(True))]),
 ]
+CONNS = ('Connections', [(n, icon48(k)) for k, n, _ in KINDS])
 
 LAYERS = [('live', 'Live values', 'activity', 'Values and states drawn over symbols'), ('labels', 'Labels', 'type', 'Tag names and captions'),
           ('inst', 'Instruments', 'gauge', 'Analysers, level and flow'), ('equip', 'Equipment', 'shapes', 'Tanks, pumps, valves, machines'),
-          ('pipes', 'Pipes', 'pipe', 'Drawn from Process flow'), ('bg', 'Background', 'layout', 'Areas, walls and the floor image')]
+          ('pipes', 'Connections', 'pipe', 'Pipes, chutes, belts, ducts, power'), ('bg', 'Background', 'layout', 'Areas, walls and the floor image')]
 def layers_panel(sel_tag, sel_type):
     eye_on = '<svg class="i s35" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
     eye_off = '<svg class="i s35" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3 3.9M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
@@ -107,7 +109,8 @@ def zoomed(svg):
             f'<div aria-label="Minimap" style="position:absolute;right:16px;bottom:16px;width:{mw}px;height:{mh:.0f}px;background:var(--surface-base);border:1px solid var(--outline-gray-2);border-radius:8px;box-shadow:var(--shadow-sm);overflow:hidden">'
             f'<div style="opacity:.7">{mini}</div><div style="position:absolute;left:{vx:.0f}px;top:{vy:.0f}px;width:{vw:.0f}px;height:{vh:.0f}px;border:1.5px solid var(--ink-blue-8);border-radius:3px;background:oklch(0.62 0.19 252 / 0.06)"></div></div>')
 
-def editor(fname, cats, canvas_svg, sel_icon, sel_tag, sel_type, asset, binds, layout_name, plant_name, plant_href, ver, live, nsym, issues_txt, side_kw, top=96, pos=('640','140'), feeds='', flow_href='AssetFlow.dc.html', layouts=None):
+def editor(fname, cats, canvas_svg, sel_icon, sel_tag, sel_type, asset, binds, layout_name, plant_name, plant_href, ver, live, nsym, issues_txt, side_kw, top=96, pos=('640','140'), feeds='', flow_href='AssetFlow.dc.html', layouts=None, problems=(), opt=None, flow_v='v4'):
+    cats = [CONNS] + list(cats)
     # ---------- palette ----------
     pal = ''
     for c, items in cats:
@@ -120,7 +123,7 @@ def editor(fname, cats, canvas_svg, sel_icon, sel_tag, sel_type, asset, binds, l
     <sc-if value="{{{{is_lt__sym}}}}" hint-placeholder-val="{{{{ true }}}}">
     <div style="padding:12px 12px 8px"><span class="in muted">{ic("search")}<span class="grow">Search {nsym} symbols</span></span></div>
     <div style="flex:1;overflow:auto;padding:0 12px 16px">{pal}</div>
-    <div style="border-top:1px solid var(--outline-gray-1);padding:10px 12px" class="qs">Click a symbol to place it, then drag it. <a href="Symbols.dc.html">Open library</a></div></sc-if>
+    <div style="border-top:1px solid var(--outline-gray-1);padding:10px 12px" class="qs">Click a symbol to place it, or a connection to draw it from port to port. <a href="Symbols.dc.html">Open library</a></div></sc-if>
     <sc-if value="{{{{is_lt__lay}}}}" hint-placeholder-val="{{{{ false }}}}">{layers_panel(sel_tag, sel_type)}</sc-if></div>'''
 
     # ---------- inspector ----------
@@ -130,7 +133,7 @@ def editor(fname, cats, canvas_svg, sel_icon, sel_tag, sel_type, asset, binds, l
     <sc-if value="{{{{is_it__bind}}}}" hint-placeholder-val="{{{{ true }}}}"><div style="flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:16px">
     {field('Asset', sel(asset), hint='The Plant Asset this symbol stands for.')}
     {field('Label', inp(sel_tag))}
-    {field('Feeds into', inp(feeds), hint='From Plant Asset → Feeds into. Pipes are drawn from it.') if feeds else ''}
+    {field('Feeds into', inp(feeds), hint='From Process flow. Connections are drawn from it.') if feeds else ''}
     <div style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3 class="h3">States</h3><span class="qs">From the symbol's ports</span></div>
     {''.join(bind(*b) for b in binds)}
     </div>
@@ -173,16 +176,24 @@ def editor(fname, cats, canvas_svg, sel_icon, sel_tag, sel_type, asset, binds, l
     <a href="{flow_href}" class="btn">{ic("pipe")}From flow</a>{btn("Preview","eye")}<button type="button" class="btn solid">Publish</button></div></header>'''
 
     tools = f'''<div style="position:absolute;left:50%;top:16px;transform:translateX(-50%);display:flex;gap:2px;padding:4px;border-radius:12px;background:var(--surface-elevation-2);box-shadow:var(--shadow-2xl)">
-    {"".join(f'<button type="button" class="btn ico tool{" on" if i == 0 else ""}" data-gk="tool" data-v="{n}" title="{n}" aria-label="{n}">{ic(k)}</button>' for i, (n, k) in enumerate((("Select", "pointer"), ("Pipe", "pipe"), ("Text", "type"), ("Move canvas", "move"))))}</div>'''
+    {"".join(f'<button type="button" class="btn ico tool{" on" if i == 0 else ""}" data-gk="tool" data-v="{n}" title="{n}" aria-label="{n}">{ic(k)}</button>' for i, (n, k) in enumerate((("Select", "pointer"), ("Connect", "pipe"), ("Text", "type"), ("Move canvas", "move"))))}</div>'''
     issues = f'''<div style="position:absolute;left:16px;bottom:20px;max-width:calc(100% - 248px);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:6px 10px;border-radius:10px;background:var(--surface-elevation-2);box-shadow:var(--shadow-2xl);font-size:13px">{issues_txt}<button type="button" class="btn ghost xs">Show</button></div>'''
 
-    canvas = f'<div class="grid-bg" style="flex:1;min-width:0;position:relative;background-color:var(--surface-gray-1);overflow:hidden">{zoomed(canvas_svg)}{tools}{issues}</div>'
+    canvas = f'<div class="grid-bg" data-ly="{E_(json.dumps(dict(problems=list(problems), flow=flow_v, **(opt or {}))))}" style="flex:1;min-width:0;position:relative;background-color:var(--surface-gray-1);overflow:hidden">{zoomed(canvas_svg)}{tools}{issues}</div>'
 
     html = f'<div class="ff">{sidebar(fname, **side_kw)}<div style="flex:1;min-width:0;display:flex;flex-direction:column">{topbar}<div style="display:flex;flex:1;min-height:0">{palette}{canvas}{inspector}</div></div></div>'
     write(fname, page('Layout editor · ' + layout_name, html, {"$preview": {"width": 1440, "height": 900}}))
 
 
-editor('LayoutEditor.dc.html', cats, canvas_svg, S.pump(True), 'P-401', 'Centrifugal pump · v3', 'P-401 · Fill pump',
-       [('running', 'PLC-1 · P-401.RUN', 'bool', True, 'Off'), ('speed', 'PLC-1 · P-401.HZ', 'number · Hz', True, '0.0'), ('fault', '', 'bool', False)],
-       'Treatment and filling', 'Koyo 1', 'Main.dc.html', 'Draft · v13', 'Live: v12', 46,
-       '<span style="color:var(--ink-amber-8);display:flex">' + ic("alert-t","i s35") + '</span><span style="color:var(--ink-gray-8)">2 problems</span><span class="qs">P-401 fault · XV-402 not placed</span>', {}, layouts=KOYO_LAYOUTS, feeds='<span class="chip" style="height:20px">XV-402</span> <span class="chip" style="height:20px">F1 – F10</span>')
+KOYO = dict(sel_icon=S.pump(True), sel_tag='P-401', sel_type='Centrifugal pump · v3', asset='P-401 · Fill pump',
+       binds=[('running', 'PLC-1 · P-401.RUN', 'bool', True, 'Off'), ('speed', 'PLC-1 · P-401.HZ', 'number · Hz', True, '0.0'), ('fault', '', 'bool', False)],
+       layout_name='Treatment and filling', plant_name='Koyo 1', plant_href='Main.dc.html', ver='Draft · v13', live='Live: v12', nsym=51,
+       issues_txt='<span style="color:var(--ink-amber-8);display:flex">' + ic("alert-t","i s35") + '</span><span style="color:var(--ink-gray-8)">2 problems</span><span class="qs">P-401 fault · XV-402 not placed</span>',
+       side_kw={}, layouts=KOYO_LAYOUTS, feeds='<span class="chip" style="height:20px">XV-402</span> <span class="chip" style="height:20px">F1 – F10</span>',
+       problems=[('P-401', 'Its fault state has no tag'), ('XV-402', 'In Process flow v4, not placed yet')])
+if __name__ == '__main__':
+    editor('LayoutEditor.dc.html', cats, canvas_svg, **KOYO)
+    # the same editor with a connection selected, one being drawn, and one left with a loose end
+    editor('LayoutConnection.dc.html', cats, canvas_svg, **KOYO, opt=dict(sel='T4|P-401'))
+    editor('LayoutConnect.dc.html', cats, canvas_svg, **KOYO, opt=dict(wire=dict(k='pipe', a='T5', p='r', e=[612, 262])))
+    editor('LayoutLooseEnd.dc.html', cats, canvas_svg, **KOYO, opt=dict(sel='w1', wires=[dict(id='w1', k='pipe', a='T5', ap='r', e=[616, 244], w='Treated water')]))

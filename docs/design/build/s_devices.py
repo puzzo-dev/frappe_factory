@@ -20,7 +20,7 @@ devlist = f'''<div style="flex:0 0 19rem;width:19rem;border-right:1px solid var(
 <div style="display:flex;flex-direction:column">{dl}</div>
 <p class="qs" style="padding:12px;margin:0">6 devices · 132 tags · read and kept by OpsEdge K1 · screens update every 2 s</p></div>'''
 
-TC = 'grid-template-columns:minmax(0,1.3fr) 150px 64px 92px 72px 104px 72px 28px'
+TC = 'grid-template-columns:minmax(0,1.3fr) 140px 76px 92px 72px 104px 72px 28px'
 tags = [
   ('AT-401.LEAD', 'Lead at SP-1', 'IR 30001 · 4–20 mA', 'µg/L', '2 s', '0.05', '1.6', 'Good', 'IL-01'),
   ('AT-301.PH', 'pH after remineralization', 'HR 40103 · F32', '', '2 s', '0.02', '8.0', 'Good', 'IL-02'),
@@ -32,7 +32,7 @@ tags = [
   ('P-401.RUN', 'Fill pump running', 'Coil 00033 · bool', '', '1 s', '—', 'Off', 'Good', ''),
   ('P-401.HZ', 'Fill pump speed', 'HR 40141 · U16 ÷10', 'Hz', '2 s', '0.5', '0.0', 'Good', ''),
   ('IL-01.PERM', 'Filler run permissive', 'Coil 00001 · bool', '', '1 s', '—', '0', 'Good', ''),
-  ('DP-102.DP', 'Carbon filter ΔP', 'HR 40109 · F32', 'bar', '5 s', '0.02', '1.3', 'Good', ''),
+  ('DP-102.DP', 'Carbon filter ΔP', 'HR 40109 · F32', 'kPa → bar', '5 s', '0.02', '1.3', 'Good', ''),
   ('KS-401.RST', 'Panel key switch', 'DI 10021 · bool', '', '1 s', '—', '0', 'Good', ''),
 ]
 tr = ''
@@ -50,7 +50,7 @@ detail = f'''<div style="flex:1;min-width:0;display:flex;flex-direction:column;o
 <div class="alert" style="background:var(--surface-gray-1);border-color:var(--outline-gray-1)"><span style="color:var(--ink-gray-6)">{ic("lock")}</span><div style="display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.5;color:var(--ink-gray-7)"><span class="ttl" style="font-size:14px">Read only</span>Commands are off for Koyo 1. A tag can be written only when it is marked writable here, commands are on in Plant settings, and the edge agent allows writes.</div></div>
 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="display:flex;gap:8px"><span class="in muted" style="width:220px">{ic("search")}<span class="grow">Search 48 tags</span></span>{fsel("Interlocked", ['Any interlocked', 'Interlocked', 'Not interlocked'])}{fsel("Quality", ['Any quality', 'Good', 'Stale', 'No data'])}</div><span class="qs">Values live · 2 s</span></div>
 <div class="list"><div class="lh" style="{TC}"><span>Tag</span><span>Address</span><span>Unit</span><span>Poll · deadband</span><span class="r" style="display:flex">Value</span><span>Quality</span><span>Write</span><span></span></div>{tr}</div>
-<p class="qs" style="margin:0">F32 is a 32-bit float, word order high-low. Deadband is the smallest change that is stored; the interlock tags still stream every poll to the edge.</p>
+<p class="qs" style="margin:0">Unit is what the device sends; an arrow means it is shown in the plant's unit for that quantity. F32 is a 32-bit float, word order high-low. Deadband is the smallest change that is stored; the interlock tags still stream every poll to the edge.</p>
 </div></div>'''
 
 write('Devices.dc.html', page('Devices and tags', shell('Devices.dc.html', head, f'<div style="display:flex;flex:1;min-height:0">{devlist}{detail}</div>'), {"$preview": {"width": 1440, "height": 900}}))

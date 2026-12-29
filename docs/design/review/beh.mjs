@@ -57,7 +57,7 @@ for (const n of names) {
     await shut();
   }
   const sh = one('.side-head');
-  if (sh && n !== 'DashboardMenu') { sh.click(); await tick(2); const am = all('.appmenu').find((x) => /Theme/.test(x.textContent)); ok('Sidebar: its menu holds profile, theme and settings', n, am && /Profile/.test(am.textContent) && /ettings/.test(am.textContent)); await shut(); }
+  if (sh && n !== 'DashboardMenu') { sh.click(); await tick(2); const am = all('.appmenu').find((x) => /Theme/.test(x.textContent)); ok('Sidebar: its menu holds profile and theme', n, am && /Profile/.test(am.textContent) ); await shut(); }
   for (const x of all('button').filter((e) => !e.disabled && !e.closest('.side'))) {
     if (!x.isConnected) continue; x.click(); await tick(1); const g = one('.kdlg'); if (!g) { await shut(); continue; }
     const t = x.textContent.trim().slice(0, 30); await tick(3);

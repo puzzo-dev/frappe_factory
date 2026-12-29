@@ -18,10 +18,7 @@ def put(svg, x, y, label, value='', s=S_, warn=None):
         mark = f'<g transform="translate({x+w-4:.0f} {y-4:.0f})"><polygon points="7,0 14,7 7,14 0,7" fill="{c}"/><text x="7" y="10.5" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">{"3" if warn=="amber" else "2"}</text></g>'
     return f'<g class="sy" data-sy="{label}" data-st="{value}" data-p="{x},{y},{s}"><g transform="translate({x} {y}) scale({s})">{svg}</g>{lab}{mark}</g>'
 
-def pipe(d, run=True):
-    base = f'<path d="{d}" fill="none" stroke="var(--outline-gray-3)" stroke-width="3" stroke-linejoin="round"/>'
-    flow = f'<path d="{d}" fill="none" stroke="var(--ink-gray-6)" stroke-width="1.5" class="flow" stroke-linejoin="round"/>' if run else ''
-    return base + flow
+from conn import conn, chain, row
 
 from plantpage import plant_screen
 
@@ -29,12 +26,17 @@ from plantpage import plant_screen
 y1, y2 = 30, 250
 mid1, mid2 = y1 + 30, y2 + 30
 rice = ''.join([
-  pipe(f'M75 {mid1} H760'),
-  pipe(f'M790 {y1+46} H815 V{y2-14} H770 V{y2+2}'),
-  pipe(f'M770 {mid2} H100'),
-  pipe(f'M790 {y2+12} H840'),
-  pipe(f'M703 {y2+44} V370 H848 V16 H760 V{y1+2}'),
-  pipe(f'M512 {y2+44} V340 H612 V{y2+44}'),
+  row([20, 105, 190, 290], mid1, ['Intake pit', 'E-1', 'Pre-cleaner', 'Dryer D-1'], 'chute', carries='Paddy'),
+  conn(f'M343 {mid1} H397 M443 {mid1} H477', 'Dryer D-1', 'S-1 · S-2', 'chute', carries='Dried paddy'),
+  conn(f'M523 {mid1} H552', 'S-2', 'E-2', 'chute', carries='Dried paddy', by='Running while E-2 runs and the S-2 gate is open.'),
+  row([545, 630, 730], mid1, ['E-2', 'Destoner', 'Husker H-1'], 'chute', carries='Clean paddy'),
+  conn(f'M783 {y1+46} H815 V{y2-14} H770 V{y2+4}', 'Husker H-1', 'Aspirator', 'chute', carries='Brown rice and husk'),
+  row([740, 640, 540, 440, 340, 240, 140], mid2, ['Aspirator', 'Separator', 'W-1', 'W-2', 'Grader', 'Color sorter', 'Bagger B-1'], 'chute', carries='Rice', rev=True),
+  conn(f'M147 {mid2} H70', 'Bagger B-1', 'Store', 'belt', carries='50 kg bags'),
+  conn(f'M793 {y2+14} H846', 'Aspirator', 'Boiler', 'duct', carries='Husk'),
+  conn(f'M693 {y2+46} H716 V370 H848 V16 H760 V{y1+4}', 'Separator', 'Husker H-1', 'chute', carries='Unhusked paddy', ret=True),
+  conn(f'M493 {y2+36} H514 V354 H549', 'W-2', 'Bran bin', 'duct', carries='Bran'), conn(f'M593 {y2+36} H612 V354 H575', 'W-1', 'Bran bin', 'duct', carries='Bran'),
+  '<path d="M551 344 h22 l-4 18 h-14 z" fill="var(--surface-base)" stroke="var(--ink-gray-6)" stroke-width="1.5"/>',
 ])
 rice += ''.join([
   put('<path d="M6 10 h36 l-10 22 h-16 z" fill="var(--surface-base)" stroke="var(--ink-gray-6)" stroke-width="1.5"/>', 20, y1, 'Intake pit', '6.2 t/h'),
@@ -54,8 +56,8 @@ rice += ''.join([
   put(I.color_sorter(), 240, y2, 'Color sorter', 'reject 1.1 %'),
   put(I.bagger(), 140, y2, 'Bagger B-1', '50 kg · 7/min'),
   f'<text x="40" y="{mid2+4}" text-anchor="middle" font-size="12" fill="var(--ink-gray-6)">Bags →</text>',
-  f'<text x="842" y="{y2+4}" text-anchor="end" font-size="12" fill="var(--ink-gray-6)">husk to boiler</text>',
-  f'<text x="562" y="354" text-anchor="middle" font-size="12" fill="var(--ink-gray-6)">bran to bran bin</text>',
+  f'<text x="842" y="{y2+34}" text-anchor="end" font-size="12" fill="var(--ink-gray-6)">to boiler</text>',
+  f'<text x="562" y="376" text-anchor="middle" font-size="12" fill="var(--ink-gray-6)">Bran bin</text>',
   f'<text x="760" y="384" text-anchor="middle" font-size="12" fill="var(--ink-gray-6)">unhusked paddy back to husker</text>',
 ])
 rice_svg = f'<svg viewBox="0 0 860 400" width="100%" role="img" aria-label="Rice mill line: intake, cleaning, drying, silos, destoner, husker, separator, two whiteners, grader, color sorter, bagger. All running; whitener W-2 load high." style="display:block">{rice}</svg>'
@@ -74,12 +76,13 @@ write('RiceMill.dc.html', plant_screen(
 y1, y2 = 30, 250
 mid1, mid2 = y1 + 30, y2 + 30
 oil = ''.join([
-  pipe(f'M75 {mid1} H300'),
-  pipe(f'M318 {mid1-6} H330 V22 H535 M365 22 V38 M450 22 V38 M535 22 V38'),
-  pipe(f'M405 {y1+26} H640 M490 {y1+26} H500 M575 {y1+26} H640'),
-  pipe(f'M354 {y1+44} V150 M439 {y1+44} V150 M354 150 H439 M354 150 H40 V{mid2+12} H74'),
-  pipe(f'M524 {y1+44} V150 H439', run=False),
-  pipe(f'M130 {mid2+10} H700'),
+  row([20, 100, 175, 255], mid1, ['Seed silo', 'E-1', 'Cleaner', 'Cooker'], 'chute', carries='Soybean seed'),
+  conn(f'M308 {mid1-6} H330 V20 H380 V{y1+8}', 'Cooker', 'EX-1', 'chute', carries='Cooked meal'), conn(f'M384 20 H465 V{y1+8}', 'Cooker', 'EX-2', 'chute', carries='Cooked meal'),
+  conn(f'M469 20 H550 V{y1+8}', 'Cooker', 'EX-3', 'chute', 'blk', carries='Cooked meal', by='The cooker runs, but EX-3 has tripped.'),
+  conn(f'M403 {y1+26} H442 M488 {y1+26} H527 M573 {y1+26} H647', 'EX-1 · EX-2 · EX-3', 'Cake to store', 'belt', carries='Cake'),
+  conn(f'M439 {y1+76} V150 H40 V{mid2+12} H80 M354 {y1+76} V150', 'EX-1 · EX-2', 'Crude oil', carries='Crude oil'),
+  conn(f'M524 {y1+76} V150 H443', 'EX-3', 'Crude oil', 'pipe', 'off', carries='Crude oil', by='Running while EX-3 runs. It tripped at 07:41.'),
+  row([70, 150, 240, 330, 420, 510, 600, 700], mid2 + 10, ['Crude oil', 'Filter press', 'Neutralizer', 'Bleacher', 'Heater', 'Deodorizer', 'Refined oil', 'Bottling'], carries='Oil'),
 ])
 oil += ''.join([
   put(I.silo(0.7), 20, y1, 'Seed silo', '70 %'),
@@ -98,7 +101,7 @@ oil += ''.join([
   put(I.column(), 510, y2, 'Deodorizer', '240 °C · 3 mbar'),
   put(S.tank_v(0.62), 600, y2, 'Refined oil', '62 %'),
   put(I.bottle_filler(), 700, y2, 'Bottling', '1 L · 42/min'),
-  f'<text x="200" y="144" text-anchor="middle" font-size="12" fill="var(--ink-gray-6)">crude oil to tank</text>',
+  f'<text x="200" y="142" text-anchor="middle" font-size="12" fill="var(--ink-gray-6)">crude oil to tank</text>',
 ])
 oil_svg = f'<svg viewBox="0 0 860 400" width="100%" role="img" aria-label="Edible oil line: seed silo, elevator, cleaner, cooker, three expellers, crude oil tank, filter press, neutralizer, bleacher, heater, deodorizer, refined tank, bottling. Expeller EX-3 tripped on overload." style="display:block">{oil}</svg>'
 
@@ -136,17 +139,13 @@ def house(x, tag, birds, temp, env, lay, st):
         o += f'<g transform="translate({x+HW-8} {HY-8})"><polygon points="7,0 14,7 7,14 0,7" fill="oklch(0.723 0.152 71.82)"/><text x="7" y="10.5" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">2</text></g>'
     return f'<g class="sy" data-sy="{tag}" data-st="Layer house" data-p="{x},{HY},1" data-b="{HW},{HH}">{o}</g>'
 poul = ''.join([
-  pipe('M75 50 H100 M135 50 H180 M235 50 H262 M318 50 H340'),
-  pipe('M383 44 H410 V110 H560'),
-  pipe('M115 110 H410'),
-  pipe('M560 110 H745', run=False),
-  ''.join(pipe(f'M{x+95} 110 V{HY}') for x in HX[:3]),
-  pipe(f'M{HX[3]+95} 110 V{HY}', run=False),
-  pipe('M548 50 H600 M630 50 H680 M712 50 H780 V123 H105'),
-  ''.join(pipe(f'M{x+120} 123 V{HY}') for x in HX[:3]),
-  ''.join(pipe(f'M{x+95} {HY+HH} V312') for x in HX[:3]),
-  pipe('M115 312 H560'),
-  pipe('M620 312 H650 M710 312 H740'),
+  row([20, 85, 165, 245], 50, ['Maize silo', 'E-1', 'Hammer mill', 'Mixer'], 'chute', carries='Maize', w=55), conn('M293 50 H340', 'Mixer', 'Feed bin FB-1', 'chute', carries='Feed'),
+  conn(f'M378 42 H410 V112 H115 V{HY} M410 112 H535 V{HY} M325 112 V{HY}', 'Feed bin FB-1', 'H1 – H3', 'chute', carries='Feed', by='Running while the feed auger runs.'),
+  conn(f'M539 112 H745 V{HY}', 'Feed bin FB-1', 'H4', 'chute', 'off', carries='Feed', by='H4 is empty, so its slide gate is closed.'),
+  row([490, 575, 655], 50, ['Water T1', 'Medicator', 'P-1'], carries='Water', w=55, by={'Water T1': 'Running while P-1 runs.', 'Medicator': 'Running while P-1 runs.'}),
+  conn(f'M703 50 H780 V125 H140 V{HY} M350 125 V{HY} M560 125 V{HY}', 'P-1', 'H1 – H3', carries='Water', by='Running while P-1 runs.'),
+  conn(f'M115 {HY+HH} V312 H567 M325 {HY+HH} V312 M535 {HY+HH} V312', 'H1 – H3', 'Egg grader', 'belt', carries='Eggs', by='Running while the egg belt runs.'),
+  conn('M613 312 H657', 'Egg grader', 'Packer', 'belt', carries='Eggs'), conn('M703 312 H747', 'Packer', 'Cold room', 'belt', carries='Trays of 30'),
 ])
 poul += ''.join(house(x, *h) for x, h in zip(HX, houses))
 poul += ''.join([
@@ -161,9 +160,9 @@ poul += ''.join([
   put(I.egg_grader(), 560, 282, 'Egg grader', '3,240 eggs/h', s=1.25),
   put(I.egg_packer(), 650, 282, 'Packer', 'trays of 30', s=1.25),
   put(I.cold_room(), 740, 282, 'Cold room', '12 °C', s=1.25),
-  f'<text x="800" y="113" text-anchor="start" font-size="12" fill="var(--ink-gray-6)">feed</text>',
-  f'<text x="800" y="127" text-anchor="start" font-size="12" fill="var(--ink-gray-6)">water</text>',
-  f'<text x="430" y="306" text-anchor="middle" font-size="12" fill="var(--ink-gray-6)">egg belts to the cross conveyor</text>',
+  f'<text x="792" y="116" text-anchor="start" font-size="12" fill="var(--ink-gray-6)">feed</text>',
+  f'<text x="792" y="130" text-anchor="start" font-size="12" fill="var(--ink-gray-6)">water</text>',
+  f'<text x="430" y="302" text-anchor="middle" font-size="12" fill="var(--ink-gray-6)">egg belts to the cross conveyor</text>',
 ])
 poultry_svg = f'<svg viewBox="0 0 860 390" width="100%" role="img" aria-label="Layer farm: maize silo, elevator, hammer mill, mixer and feed bin feed four layer houses by auger; water tank, medicator and pump feed the drinker lines; egg belts run to the grader, packer and cold room. House H3 is hot at 31.8 °C; H4 is empty for cleaning." style="display:block">{poul}</svg>'
 
@@ -180,10 +179,10 @@ write('PoultryFarm.dc.html', plant_screen(
 # ------------------------------------------------------------------ Plant B (bottled water, data through ThingsBoard)
 LBL = '<rect x="8" y="10" width="32" height="28" rx="3" fill="var(--surface-base)" stroke="var(--ink-gray-6)" stroke-width="1.5"/><rect x="14" y="17" width="20" height="14" rx="1" fill="var(--ink-gray-6)"/><text x="24" y="27" text-anchor="middle" font-size="7" font-weight="700" fill="#fff">LBL</text>'
 pb = ''.join([
-  pipe('M75 60 H100 M135 60 H180 M235 60 H260 M315 60 H340 M395 60 H420 M475 60 H520 M575 60 H600 M655 60 H680'),
-  pipe('M735 60 H800 V280 H760'),
-  pipe('M700 280 H660 M600 280 H560 M500 280 H460 M400 280 H360'),
-  pipe('M492 72 V150 H555'),
+  row([20, 100, 180, 260, 340, 420, 520, 600, 680], 60, ['T1 · raw', 'P-101', 'MMF-101', 'CF-201', 'HP pump', 'RO-1', 'T2 · permeate', 'UV-301', 'P-301'], carries='Water', by={'T1 · raw': 'Running while P-101 runs.', 'T2 · permeate': 'Running while P-301 runs.', 'CF-201': 'Running while the HP pump runs.'}),
+  conn('M733 60 H800 V280 H753', 'P-301', 'Rinse · fill · cap', carries='Treated water'),
+  row([700, 600, 500, 400], 280, ['Rinse · fill · cap', 'Conveyor', 'Labeller', 'Shrink wrapper'], 'belt', carries='Bottles', rev=True), conn('M407 280 H342', 'Shrink wrapper', 'Store', 'belt', carries='Packs of 12'),
+  conn('M473 72 H492 V150 H555', 'RO-1', 'Drain', carries='Concentrate'),
 ])
 pb += ''.join([
   put(S.tank_v(0.71), 20, 30, 'T1 · raw', '71 %'),
@@ -199,7 +198,7 @@ pb += ''.join([
   put(I.conveyor(), 600, 250, 'Conveyor'),
   put(LBL, 500, 250, 'Labeller', '99.6 % good'),
   put(I.bagger(), 400, 250, 'Shrink wrapper', 'packs of 12'),
-  f'<text x="330" y="284" text-anchor="end" font-size="12" fill="var(--ink-gray-6)">Packs of 12 → store</text>',
+  f'<text x="334" y="284" text-anchor="end" font-size="12" fill="var(--ink-gray-6)">Packs of 12 → store</text>',
   f'<text x="562" y="154" text-anchor="start" font-size="12" fill="var(--ink-gray-6)">concentrate to drain · recovery 58 %</text>',
 ])
 pb_svg = f'<svg viewBox="0 0 860 400" width="100%" role="img" aria-label="Bottled water line: raw tank, feed pump, media filter, cartridge filter, high-pressure pump, RO, permeate tank, UV, transfer pump, rinse-fill-cap monoblock, conveyor, labeller and shrink wrapper. RO salt rejection is low." style="display:block">{pb}</svg>'
@@ -215,10 +214,11 @@ write('PlantB.dc.html', plant_screen(
   [('Bottles this shift', '9,860', '821 packs of 12 + 8'), ('Uptime this shift', '94%', '1 stop · power dip 7 min'), ('Production run', 'RUN-0790', 'Bottled water 75 cl')], 'LayoutPlantB.dc.html', live='<span class="dot g"></span>Live · 5 s via ThingsBoard', foot='<span class="dot g"></span>ThingsBoard · synced 5 s ago'))
 
 # ------------------------------------------------------------------ Plant D (sachet water, edge offline since 05:34)
+OFFL = 'The edge box is offline, so its state is not known.'
 pd = ''.join([
-  pipe('M75 60 H100 M135 60 H180 M235 60 H260 M315 60 H340 M395 60 H440 M495 60 H520 M575 60 H600', run=False),
-  pipe('M655 60 H700 V230 H95', run=False),
-  ''.join(pipe(f'M{95+i*110} 230 V250', run=False) for i in range(6)),
+  row([20, 100, 180, 260, 340], 60, ['T1 · raw', 'P-101', 'MMF-101', 'CF-201', 'RO-1'], st='nod', carries='Water', by={n: OFFL for n in ('T1 · raw', 'P-101', 'MMF-101', 'CF-201')}),
+  conn('M393 60 H527', 'RO-1', 'UV-301', 'pipe', 'nod', 'Water', OFFL), conn('M573 60 H607', 'UV-301', 'T2 · permeate', 'pipe', 'nod', 'Water', OFFL),
+  conn('M653 60 H700 V230 H95 V258 ' + ' '.join(f'M{95+i*110} 230 V258' for i in range(1, 6)), 'T2 · permeate', 'F1 – F6', 'pipe', 'nod', 'Treated water', OFFL),
 ])
 pd += ''.join([
   put(S.tank_v(0.62), 20, 30, 'T1 · raw', '62 % at 05:34'),

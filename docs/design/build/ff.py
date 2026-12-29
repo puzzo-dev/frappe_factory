@@ -318,6 +318,7 @@ COMPANY_NAV = [
     ('CoReports.dc.html', 'bars', 'Reports', ''),
 ]
 COMPANY_SETUP = [
+    ('CoSetups.dc.html', 'sliders', 'Plant and kiosk setups'),
     ('AddPlant.dc.html', 'factory', 'Plants and sites'),
     ('Symbols.dc.html', 'shapes', 'Symbol library'),
 ]
@@ -326,7 +327,7 @@ def _head(badge=None, title=None, sub=None, open_=False):
     st = ' style="background:var(--surface-elevation-3);box-shadow:var(--shadow-sm)"' if open_ else ''
     return ('<button type="button" class="side-head"' + st + ' aria-haspopup="menu" aria-label="App menu and app switcher" onClick="{{toggleMenu}}"><span class="logo" aria-hidden="true" style="background:var(--surface-gray-10)">FF</span>'
             '<span style="display:flex;flex-direction:column;min-width:0;flex:1"><span style="font-weight:500;color:var(--ink-gray-9);line-height:1.1">Frappe Factory</span>'
-            '<span style="font-size:13px;color:var(--ink-gray-7);margin-top:3px;line-height:1.1">Tunde B.</span></span>' + ic('chev-d', 'i', 'color:var(--ink-gray-6)') + '</button>')
+            '<span style="font-size:13px;color:var(--ink-gray-7);margin-top:3px;line-height:1.1">{{ui.un}}</span></span>' + ic('chev-d', 'i', 'color:var(--ink-gray-6)') + '</button>')
 
 PLANTS_SW = [('K1', 'Koyo 1', 'Sachet water', 'Main.dc.html'), ('PB', 'Plant B', 'Bottled water', 'PlantB.dc.html'), ('PD', 'Plant D', 'Sachet water · offline', 'PlantD.dc.html'),
              ('OM', 'Oil mill', 'Vegetable oil', 'OilMill.dc.html'), ('RM', 'Rice mill', 'Parboiled rice', 'RiceMill.dc.html'), ('PF', 'Poultry farm', 'Layers and eggs', 'PoultryFarm.dc.html')]
@@ -338,9 +339,11 @@ def _plant_switch(badge, name):
     menu = (f'<sc-if value="{{{{is_plantsw__open}}}}" hint-placeholder-val="{{{{ false }}}}"><div class="menu-scrim" onClick="{{{{toggle_plantsw}}}}" aria-hidden="true"></div>'
             f'<div class="pop appmenu" role="menu" aria-label="Switch plant" style="left:8px;top:92px;width:232px"><div style="padding:4px 8px 6px;font-size:12px;color:var(--ink-gray-6)">Switch plant</div>{items}'
             f'<div style="height:1px;background:var(--outline-gray-1);margin:4px -4px"></div><a class="mi" href="Plants.dc.html" style="font-size:14px;text-decoration:none">{ic("grid")}<span>All plants</span></a></div></sc-if>')
-    return btn_, menu
+    chip = f'<div class="si pchip" style="height:36px;box-sizing:border-box;margin:2px 0 4px;cursor:default"><span style="width:20px;height:20px;border-radius:5px;background:var(--surface-gray-3);color:var(--ink-gray-8);display:grid;place-items:center;font-size:10px;font-weight:600">{badge}</span><span class="lbl" style="font-weight:500;color:var(--ink-gray-8)">{name}</span></div>'
+    back = f'<a class="si" href="Plants.dc.html">{ic("arrow-l")}<span class="lbl">All plants</span></a>'
+    return LV('co', back + btn_) + LV('pl', chip, True), LV('co', menu)
 
-ALIAS = {'RunStart.dc.html': 'Runs.dc.html', 'Trip.dc.html': 'TripList.dc.html', 'QualityHold.dc.html': 'HoldList.dc.html', 'Handover.dc.html': 'Handover.dc.html', 'HandoverHistory.dc.html': 'Handover.dc.html', 'SettingsCommands.dc.html': 'Settings.dc.html', 'PinnedTags.dc.html': None,
+ALIAS = {'LayoutConnection.dc.html': 'LAYOUT', 'LayoutConnect.dc.html': 'LAYOUT', 'LayoutLooseEnd.dc.html': 'LAYOUT', 'RunStart.dc.html': 'Runs.dc.html', 'Trip.dc.html': 'TripList.dc.html', 'QualityHold.dc.html': 'HoldList.dc.html', 'Handover.dc.html': 'Handover.dc.html', 'HandoverHistory.dc.html': 'Handover.dc.html', 'SettingsCommands.dc.html': 'Settings.dc.html', 'PinnedTags.dc.html': None,
          'LayoutRice.dc.html': 'LAYOUT', 'LayoutUtilities.dc.html': 'LAYOUT', 'LayoutPlantB.dc.html': 'LAYOUT', 'LayoutPlantD.dc.html': 'LAYOUT', 'LayoutOil.dc.html': 'LAYOUT', 'LayoutPoultry.dc.html': 'LAYOUT', 'LayoutEditor.dc.html': 'LAYOUT', 'QHTemplate.dc.html': 'CompanyTemplates.dc.html'}
 def _item(href, icon, label, active, cnt='', red=False, layout=False):
     a = ALIAS.get(active, active)
@@ -354,11 +357,9 @@ def sidebar(active, trip_red=True, scope='plant', plant=('K1','Koyo 1'), plant_h
     """One sidebar component for every desktop screen. Top: the app menu (brand + user), as in Frappe CRM and Helpdesk.
     scope='company' on company screens; scope='plant' inside a plant, with a plant switcher under the app menu."""
     if scope == 'company':
-        out = ['<nav class="side" aria-label="Company">', _head(open_=menu_open), '<div class="sgrp" style="margin-top:8px">']
+        out = ['<nav class="side" aria-label="Company">', _head(open_=menu_open), '<div class="slabel" style="margin-top:4px">Management</div><div class="sgrp">']
         out += [_item(h, i, l, active, c, l == 'Interlock trips') for h, i, l, c in COMPANY_NAV]
-        out.append('</div><div class="slabel">Setup</div><div class="sgrp">')
-        out += [_item(h, i, l, active) for h, i, l in COMPANY_SETUP]
-        out.append('</div>' + COLLAPSE + '</nav>')
+        out.append('</div>' + LV('m', '<div class="slabel">Setup</div><div class="sgrp">' + ''.join(_item(h, i, l, active) for h, i, l in COMPANY_SETUP) + '</div>', True) + COLLAPSE + '</nav>')
         return '\n'.join(out) + _menu_block(menu_open)
     _sw, _swmenu = _plant_switch(plant[0], plant[1])
     out = ['<nav class="side" aria-label="Plant">', _head(open_=menu_open), _sw,
@@ -366,11 +367,14 @@ def sidebar(active, trip_red=True, scope='plant', plant=('K1','Koyo 1'), plant_h
     for href, icon, label, cnt in PLANT_NAV:
         if href == 'Main.dc.html': href = plant_href
         if counts is not None: cnt = counts.get(label, '')
-        out.append(_item(href, icon, label, active, cnt, label == 'Interlock trips' and trip_red))
-    out.append('</div><div class="slabel">Setup</div><div class="sgrp">')
-    out += [_item(layout_href if l == 'Layouts' else h, i, l, active, layout=(l == 'Layouts')) for h, i, l in SETUP_NAV]
-    out.append('</div>' + COLLAPSE + '</nav>')
+        it = _item(href, icon, label, active, cnt, label == 'Interlock trips' and trip_red)
+        out.append(LV('runs', it, True) if label == 'Production runs' else it)   # a plant can hide items it doesn't use
+    out.append('</div>' + LV('full', '<div class="slabel">Setup</div><div class="sgrp">' + ''.join(_item(layout_href if l == 'Layouts' else h, i, l, active, layout=(l == 'Layouts')) for h, i, l in SETUP_NAV) + '</div>', True) + COLLAPSE + '</nav>')
     return '\n'.join(out) + _menu_block(menu_open) + _swmenu
+
+def LV(k, h, on=False):
+    """Shown to one level only. m: operations manager, x: operations executive, co: both; h: plant head, s: shift supervisor, pl: both; full: may change setups; act: not read only."""
+    return f'<sc-if value="{{{{ui.{k}}}}}" hint-placeholder-val="{{{{ {str(on).lower()} }}}}">{h}</sc-if>'
 
 def app_menu(left=8, top=50):
     """The app menu (frappe-ui Dropdown) from the sidebar head: the app switcher (Apps) and App settings.
@@ -383,12 +387,12 @@ def app_menu(left=8, top=50):
         return f'<div class="mi{" on" if on else ""}"{ck}>{icon}<span>{label}</span>{r}</div>'
     app = lambda c, t: f'<span style="width:18px;height:18px;border-radius:4px;background:{c};color:#fff;display:grid;place-items:center;font-size:9px;font-weight:700">{t}</span>'
     sep = '<div style="height:1px;background:var(--outline-gray-1);margin:4px -4px"></div>'
-    prof = ('<div style="display:flex;align-items:center;gap:10px;padding:8px 8px 6px"><span class="av" style="width:28px;height:28px;flex:0 0 28px;font-size:11px">TB</span>'
-            '<span style="display:flex;flex-direction:column;min-width:0;line-height:1.2"><span style="font-weight:500;color:var(--ink-gray-9);font-size:14px">Tunde B.</span><span class="qs" style="font-size:12px">tunde.b@koyo.ng</span></span></div>')
+    prof = ('<div style="display:flex;align-items:center;gap:10px;padding:8px 8px 6px"><span class="av" style="width:28px;height:28px;flex:0 0 28px;font-size:11px">{{ui.ui}}</span>'
+            '<span style="display:flex;flex-direction:column;min-width:0;line-height:1.2"><span style="font-weight:500;color:var(--ink-gray-9);font-size:14px">{{ui.un}}</span><span class="qs" style="font-size:12px">{{ui.ur}}</span></span></div>')
     main = (prof + mi(ic('users'), 'Profile', ic('ext', 'i s35')) + mi(ic('bell'), 'Notifications', '<span class="bd gray" style="height:18px;font-size:11px">3</span>') +
-            mi(ic('moon'), 'Theme', '<span style="font-size:12px">Light</span>') + mi(ic('lock'), 'Kiosk PIN', href='KioskPin.dc.html') + sep +
-            mi(ic('grid'), 'Apps', ic('chev-r', 'i s35'), click='toggleApps') + mi(ic('cpu'), 'Open kiosk', ic('ext', 'i s35'), href='KioskOpen.dc.html') + mi(ic('settings'), 'App settings', href='CompanyGeneral.dc.html') + sep +
-            mi(ic('info'), 'Help and docs') + mi(ic('shield'), 'About') + sep + mi(ic('arrow-r'), 'Log out', href='KioskLogin.dc.html'))
+            mi(ic('moon'), 'Theme', '<span style="font-size:12px">Light</span>') + LV('s', mi(ic('lock'), 'Kiosk PIN', href='KioskPin.dc.html')) + sep +
+            mi(ic('grid'), 'Apps', ic('chev-r', 'i s35'), click='toggleApps') + LV('m', mi(ic('settings'), 'App settings', href='CompanyGeneral.dc.html')) + sep +
+            mi(ic('info'), 'Help and docs') + mi(ic('shield'), 'About') + sep + mi(ic('arrow-r'), 'Log out', href='Login.dc.html'))
     sub = (f'<div style="padding:4px 8px 6px;font-size:12px;color:var(--ink-gray-6)">Switch app</div>' +
            mi(app('oklch(0.205 0 0)', 'FF'), 'Frappe Factory', ic('check', 'i s35'), href='Dashboard.dc.html') + mi(app('oklch(0.45 0 0)', 'D'), 'Desk') + mi(app('oklch(0.55 0.16 252)', 'E'), 'ERPNext') + mi(app('oklch(0.6 0.15 150)', 'C'), 'CRM') +
            mi(app('oklch(0.6 0.17 300)', 'H'), 'Helpdesk') + mi(app('oklch(0.55 0.15 30)', 'W'), 'WhatsApp'))
@@ -402,9 +406,11 @@ def _menu_block(default_open=False):
 
 def crumb(*parts):
     """parts: (label, href) pairs; last is current (href None)."""
-    o = ['<div class="crumb">']
+    o = ['<div class="crumb">']; first = False
     for i, (lab, href) in enumerate(parts):
-        if i: o.append('<span class="sep" aria-hidden="true">/</span>')
+        if i and not first: o.append('<span class="sep" aria-hidden="true">/</span>')
+        first = False
+        if href == 'Plants.dc.html': o[-1:] = [o[-1], LV('co', f'<a href="{href}">{lab}</a><span class="sep" aria-hidden="true">/</span>')]; first = True; continue
         if href: o.append(f'<a href="{href}">{lab}</a>')
         else: o.append(f'<span class="cur">{lab}</span>')
     o.append('</div>')
@@ -468,6 +474,8 @@ def finalize(html):
 
 def _ui():
     import ui; return ui.UICSS
+def _cn():
+    import conn; return conn.CSS
 
 def page(title, body, props=None, script_vals='return {};', helmet_extra=''):
     props = props or {}
@@ -482,7 +490,7 @@ def page(title, body, props=None, script_vals='return {};', helmet_extra=''):
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
-<style>{CSS}{_ui()}{helmet_extra}</style>
+<style>{CSS}{_ui()}{_cn()}{helmet_extra}</style>
 </helmet>
 {body}
 </x-dc>

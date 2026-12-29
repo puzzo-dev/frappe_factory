@@ -65,7 +65,7 @@ def trip(name, st='now'):
         o += f'<li class="{s}">{mk}<div class="stc">{h}</div></li>'
     body = (alert(at, ai, t1, t2) + sect('Recovery', f'<ol class="steps">{o}</ol>', f'<span class="qs">{summ}</span>') +
             sect('AT-401 lead', f'<div class="chartbox">{trend_svg()}</div>', tabbtn('8 h', '1 h', '15 min', on=1, group='span'), 'µg/L'))
-    ev = [('flask', '<b>Grace O.</b> logged sample 1, 2.1 µg/L', '08:40'), ('check', '<b>Musa A.</b> marked T4 rinsed', '08:38'), ('msg', '<b>WhatsApp</b> to Tunde B., read', '08:15'), ('check', '<b>Musa A.</b> acknowledged the alarm', '08:15'), ('octagon', 'PLC tripped IL-01', '08:14', 'red')]
+    ev = [('flask', '<b>Grace O.</b> logged sample 1, 2.1 µg/L', '08:40'), ('check', '<b>Musa A.</b> marked T4 rinsed', '08:38'), ('msg', '<b>WhatsApp</b> to Ngozi E., read', '08:15'), ('check', '<b>Musa A.</b> acknowledged the alarm', '08:15'), ('octagon', 'PLC tripped IL-01', '08:14', 'red')]
     pre = {'fail': [('flask', '<b>Grace O.</b> logged sample 2, 4.2 µg/L, fail', '08:52')], 'release': [('pen', '<b>Musa A.</b> recorded the cause', '09:02'), ('flask', '<b>Grace O.</b> logged sample 2, 1.8 µg/L', '08:52')]}
     pre['reset'] = [('shield', '<b>Grace O.</b> released the line', '09:20')] + pre['release']; pre['done'] = [('play', 'Fillers restarted', '09:32'), ('key', 'Key KS-401 turned', '09:31')] + pre['reset']
     ev = (pre.get(st, []) + ev)[:7]
@@ -78,7 +78,7 @@ trip('Trip.dc.html'); trip('TripSampleFailed.dc.html', 'fail'); trip('TripAwaiti
 # ================================================================= Quality hold
 HS = {'now': ('On hold', 'amber', 'amber', 'shield', '256 bags, 14 loose sachets and 2.3 m³ of water are on hold', 'Everything made between the last passing check at 07:55 and the trip at 08:14.'),
  'ready': ('Ready to close', 'blue', 'blue', 'check-c', 'Every lot has a decision', 'Closing posts the stock moves to ERPNext and finishes TRIP-0007.'),
- 'dev': ('Waiting for approval', 'amber', 'amber', 'users', 'Releasing L1 with a deviation needs Tunde B.', 'The S-4 lab result isn’t back. A Factory Manager who isn’t the inspector must agree. Told at 09:40.'),
+ 'dev': ('Waiting for approval', 'amber', 'amber', 'users', 'Releasing L1 with a deviation needs Ngozi E.', 'The S-4 lab result isn’t back. A Factory Manager who isn’t the inspector must agree. Told at 09:40.'),
  'post': ('Posting failed', 'red', 'red', 'alert-c', 'ERPNext didn’t accept the scrap entry', '“Insufficient stock of PW-50CL in Koyo 1 · Stores”. Nothing was posted. Fix the stock in ERPNext, then retry.'),
  'closed': ('Closed', 'gray', 'green', 'check-c', 'Closed by Grace O. at 10:05', 'L1 went to Finished Goods and L2 to scrap (MI-0921). L3 was reprocessed. TRIP-0007 is closed too.')}
 def hold(name, st='now'):
@@ -94,10 +94,10 @@ def hold(name, st='now'):
     sm = [('S-1', 'F1 · 07:58', 'Lead, ASV meter', 'L1', '2.4 µg/L', ('Pass', 'green')), ('S-2', 'F6 · 08:01', 'Lead, ASV meter', 'L1', '3.1 µg/L', ('Pass', 'green')), ('S-3', 'F4 · 08:06', 'Lead, ASV meter', 'L2', '6.8 µg/L', ('Fail', 'red')), ('S-4', 'F8 · 08:02', 'Lead, ICP-MS lab', 'L1', 'Sent 08:40' if L4[0] == 'Waiting' else '2.6 µg/L', L4)]
     st_ = table('56px 104px minmax(0,1fr) 56px 104px 88px', ['Sample', 'Taken', 'Test', 'Lot', ('Result', 'r'), 'Status'], [dict(cells=[one(a, 'c tab'), one(b, 'c tab'), one(c, 'c'), one(l, 'c'), num(v), f'<span>{bd(*s)}</span>'], n=a) for a, b, c, l, v, s in sm], 'SMP', False, 44)
     body = alert(at, ai, t1, t2, act('Retry posting', 'retrypost') if st == 'post' else '') + sect('Held lots', lt) + sect('Tests', st_, btn('Add sample', 'plus') if ed else '', 'Lead under 5 µg/L in every sample')
-    acts = {'now': act('Close hold', 'closehold', 'solid'), 'ready': act('Close hold', 'closehold', 'solid'), 'dev': act('Remind Tunde B.', 'remind', '', 'bell'), 'post': go('Open in ERPNext', 'CompanyERPNext.dc.html', 'ext'), 'closed': ''}[st]
-    ev = [('flask', '<b>Grace O.</b> recorded S-3, 6.8 µg/L, fail', '08:44'), ('msg', '<b>WhatsApp</b> to Grace O. and Tunde B.', '08:14'), ('shield', 'Opened by TRIP-0007', '08:14', 'amber')]
+    acts = {'now': act('Close hold', 'closehold', 'solid'), 'ready': act('Close hold', 'closehold', 'solid'), 'dev': act('Remind Ngozi E.', 'remind', '', 'bell'), 'post': go('Open in ERPNext', 'CompanyERPNext.dc.html', 'ext'), 'closed': ''}[st]
+    ev = [('flask', '<b>Grace O.</b> recorded S-3, 6.8 µg/L, fail', '08:44'), ('msg', '<b>WhatsApp</b> to Grace O. and Ngozi E.', '08:14'), ('shield', 'Opened by TRIP-0007', '08:14', 'amber')]
     ev = {'closed': [('check', '<b>Grace O.</b> closed the hold', '10:05')], 'post': [('alert-c', 'ERPNext refused Material Issue for L2', '10:05', 'red')], 'dev': [('users', '<b>Grace O.</b> proposed a deviation on L1', '09:40')], 'ready': [('check', '<b>Grace O.</b> decided L1, L2 and L3', '09:58')]}.get(st, []) + ev
-    pnl = meta([('State', bd(bl, bt)), ('Opened by', link('TRIP-0007', 'Trip.dc.html')), ('Opened', '22 Nov · 08:14'), ('Inspector', 'Grace O.'), ('Approver', 'Tunde B.'), ('Template', link('QHT-003', 'QHTemplate.dc.html'))],
+    pnl = meta([('State', bd(bl, bt)), ('Opened by', link('TRIP-0007', 'Trip.dc.html')), ('Opened', '22 Nov · 08:14'), ('Inspector', 'Grace O.'), ('Approver', 'Ngozi E.'), ('Template', link('QHT-003', 'QHTemplate.dc.html'))],
                ('In ERPNext', kv(('Batch PW-50CL-221126-M', 'On hold' if st != 'closed' else 'Released'), ('Quality Inspections', '3 in process' if ed else '4 done'), ('Non Conformance NC-0019', 'Open' if st != 'closed' else 'Closed'))), ('Activity', feed(*ev)))
     write(name, record('QH-0031', 'QualityHold.dc.html', K_(('Quality holds', 'HoldList.dc.html'), ('QH-0031', None)), '', REPORT + MORE('hold') + acts, body, pnl, width=840))
 hold('QualityHold.dc.html'); hold('HoldReadyClose.dc.html', 'ready'); hold('HoldDeviation.dc.html', 'dev'); hold('HoldPostFailed.dc.html', 'post'); hold('HoldClosed.dc.html', 'closed')
