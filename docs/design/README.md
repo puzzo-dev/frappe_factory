@@ -9,10 +9,11 @@
 
 The screens follow the deployment decision of 29 Dec 2026 on `v15-dev`: Frappe Factory runs on the plant's own box and ERPNext stays on another site, linked with an API key. Plant settings → Connector shows that first, then the three other setups: same site as ERPNext, plant site with OpsCloud, and cloud site with an edge box.
 
+**Decided 29 Dec 2026:** Alarm Definitions and Downtime Reasons are edited in Frappe Factory, per plant. They are not pulled from ERPNext, which replaces what `decisions.md` on `v15-dev` lists. The ERPNext stop reason on each downtime reason is only the value sent when a stop is posted.
+
 The docs leave these open or disagree, so the screens keep the docs' default:
 
 - The all-plants pages need a central site. They assume OpsCloud is on, sending only plant status and closed shift summaries.
-- `decisions.md` on `v15-dev` lists Alarm Definitions and Downtime Reasons as pulled from ERPNext. An earlier decision keeps them per plant, and the screens still edit them in Frappe Factory.
 - An earlier decision tests two setups, both with a cloud site that holds every record. The new default keeps the records at the plant.
 - The docs don't say how a new box gets its Frappe Factory site. The screens use one pairing code from Add plant.
 - `trd.md` backs the box up to OpsCloud each night, which the screens show. It doesn't say where a plant without OpsCloud backs up.
