@@ -1,10 +1,10 @@
 # Screens
 
-Frappe Factory screen designs, built on frappe-ui. Live, clickable version: [Frappe Factory — screens](https://claude.ai/artifact/8NiCgasgTHvjFr3z7civXz). Board sources are in [design/boards](design/boards); the scripts that generate them are in [design/build](design/build).
+Frappe Factory screen designs, built on frappe-ui. Live, clickable version: [Frappe Factory — screens](https://claude.ai/artifact/8NiCgasgTHvjFr3z7civXz). Board sources are in [design/boards](design/boards); the scripts that generate them are in [design/build](design/build). How each board measures against frappe-ui is in [design/review/standards.md](design/review/standards.md).
 
-Production runs, run detail and the Manufacturing half of the Dashboard need ERPNext linked; everything else works standalone. The main story is Koyo 1 at 08:46 on 22 Nov, 32 minutes after the lead interlock tripped. Koyo 1 is the real pilot; every other plant is sample data. Plant B (bottled water through ThingsBoard), Plant D (edge offline, last values shown), the rice mill, oil mill and poultry farm show the same plant screen drawn from other industry symbol packs, and each plant has its own layout editor. Every board is linked: the sidebar, app menu, settings navigation, breadcrumbs and kiosk buttons all open the matching board. Tag addresses and protocols on Devices and tags are sample values until the PLC protocol is chosen.
+Production runs, run detail and the Manufacturing half of the Dashboard need ERPNext linked; everything else works standalone. The main story is Koyo 1 at 08:46 on 22 Nov, 32 minutes after the lead interlock tripped. Koyo 1 is the real pilot; every other plant is sample data. Plant B (bottled water through ThingsBoard), Plant D (edge offline, last values shown), the rice mill, oil mill and poultry farm show the same plant screen drawn from other industry symbol packs, and each plant has its own layout editor. Every board is linked, and every button, menu, tab, filter and form field works. Inside another plant, the sidebar opens that plant’s own records. Tag addresses and protocols on Devices and tags are sample values until the PLC protocol is chosen.
 
-Every desktop screen uses one Sidebar component. At the top is the app menu (brand and user), opening Apps on this site, Open kiosk, Switch to Desk, help, theme, settings and log out, as in Frappe CRM and Helpdesk. Below it come the company items, or, inside a plant, the plant switcher and plant items. It stays fixed and only scrolls if its own items outgrow the screen; the page body scrolls under a fixed header. Desktop boards are 1440 × 900. Floor kiosks are a 1180 × 820 tablet with no sidebar, by design, in three views: line, maintenance and quality. A kiosk sign-in is the user's own Frappe login; the Kiosk Profile assignment decides who may open it.
+Every desktop screen uses one Sidebar component. At the top is the app menu (brand and user), opening Apps on this site, Open kiosk, Switch to Desk, help, theme, settings and log out, as in Frappe CRM and Helpdesk. Below it come the company items, or, inside a plant, the plant switcher and plant items. It stays fixed and only scrolls if its own items outgrow the screen; the page body scrolls under a fixed header. Desktop boards are 1440 × 900. Phone boards are 390 × 844. Floor kiosks are a 1180 × 820 tablet with no sidebar, by design, in three views: line, maintenance and quality. A kiosk sign-in is the user's own Frappe login; the Kiosk Profile assignment decides who may open it.
 
 Units: a sachet is 50 cl and a bag is 20 sachets (10 L). Each Koyo filler is rated at 2,000 sachets (100 bags) an hour, to be confirmed on site. Machine rates and rejects are in sachets, output and plans in bags, and held product in both.
 
@@ -269,3 +269,81 @@ Units: a sachet is 50 cl and a bag is 20 sachets (10 L). Each Koyo filler is rat
 ## 61 · Plant settings · commands
 
 ![Plant settings · commands](images/screens/61-SettingsCommands.png)
+
+### Alarm record
+
+## 62 · Alarm record, opened from any alarms list
+
+![Alarm record, opened from any alarms list](images/screens/62-AlarmDetail.png)
+
+### Phone · Factory Manager, Floor Supervisor and Storekeeper
+
+The same site on a phone, 390 × 844, as a web page. Lists become rows, record pages become one column with the main action at the bottom, and popups open from the bottom.
+
+## 63 · Phone · Home, the manager’s day
+
+![Phone · Home, the manager’s day](images/screens/63-MHome.png)
+
+## 64 · Phone · Plants
+
+![Phone · Plants](images/screens/64-MPlants.png)
+
+## 65 · Phone · Plant, tripped
+
+![Phone · Plant, tripped](images/screens/65-MPlant.png)
+
+## 66 · Phone · Plant, offline
+
+![Phone · Plant, offline](images/screens/66-MPlantOffline.png)
+
+## 67 · Phone · Alarms
+
+![Phone · Alarms](images/screens/67-MAlarms.png)
+
+## 68 · Phone · Alarms, loading
+
+![Phone · Alarms, loading](images/screens/68-MAlarmsLoading.png)
+
+## 69 · Phone · Alarms, none active
+
+![Phone · Alarms, none active](images/screens/69-MAlarmsNone.png)
+
+## 70 · Phone · Alarm
+
+![Phone · Alarm](images/screens/70-MAlarm.png)
+
+## 71 · Phone · Interlock trip recovery
+
+![Phone · Interlock trip recovery](images/screens/71-MTrip.png)
+
+## 72 · Phone · Quality hold
+
+![Phone · Quality hold](images/screens/72-MHold.png)
+
+## 73 · Phone · Downtime
+
+![Phone · Downtime](images/screens/73-MDowntime.png)
+
+## 74 · Phone · Pick a stop reason
+
+![Phone · Pick a stop reason](images/screens/74-MReason.png)
+
+## 75 · Phone · Production run
+
+![Phone · Production run](images/screens/75-MRun.png)
+
+## 76 · Phone · Shift handover
+
+![Phone · Shift handover](images/screens/76-MHandover.png)
+
+## 77 · Phone · Resources
+
+![Phone · Resources](images/screens/77-MResources.png)
+
+## 78 · Phone · Log a refill
+
+![Phone · Log a refill](images/screens/78-MRefill.png)
+
+## 79 · Phone · You, alarms and theme
+
+![Phone · You, alarms and theme](images/screens/79-MYou.png)

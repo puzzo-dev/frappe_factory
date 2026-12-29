@@ -20,7 +20,7 @@ def hbars():
     return rows
 
 def lines():
-    W, H, L, B, T = 430, 190, 34, 24, 10
+    W, H, L, B, T = 430, 190, 40, 24, 12
     days = 14
     series = [('Rice mill', 'oklch(0.55 0.15 300)', [92, 95, 94, 97, 93, 96, 98, 95, 94, 97, 96, 95, 97, 96]),
               ('Plant B', 'oklch(0.55 0.16 252)', [88, 90, 86, 92, 91, 89, 93, 90, 92, 88, 91, 93, 90, 91]),
@@ -30,9 +30,12 @@ def lines():
     x = lambda i: L + i * (W - L - 70) / (days - 1)
     g = ''.join(f'<line x1="{L}" x2="{W-70}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="var(--outline-gray-1)"/><text x="{L-6}" y="{y(v)+4:.1f}" text-anchor="end" font-size="12" fill="var(--ink-gray-6)">{v}%</text>' for v in (50, 75, 100))
     g += ''.join(f'<text x="{x(i):.1f}" y="{H-6}" text-anchor="middle" font-size="12" fill="var(--ink-gray-6)">{d}</text>' for i, d in ((0, '9 Nov'), (7, '16 Nov'), (13, '22 Nov')))
+    ends = {}
+    for n, _, v in sorted(series, key=lambda r: -r[2][-1]):   # end labels keep 14 px apart
+        ends[n] = max(y(v[-1]) + 4, max(ends.values(), default=-99) + 14)
     for n, c, v in series:
         pts = ' '.join(f'{x(i):.1f},{y(vv):.1f}' for i, vv in enumerate(v))
-        g += f'<polyline points="{pts}" fill="none" stroke="{c}" stroke-width="{2 if n=="Koyo 1" else 1.5}"/><text x="{W-64}" y="{y(v[-1])+4:.1f}" font-size="12" fill="{c}" font-weight="500">{n}</text>'
+        g += f'<polyline points="{pts}" fill="none" stroke="{c}" stroke-width="{2 if n=="Koyo 1" else 1.5}"/><text x="{W-64}" y="{ends[n]:.1f}" font-size="12" fill="{c}" font-weight="500">{n}</text>'
     return f'<svg viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="Plan attainment per plant over 14 days; Koyo 1 drops to 64 and 70 percent on the last two days" style="display:block">{g}</svg>'
 
 par = [('Quality hold · interlock', 'Koyo 1', 32), ('Motor overload', 'Oil mill', 65), ('Film change or splice', 'Koyo 1', 6), ('Screen blinding', 'Rice mill', 9), ('Power dip', 'all', 14)]

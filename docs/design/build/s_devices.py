@@ -1,4 +1,5 @@
 from ff import *
+from ui import *
 
 head = header(crumb(('Plants','Plants.dc.html'),('Koyo 1','Main.dc.html'),('Devices and tags',None)),
   f'{btn("Import tags","upload","ghost")}<button type="button" class="btn solid">{ic("plus")}Add device</button>')
@@ -47,7 +48,7 @@ detail = f'''<div style="flex:1;min-width:0;display:flex;flex-direction:column;o
 <div class="tabs" style="margin-top:12px"><span class="t on">Tags <span class="bd gray">48</span></span><span class="t">Connection</span><span class="t">Health</span><span class="t">Changes</span></div>
 <div class="body" style="gap:14px;padding-top:14px">
 <div class="alert" style="background:var(--surface-gray-1);border-color:var(--outline-gray-1)"><span style="color:var(--ink-gray-6)">{ic("lock")}</span><div style="display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.5;color:var(--ink-gray-7)"><span class="ttl" style="font-size:14px">Read only</span>Commands are off for Koyo 1. A tag can be written only when it is marked writable here, commands are on in Plant settings, and the edge agent allows writes.</div></div>
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="display:flex;gap:8px"><span class="in muted" style="width:220px">{ic("search")}<span class="grow">Search 48 tags</span></span><span class="chip"><span class="k">Interlocked</span>Any</span><span class="chip"><span class="k">Quality</span>Any</span></div><span class="qs">Values live · 2 s</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="display:flex;gap:8px"><span class="in muted" style="width:220px">{ic("search")}<span class="grow">Search 48 tags</span></span>{fsel("Interlocked", ['Any interlocked', 'Interlocked', 'Not interlocked'])}{fsel("Quality", ['Any quality', 'Good', 'Stale', 'No data'])}</div><span class="qs">Values live · 2 s</span></div>
 <div class="list"><div class="lh" style="{TC}"><span>Tag</span><span>Address</span><span>Unit</span><span>Poll · deadband</span><span class="r" style="display:flex">Value</span><span>Quality</span><span>Write</span><span></span></div>{tr}</div>
 <p class="qs" style="margin:0">F32 is a 32-bit float, word order high-low. Deadband is the smallest change that is stored; the interlock tags still stream every poll to the edge.</p>
 </div></div>'''

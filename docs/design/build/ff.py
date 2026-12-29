@@ -5,6 +5,7 @@ Every class below mirrors a frappe-ui 1.0 component or token recipe
 Sidebar/SidebarItem, PageHeader, Dialog, Switch, Checkbox, Progress).
 """
 import json, os
+from where import RAW
 
 TOKENS = open(os.path.join(os.path.dirname(__file__), 'tokens.txt')).read()
 
@@ -41,13 +42,13 @@ svg.i.s35{width:14px;height:14px;flex-basis:14px}
 .panel>div{min-height:0}
 .panel>div[style*="overflow:auto"]{flex:1 1 auto}
 .ph{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 20px;border-bottom:1px solid var(--outline-gray-1)}
-.crumb{display:flex;align-items:center;gap:6px;font-size:18px;min-width:0;white-space:nowrap}
+.crumb{display:flex;align-items:center;gap:6px;font-size:16px;min-width:0;white-space:nowrap}
 .crumb a{color:var(--ink-gray-6)!important;text-decoration:none}
 .crumb a:hover{color:var(--ink-gray-7)!important}
-.crumb .sep{color:var(--ink-gray-5)}
-.crumb .cur{color:var(--ink-gray-9);font-weight:600}
+.crumb a{font-weight:500}.crumb .sep{color:var(--ink-gray-5)}
+.crumb .cur{color:var(--ink-gray-9);font-weight:500}
 .acts{display:flex;align-items:center;gap:8px}
-.body{padding:20px 20px 40px;display:flex;flex-direction:column;gap:24px}
+.body{padding:20px 20px 40px;display:flex;flex-direction:column;gap:24px}.body>*{flex-shrink:0}
 /* Buttons (sm: h-7 px-2 rounded-4 text-base) */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:28px;padding:0 8px;border:0;border-radius:8px;font:400 14px/1.15 Inter,sans-serif;letter-spacing:.02em;cursor:pointer;white-space:nowrap;color:var(--ink-gray-8);background:var(--surface-gray-2)}
 .btn:hover{background:var(--surface-gray-3)}
@@ -132,6 +133,7 @@ svg.i.s35{width:14px;height:14px;flex-basis:14px}
 .lr .m{font-size:13px;color:var(--ink-gray-6);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lr .id{color:var(--ink-gray-6);font-variant-numeric:tabular-nums}
 .r{text-align:right;justify-content:flex-end}
+.lr.wrap .c,.lr.wrap .t1,.lr.wrap .m{white-space:normal;line-height:1.4}
 /* Card, panel, misc */
 .card{border:1px solid var(--outline-gray-1);border-radius:12px;padding:16px;background:var(--surface-base);min-width:0}
 .inset{background:var(--surface-gray-1);border-radius:8px;padding:10px 12px}
@@ -154,9 +156,9 @@ svg.i.s35{width:14px;height:14px;flex-basis:14px}
 .panel{flex:0 0 20rem;width:20rem;border-left:1px solid var(--outline-gray-1);display:flex;flex-direction:column;min-width:0}
 .prow{display:grid;grid-template-columns:7.5rem minmax(0,1fr);align-items:center;gap:8px;min-height:32px;font-size:14px}
 .prow>span:first-child{font-size:13px;color:var(--ink-gray-6)}
-.prow>span:last-child{color:var(--ink-gray-8);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow>span:last-child{color:var(--ink-gray-8);min-width:0;padding:6px 0;line-height:1.4;overflow-wrap:anywhere}
 .divy>*+*{border-top:1px solid var(--outline-gray-1)}
-.alert{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;border:1px solid var(--outline-gray-2);background:var(--surface-base)}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:12px;border:1px solid transparent;background:var(--surface-gray-1)}
 .alert .ttl{font-weight:500;color:var(--ink-gray-8)}
 .alert.red .ai{color:var(--ink-red-7)}.alert.amber .ai{color:var(--ink-amber-8)}.alert.blue .ai{color:var(--ink-blue-7)}.alert.green .ai{color:var(--ink-green-7)}
 .tline{position:relative;display:flex;flex-direction:column;gap:14px}
@@ -274,6 +276,9 @@ IC = {
  'shield': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
  'paperclip': '<path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/>',
  'square': '<rect width="18" height="18" x="3" y="3" rx="2"/>',
+ 'check-list': '<path d="m3 7 2 2 4-4"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>',
+ 'collapse': '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/>',
+ 'home': '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
  'grip': '<circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/>',
 }
 
@@ -335,8 +340,8 @@ def _plant_switch(badge, name):
             f'<div style="height:1px;background:var(--outline-gray-1);margin:4px -4px"></div><a class="mi" href="Plants.dc.html" style="font-size:14px;text-decoration:none">{ic("grid")}<span>All plants</span></a></div></sc-if>')
     return btn_, menu
 
-ALIAS = {'Trip.dc.html': 'TripList.dc.html', 'QualityHold.dc.html': 'HoldList.dc.html', 'Handover.dc.html': 'Handover.dc.html', 'HandoverHistory.dc.html': 'Handover.dc.html', 'SettingsCommands.dc.html': 'Settings.dc.html', 'PinnedTags.dc.html': None,
-         'LayoutRice.dc.html': 'LAYOUT', 'LayoutOil.dc.html': 'LAYOUT', 'LayoutPoultry.dc.html': 'LAYOUT', 'LayoutEditor.dc.html': 'LAYOUT', 'QHTemplate.dc.html': 'CompanyTemplates.dc.html'}
+ALIAS = {'RunStart.dc.html': 'Runs.dc.html', 'Trip.dc.html': 'TripList.dc.html', 'QualityHold.dc.html': 'HoldList.dc.html', 'Handover.dc.html': 'Handover.dc.html', 'HandoverHistory.dc.html': 'Handover.dc.html', 'SettingsCommands.dc.html': 'Settings.dc.html', 'PinnedTags.dc.html': None,
+         'LayoutRice.dc.html': 'LAYOUT', 'LayoutUtilities.dc.html': 'LAYOUT', 'LayoutPlantB.dc.html': 'LAYOUT', 'LayoutPlantD.dc.html': 'LAYOUT', 'LayoutOil.dc.html': 'LAYOUT', 'LayoutPoultry.dc.html': 'LAYOUT', 'LayoutEditor.dc.html': 'LAYOUT', 'QHTemplate.dc.html': 'CompanyTemplates.dc.html'}
 def _item(href, icon, label, active, cnt='', red=False, layout=False):
     a = ALIAS.get(active, active)
     on = ' on' if (href == a or (layout and a == 'LAYOUT')) else ''
@@ -344,6 +349,7 @@ def _item(href, icon, label, active, cnt='', red=False, layout=False):
     c = f'<span class="cnt{" red" if red else ""}">{cnt}</span>' if cnt else ''
     return f'<a class="si{on}" href="{href}"{cur}>{ic(icon)}<span class="lbl">{label}</span>{c}</a>'
 
+COLLAPSE = '<div class="side-foot" style="padding:8px 0 0"><button type="button" class="si" aria-label="Collapse or expand the sidebar" onClick="{{ui.miniF}}">' + ic('collapse') + '<span class="lbl">{{ui.miniL}}</span></button></div>'
 def sidebar(active, trip_red=True, scope='plant', plant=('K1','Koyo 1'), plant_href='Main.dc.html', counts=None, menu_open=False, layout_href='LayoutEditor.dc.html', foot=None):
     """One sidebar component for every desktop screen. Top: the app menu (brand + user), as in Frappe CRM and Helpdesk.
     scope='company' on company screens; scope='plant' inside a plant, with a plant switcher under the app menu."""
@@ -352,7 +358,7 @@ def sidebar(active, trip_red=True, scope='plant', plant=('K1','Koyo 1'), plant_h
         out += [_item(h, i, l, active, c, l == 'Interlock trips') for h, i, l, c in COMPANY_NAV]
         out.append('</div><div class="slabel">Setup</div><div class="sgrp">')
         out += [_item(h, i, l, active) for h, i, l in COMPANY_SETUP]
-        out.append('</div><div class="side-foot"><span class="dot g"></span>6 plants · ERPNext linked</div></nav>')
+        out.append('</div>' + COLLAPSE + '</nav>')
         return '\n'.join(out) + _menu_block(menu_open)
     _sw, _swmenu = _plant_switch(plant[0], plant[1])
     out = ['<nav class="side" aria-label="Plant">', _head(open_=menu_open), _sw,
@@ -363,7 +369,7 @@ def sidebar(active, trip_red=True, scope='plant', plant=('K1','Koyo 1'), plant_h
         out.append(_item(href, icon, label, active, cnt, label == 'Interlock trips' and trip_red))
     out.append('</div><div class="slabel">Setup</div><div class="sgrp">')
     out += [_item(layout_href if l == 'Layouts' else h, i, l, active, layout=(l == 'Layouts')) for h, i, l in SETUP_NAV]
-    out.append('</div><div class="side-foot">' + (foot or '<span class="dot g"></span>Edge online · synced 1m ago') + '</div></nav>')
+    out.append('</div>' + COLLAPSE + '</nav>')
     return '\n'.join(out) + _menu_block(menu_open) + _swmenu
 
 def app_menu(left=8, top=50):
@@ -460,6 +466,9 @@ def finalize(html):
     rest = html[i:].replace('renderVals()', 'ffBaseVals()', 1)
     return html[:i] + inj + rest
 
+def _ui():
+    import ui; return ui.UICSS
+
 def page(title, body, props=None, script_vals='return {};', helmet_extra=''):
     props = props or {}
     return finalize(f'''<!doctype html>
@@ -473,7 +482,7 @@ def page(title, body, props=None, script_vals='return {};', helmet_extra=''):
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
-<style>{CSS}{helmet_extra}</style>
+<style>{CSS}{_ui()}{helmet_extra}</style>
 </helmet>
 {body}
 </x-dc>
@@ -492,7 +501,7 @@ def shell(active, head, content, extra_style='', scope='plant', **kw):
     return f'<div class="ff"{extra_style}>{sidebar(active, scope=scope, **kw)}<main class="main">{head}{content}</main></div>'
 
 def write(name, html):
-    p = os.path.join('/home/claude/ff-design/project', name)
+    p = os.path.join(RAW, name)
     open(p, 'w').write(html)
     print('wrote', name, len(html))
 

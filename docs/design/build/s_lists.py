@@ -103,7 +103,7 @@ co('CoDowntime.dc.html', 'CoDowntime.dc.html', crumb(('Downtime', None)), f'{btn
 <section class="card" style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2 class="h3">Minutes lost by reason</h2><span class="qs">today, all plants</span></div>{pb}<span class="qs" style="margin-top:6px">Reasons come from each plant's list; stops the PLC picked up need one from the floor.</span></section></div>''')
 
 # ---------------- Quality holds, all plants
-HC = 'grid-template-columns:minmax(0,1.4fr) 120px minmax(0,1.3fr) 150px minmax(0,1fr) 24px'
+HC = 'grid-template-columns:minmax(0,1.1fr) 110px minmax(0,1.1fr) 80px minmax(0,1.6fr) 24px'
 holds = [('QH-0032', 'H3 eggs · 08:00 – 09:00', 'Poultry farm', '41 trays of 30 eggs', ('Open', 'amber'), 'Alarm rule: H3 above 30 °C for 30 min · shell and weight check', None),
          ('QH-0031', 'Lead trip TRIP-0007', 'Koyo 1', '256 bags + 14 sachets, T5 2.3 m³', ('Open', 'amber'), 'L2 scrap proposed · L1 waiting on lab', 'QualityHold.dc.html'),
          ('QH-0030', 'Coliform plate failed', 'Koyo 1', '40 bags', ('Closed', 'gray'), 'Scrapped · 18 Nov', None),
@@ -117,7 +117,7 @@ co('CoHolds.dc.html', 'CoHolds.dc.html', crumb(('Quality holds', None)), f'{btn(
    f'<section style="display:flex;flex-direction:column;gap:12px">{toolbar("Search holds", "<div class=seg><span>Open</span><span class=on>All</span></div>", "Quantities in each product\'s pack unit")}{lst(HC, ["Hold", "Plant", "Held", "State", "Outcome", ""], hr)}</section>')
 
 # ---------------- Maintenance, all plants
-MC = 'grid-template-columns:minmax(0,1.6fr) 110px 110px 130px 150px'
+MC = 'grid-template-columns:minmax(0,1fr) 96px 88px 92px 132px'
 jobs = [('MNT-0088', 'F9 · replace jaw heater, test 40 sachets', 'Koyo 1', 'Planned', 'Ibrahim K.', ('In progress', 'blue')),
         ('MNT-0087', 'EX-3 · inspect motor and screw after overload', 'Oil mill', 'Breakdown', 'Femi A.', ('Open · urgent', 'red')),
         ('MNT-0089', 'H3 · check cooling pad pump and float', 'Poultry farm', 'Breakdown', 'Amaka F.', ('In progress', 'blue')),
@@ -130,7 +130,7 @@ pm = [('UV-301 lamp', 'Koyo 1', 'at 9,000 h · 87 days'), ('Cartridges CF-201, C
 pml = ''.join(f'<div style="display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--outline-gray-1);font-size:13px"><span style="display:flex;flex-direction:column;gap:2px"><span style="color:var(--ink-gray-8)">{a}</span><span class="qs">{b}</span></span><span class="qs tab" style="text-align:right">{c}</span></div>' for a, b, c in pm)
 co('CoMaint.dc.html', 'CoMaint.dc.html', crumb(('Maintenance', None)), f'{btn("Export","download","ghost")}<button type="button" class="btn solid">{ic("plus")}New job</button>',
    kpis(('Open jobs', '7', '2 in progress', ''), ('Breakdowns', '2', 'Oil mill EX-3, Poultry H3 pad', 'var(--ink-red-7)'), ('Overdue', '1', 'Plant B RO clean in place', 'var(--ink-amber-7)'), ('Mean time to repair', '1 h 40 min', 'last 30 days', '')) +
-   f'''<div style="display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start"><section style="display:flex;flex-direction:column;gap:12px">{toolbar("Search jobs", "<div class=seg><span class=on>Open</span><span>Done</span></div>", "Jobs from kiosks, alarms and schedules")}{lst(MC, ["Job", "Plant", "Kind", "Assigned", "State"], mr)}</section>
+   f'''<div style="display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start"><section style="display:flex;flex-direction:column;gap:12px">{toolbar("Search jobs", "<div class=seg><span class=on>Open</span><span>Done</span></div>", "Jobs from kiosks, alarms and schedules")}{lst(MC, ["Job", "Plant", "Kind", "Assigned", "State"], mr)}</section>
 <section class="card" style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:6px"><h2 class="h3">Preventive, next due</h2><span class="qs">by hours, days or tonnes</span></div>{pml}<span class="qs" style="margin-top:8px">With ERPNext, jobs mirror to Maintenance Visits on the asset.</span></section></div>''')
 
 # ---------------- Reports
@@ -208,7 +208,7 @@ pins = [('AT-401 Lead', 'µg/L · trip at 8'), ('AT-301 pH', 'band 7.8 – 8.3')
 pinl = ''.join(f'<div style="display:grid;grid-template-columns:20px 24px minmax(0,1fr) 28px;gap:8px;align-items:center;height:48px;padding:0 10px;border-bottom:1px solid var(--outline-gray-1)"><span style="color:var(--ink-gray-4);display:flex">{ic("grip","i s35") if "grip" in IC else "⋮⋮"}</span><span class="tab qs">{i+1}</span><span class="c"><div class="t1">{n}</div><div class="m">{m}</div></span><span style="color:var(--ink-gray-6);display:flex">{ic("x","i s35")}</span></div>' for i, (n, m) in enumerate(pins))
 cand = [('LT-201 T2 level', 'm³', False), ('LT-101 T1 level', 'm³', False), ('PT-201 HP pump outlet', 'bar', False), ('DP-102 Carbon filter ΔP', 'bar', True), ('F1 – F10 rate', 'sachets/h', False), ('G-1 Diesel level', 'L', False), ('TT-F1 … F10 jaw temp', '°C', False)]
 candl = ''.join(f'<label style="display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-bottom:1px solid var(--outline-gray-1);font-size:14px"><span class="cb{" on" if on else ""}"></span><span style="flex:1;color:var(--ink-gray-8)">{n}</span><span class="qs">{u}</span></label>' for n, u, on in cand)
-pl('PinnedTags.dc.html', 'PinnedTags.dc.html', crumb(*K, ('Pinned tags', None)), f'{btn("Cancel",kind="ghost")}<a href="Main.dc.html" class="btn solid">Save</a>',
+pl('PinnedTags.dc.html', 'Main.dc.html', crumb(*K, ('Pinned tags', None)), f'{btn("Cancel",kind="ghost")}<a href="Main.dc.html" class="btn solid">Save</a>',
    f'''<div style="display:flex;flex-direction:column;gap:4px"><h2 class="h2">Pinned tags on the plant screen</h2><p class="ps">Up to 6 cards across the top of Koyo 1. Drag to reorder. Each card shows the live value, unit and its limit.</p></div>
 <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start">
 <section class="card" style="padding:0;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--outline-gray-1)"><span class="h3">Pinned · 6 of 6</span><span class="qs">Remove one to add another</span></div>{pinl}</section>
@@ -251,4 +251,4 @@ qht_body = f'''<div style="display:grid;grid-template-columns:minmax(0,1fr) 300p
 <div class="prow"><span>Used by</span><span>Koyo 1, Plant B, Plant D</span></div><div class="prow"><span>Last used</span><span><a href="QualityHold.dc.html">QH-0031</a> · today</span></div>
 <div class="prow"><span>Edited</span><span>3 Nov · Tunde B.</span></div></div>
 <p class="qs" style="margin:0;line-height:1.5">Plants keep their own copy. Push changes to them from here; each plant's Factory Manager accepts.</p>{btn("Push to 3 plants")}</aside></div>'''
-co('QHTemplate.dc.html', 'QHTemplate.dc.html', crumb(('Process templates', 'CompanyTemplates.dc.html'), ('Sachet water', 'CompanyTemplates.dc.html'), ('QHT-003 Lead trip', None)), f'{btn("Discard",kind="ghost")}<button type="button" class="btn solid">Save</button>', qht_body)
+co('QHTemplate.dc.html', 'CoHolds.dc.html', crumb(('Process templates', 'CompanyTemplates.dc.html'), ('Sachet water', 'CompanyTemplates.dc.html'), ('QHT-003 Lead trip', None)), f'{btn("Discard",kind="ghost")}<button type="button" class="btn solid">Save</button>', qht_body)

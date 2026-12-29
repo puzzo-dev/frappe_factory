@@ -1,18 +1,18 @@
 from ff import *
 import symbols as S
 
-def place(inner, x, y, s=1.0, label=None, sub=None, lx=None):
+def place(inner, x, y, s=1.0, label=None, sub=None, lx=None, name=None):
     lab = ''
     if label:
         cx = 24*s if lx is None else lx
-        lab = f'<text x="{x+cx:.0f}" y="{y+48*s+14:.0f}" text-anchor="middle" font-size="12" font-weight="500" fill="var(--ink-gray-8)">{label}</text>'
-        if sub: lab += f'<text x="{x+cx:.0f}" y="{y+48*s+27:.0f}" text-anchor="middle" font-size="10" fill="var(--ink-gray-6)">{sub}</text>'
-    return f'<g transform="translate({x} {y}) scale({s})">{inner}</g>{lab}'
+        lab = f'<text x="{x+cx:.0f}" y="{y+48*s+18:.0f}" text-anchor="middle" font-size="12" font-weight="500" fill="var(--ink-gray-8)">{label}</text>'
+        if sub: lab += f'<text x="{x+cx:.0f}" y="{y+48*s+32:.0f}" text-anchor="middle" font-size="12" fill="var(--ink-gray-6)">{sub}</text>'
+    return f'<g class="sy" data-sy="{name or label or ""}" data-st="{sub or ""}" data-p="{x},{y},{s}"><g transform="translate({x} {y}) scale({s})">{inner}</g>{lab}</g>'
 
 P = 'fill="none" stroke="var(--ink-gray-6)" stroke-width="1.5"'
-def T(x, y, t, size=11, w=500, col='var(--ink-gray-8)', anchor='middle'):
+def T(x, y, t, size=12, w=500, col='var(--ink-gray-8)', anchor='middle'):
     return f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="{size}" font-weight="{w}" fill="{col}">{t}</text>'
-FX = [120 + 72*i for i in range(9)]
+FX = [112 + 66*i for i in range(10)]
 pipes = f'''
 <path d="M78 161 H96 V183 H121" {P}/>
 <path d="M150 170 H246" {P}/>
@@ -29,16 +29,16 @@ pipes = f'''
 syms = ''.join([
   place(S.tank_v(0.7), 20, 100, 1.6, 'T2', 'Permeate'),
   place(S.pump(True), 110, 159, 1.0, 'P-301'),
-  place(S.dosing(), 148, 40, 1.0), place(S.dosing(), 172, 40, 1.0), place(S.dosing(), 196, 40, 1.0),
-  T(196, 30, 'DP-3A · 3B · 3C', 11),
+  place(S.dosing(), 148, 40, 1.0, name='DP-3A'), place(S.dosing(), 172, 40, 1.0, name='DP-3B'), place(S.dosing(), 196, 40, 1.0, name='DP-3C'),
+  T(196, 30, 'DP-3A · 3B · 3C', 12),
   place(S.cart(), 230, 145, 1.0, 'CF-301', '1 µm'),
   place(S.uv(), 300, 138.8, 1.3, 'UV-301'),
-  place(S.analyser(), 376, 70, 1.0), T(430, 92, 'AT-401', 11, 500, anchor='start'), T(430, 105, 'Lead', 10, 400, 'var(--ink-gray-5)', 'start'),
-  place(S.valve3(), 440, 144, 1.0), T(440, 206, 'XV-301', 11),
+  place(S.analyser(), 376, 70, 1.0, name='AT-401'), T(430, 92, 'AT-401', 12, 500, anchor='start'), T(430, 105, 'Lead', 12, 400, 'var(--ink-gray-5)', 'start'),
+  place(S.valve3(), 440, 144, 1.0, name='XV-301'), T(440, 206, 'XV-301', 12),
   place(S.tank_v(0.0), 540, 80, 1.4, 'T4', '2 m³'),
-  place(S.pump(False), 640, 140, 1.0),
+  place(S.pump(False), 640, 140, 1.0, 'P-401'),
   place(S.tank_v(0.46), 488, 220, 1.0, 'T5', 'Quarantine'),
-] + [place(S.filler(i != 8), FX[i], 350, 1.0, f'F{i+1}') for i in range(9)])
+] + [place(S.filler(i != 8), FX[i], 350, 1.0, f'F{i+1}') for i in range(10)])
 
 SEL = '''<g aria-label="Selected P-401">
 <rect x="636" y="136" width="56" height="56" fill="none" stroke="var(--ink-blue-7)" stroke-width="1.25"/>
@@ -47,7 +47,7 @@ SEL = '''<g aria-label="Selected P-401">
 <rect x="632.5" y="160.5" width="7" height="7"/><rect x="688.5" y="160.5" width="7" height="7"/>
 <rect x="632.5" y="188.5" width="7" height="7"/><rect x="660.5" y="188.5" width="7" height="7"/><rect x="688.5" y="188.5" width="7" height="7"/></g>
 <circle cx="651" cy="164" r="3.5" fill="var(--ink-blue-7)"/><circle cx="680" cy="151" r="3.5" fill="var(--ink-blue-7)"/>
-<rect x="636" y="206" width="84" height="20" rx="4" fill="var(--ink-blue-7)"/><text x="678" y="220" text-anchor="middle" font-size="12" font-weight="500" fill="#fff">P-401 · pump</text>
+<rect x="664" y="164" width="0" height="0"/><text x="0" y="0"></text>
 </g>'''
 warn = '''<g><circle cx="606" cy="118" r="8" fill="var(--surface-amber-2)" stroke="var(--ink-amber-7)"/><text x="606" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-amber-7)">!</text></g>'''
 canvas_svg = f'<svg viewBox="0 0 800 440" width="100%" role="img" aria-label="Layout editor canvas, polishing and filling area" style="display:block">{pipes}{syms}{warn}{SEL}</svg>'
@@ -56,7 +56,7 @@ def bind(state, tag, typ, ok=True, val=''):
     if ok:
         ctl = f'<span class="in" style="height:28px">{ic("link","i s35")}<span class="grow tab">{tag}</span><span class="qs tab">{val}</span></span>'
     else:
-        ctl = f'<span class="in err" style="height:28px">{ic("link","i s35")}<span class="grow" style="color:var(--ink-gray-4)">Pick a tag</span>{ic("chev-d","i s35")}</span>'
+        ctl = f'<span class="in err" style="height:28px">{ic("link","i s35")}<span class="grow" style="color:var(--ink-gray-6)">Pick a tag</span>{ic("chev-d","i s35")}</span>'
     return f'<div class="fl"><span class="lab" style="display:flex;justify-content:space-between"><span>{state}</span><span class="qs" style="font-size:12px">{typ}</span></span>{ctl}{"" if ok else "<span class=errm>Required by this symbol</span>"}</div>'
 cats = [
   ('Tanks', [('Vertical tank', S.tank_v(0.6)), ('Horizontal tank', S.tank_h())]),
@@ -111,16 +111,16 @@ def editor(fname, cats, canvas_svg, sel_icon, sel_tag, sel_type, asset, binds, l
     # ---------- palette ----------
     pal = ''
     for c, items in cats:
-        pal += f'<div style="display:flex;justify-content:space-between;align-items:center;height:28px;padding:0 4px;margin-top:6px;font-size:13px;color:var(--ink-gray-6)"><span>{c}</span><span class="tab" style="font-size:12px">{len(items)}</span></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">'
+        pal += f'<div style="display:flex;justify-content:space-between;align-items:center;height:28px;padding:0 4px;margin-top:6px;font-size:13px;color:var(--ink-gray-6)"><span>{c}</span><span class="tab" style="font-size:12px">{len(items)}</span></div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px">'
         for n, sv in items:
-            pal += f'<div title="{n}" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px 6px;border-radius:8px;border:1px solid var(--outline-gray-1);background:var(--surface-base);cursor:grab">{S.box(sv, 36)}<span style="font-size:12px;color:var(--ink-gray-6);text-align:center;line-height:1.2">{n}</span></div>'
+            pal += f'<div data-pal="{n}" title="Add {n}" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0 6px;letter-spacing:0;border-radius:8px;border:1px solid var(--outline-gray-1);background:var(--surface-base);cursor:pointer">{S.box(sv, 36)}<span style="font-size:12px;color:var(--ink-gray-6);text-align:center;line-height:1.2;overflow-wrap:anywhere">{n}</span></div>'
         pal += '</div>'
     palette = f'''<div style="flex:0 0 15rem;width:15rem;border-right:1px solid var(--outline-gray-1);display:flex;flex-direction:column;min-height:0;background:var(--surface-base)">
     <div class="tabs" role="tablist" style="padding:0 12px">{sdef("lt","sym")}{stab("lt","sym","Symbols")}{stab("lt","lay","Layers")}</div>
     <sc-if value="{{{{is_lt__sym}}}}" hint-placeholder-val="{{{{ true }}}}">
     <div style="padding:12px 12px 8px"><span class="in muted">{ic("search")}<span class="grow">Search {nsym} symbols</span></span></div>
     <div style="flex:1;overflow:auto;padding:0 12px 16px">{pal}</div>
-    <div style="border-top:1px solid var(--outline-gray-1);padding:10px 12px" class="qs">Drag a symbol onto the canvas. <a href="Symbols.dc.html">Open library</a></div></sc-if>
+    <div style="border-top:1px solid var(--outline-gray-1);padding:10px 12px" class="qs">Click a symbol to place it, then drag it. <a href="Symbols.dc.html">Open library</a></div></sc-if>
     <sc-if value="{{{{is_lt__lay}}}}" hint-placeholder-val="{{{{ false }}}}">{layers_panel(sel_tag, sel_type)}</sc-if></div>'''
 
     # ---------- inspector ----------
@@ -173,8 +173,8 @@ def editor(fname, cats, canvas_svg, sel_icon, sel_tag, sel_type, asset, binds, l
     <a href="{flow_href}" class="btn">{ic("pipe")}From flow</a>{btn("Preview","eye")}<button type="button" class="btn solid">Publish</button></div></header>'''
 
     tools = f'''<div style="position:absolute;left:50%;top:16px;transform:translateX(-50%);display:flex;gap:2px;padding:4px;border-radius:12px;background:var(--surface-elevation-2);box-shadow:var(--shadow-2xl)">
-    <span class="btn ico" style="background:var(--surface-gray-3)" title="Select">{ic("pointer")}</span><span class="btn ico ghost" title="Pipe">{ic("pipe")}</span><span class="btn ico ghost" title="Text">{ic("type")}</span><span class="btn ico ghost" title="Move canvas">{ic("move")}</span></div>'''
-    issues = f'''<div style="position:absolute;left:16px;bottom:20px;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;background:var(--surface-elevation-2);box-shadow:var(--shadow-2xl);font-size:13px">{issues_txt}<button type="button" style="border:0;background:none;padding:0;font:inherit;color:var(--ink-blue-7);cursor:pointer">Show</button></div>'''
+    {"".join(f'<button type="button" class="btn ico tool{" on" if i == 0 else ""}" data-gk="tool" data-v="{n}" title="{n}" aria-label="{n}">{ic(k)}</button>' for i, (n, k) in enumerate((("Select", "pointer"), ("Pipe", "pipe"), ("Text", "type"), ("Move canvas", "move"))))}</div>'''
+    issues = f'''<div style="position:absolute;left:16px;bottom:20px;max-width:calc(100% - 248px);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:6px 10px;border-radius:10px;background:var(--surface-elevation-2);box-shadow:var(--shadow-2xl);font-size:13px">{issues_txt}<button type="button" class="btn ghost xs">Show</button></div>'''
 
     canvas = f'<div class="grid-bg" style="flex:1;min-width:0;position:relative;background-color:var(--surface-gray-1);overflow:hidden">{zoomed(canvas_svg)}{tools}{issues}</div>'
 

@@ -1,4 +1,5 @@
 from ff import *
+from ui import *
 import symbols as S
 import symbols_ind as I
 
@@ -14,7 +15,7 @@ def steps():
             mk = f'<span style="width:22px;height:22px;border-radius:50%;border:1.5px solid var(--ink-gray-9);display:grid;place-items:center;font-size:12px;font-weight:600">{i}</span>'
         else:
             mk = f'<span style="width:22px;height:22px;border-radius:50%;background:var(--surface-gray-2);color:var(--ink-gray-6);display:grid;place-items:center;font-size:12px">{i}</span>'
-        col = 'var(--ink-gray-9)' if st != 'todo' else 'var(--ink-gray-5)'
+        col = 'var(--ink-gray-9)' if st != 'todo' else 'var(--ink-gray-6)'
         out.append(f'<div style="display:flex;align-items:center;gap:8px">{mk}<span style="font-size:14px;font-weight:{"600" if st=="now" else "400"};color:{col}">{n}</span></div>')
     return '<div style="display:flex;align-items:center;gap:12px">' + '<span style="flex:0 0 32px;height:1px;background:var(--outline-gray-2)"></span>'.join(out) + '</div>'
 

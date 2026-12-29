@@ -1,5 +1,6 @@
 """Company settings (frappe-ui SettingsDialog) over the company Dashboard: ERPNext, API and webhooks, Kiosks."""
 from ff import *
+from ui import *
 
 NAV = [
   ('Company', [('General', 'factory'), ('Users and roles', 'users')]),
@@ -15,7 +16,7 @@ def nav(active):
         for n, i in items:
             on = n == active
             st = 'background:var(--surface-elevation-3);box-shadow:var(--shadow-sm);color:var(--ink-gray-8)' if on else 'color:var(--ink-gray-7)'
-            icon = ic(i) if i else '<span style="width:16px;height:16px;border:1.5px solid var(--ink-gray-6);border-radius:3px;display:grid;place-items:center;font-size:9px;font-weight:700;color:var(--ink-gray-6)">E</span>'
+            icon = ic(i) if i else '<span style="width:16px;height:16px;border:1.5px solid var(--ink-gray-6);border-radius:3px;display:grid;place-items:center;font-size:10px;font-weight:600;color:var(--ink-gray-8)">E</span>'
             o += f'<a href="{HREF[n]}" style="display:flex;align-items:center;gap:8px;height:28px;padding:0 8px;border-radius:8px;font-size:14px;text-decoration:none;{st}">{icon}{n}</a>'
         o += '</div>'
     return o
@@ -25,23 +26,22 @@ def row(title, desc, control):
 def section(title, rows):
     h = f'<h3 style="margin:0 0 2px;font-size:14px;font-weight:600;color:var(--ink-gray-8)">{title}</h3>' if title else ''
     return f'<section>{h}<div class="divy">{"".join(rows)}</div></section>'
-def title(t, d, actions=''):
-    return f'<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px"><div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font-size:16px;font-weight:600;color:var(--ink-gray-8)">{t}</h2><p style="margin:0;font-size:14px;color:var(--ink-gray-6)">{d}</p></div><div style="display:flex;gap:8px;margin-right:40px">{actions}</div></div>'
+title = sd_title
 SW_ON, SW_OFF = '<span class="sw on"></span>', '<span class="sw"></span>'
 
 # ---------------- ERPNext
 def erpnext():
     conn = f'''<div style="display:flex;flex-direction:column;gap:12px">
-<div style="display:flex;align-items:center;gap:12px"><span style="width:40px;height:40px;border-radius:10px;background:oklch(0.55 0.16 252);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px">E</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-weight:500;color:var(--ink-gray-8)">Enable ERPNext integration</span><span style="font-size:14px;color:var(--ink-gray-6)">Work orders, stock, quality and downtime flow between the two apps.</span></span>{SW_ON}</div>
-<div style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:var(--surface-green-2);font-size:14px"><span style="color:var(--ink-green-7);display:flex">{ic("check")}</span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:500;color:var(--ink-gray-8)">Connected to erp.ivarse.ng</span><span style="color:var(--ink-gray-6)">ERPNext 15.42 · company I-Varse Technologies · last sync 08:45 · 0 errors today</span></span></div></div>'''
+<div style="display:flex;align-items:center;gap:12px"><span style="width:40px;height:40px;border-radius:10px;background:var(--surface-gray-10);color:var(--ink-base);display:grid;place-items:center;font-weight:600;font-size:18px">E</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-weight:500;color:var(--ink-gray-8)">Enable ERPNext integration</span><span style="font-size:14px;color:var(--ink-gray-6)">Work orders, stock, quality and downtime flow between the two apps.</span></span>{SW_ON}</div>
+{alert("green", "check", "Connected to erp.ivarse.ng", "ERPNext 15.42, Koyo Industries Ltd. Last sync 08:45, no errors today.")}</div>'''
     where = f'''<section style="display:flex;flex-direction:column;gap:10px"><h3 style="margin:0;font-size:14px;font-weight:600;color:var(--ink-gray-8)">Where ERPNext runs</h3>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-<label style="display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;padding:12px;border-radius:10px;border:1px solid var(--outline-gray-2);opacity:.6"><span class="rd" style="margin-top:2px"></span><span style="display:flex;flex-direction:column;gap:3px"><span style="font-weight:500;color:var(--ink-gray-8)">On this site</span><span style="font-size:13px;color:var(--ink-gray-6)">ERPNext isn't installed here. Install it and this option turns on.</span></span></label>
+<label style="display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;padding:12px;border-radius:10px;border:1px solid var(--outline-gray-2);background:var(--surface-gray-1)" aria-disabled="true"><span class="rd" style="margin-top:2px"></span><span style="display:flex;flex-direction:column;gap:3px"><span style="font-weight:500;color:var(--ink-gray-6)">On this site</span><span style="font-size:13px;color:var(--ink-gray-6)">ERPNext isn't installed here. Install it and this option turns on.</span></span></label>
 <label style="display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;padding:12px;border-radius:10px;border:1px solid var(--ink-gray-9)"><span class="rd on" style="margin-top:2px"></span><span style="display:flex;flex-direction:column;gap:3px"><span style="font-weight:500;color:var(--ink-gray-8)">On another site</span><span style="font-size:13px;color:var(--ink-gray-6)">Talk to ERPNext through its REST API with an API key.</span></span></label></div>
 <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end">
 {field('Site URL', inp('https://erp.ivarse.ng', 'out'), req=True)}{field('API key', inp('7c1e…a4f2', 'out'), req=True)}{field('API secret', inp('••••••••••••', 'out'), req=True)}</div>
 <div style="display:flex;align-items:center;gap:12px">{btn("Verify connection", "refresh")}<span class="qs">The key's user needs the Manufacturing User, Stock User and Quality Manager roles on ERPNext.</span></div>
-<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px">{field('Company', sel('I-Varse Technologies', 'out'), req=True)}{field('Default warehouse for finished goods', sel('Finished Goods - IVT', 'out'))}</div></section>'''
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px">{field('Company', sel('Koyo Industries Ltd', 'out'), req=True)}{field('Default warehouse for finished goods', sel('Finished Goods - KIL', 'out'))}</div></section>'''
     maps = section('What links', [
       row('Work orders drive production runs', 'A run starts from an ERPNext Work Order. Counts and times update its Job Card.', SW_ON),
       row('Post stock when a run ends', 'A Manufacture Stock Entry with the good quantity; rejects go in as scrap.', SW_ON),
@@ -85,7 +85,7 @@ def kiosks():
     acts = [('Give stop reasons', 'Machine Operator', True), ('Log rejects', 'Machine Operator', True), ('Record samples', 'Quality Inspector', True), ('Start and end runs', 'Floor Supervisor · needs ERPNext', True), ('Close the kiosk session', 'Floor Supervisor', True)]
     ar = ''.join(f'<label style="display:flex;align-items:center;gap:10px;height:32px;font-size:14px"><span class="cb{" on" if on else ""}"></span><span style="color:var(--ink-gray-8)">{n}</span><span class="qs" style="margin-left:auto">{r}</span></label>' for n, r, on in acts)
     form = f'''<div style="display:flex;flex-direction:column;gap:20px">
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">{field('Kiosk name', inp('Filling hall T-02', 'out'), req=True)}{field('Plant', sel('Koyo 1', 'out'), req=True)}<div style="grid-column:1 / -1">{field('Runs on', '<span style="display:flex;gap:8px"><span class="btn solid" style="height:32px">At the plant</span><span class="btn" style="height:32px">Cloud site</span></span>', req=True, hint='At the plant: OpsKiosk on the plant server (deployment 1) or the plant site (deployment 2), and it keeps working without the internet. Cloud: /factory/kiosk on this site, which stops when the internet does.')}</div>{field('View', sel('Line · filling and packing', 'out'), req=True, hint='Line, Maintenance or Quality')}{field('Machines on screen', inp('<span class="chip" style="height:20px">F1</span> <span class="chip" style="height:20px">F2</span> <span class="chip" style="height:20px">F3</span> <span class="chip" style="height:20px">F4</span> <span class="chip" style="height:20px">F5</span>', 'out'))}</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">{field('Kiosk name', inp('Filling hall T-02', 'out'), req=True)}{field('Plant', sel('Koyo 1', 'out'), req=True)}<div style="grid-column:1 / -1">{field('Runs on', '<span style="display:flex">' + tabbtn('At the plant', 'Cloud site', group='runson') + '</span>', req=True, hint='At the plant: OpsKiosk on the plant server (deployment 1) or the plant site (deployment 2), and it keeps working without the internet. Cloud: /factory/kiosk on this site, which stops when the internet does.')}</div>{field('View', sel('Line · filling and packing', 'out'), req=True, hint='Line, Maintenance or Quality')}{field('Machines on screen', inp('<span class="chip" style="height:20px">F1</span> <span class="chip" style="height:20px">F2</span> <span class="chip" style="height:20px">F3</span> <span class="chip" style="height:20px">F4</span> <span class="chip" style="height:20px">F5</span>', 'out'))}</div>
 <section style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="margin:0;font-size:14px;font-weight:600;color:var(--ink-gray-8)">Assigned users</h3><span class="qs">Only these Frappe users are listed on this kiosk</span></div>
 <div class="list" style="margin:0"><div class="lh" style="{UC};margin:0"><span>Frappe user</span><span>Role</span><span>Default</span><span>Kiosk PIN</span><span></span></div>{ur}</div><div style="display:flex;justify-content:space-between;align-items:center">{btn("Add user","plus","ghost")}<span class="qs">Assigned like users on a POS Profile. On the tablet they tap their name and enter their own 6-digit PIN; nobody else is listed.</span></div></section>
 <section style="display:flex;flex-direction:column;gap:4px"><h3 style="margin:0 0 4px;font-size:14px;font-weight:600;color:var(--ink-gray-8)">What people can do here</h3>{ar}<span class="qs">Each action also needs the role shown. The kiosk never shows setup, other plants or Desk.</span></section>
@@ -95,16 +95,11 @@ def kiosks():
 <div style="display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding-top:24px"><div class="list" style="margin:0;align-self:start">{pl}</div>{form}</div>'''
 
 def build(name, active, panel):
-    import s_dashboard  # noqa: builds the dashboard; we only need its page body
-    from s_dashboard import head as dh, body as db
+    from p_home import head as dh, body as db
     bg = shell('Dashboard.dc.html', dh, db, scope='company')
     dlg = f'''{closer("dlg")}<div class="ff ffov" style="position:absolute;inset:0;display:block;min-height:0;background:transparent"><label for="dlg" class="overlay" aria-label="Close"></label>
-<div class="dialog" role="dialog" aria-label="App settings" style="left:50%;top:32px;transform:translateX(-50%);width:1100px;max-height:836px;display:flex">
-<div style="width:220px;flex-shrink:0;background:var(--surface-sidebar);border-right:1px solid var(--outline-gray-1);padding:8px;display:flex;flex-direction:column">
-<div style="display:flex;align-items:center;gap:8px;height:40px;padding:0 6px"><span class="logo" style="width:24px;height:24px;flex-basis:24px;font-size:12px">FF</span><span style="display:flex;flex-direction:column;line-height:1.15"><span style="font-weight:500;color:var(--ink-gray-8)">App settings</span><span class="qs" style="font-size:12px">Frappe Factory · all plants</span></span></div>{nav(active)}</div>
-<div style="flex:1;min-width:0;display:flex;flex-direction:column;position:relative"><div style="position:absolute;right:16px;top:16px">{close_btn("dlg")}</div>
-<div style="flex:1;overflow:auto;padding:40px 3.5rem 64px">{panel}</div></div></div></div>'''
-    write(name, page('Settings', f'<div style="position:relative">{bg}{dlg}</div>', {"$preview": {"width": 1440, "height": 900}}))
+{settings_dialog('App settings', 'FF', 'All plants', nav(active), panel)}</div>'''
+    write(name, page('Settings', f'<div style="position:relative">{bg}{dlg}</div>', KM, helmet_extra=SDCSS))
 
 build('CompanyERPNext.dc.html', 'ERPNext', erpnext())
 build('CompanyAPI.dc.html', 'API and webhooks', api())

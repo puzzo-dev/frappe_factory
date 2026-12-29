@@ -1,11 +1,11 @@
 """Resources · Koyo 1: water tanks, power (grid, generator and its diesel tank) and consumables.
 Clicking a consumable, the grid or the generator opens its detail in the panel on the right."""
-from ff import *
+from ui import *
 
 head = header(crumb(('Plants','Plants.dc.html'),('Koyo 1','Main.dc.html'),('Resources',None)),
-  f'<span class="bd gray"><span class="dot g"></span>Live · 10 s</span><button type="button" class="btn solid">{ic("package")}Request materials</button>')
+  f'{LIVE}{solid("Request materials", "package")}')
 
-def tank(name, desc, pct, vol, cap, note, color='oklch(0.925 0.039 243.489)', warn=''):
+def tank(name, desc, pct, vol, cap, note, color='var(--surface-blue-3)', warn=''):
     h = 112
     lvl = h*pct/100
     marks = ''.join(f'<line x1="0" x2="6" y1="{h-h*p/100:.0f}" y2="{h-h*p/100:.0f}" stroke="var(--outline-gray-3)"/>' for p in (25,50,75))
@@ -13,7 +13,7 @@ def tank(name, desc, pct, vol, cap, note, color='oklch(0.925 0.039 243.489)', wa
 <svg width="56" height="{h+2}" viewBox="0 0 56 {h+2}" role="img" aria-label="{name} {pct}%"><rect x="0.5" y="0.5" width="55" height="{h}" rx="6" fill="var(--surface-gray-1)" stroke="var(--outline-gray-2)"/><rect x="1" y="{h-lvl+0.5:.1f}" width="54" height="{lvl:.1f}" rx="5" fill="{color}" />{marks}</svg>
 <div style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font-weight:600;color:var(--ink-gray-9)">{name}</span><span class="qs">{desc}</span><span class="tab" style="font-size:20px;font-weight:600;color:var(--ink-gray-9);margin-top:4px">{pct}%</span><span class="qs tab">{vol} of {cap} m³</span><span style="font-size:13px;color:{warn or 'var(--ink-gray-7)'}">{note}</span></div></div>'''
 
-tanks = f'''<section class="card" style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2 class="h3">Water</h2><span class="qs">Level transmitters LT-101 … LT-501</span></div>
+tanks = f'''<section class="sec" style="gap:16px"><div class="sh"><h2 class="h2">Water</h2></div>
 <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
 {tank('T1 · Raw', 'Borehole feed', 58, '11.6', '20', 'Lasts 14 h at 4.8 m³/h')}
 {tank('T2 · Permeate', 'After RO', 70, '3.5', '5', 'Lasts 3.1 h, RO stopped')}
@@ -22,16 +22,10 @@ tanks = f'''<section class="card" style="display:flex;flex-direction:column;gap:
 </div></section>'''
 
 # ---------- power: the source is detected, not typed in
-def src_tile(key, title, state, sub, on):
-    border = 'var(--ink-amber-7)' if on else 'var(--outline-gray-2)'
-    return (f'<div class="rtile {{{{cls_rsel__{key}}}}}" role="button" tabindex="0" onClick="{{{{set_rsel__{key}}}}}" style="display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:10px;border:1px solid {border};cursor:pointer;min-width:0">'
-            f'<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:600;color:var(--ink-gray-9)">{title}</span>{state}</div><span class="qs" style="font-size:13px;line-height:1.4">{sub}</span></div>')
-energy = f'''<section class="card" style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2 class="h3">Power</h2>{bd("On generator","amber")}</div>
-<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch">
-{src_tile('grid', 'Grid', bd('Off', 'gray'), 'Off since 07:40 · 62% of today', False)}
-{src_tile('gen', 'Generator', bd('Running', 'amber'), 'GEN-1 · 78 kW of 120 · diesel 41 h left', True)}
-<div style="display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;color:var(--ink-gray-7);padding:4px 2px"><span style="display:flex;color:var(--ink-gray-6);margin-top:2px">{ic("info","i s35")}</span><span>Switched by itself at 07:40. Read from the changeover switch ATS-1 (PLC-1 input DI 0.4) and confirmed by the generator controller. Click a source for details; the generator shows its diesel tank.</span></div></div>
-</section>'''
+def src(key, title, sub, state, val):
+    return f'<div class="lr {{{{cls_rsel__{key}}}}}" role="button" tabindex="0" onClick="{{{{set_rsel__{key}}}}}" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) 88px;min-height:52px">{two(title, sub)}<span class="tab">{val}</span><span>{state}</span></div>'
+energy = f'''<section class="sec" style="gap:12px"><div class="sh"><div class="sl"><h2 class="h2">Power</h2><span class="qs">read from the changeover switch ATS-1</span></div></div>
+<div class="list">{src('gen', 'Generator', 'GEN-1, since 07:40', bd('Running', 'green'), '78 of 120 kW, diesel 41 h left')}{src('grid', 'Grid', 'Utility supply', bd('Off', 'gray'), 'Off for 1 h 06 min')}</div></section>'''
 
 # ---------- consumables
 C = 'grid-template-columns:minmax(0,1.5fr) 100px 96px 88px minmax(0,1.1fr) 150px'
@@ -50,15 +44,15 @@ for k, n, w, oh, rate, hrs, reorder, run, warn, stock, *_ in items:
     pct = min(hrs/(reorder*3) * 100, 100)
     rc = 'color:var(--ink-amber-8);font-weight:500' if warn else 'color:var(--ink-gray-8)'
     reo = f'{reorder} h' if reorder < 200 else f'{reorder//24} days'
-    rows.append(f'''<div class="lr {{{{cls_rsel__{k}}}}}" role="button" tabindex="0" onClick="{{{{set_rsel__{k}}}}}" style="{C};min-height:56px;cursor:pointer"><span class="c"><div class="t1">{n}</div><div class="m">{w}</div></span><span class="tab">{oh}</span><span class="tab qs" style="color:var(--ink-gray-7)">{rate}</span><span class="tab qs" style="color:var(--ink-gray-7)">{reo}</span>
+    rows.append(f'''<div data-x="{n} {w} {'Under reorder point' if warn else 'In stock'}" class="lr {{{{cls_rsel__{k}}}}}" role="button" tabindex="0" onClick="{{{{set_rsel__{k}}}}}" style="{C};min-height:56px;cursor:pointer"><span class="c"><div class="t1">{n}</div><div class="m">{w}</div></span><span class="tab">{oh}</span><span class="tab qs" style="color:var(--ink-gray-7)">{rate}</span><span class="tab qs" style="color:var(--ink-gray-7)">{reo}</span>
 <span style="display:flex;flex-direction:column;gap:6px;min-width:0"><span class="tab" style="{rc}">{run}</span><span class="bar"><i class="{'a' if warn else ''}" style="width:{pct:.0f}%"></i></span></span><span class="qs c">{stock}</span></div>''')
-table = f'''<section style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between;align-items:baseline"><div style="display:flex;gap:8px;align-items:center"><h2 class="h2">Consumables</h2>{bd("3 under reorder point","amber")}</div><span class="qs">Stock from ERPNext · Koyo 1 · Stores</span></div>
-<div class="list"><div class="lh" style="{C}"><span>Item</span><span>On hand</span><span>Use rate</span><span>Reorder at</span><span>Runway</span><span>In store</span></div>{''.join(rows)}</div>
-<p class="qs" style="margin:0">Click an item for its details. Runway uses the last 24 h of use.</p></section>'''
+table = f'''<section class="sec" style="gap:12px"><h2 class="h2">Consumables</h2>{bar("", (fsel("Stock", ["Any stock", "Under reorder point", "In stock"]),), "Search items", "8 items, 3 under reorder point")}
+<div class="list" id="stock" data-none="package|No items match|Change or clear the filters"><div class="lh" style="{C}"><span data-sort>Item</span><span>On hand</span><span>Use rate</span><span>Reorder at</span><span data-sort>Time left</span><span>In store</span></div>{''.join(rows)}</div>
+</section>'''
 
 # ---------- detail panel (one per selectable thing)
 def kv(rows_):
-    return '<div style="display:flex;flex-direction:column">' + ''.join(f'<div style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--outline-gray-1);font-size:14px"><span class="qs">{a}</span><span style="color:var(--ink-gray-8)">{b}</span></div>' for a, b in rows_) + '</div>'
+    return '<div class="divy">' + ''.join(f'<div style="display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px;padding:7px 0;font-size:13px;line-height:1.45"><span class="qs">{a}</span><span style="color:var(--ink-gray-8)">{b}</span></div>' for a, b in rows_) + '</div>'
 def phead(title, sub, badge=''):
     return f'<div style="display:flex;flex-direction:column;gap:6px;padding:16px 16px 4px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 class="h2" style="margin:0">{title}</h2>{badge}</div><span class="qs">{sub}</span></div>'
 def pfoot(*btns):
@@ -76,7 +70,7 @@ for k, n, w, oh, rate, hrs, reorder, run, warn, stock, unit, code, hist in items
     hist_label = 'ΔP across the filter · last 9 days' if is_filter else ('Lamp intensity · last 9 days' if k == 'uv' else 'On hand · last 9 days')
     body_ = f'''{phead(n, w, bd("Under reorder point", "amber") if warn else "")}
 <div style="padding:12px 16px;display:flex;flex-direction:column;gap:16px">{big}
-<div class="inset" style="display:flex;flex-direction:column;gap:6px"><span class="qs">{hist_label}</span>{chart}</div>
+<div style="display:flex;flex-direction:column;gap:6px"><span class="qs">{hist_label}</span>{chart}</div>
 {kv([("On hand", oh), ("Use rate", rate), ("Reorder at", f"{reorder} h of runway" if reorder < 200 else f"{reorder // 24} days left"), ("In store", stock), ("Pack", unit), ("ERPNext item", f'<span class="tab">{code}</span>'), ("Warehouse", "Koyo 1 · Stores")])}
 <div class="qs" style="line-height:1.5">{"Replaced when ΔP reaches 1.0 bar or after 30 days. Replacing logs a Stock Entry and resets the counter." if is_filter else ("Replaced at 9,000 h or under 90% intensity." if k == "uv" else "Use rate comes from the dosing pump stroke counter, checked against tank level each shift.")}</div></div>'''
     foot = pfoot(f'<button type="button" class="btn">{ic("package")}{"Request" if warn or not life else "Order spare"}</button>', btn('Log a refill' if not life else 'Log replacement'), btn('Open in ERPNext', 'ext', 'ghost'))
@@ -94,13 +88,13 @@ def day_tank(pct, cap):
             f'<rect x="{w-40}" y="4" width="24" height="8" rx="2" fill="var(--outline-gray-3)"/>'
             f'<text x="{10 + w/2}" y="{10 + h/2 - 4}" text-anchor="middle" font-size="26" font-weight="600" fill="var(--ink-gray-9)">{pct}%</text><text x="{10 + w/2}" y="{10 + h/2 + 18}" text-anchor="middle" font-size="13" fill="var(--ink-gray-7)">560 of {cap:,} L</text>'
             f'<text x="10" y="{h+30}" font-size="12" fill="var(--ink-gray-6)">DT-1 day tank · level from LT-901</text></svg>')
-gen_body = f'''{phead('Generator · GEN-1', '120 kW diesel set · feeds the whole plant through ATS-1', bd('Running', 'amber'))}
+gen_body = f'''{phead('Generator · GEN-1', '120 kW diesel set · feeds the whole plant through ATS-1', bd('Running', 'green'))}
 <div style="padding:12px 16px;display:flex;flex-direction:column;gap:16px">
 <div style="display:flex;flex-direction:column;gap:8px"><h3 class="h3">Diesel tank</h3>{day_tank(28, 2000)}</div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
-<div class="kpi"><span class="k">Runs out in</span><span class="v" style="color:var(--ink-amber-8)">41 h</span><span class="d">at today's load</span></div>
-<div class="kpi"><span class="k">Burn rate</span><span class="v">13.7</span><span class="d">L/h at 78 kW</span></div></div>
-<div class="inset" style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between" class="qs"><span>Level · last 7 days</span><span>Refilled 18 Nov · 1,200 L</span></div>{dchart}</div>
+<div class="stat" style="padding:0;border:0"><span class="k">Runs out in</span><span class="v" style="color:var(--ink-amber-8)">41 h</span><span class="d">at today's load</span></div>
+<div class="stat" style="padding:0;border:0"><span class="k">Burn rate</span><span class="v">13.7</span><span class="d">L/h at 78 kW</span></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between" class="qs"><span>Level · last 7 days</span><span>Refilled 18 Nov · 1,200 L</span></div>{dchart}</div>
 <h3 class="h3" style="margin-top:4px">Generator</h3>
 {kv([("Load", "78 kW of 120 · 65%"), ("Voltage", "415 V · 50.1 Hz"), ("Run hours", "4,812 · service at 5,000 (188 h)"), ("Coolant", "84 °C"), ("Oil pressure", "4.1 bar"), ("Read from", "Controller DSE-7320 over Modbus via OpsEdge K1")])}
 <h3 class="h3" style="margin-top:4px">Refuels</h3>
@@ -110,9 +104,9 @@ gen_foot = pfoot(f'<button type="button" class="btn">{ic("package")}Request dies
 grid_body = f'''{phead('Grid', 'Utility supply through ATS-1', bd('Off', 'gray'))}
 <div style="padding:12px 16px;display:flex;flex-direction:column;gap:16px">
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
-<div class="kpi"><span class="k">Off for</span><span class="v">1 h 06 min</span><span class="d">since 07:40</span></div>
-<div class="kpi"><span class="k">On today</span><span class="v">62%</span><span class="d">3 outages</span></div></div>
-<div class="inset" style="display:flex;flex-direction:column;gap:8px"><span class="qs">Today · grid and generator</span>
+<div class="stat" style="padding:0;border:0"><span class="k">Off for</span><span class="v">1 h 06 min</span><span class="d">since 07:40</span></div>
+<div class="stat" style="padding:0;border:0"><span class="k">On today</span><span class="v">62%</span><span class="d">3 outages</span></div></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span class="qs">Today · grid and generator</span>
 <div style="display:flex;height:14px;border-radius:4px;overflow:hidden"><i style="flex:22;background:var(--ink-gray-7)"></i><i style="flex:3;background:var(--ink-amber-6, var(--ink-amber-7))"></i><i style="flex:18;background:var(--ink-gray-7)"></i><i style="flex:6;background:var(--ink-amber-7)"></i><i style="flex:4;background:var(--ink-gray-7)"></i><i style="flex:13;background:var(--ink-amber-7)"></i><i style="flex:34;background:var(--surface-gray-2)"></i></div>
 <div style="display:flex;gap:14px" class="qs"><span style="display:flex;align-items:center;gap:6px"><i style="width:10px;height:10px;border-radius:2px;background:var(--ink-gray-7)"></i>Grid</span><span style="display:flex;align-items:center;gap:6px"><i style="width:10px;height:10px;border-radius:2px;background:var(--ink-amber-7)"></i>Generator</span></div></div>
 {kv([("Last on", "06:02 – 07:40 · 400 V · 49.8 Hz"), ("Energy today", "212 kWh from grid · meter EM-1"), ("Switch-over", "ATS-1 · 8 s gap · fillers paused, not tripped"), ("Read from", "ATS-1 position input DI 0.4 and meter EM-1 over Modbus")])}
@@ -123,5 +117,5 @@ panes += pane('gen', (gen_body, gen_foot)) + pane('grid', (grid_body, grid_foot)
 
 panel = f'<aside class="panel" aria-label="Details" style="flex-basis:22rem;width:22rem">{sdef("rsel","anti")}{panes}</aside>'
 css = '.lr.on{background:var(--surface-gray-2)}.rtile.on{background:var(--surface-gray-2)}.rtile:hover{background:var(--surface-gray-1)}'
-body = f'<div style="display:flex;flex:1;min-height:0"><div class="body" style="overflow:auto;flex:1;min-width:0"><div style="display:flex;flex-direction:column;gap:12px">{tanks}{energy}</div>{table}</div>{panel}</div>'
+body = f'<div class="rec" style="display:flex;flex:1;min-height:0"><div class="body" style="overflow:auto;flex:1;min-width:0;gap:32px">{tanks}{energy}{table}</div>{panel}</div>'
 write('Resources.dc.html', page('Resources', shell('Resources.dc.html', head, body), {"$preview": {"width": 1440, "height": 900}}, helmet_extra=css))

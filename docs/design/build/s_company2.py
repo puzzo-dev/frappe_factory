@@ -1,6 +1,7 @@
 """More company settings panels (General, Users and roles, Process templates, WhatsApp, ThingsBoard) and the user's own
 (My settings removed.)"""
 from ff import *
+from ui import *
 from s_company import build, row, section, title, SW_ON, SW_OFF
 import symbols as S
 import symbols_ind as I
@@ -48,7 +49,7 @@ def users():
     return f'''{title('Users and roles', 'Frappe users with Frappe Factory roles. Roles give permissions; plants and kiosk assignments limit where they apply.', btn("Invite user","plus") )}
 <div style="display:flex;flex-direction:column;gap:20px;padding-top:20px">
 <div style="display:flex;flex-wrap:wrap;gap:6px">{rc}</div>
-<div style="display:flex;gap:8px;align-items:center"><span class="in muted" style="width:240px">{ic("search")}<span class="grow">Search users</span></span><span class="chip"><span class="k">Plant</span>All</span><span class="chip"><span class="k">Role</span>All</span></div>
+<div style="display:flex;gap:8px;align-items:center"><span class="in muted" style="width:240px">{ic("search")}<span class="grow">Search users</span></span>{fsel("Plant", ['All plants', 'Koyo 1', 'Plant B', 'Plant D', 'Oil mill', 'Rice mill', 'Poultry farm'])}{fsel("Role", ['Any role', 'Factory Manager', 'Floor Supervisor', 'Quality Inspector', 'Maintenance Technician', 'Machine Operator'])}</div>
 <div class="list" style="margin:0"><div class="lh" style="{UC};margin:0"><span>User</span><span>Roles</span><span>Plants</span><span>Kiosks and PIN</span><span></span></div>{ur}</div>
 {api_note}
 {section('Rules', [
@@ -100,7 +101,7 @@ def whatsapp():
     rr = ''.join(f'<div class="lr" style="{RC};margin:0;cursor:default;min-height:52px"><span class="t1" style="white-space:normal">{a}</span><span class="c qs" style="white-space:normal;color:var(--ink-gray-7)">{b}</span><span style="justify-self:end">{c}</span></div>' for a, b, c in rules)
     return f'''{title('WhatsApp', 'Messages through your frappe_whatsapp_openwa app. In-app and email notifications always go too.', btn("Send test message","msg"))}
 <div style="display:flex;flex-direction:column;gap:24px;padding-top:20px">
-<div class="alert" style="background:var(--surface-green-2);border-color:var(--outline-green-3)"><span style="color:var(--ink-green-7);display:flex">{ic("check")}</span><span style="font-size:14px;color:var(--ink-gray-8)">Connected as <b style="font-weight:500">+234 803 555 0142</b> · Koyo Industries · last message 08:14 (TRIP-0007)</span></div>
+{alert("green", "check", "Connected as +234 803 555 0142", "Last message 08:14, about TRIP-0007.")}
 <section style="display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font-size:14px;font-weight:600;color:var(--ink-gray-8)">Who gets what</h3>
 <div class="list" style="margin:0"><div class="lh" style="{RC};margin:0"><span>When</span><span>Who, by role at that plant</span><span></span></div>{rr}</div></section>
 {section('Delivery', [
@@ -142,7 +143,7 @@ pdots = lambda n, f: ''.join(f'<span style="width:12px;height:12px;border-radius
 pin_panel = f'''<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px"><div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font-size:18px;font-weight:600;color:var(--ink-gray-9)">Kiosk PIN</h2>
 <p class="ps" style="font-size:14px;max-width:560px">Your PIN signs you in on the kiosks you are assigned to, after you tap your name, while your Frappe login on that kiosk is valid (you enter it every 7 days). A PIN on its own signs no one in.</p></div>{close_btn("dlg")}</div>
 <div style="display:flex;flex-direction:column;gap:24px;padding-top:20px">
-<div class="alert" style="background:var(--surface-green-2);border-color:var(--outline-green-3)"><span style="color:var(--ink-green-7);display:flex">{ic("check")}</span><span style="font-size:14px;color:var(--ink-gray-8)">PIN set on 3 Nov 2026. Last used at Quality lab T-06 on 22 Nov, 07:12.</span></div>
+<p class="qs" style="margin:0">Set on 3 Nov 2026. Last used at Quality lab T-06 on 22 Nov, 07:12.</p>
 <section style="display:flex;flex-direction:column;gap:14px"><h3 style="margin:0;font-size:14px;font-weight:600;color:var(--ink-gray-8)">Change your PIN</h3>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
 {field('Your Frappe password', inp('••••••••••', 'focus'), req=True, hint='Proves it is you before the PIN changes.')}
@@ -155,8 +156,7 @@ pin_panel = f'''<div style="display:flex;align-items:flex-start;justify-content:
 <div style="display:flex;justify-content:space-between;padding:10px 0"><span style="color:var(--ink-gray-8)">Quality lab T-06 · Koyo 1</span><span class="qs">Quality view · for deviation approvals</span></div>
 <div style="display:flex;justify-content:space-between;padding:10px 0"><span style="color:var(--ink-gray-8)">Filling hall T-02 · Koyo 1</span><span class="qs">Line view</span></div></div></section>
 </div>'''
-import s_dashboard
-from s_dashboard import head as dh, body as db
+from p_home import head as dh, body as db
 bg = shell('Dashboard.dc.html', dh, db, scope='company')
 dlg = f'''{closer("dlg")}<div class="ff ffov" style="position:absolute;inset:0;display:block;min-height:0;background:transparent"><label for="dlg" class="overlay" aria-label="Close"></label>
 <div class="dialog" role="dialog" aria-label="Kiosk PIN" style="left:50%;top:64px;transform:translateX(-50%);width:760px;max-height:780px;overflow:auto;padding:28px 32px">{pin_panel}</div></div>'''

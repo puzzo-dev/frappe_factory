@@ -1,0 +1,12 @@
+# Checks on the design
+
+Every board is loaded with the canvas's own runtime in a simulated page (jsdom) and measured with a layout engine (Takumi). No real browser was used, so animation, scrolling and font fallback are not covered here.
+
+| Script | What it checks |
+| --- | --- |
+| `audit.mjs` | Every rule in [standards.md](standards.md): colour tokens, text size, contrast in light and dark, one primary action, names, headers, sidebar, lists, dialogs, badges, touch targets |
+| `beh.mjs` | How the controls behave: search, sort, selection, bulk action with Undo, selects, menus, dialogs, form errors, theme |
+| `click.mjs` | Presses every control and follows every link; a control that changes nothing is reported |
+| `render.mjs` | Draws a board to PNG for `docs/design/screens` |
+
+Setup: `npm install jsdom postcss @takumi-rs/core`, then save the canvas's `dc-runtime.js` beside the scripts. Run as `node audit.mjs ../boards 0 1`. `audit.py` is the first review's version and needs Chrome.

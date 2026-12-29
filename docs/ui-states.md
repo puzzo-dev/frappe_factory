@@ -1,6 +1,6 @@
 # UI states
 
-The states each flow can be in, beyond the main screens. Each one is a board on the design canvas (`docs/design/boards/<Name>.dc.html`), built by `docs/design/build/s_states.py` from its base screen. From the 23 Nov 2026 UI review (Frappe `ui-design` and `review-ui-states`).
+The states each flow can be in, beyond the main screens. Each one is a board on the design canvas (`docs/design/boards/<Name>.dc.html`), built by `docs/design/build` from its base screen, and on the canvas it sits to the right of that screen. From the 23 Nov 2026 UI review (Frappe `ui-design` and `review-ui-states`).
 
 ## Kiosk session
 
@@ -9,7 +9,7 @@ The states each flow can be in, beyond the main screens. Each one is a board on 
 | `KioskLocked` | Five wrong PINs lock that user on every kiosk at the plant for 15 min. |
 | `KioskFirstSignIn` | First sign-in on a kiosk: Frappe login (online), then choose a PIN. Repeated every 7 days. |
 | `KioskIdle` | After 9.5 min without a tap the kiosk warns, then logs out at 10 min. |
-| `KioskOffline` | Cloud setup with the internet down: values freeze, saves queue on the tablet. |
+| `KioskOffline` | Internet down: OpsKiosk keeps working on the plant network with OpsEdge; entries queue for Frappe Factory. |
 | `KioskSaveRetry` | A save that fails keeps the entry and retries; the button shows the attempt. |
 | `KioskClosing` | Closing the kiosk session: a supervisor reviews the shift totals and open items. |
 
@@ -91,7 +91,7 @@ The states each flow can be in, beyond the main screens. Each one is a board on 
 | --- | --- |
 | `FlowProposing` | Roles below Factory Manager propose a change through the workflow. |
 | `FlowRejected` | A rejected proposal keeps the reason and leaves the live version unchanged. |
-| `FlowReadOnly` | With no workflow for their role, lower roles can only read the flow. |
+| `FlowReadOnly` | With no workflow for their role, lower roles can only read the flow, so the asset panel has no fields. |
 | `FlowDeadEnd` | Validation blocks approval while any path ends without a filler, drain or return. |
 
 ## Add plant
@@ -127,7 +127,7 @@ The states each flow can be in, beyond the main screens. Each one is a board on 
 | `EdgeUplinkDown` | Uplink down on the box itself: the buffer grows, local work carries on. |
 | `EdgeClockUnsynced` | With the clock unsynced the box keeps reading but holds uploads. |
 | `EdgeUnpaired` | First boot: the only job is to enter the pairing code. |
-| `EdgeUpdating` | An update in progress, with the automatic rollback stated. |
+| `EdgeUpdating` | An update in progress, with the automatic rollback stated and Install switched off until it ends. |
 | `EdgeDeviceOffline` | One device stops answering: which port, since when, and what still works. |
 | `EdgeScanEmpty` | A scan that finds nothing says what it tried and what to check. |
 | `EdgeLocked` | Local logins lock after five wrong passwords, with the way to reset on the box. |
@@ -151,3 +151,15 @@ The states each flow can be in, beyond the main screens. Each one is a board on 
 | `ListFailed` | A failed load says what failed and that alarms are still being raised. |
 | `SettingsPlantSite` | Connector with deployment 2 chosen: plant site address, sync, what it holds and never holds, who can use it. |
 | `SettingsSyncProblem` | Deployment 2: a record the cloud rejected is kept, shown with its reason, fixed and resent with the same number. |
+
+## Phone
+
+| Board | State |
+| --- | --- |
+| `MPlantOffline` | A plant with no data: the last values with their time, and what the box is doing meanwhile. |
+| `MAlarmsLoading` | Loading: rows keep their shape. |
+| `MAlarmsNone` | No active alarms, with when the last one closed. |
+
+## Shared by every list
+
+A search or filter with no match names it and offers Clear. Select mode shows a checkbox on each row, the count and the bulk actions; each bulk action ends in a toast with Undo. Forms name a missing required field under the field. Light and dark are kept between screens.

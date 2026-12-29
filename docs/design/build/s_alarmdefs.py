@@ -1,4 +1,5 @@
 from ff import *
+from ui import *
 
 head = header(crumb(('Plants','Plants.dc.html'),('Koyo 1','Main.dc.html'),('Alarm definitions',None)),
   f'{btn("Import","upload","ghost")}<button type="button" class="btn solid">{ic("plus")}New definition</button>')
@@ -20,9 +21,9 @@ rows = ''
 for t, m, p, pc, lim, dd, who, il, en in defs:
     act = ' act' if t.startswith('AT-401 Lead · high ') or t == 'AT-401 Lead · high' else ''
     ilb = bd('Interlock','o-gray') if il else '<span class="qs">—</span>'
-    rows += f'<div class="lr{act}" style="{C};min-height:56px"><span class="c"><div class="t1">{t}</div><div class="m">{m}</div></span><span><span class="bd {pc}" style="min-width:24px;justify-content:center">P{p}</span></span><span class="tab" style="color:var(--ink-gray-8)">{lim}</span><span class="tab qs" style="color:var(--ink-gray-7)">{dd}</span><span class="c qs" style="color:var(--ink-gray-7)">{who}</span><span>{ilb}</span><span><span class="sw{" on" if en else ""}"></span></span></div>'
+    rows += f'<div class="lr{act}" style="{C};min-height:56px"><span class="c"><div class="t1">{t}</div><div class="m">{m}</div></span><span><span class="bd {dict(zip("123", ("red", "amber", "gray")))[str(p)]}" style="min-width:24px;justify-content:center">P{p}</span></span><span class="tab" style="color:var(--ink-gray-8)">{lim}</span><span class="tab qs" style="color:var(--ink-gray-7)">{dd}</span><span class="c qs" style="color:var(--ink-gray-7)">{who}</span><span>{ilb}</span><span><span class="sw{" on" if en else ""}"></span></span></div>'
 
-lst = f'''<div class="body" style="gap:14px"><div style="display:flex;justify-content:space-between;align-items:center"><div style="display:flex;gap:8px"><span class="in muted" style="width:220px">{ic("search")}<span class="grow">Search definitions</span></span><span class="chip"><span class="k">Priority</span>All</span><span class="chip"><span class="k">Area</span>All</span></div><span class="qs">34 definitions · 6 mirror PLC interlocks</span></div>
+lst = f'''<div class="body" style="gap:14px"><div style="display:flex;justify-content:space-between;align-items:center"><div style="display:flex;gap:8px"><span class="in muted" style="width:220px">{ic("search")}<span class="grow">Search definitions</span></span>{fsel("Priority", ["Any priority", "Priority 1", "Priority 2", "Priority 3"])}{fsel("Area", ["All areas", "Polishing", "Remineralization", "Pretreatment", "Disinfection", "Utilities", "Filling"])}</div><span class="qs" data-count>34 definitions</span></div>
 <div class="list"><div class="lh" style="{C}"><span>Definition</span><span>Priority</span><span>Limit</span><span>Delay · deadband</span><span>Notify</span><span>Type</span><span>On</span></div>{rows}</div></div>'''
 
 def radio(label, desc, on=False):

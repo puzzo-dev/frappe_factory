@@ -65,13 +65,13 @@ def hourly():
     for i,(lab,v,k) in enumerate(data):
         x = L+gap/2+i*(bw+gap)
         out.append(f'<rect x="{x:.1f}" y="{y(v):.1f}" width="{bw}" height="{y(0)-y(v):.1f}" rx="3" fill="var(--ink-gray-7)"/>')
-        out.append(f'<text x="{x+bw/2:.1f}" y="{y(v)-6:.1f}" text-anchor="middle" font-size="12" fill="var(--ink-gray-8)">{v:,}</text>')
+        out.append(f'<text x="{x+bw/2:.1f}" y="{y(v)+16:.1f}" text-anchor="middle" font-size="12" font-weight="500" fill="var(--surface-base)">{v:,}</text>')
         out.append(f'<text x="{x+bw/2:.1f}" y="{H-6}" text-anchor="middle" font-size="12" fill="var(--ink-gray-6)">{lab}</text>')
     out.append(f'<line x1="{L}" x2="{W-8}" y1="{y(plan):.1f}" y2="{y(plan):.1f}" stroke="var(--ink-gray-9)" stroke-dasharray="4 4"/><text x="{W-8}" y="{y(plan)-6:.1f}" text-anchor="end" font-size="12" fill="var(--ink-gray-7)">Plan 900 bags / h</text>')
     return f'<svg viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="Good bags per hour: 06:00 800, 07:00 760, 08:00 183 until the trip at 08:14. Plan 900 bags per hour, 9 fillers at 100 bags each." style="display:block">{"".join(out)}</svg>'
 
 def oee_row(label, pct, note):
-    return f'''<div style="display:grid;grid-template-columns:96px minmax(0,1fr) 48px;align-items:center;gap:12px;min-height:36px"><span style="font-size:13px;color:var(--ink-gray-7)">{label}</span><span style="display:flex;flex-direction:column;gap:4px"><span class="bar lg"><i style="width:{pct}%"></i></span><span class="qs">{note}</span></span><span class="tab r" style="display:flex;font-weight:600;color:var(--ink-gray-9)">{pct}%</span></div>'''
+    return f'''<div style="display:grid;grid-template-columns:96px minmax(0,1fr) 48px;align-items:center;gap:12px;min-height:36px;flex-shrink:0;padding:4px 0"><span style="font-size:13px;color:var(--ink-gray-7)">{label}</span><span style="display:flex;flex-direction:column;gap:4px"><span class="bar lg"><i style="width:{pct}%"></i></span><span class="qs">{note}</span></span><span class="tab r" style="display:flex;font-weight:600;color:var(--ink-gray-9)">{pct}%</span></div>'''
 
 FC = 'grid-template-columns:48px minmax(0,1fr) 72px 64px 64px 72px 112px'
 def frow(i, f):

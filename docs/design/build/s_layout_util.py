@@ -17,8 +17,8 @@ syms = ''.join([
   place(S.tank_h(), 40, 274, 1.4, 'DT-1 · diesel', '28% · 560 L'),
   place(S.generator(), 196, 276, 1.0, 'GEN-1', '78 kW · running'),
   place(S.db(), 396, 296, 1.0, 'DB-RO', 'RO and pumps'), place(S.db(), 496, 296, 1.0, 'DB-FILL', 'Fillers F1 – F10'), place(S.db(), 596, 296, 1.0, 'DB-AUX', 'Lights, office, UV'),
-  place(S.level(), 56, 210, 0.9), T(110, 238, 'LT-901', 11, 500, anchor='start'), T(110, 251, 'Diesel level', 10, 400, 'var(--ink-gray-5)', 'start'),
-  T(380, 30, 'Utilities · power', 13, 600), T(380, 47, 'Amber is the live path. Dashed is dead.', 11, 400, 'var(--ink-gray-5)'),
+  place(S.level(), 56, 210, 0.9, name='LT-901'), T(110, 238, 'LT-901', 12, 500, anchor='start'), T(110, 251, 'Diesel level', 12, 400, 'var(--ink-gray-5)', 'start'),
+  T(380, 30, 'Utilities · power', 13, 600), T(380, 47, 'Amber is the live path. Dashed is dead.', 12, 400, 'var(--ink-gray-5)'),
 ])
 SEL = '''<g aria-label="Selected ATS-1">
 <rect x="312" y="136" width="75" height="75" fill="none" stroke="var(--ink-blue-7)" stroke-width="1.25"/>

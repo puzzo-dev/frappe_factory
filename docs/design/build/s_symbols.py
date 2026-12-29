@@ -1,4 +1,5 @@
 from ff import *
+from ui import *
 import symbols as S
 import symbols_ind as I
 
@@ -26,7 +27,7 @@ for title, meta, items, sel in packs:
 
 grid = f'''<div style="flex:1;min-width:0;overflow:auto"><div class="body" style="gap:22px">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div style="display:flex;gap:8px;align-items:center"><span class="in muted" style="width:220px">{ic("search")}<span class="grow">Search 49 symbols</span></span>
-<div class="seg"><span class="on">All</span><span>Built-in</span><span>Your company</span></div></div><span class="chip"><span class="k">Pack</span>All 5</span></div>
+<div class="seg"><span class="on">All</span><span>Built-in</span><span>Your company</span></div></div>{fsel("Pack", ['All packs', 'General', 'Rice milling', 'Edible oil', 'Poultry farm', 'Water and beverage'])}</div>
 <div class="alert" style="background:var(--surface-gray-1);border-color:var(--outline-gray-1)"><span style="color:var(--ink-gray-6);display:flex">{ic("info")}</span><span style="font-size:13px;line-height:1.5;color:var(--ink-gray-7)">A plant uses the general symbols plus its industry pack. Anything missing: upload an SVG, or place a <b style="font-weight:500">Generic machine</b> (a labelled box with state colour and up to three values) and swap it for a drawn symbol later. Your company's symbols are shared by all its plants.</span></div>
 {sections}
 </div></div>'''

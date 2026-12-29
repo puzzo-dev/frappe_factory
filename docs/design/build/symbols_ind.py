@@ -43,7 +43,6 @@ def bagger(run=True, fault=False):
     b, p, e = _c(run, fault)
     return (f'<path d="M14 4 h20 l-6 10 h-8 z" fill="{W}" stroke="{e}" stroke-width="1.5"/>'
             f'<rect x="12" y="14" width="24" height="14" rx="2" fill="{b}" stroke="{e}" stroke-width="1.5"/>'
-            f'<text x="24" y="24" text-anchor="middle" font-size="7" font-weight="600" fill="{p}">kg</text>'
             f'<path d="M17 30 h14 l2 14 h-18 z" fill="{W}" stroke="{e}" stroke-width="1.5"/>')
 def dryer(run=True, fault=False):
     b, p, e = _c(run, fault)
