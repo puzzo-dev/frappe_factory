@@ -329,13 +329,34 @@ h = sub(sub(C, OKB, '<span class="bd red "><span class="dot r"></span>Key refuse
 h = in_panel(waiting(h, '5'), notice('red', 'lock', 'ERPNext refused Koyo 1&#39;s API key at 08:41', 'The key ending in a4f2 was replaced on ERPNext, or its user was turned off. The plant keeps working and 5 records wait. Make a new key on that ERPNext user and enter it here.', '<button type="button" class="btn solid">Replace key</button>'))
 save('ConnKeyRefused.dc.html', h, 'Connector · ERPNext refused the key', 'Connector', 'A refused key stops posting for this plant only; entering a new one sends what waited.')
 
-INST = '<span class="bd green "><span class="dot g"></span>Installed</span>'
-h = sub(sub(C, INST, '<span class="bd gray ">Not installed</span>'), 'Version 0.9.0 is installed there too. That adds the all-plants pages and a place for backups.', 'Not found when the link was made. Whoever runs that site can install it like any Frappe app.')
-i = h.index('Show Koyo 1 on the all-plants pages</span>'); h = h[:i] + sub(h[i:], 'They use the records Koyo 1 already posts there, plus its status every 15 s. Readings stay on the box.', 'These pages are part of Frappe Factory on that site. Everything at Koyo 1 works without them.')
-i = h.index('Show Koyo 1 on the all-plants pages</span>'); h = h[:i] + sub(h[i:], '<span class="sw on"></span>', '<span class="sw dis"></span>')
-h = sub(sub(h, 'The box copies its records there each night over the same link, encrypted.', 'Goes to the ERPNext site once Frappe Factory is installed there. Until then the only copy is on the box.'), '<span class="bd green "><span class="dot g"></span>Done 02:00</span>', '<span class="bd amber "><span class="dot a"></span>Not set</span>')
-h = in_panel(h, notice('amber', 'alert-t', 'Frappe Factory isn&#39;t installed on erp.ivarse.ng', 'Runs, stops and stock still post to ERPNext. Installing Frappe Factory there adds the all-plants pages and the nightly backup of this box.', '<button type="button" class="btn">Check again</button>'))
-save('ConnNoFactory.dc.html', h, 'Connector · Frappe Factory not on the ERPNext site', 'Connector', 'The linked ERPNext has no Frappe Factory: posting works, the all-plants pages and backup wait for it.')
+# The linked ERPNext has no Frappe Factory. That is optional, so the box needs its own offsite backup: Frappe 15's S3 Backup Settings.
+# Frappe keeps no last run or failure for S3 (it only emails), so the status here is read from the bucket itself.
+import s_settings as SS
+def no_factory(backup, note=''):
+    h = C
+    INST = '<span class="bd green "><span class="dot g"></span>Installed</span>'
+    h = sub(h, 'Version 0.9.0 is installed there too. That adds the all-plants pages and a place for backups.', 'Optional. It adds the all-plants pages and a place for backups; whoever runs that site can install it.')
+    h = sub(h, INST, SS.KEY('<span class="bd gray ">Not installed</span>' + btn('Check again')))
+    a = h.index('<span style="display:block;font-size:14px;font-weight:500;color:var(--ink-gray-8)">Show Koyo 1 on the all-plants pages</span>')
+    a = h.rindex('<div style="display:flex;align-items:center;gap:32px;padding:14px 0">', 0, a); e = h.index('</section>', a)
+    h = h[:a] + '</div></section>' + SS.section('Backup of this box', backup) + h[e + len('</section>'):]
+    return in_panel(h, note) if note else h
+S3 = 's3.eu-west-1.amazonaws.com · koyo-1-backup'
+def s3_rows(desc, badge, now=True):
+    return [SS.row('Newest copy in the bucket', desc, SS.KEY(badge + (btn('Back up now') if now else ''))),
+            SS.row('Bucket', 'The box sends to it with its own key. Old copies stay until the bucket&#39;s own rules remove them.', SS.KEY(f'<span class="qs tab" style="color:var(--ink-gray-8)">{S3}</span>' + btn('Edit'))),
+            SS.row('How often', 'Runs just after midnight. Weekly runs on Sundays, monthly on the 1st.', SS.pick('Daily')),
+            SS.row('Include files', 'Photos and certificates go along with the records. Readings are not part of this backup.', '<span class="sw on"></span>'),
+            SS.row('Encrypt the copy', 'Covers the records and files. The site&#39;s settings file goes along unencrypted and holds the key, so keep the bucket private.', '<span class="sw on"></span>'),
+            SS.row('If a copy fails', 'Frappe emails the error to this address.', SS.fact('tunde.b@koyo.ng'))]
+h = no_factory([SS.row('Offsite copy', 'The only copy of Koyo 1&#39;s records is on this box. Frappe can send one to Amazon S3, or to other storage that works the same way.', '<span class="bd amber "><span class="dot a"></span>Not set up</span>')],
+               notice('amber', 'alert-t', 'Koyo 1 has no backup outside the plant', 'Frappe Factory isn&#39;t installed on erp.ivarse.ng, so there is no nightly backup there. If this box is lost, records that were not posted to ERPNext are lost with it.', '<button type="button" class="btn solid">Set up backup</button>'))
+save('ConnNoFactory.dc.html', h, 'Connector · Frappe Factory not on the ERPNext site, no backup', 'Connector', 'The linked ERPNext has no Frappe Factory, which is optional. Posting works; the box needs a backup of its own.')
+h = no_factory(s3_rows('Today at 00:04 · 212 MB · the next one runs tonight', '<span class="bd green "><span class="dot g"></span>Done 00:04</span>'))
+save('ConnBackup.dc.html', h, 'Connector · box backed up to S3 storage', 'Connector', 'Without Frappe Factory on ERPNext, Frappe backs the box up to S3 storage each night.')
+h = no_factory(s3_rows('Yesterday at 00:04 · 211 MB · nothing arrived last night', '<span class="bd red "><span class="dot r"></span>Failed</span>', False),
+               notice('red', 'alert-c', 'Last night&#39;s backup did not reach the bucket', 'The newest copy there is from 21 Nov at 00:04. Records since then are only on this box. Frappe emailed the error to tunde.b@koyo.ng, and the next try is tonight.', '<button type="button" class="btn solid">Back up now</button>'))
+save('ConnBackupFailed.dc.html', h, 'Connector · backup to S3 storage failed', 'Connector', 'Last night the copy did not arrive: how old the newest one is, and a way to run it now.')
 
 h = sub(CL, OKB, '<span class="bd red "><span class="dot r"></span>Down 14 min</span>')
 h = sub(h, 'OpsEdge K1 · v0.4.2 · connected 3 h 12 min · 0 messages waiting', 'OpsEdge K1 · last message 08:33 · the box is buffering, about 8,400 messages waiting')

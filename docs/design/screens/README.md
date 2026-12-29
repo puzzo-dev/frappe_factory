@@ -138,11 +138,13 @@ Rendered from the boards in `../boards`, in canvas order. Open them live on the 
 | 20.4 · Connector, no internet, records wait | [ConnERPDown.png](ConnERPDown.png) |
 | 20.5 · Connector, ERPNext refused the key | [ConnKeyRefused.png](ConnKeyRefused.png) |
 | 20.6 · Connector, ERPNext rejected a record | [SettingsSyncProblem.png](SettingsSyncProblem.png) |
-| 20.7 · Connector, Frappe Factory not on the ERPNext site | [ConnNoFactory.png](ConnNoFactory.png) |
-| 20.8 · Connector, on the plant’s own box with ERPNext | [SettingsPlantSite.png](SettingsPlantSite.png) |
-| 20.9 · Connector, on the ERPNext site with an edge box | [SettingsCloud.png](SettingsCloud.png) |
-| 20.10 · Connector, on the ERPNext site, uplink down | [ConnUplinkDown.png](ConnUplinkDown.png) |
-| 20.11 · Connector, on the ERPNext site, pairing code expired | [ConnCodeExpired.png](ConnCodeExpired.png) |
+| 20.7 · Connector, no Frappe Factory on the ERPNext site, no backup yet | [ConnNoFactory.png](ConnNoFactory.png) |
+| 20.8 · Connector, box backed up to S3 storage (scroll to Backup of this box) | [ConnBackup.png](ConnBackup.png) |
+| 20.9 · Connector, backup to S3 storage failed | [ConnBackupFailed.png](ConnBackupFailed.png) |
+| 20.10 · Connector, on the plant’s own box with ERPNext | [SettingsPlantSite.png](SettingsPlantSite.png) |
+| 20.11 · Connector, on the ERPNext site with an edge box | [SettingsCloud.png](SettingsCloud.png) |
+| 20.12 · Connector, on the ERPNext site, uplink down | [ConnUplinkDown.png](ConnUplinkDown.png) |
+| 20.13 · Connector, on the ERPNext site, pairing code expired | [ConnCodeExpired.png](ConnCodeExpired.png) |
 | 21.1 · Kiosk, open a session | [KioskOpen.png](KioskOpen.png) |
 | 21.2 · Kiosk, name and PIN | [KioskLogin.png](KioskLogin.png) |
 | 21.3 · Kiosk, first sign-in | [KioskFirstSignIn.png](KioskFirstSignIn.png) |

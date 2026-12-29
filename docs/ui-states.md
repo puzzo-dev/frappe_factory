@@ -116,7 +116,9 @@ The states each flow can be in, beyond the main screens. Each one is a board on 
 | Board | State |
 | --- | --- |
 | `Settings` | The default: Frappe Factory on the plant's own box, linked to ERPNext on another site by address and API key. |
-| `ConnNoFactory` | The linked ERPNext has no Frappe Factory: posting works, and the all-plants pages and backup wait for it. |
+| `ConnNoFactory` | The linked ERPNext has no Frappe Factory, which is optional: posting works, and the box has no backup outside the plant yet. |
+| `ConnBackup` | The same plant with the box backed up to S3 storage: newest copy, bucket, how often, files and encryption. |
+| `ConnBackupFailed` | Last night's copy did not reach the bucket: the date of the newest one there, and Back up now. |
 | `ConnUnsaved` | A changed field shows a save bar; closing asks before discarding. |
 | `ConnTestFailed` | Test now fails: the message says which side did not answer. |
 | `ConnERPDown` | No internet: the plant carries on and records for ERPNext wait on the box. |

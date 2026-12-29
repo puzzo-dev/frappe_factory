@@ -1223,41 +1223,59 @@
    "y": 21984,
    "w": 1440,
    "h": 900,
-   "title": "20.7 · Connector, Frappe Factory not on the ERPNext site"
+   "title": "20.7 · Connector, no Frappe Factory on the ERPNext site, no backup yet"
   },
-  "SettingsPlantSite.dc.html": {
+  "ConnBackup.dc.html": {
+   "expand": "fill",
+   "is_interactive": true,
    "x": 9120,
    "y": 21984,
    "w": 1440,
    "h": 900,
-   "title": "20.8 · Connector, on the plant’s own box with ERPNext",
-   "expand": "fill",
-   "is_interactive": true
+   "title": "20.8 · Connector, box backed up to S3 storage (scroll to Backup of this box)"
   },
-  "SettingsCloud.dc.html": {
+  "ConnBackupFailed.dc.html": {
    "expand": "fill",
    "is_interactive": true,
    "x": 10640,
    "y": 21984,
    "w": 1440,
    "h": 900,
-   "title": "20.9 · Connector, on the ERPNext site with an edge box"
+   "title": "20.9 · Connector, backup to S3 storage failed"
   },
-  "ConnUplinkDown.dc.html": {
+  "SettingsPlantSite.dc.html": {
    "x": 12160,
    "y": 21984,
    "w": 1440,
    "h": 900,
-   "title": "20.10 · Connector, on the ERPNext site, uplink down",
+   "title": "20.10 · Connector, on the plant’s own box with ERPNext",
    "expand": "fill",
    "is_interactive": true
   },
-  "ConnCodeExpired.dc.html": {
+  "SettingsCloud.dc.html": {
+   "expand": "fill",
+   "is_interactive": true,
    "x": 13680,
    "y": 21984,
    "w": 1440,
    "h": 900,
-   "title": "20.11 · Connector, on the ERPNext site, pairing code expired",
+   "title": "20.11 · Connector, on the ERPNext site with an edge box"
+  },
+  "ConnUplinkDown.dc.html": {
+   "x": 15200,
+   "y": 21984,
+   "w": 1440,
+   "h": 900,
+   "title": "20.12 · Connector, on the ERPNext site, uplink down",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ConnCodeExpired.dc.html": {
+   "x": 16720,
+   "y": 21984,
+   "w": 1440,
+   "h": 900,
+   "title": "20.13 · Connector, on the ERPNext site, pairing code expired",
    "expand": "fill",
    "is_interactive": true
   },
@@ -1668,6 +1686,8 @@
   "ConnKeyRefused.dc.html",
   "SettingsSyncProblem.dc.html",
   "ConnNoFactory.dc.html",
+  "ConnBackup.dc.html",
+  "ConnBackupFailed.dc.html",
   "SettingsPlantSite.dc.html",
   "SettingsCloud.dc.html",
   "ConnUplinkDown.dc.html",
@@ -1714,7 +1734,7 @@
   "sample": {
    "x": -1520,
    "y": -280,
-   "text": "Built on frappe-ui, in light and dark. Every row is one flow: the screen first, then its states. Every button, menu, tab, filter and link works, so click through from any board; the theme and the sidebar’s width stay as you set them. The sidebar is one component: company items, or the plant switcher and plant items inside a plant. Lists, records, settings and dialogs each use one shared pattern. Koyo 1 at 08:46 on 22 Nov, 32 min after the lead trip, is the main story; the other plants are sample data. Production runs and the Manufacturing half of the Dashboard need ERPNext linked. Each plant runs on its own box by default, linked to ERPNext on another site by address and API key. With Frappe Factory installed on that site too, the all-plants pages are there. Setup · connector shows this first, then the two other setups. Desktop boards are 1440 × 900, kiosk boards 1180 × 820, phone boards 390 × 844. Units: a sachet is 50 cl, a bag is 20 sachets, each Koyo filler is rated 2,000 sachets an hour.",
+   "text": "Built on frappe-ui, in light and dark. Every row is one flow: the screen first, then its states. Every button, menu, tab, filter and link works, so click through from any board; the theme and the sidebar’s width stay as you set them. The sidebar is one component: company items, or the plant switcher and plant items inside a plant. Lists, records, settings and dialogs each use one shared pattern. Koyo 1 at 08:46 on 22 Nov, 32 min after the lead trip, is the main story; the other plants are sample data. Production runs and the Manufacturing half of the Dashboard need ERPNext linked. Each plant runs on its own box by default, linked to ERPNext on another site by address and API key. Installing Frappe Factory on that site too is optional: it adds the all-plants pages and takes the nightly backup; without it the box can back up to S3 storage. Setup · connector shows this first, then the two other setups. Desktop boards are 1440 × 900, kiosk boards 1180 × 820, phone boards 390 × 844. Units: a sachet is 50 cl, a bag is 20 sachets, each Koyo filler is rated 2,000 sachets an hour.",
    "size": "m",
    "w": 900
   },
