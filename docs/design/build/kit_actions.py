@@ -66,7 +66,7 @@ DLG = {
  'relnotes': dict(t='OpsEdge 0.4.3', m='Faster restart after a power cut. Sparkplug B birth messages are sent again after a broker change. Posts to ERPNext again sooner after a long outage.', x='Close'),
  'ntp': dict(t='Set the time server', f=[fl('Server', '192.168.10.1', req=True)], ok='Set', a=[T('Synced to $0. The 12 waiting records are going out.')]),
  'help': dict(t='Help and docs', r=[['User guide', 'Docs → Operating a plant'], ['Set up a plant', 'Docs → Plants and sites'], ['Ask your Factory Manager', 'Tunde B. · tunde.b@koyo.ng']], m='The full guide opens in Desk under Frappe Factory → Docs.', x='Close'),
- 'about': dict(t='About Frappe Factory', r=[['Version', '0.9.0 on Frappe 15'], ['OpsCloud', 'erp.ivarse.ng · ERPNext 15.42 and all plants'], ['Koyo 1', 'koyo1.factory.local'], ['Edge', 'OpsEdge 0.4.2'], ['Kiosk app', 'OpsKiosk 0.3.1']], x='Close'),
+ 'about': dict(t='About Frappe Factory', r=[['Version', '0.9.0 on Frappe 15'], ['ERPNext site', 'erp.ivarse.ng · ERPNext 15.42 and all plants'], ['Koyo 1', 'koyo1.factory.local'], ['Edge', 'OpsEdge 0.4.2'], ['Kiosk app', 'OpsKiosk 0.3.1']], x='Close'),
  'profile': dict(t='Profile', f=[fl('Name', 'Tunde B.', req=True), fl('Email', 'tunde.b@koyo.ng', ty='email'), fl('Phone for alarms', '+234 803 000 0001'), fl('Language', 'English', ['English', 'Hausa', 'Yoruba', 'Igbo', 'French'])], ok='Save', a=[T('Profile saved.')]),
  'supervisor': dict(t='Call a supervisor?', m='Musa A. gets a WhatsApp message and the kiosk siren light blinks until someone answers.', ok='Call', a=[T('Musa A. was called at 08:47.')]),
  'finish': dict(t='Finish MNT-0088', m='Counts and result go on the job and on F9.', f=[fl('Sachets tested', '40', req=True), fl('Result', 'Passed', ['Passed', 'Failed']), fl('Note', area=True)], ok='Finish job', a=[['set', 'j88', ['Done', 'green']], T('MNT-0088 finished: $0 sachets, $1. F9 is ready for the next start.')]),
@@ -115,7 +115,7 @@ BTN = [(rx(l), rx(b), v) for l, b, v in [
  ('Preview', 'Layout.*', G('LayoutPreview.dc.html')),
  ('Show', 'Layout.*', D('problems')),
  ('New code', '.*', A(['set', 'pcode', 'K1-3HD-8WZ'], ['set', 'nt1', False], T('New code K1-3HD-8WZ. It works for 24 h.'))),
- ('Test now', 'Conn(TestFailed|ERPDown)', A(['set', 'nt1', False], T('ERPNext answered in 340 ms. The waiting records are going out.'))), ('Test now', '(Settings|SettingsOtherERP|SettingsSyncProblem|ConnUnsaved)', A(T('The box answered in 12 ms and ERPNext in 340 ms.'))), ('Test now', 'ConnKeyRefused', A(T('ERPNext answered but refused the key. Enter a new one.', 'info'))), ('Test now', 'SettingsPlantSite', A(T('The plant site answered in 12 ms and OpsCloud in 210 ms.'))), ('Replace key', '.*', D('newkey')), ('Test now', '.*', A(T('Round trip in 340 ms. Broker, box and site all answer.'))),
+ ('Test now', 'Conn(TestFailed|ERPDown)', A(['set', 'nt1', False], T('ERPNext answered in 340 ms. The waiting records are going out.'))), ('Test now', '(Settings|SettingsSyncProblem|ConnUnsaved|ConnNoFactory)', A(T('The box answered in 12 ms and ERPNext in 340 ms.'))), ('Test now', 'ConnKeyRefused', A(T('ERPNext answered but refused the key. Enter a new one.', 'info'))), ('Test now', 'SettingsPlantSite', A(T('The box answered in 12 ms and head office in 210 ms.'))), ('Replace key', '.*', D('newkey')), ('Check again', 'ConnNoFactory', A(T('Still not installed on erp.ivarse.ng. Posting works as before.', 'info'))), ('Test now', '.*', A(T('Round trip in 340 ms. Broker, box and site all answer.'))),
  ('Reset', '(Conn|Settings).*', A(T('New credentials made and sent to OpsEdge K1. It reconnected in 4 s.'))),
  ('Save', 'ConnUnsaved', A(['set', 'savebar', False], T('Saved. Tablets move to the new address on their next screen.'))), ('Discard', 'ConnUnsaved', G('Settings.dc.html')),
  ('Save', 'AlarmDefs', A(T('Saved as config v42 and sent to OpsEdge K1.'))), ('Save', 'QHTemplate', A(T('QHT-003 saved. Push it to the plants when you are ready.'))), ('Discard', '.*', D('discard')),
@@ -172,7 +172,7 @@ SEL = [(rx(p), o) for p, o in [
  ('The checkpoint.*', ['The checkpoint crosses its alert limit', 'The filler changes', 'Do not split']), ('Sachets, shown.*', ['Sachets, shown as bags of 20 + loose sachets', 'Bags of 20']),
  ('WO-0413.*', ['WO-0413 · Pure water · 50 cl sachet', 'WO-0415 · Pure water · 50 cl sachet']), ('Sachet water', ['Sachet water', 'Bottled water', 'Edible oil', 'Rice milling', 'Poultry farm']), ('Koyo 1 · Stores', ['Koyo 1 · Stores', 'Koyo 1 · Finished goods']), ('Abuja · Stores', ['Abuja · Stores', 'Abuja · Finished goods']),
  ('Bag · 20 sachets', ['Bag · 20 sachets', 'Sachet']), ('From the symbol library', ['From the symbol library', 'Outline', 'Filled']), ('Below', ['Below', 'Above', 'Left', 'Right']), ('Equipment', ['Equipment', 'Instruments', 'Background']),
- ('Main - KIL', ['Main - KIL', 'Koyo 1 - KIL', 'Rice mill - KIL']), ('On this plant site', ['On this plant site', 'On OpsCloud']),
+ ('Main - KIL', ['Main - KIL', 'Koyo 1 - KIL', 'Rice mill - KIL']),
  (r'(P-401|EX-3|RO-1|AT-401|H3|W-2|ATS-1) · .*', None),
 ]]
 def options(v):

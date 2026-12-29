@@ -280,11 +280,10 @@ addplant('AddPlantDetails.dc.html', 1, [], 'Name the plant', 'One plant is one f
 def where_card(t, d, on=False, rec=False):
     tag = f'<span style="margin:-3px 0 -3px 8px;display:inline-flex;vertical-align:middle">{bd("Recommended", "gray")}</span>' if rec else ''
     return f'<label style="display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;padding:14px;border-radius:12px;border:1px solid {"var(--ink-gray-9)" if on else "var(--outline-gray-2)"};cursor:pointer"><span class="rd{" on" if on else ""}" style="margin-top:2px"></span><span style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:500;color:var(--ink-gray-8)">{t}{tag}</span><span class="qs" style="line-height:1.5">{d}</span></span></label>'
-pair_card = f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
-{where_card("On the plant's own box", 'Works without the internet and holds no company accounts. Linked to OpsCloud, or to an ERPNext you already run.', True, True)}
-{where_card('On the same site as ERPNext', 'One site on your own server for both apps. It also holds the company accounts, so keep it off the factory floor.')}
-{where_card('Plant site with OpsCloud', 'A full site at the plant that copies chosen records to OpsCloud. For very poor internet.')}
-{where_card('On OpsCloud, with an edge box', 'The box only reads machines and sends data out. Office screens need the internet.')}</div>
+pair_card = f"""<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+{where_card("On the plant's own box", 'Works without the internet and holds no company accounts. ERPNext stays on another site.', True, True)}
+{where_card("On the plant's own box, with ERPNext", 'Both run at the plant. For very poor internet, or a plant that keeps its own stock and accounts.')}
+{where_card('On the ERPNext site, with an edge box', 'The box reads machines, sounds alarms and keeps kiosks working. Other screens need the internet.')}</div>
 <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px">
 <div class="card" style="display:flex;flex-direction:column;gap:12px"><h3 class="h3">Pair the box</h3>
 <p class="ps" style="font-size:14px">On the box at the plant, run this, or type the code on its own page:</p>
@@ -293,7 +292,7 @@ pair_card = f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0
 <div class="card" style="display:flex;flex-direction:column;gap:12px"><h3 class="h3">Waiting for the box</h3>
 <div style="display:flex;align-items:center;gap:10px"><span class="dot o"></span><span style="font-size:14px;color:var(--ink-gray-8)">Not paired yet</span></div>
 <span class="qs" style="line-height:1.5">You can finish the wizard without the box. The plant shows as Never connected until it pairs, and its alarms start once data arrives.</span></div></div>"""
-addplant('AddPlantEdge.dc.html', 3, [1, 2], 'Where will Abuja rice mill run?', 'Pick a setup, then pair the box. Pairing also links it to OpsCloud.', pair_card, 'Back', 'Continue', 'AddPlantLayout.dc.html', 'Step 3: choose where the plant runs, then pair its box with a code.')
+addplant('AddPlantEdge.dc.html', 3, [1, 2], 'Where will Abuja rice mill run?', 'Pick a setup, then pair the box. Pairing also links it to this ERPNext site.', pair_card, 'Back', 'Continue', 'AddPlantLayout.dc.html', 'Step 3: choose where the plant runs, then pair its box with a code.')
 
 lay = f"""<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
 <div class="card" style="display:flex;flex-direction:column;gap:8px;border:2px solid var(--ink-gray-9)"><h3 class="h3">Use the rice milling starter layout</h3><p class="ps">A milling line with 16 symbols, bound to the template's tag names. Move them to match the floor.</p></div>
@@ -302,7 +301,7 @@ lay = f"""<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr))
 addplant('AddPlantLayout.dc.html', 4, [1, 2, 3], 'Pick a starting layout', 'The plant screen shows this layout with live values. You can edit it any time.', lay, 'Back', 'Create plant', 'AddPlantDone.dc.html', 'Step 4: the first layout, from the template, another plant or blank.')
 
 done = f"""<div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:40px 0;text-align:center"><span style="width:48px;height:48px;border-radius:24px;background:var(--surface-green-2);color:var(--ink-green-7);display:grid;place-items:center">{ic("check")}</span>
-<h2 class="h2" style="font-size:20px">Abuja rice mill is set up</h2><p class="ps" style="font-size:14px;max-width:460px">16 machines, 61 tags, 18 alarm definitions and 22 downtime reasons from the rice milling template. It shows as Never connected until its box pairs. Pairing also links it to ERPNext on OpsCloud; to use another ERPNext, change it in Plant settings → Connector.</p>
+<h2 class="h2" style="font-size:20px">Abuja rice mill is set up</h2><p class="ps" style="font-size:14px;max-width:460px">16 machines, 61 tags, 18 alarm definitions and 22 downtime reasons from the rice milling template. It shows as Never connected until its box pairs. Pairing also links it to this ERPNext site; to use another one, change it in Plant settings → Connector.</p>
 <span style="display:flex;gap:8px">{a_btn("Open the plant", "PlantConnecting.dc.html", "solid")}{a_btn("Invite people", "SettingsPeople.dc.html")}</span></div>"""
 i = AP.index('<div class="body" style="max-width:1040px'); j = AP.index('>', i) + 1; e = balanced(AP, i)
 save('AddPlantDone.dc.html', AP[:j] + stepper(5, [1, 2, 3, 4]) + done + AP[e - 6:], 'New plant · done', 'Add plant', 'Finished: what was created and what happens next.')
@@ -330,14 +329,22 @@ h = sub(sub(C, OKB, '<span class="bd red "><span class="dot r"></span>Key refuse
 h = in_panel(waiting(h, '5'), notice('red', 'lock', 'ERPNext refused Koyo 1&#39;s API key at 08:41', 'The key ending in a4f2 was replaced on ERPNext, or its user was turned off. The plant keeps working and 5 records wait. Make a new key on that ERPNext user and enter it here.', '<button type="button" class="btn solid">Replace key</button>'))
 save('ConnKeyRefused.dc.html', h, 'Connector · ERPNext refused the key', 'Connector', 'A refused key stops posting for this plant only; entering a new one sends what waited.')
 
+INST = '<span class="bd green "><span class="dot g"></span>Installed</span>'
+h = sub(sub(C, INST, '<span class="bd gray ">Not installed</span>'), 'Version 0.9.0 is installed there too. That adds the all-plants pages and a place for backups.', 'Not found when the link was made. Whoever runs that site can install it like any Frappe app.')
+i = h.index('Show Koyo 1 on the all-plants pages</span>'); h = h[:i] + sub(h[i:], 'They use the records Koyo 1 already posts there, plus its status every 15 s. Readings stay on the box.', 'These pages are part of Frappe Factory on that site. Everything at Koyo 1 works without them.')
+i = h.index('Show Koyo 1 on the all-plants pages</span>'); h = h[:i] + sub(h[i:], '<span class="sw on"></span>', '<span class="sw dis"></span>')
+h = sub(sub(h, 'The box copies its records there each night over the same link, encrypted.', 'Goes to the ERPNext site once Frappe Factory is installed there. Until then the only copy is on the box.'), '<span class="bd green "><span class="dot g"></span>Done 02:00</span>', '<span class="bd amber "><span class="dot a"></span>Not set</span>')
+h = in_panel(h, notice('amber', 'alert-t', 'Frappe Factory isn&#39;t installed on erp.ivarse.ng', 'Runs, stops and stock still post to ERPNext. Installing Frappe Factory there adds the all-plants pages and the nightly backup of this box.', '<button type="button" class="btn">Check again</button>'))
+save('ConnNoFactory.dc.html', h, 'Connector · Frappe Factory not on the ERPNext site', 'Connector', 'The linked ERPNext has no Frappe Factory: posting works, the all-plants pages and backup wait for it.')
+
 h = sub(CL, OKB, '<span class="bd red "><span class="dot r"></span>Down 14 min</span>')
 h = sub(h, 'OpsEdge K1 · v0.4.2 · connected 3 h 12 min · 0 messages waiting', 'OpsEdge K1 · last message 08:33 · the box is buffering, about 8,400 messages waiting')
-h = in_panel(h, notice('amber', 'wifi-off', 'The uplink from Koyo 1 is down', 'Since 08:33. This plant runs on OpsCloud, so screens show values from 08:33. The box keeps reading, sounds alarms and holds up to 7 days; kiosks queue what is entered.'))
-save('ConnUplinkDown.dc.html', h, 'Connector · on OpsCloud, uplink down', 'Connector', 'Cloud setup, uplink down: the buffer fills on the box and screens say how old the data is.')
+h = in_panel(h, notice('amber', 'wifi-off', 'The uplink from Koyo 1 is down', 'Since 08:33. Frappe Factory for this plant runs on the ERPNext site, so screens show values from 08:33. The box keeps reading, sounds alarms and holds up to 7 days; kiosks queue what is entered.'))
+save('ConnUplinkDown.dc.html', h, 'Connector · on the ERPNext site, uplink down', 'Connector', 'On the ERPNext site, uplink down: the buffer fills on the box and screens say how old the data is.')
 
 h = sub(CL, '<span class="grow tab">K1-7QF-2M9</span>', '<span class="grow tab" style="color:var(--ink-gray-5);text-decoration:line-through">K1-7QF-2M9</span>')
 h = in_panel(h, notice('amber', 'clock', 'The pairing code expired', 'K1-7QF-2M9 was made yesterday at 08:12 and was never used. Codes work for 24 h. Make a new one and run opsedge pair on the box.', '<button type="button" class="btn solid">New code</button>'))
-save('ConnCodeExpired.dc.html', h, 'Connector · on OpsCloud, pairing code expired', 'Connector', 'An unused pairing code expires after 24 h; a new one is one click.')
+save('ConnCodeExpired.dc.html', h, 'Connector · on the ERPNext site, pairing code expired', 'Connector', 'An unused pairing code expires after 24 h; a new one is one click.')
 
 h = sub(C, 'https://koyo1.factory.local</span>', 'https://plant1.koyo.local</span>')
 k = h.find('<div class="sdp"'); e = balanced(h, k)

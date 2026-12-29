@@ -114,8 +114,8 @@ def whatsapp():
 def tb():
     PC = 'grid-template-columns:minmax(0,1fr) 150px 150px 100px'
     pl = [('Koyo 1', 'Direct', 'Own box · 2 s', ('Live', 'green')), ('Plant B', 'ThingsBoard', 'Rule chain · 5 s', ('Live', 'green')),
-          ('Plant D', 'Direct', 'Own box · 2 s', ('Offline 3 h', 'gray')), ('Oil mill', 'Direct', 'OpsCloud · 2 s', ('Live', 'green')),
-          ('Rice mill', 'Direct', 'Plant site · 2 s', ('Live', 'green')), ('Poultry farm', 'Direct', 'Own box · 10 s', ('Live', 'green'))]
+          ('Plant D', 'Direct', 'Own box · 2 s', ('Offline 3 h', 'gray')), ('Oil mill', 'Direct', 'Uplink · 2 s', ('Live', 'green')),
+          ('Rice mill', 'Direct', 'Own box · 2 s', ('Live', 'green')), ('Poultry farm', 'Direct', 'Own box · 10 s', ('Live', 'green'))]
     pr = ''.join(f'<div class="lr" style="{PC};margin:0;cursor:default"><span class="t1">{a}</span><span class="qs" style="color:var(--ink-gray-7)">{b}</span><span class="qs tab">{c}</span><span>{bd(*d)}</span></div>' for a, b, c, d in pl)
     return f'''{title('ThingsBoard', 'Optional. A plant can take its live data from a ThingsBoard you already have instead of straight from its machines; the screens look the same either way.')}
 <div style="display:flex;flex-direction:column;gap:24px;padding-top:20px">

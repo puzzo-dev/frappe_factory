@@ -115,18 +115,17 @@ The states each flow can be in, beyond the main screens. Each one is a board on 
 
 | Board | State |
 | --- | --- |
-| `Settings` | The default: Frappe Factory on the plant's own box, with one link to OpsCloud for ERPNext and the all-plants pages. |
-| `SettingsOtherERP` | The same box linked to another ERPNext: no all-plants pages, and no backup place set. |
+| `Settings` | The default: Frappe Factory on the plant's own box, linked to ERPNext on another site by address and API key. |
+| `ConnNoFactory` | The linked ERPNext has no Frappe Factory: posting works, and the all-plants pages and backup wait for it. |
 | `ConnUnsaved` | A changed field shows a save bar; closing asks before discarding. |
 | `ConnTestFailed` | Test now fails: the message says which side did not answer. |
 | `ConnERPDown` | No internet: the plant carries on and records for ERPNext wait on the box. |
 | `ConnKeyRefused` | ERPNext refuses the API key: posting stops for this plant only, until a new key is entered. |
 | `SettingsSyncProblem` | A record ERPNext rejected is kept with its reason, fixed and sent again under the same number. |
-| `SettingsSameSite` | Frappe Factory and ERPNext on one site, with who can reach what. |
-| `SettingsPlantSite` | A full site at the plant that copies chosen records to OpsCloud. |
-| `SettingsCloud` | The plant runs on OpsCloud, with an edge box at the plant: broker, credentials and pairing. |
-| `ConnUplinkDown` | On OpsCloud, uplink down: the buffer fills on the box and screens say how old the data is. |
-| `ConnCodeExpired` | On OpsCloud: an unused pairing code expires after 24 h; a new one is one click. |
+| `SettingsPlantSite` | Frappe Factory and ERPNext both on the plant's box, with records copied to head office. |
+| `SettingsCloud` | Frappe Factory on the ERPNext site, with an edge box at the plant: what is kept where, broker, credentials and pairing. |
+| `ConnUplinkDown` | On the ERPNext site, uplink down: the buffer fills on the box and screens say how old the data is. |
+| `ConnCodeExpired` | On the ERPNext site: an unused pairing code expires after 24 h; a new one is one click. |
 
 ## Edge box
 
