@@ -359,7 +359,7 @@ def sidebar(active, trip_red=True, scope='plant', plant=('K1','Koyo 1'), plant_h
     if scope == 'company':
         out = ['<nav class="side" aria-label="Company">', _head(open_=menu_open), '<div class="slabel" style="margin-top:4px">Management</div><div class="sgrp">']
         out += [_item(h, i, l, active, c, l == 'Interlock trips') for h, i, l, c in COMPANY_NAV]
-        out.append('</div>' + LV('m', '<div class="slabel">Setup</div><div class="sgrp">' + ''.join(_item(h, i, l, active) for h, i, l in COMPANY_SETUP) + '</div>', True) + COLLAPSE + '</nav>')
+        out.append('</div>' + LV('co', '<div class="slabel">Setup</div><div class="sgrp">' + ''.join(_item(h, i, l, active) for h, i, l in COMPANY_SETUP) + '</div>', True) + COLLAPSE + '</nav>')
         return '\n'.join(out) + _menu_block(menu_open)
     _sw, _swmenu = _plant_switch(plant[0], plant[1])
     out = ['<nav class="side" aria-label="Plant">', _head(open_=menu_open), _sw,
@@ -373,7 +373,7 @@ def sidebar(active, trip_red=True, scope='plant', plant=('K1','Koyo 1'), plant_h
     return '\n'.join(out) + _menu_block(menu_open) + _swmenu
 
 def LV(k, h, on=False):
-    """Shown to one level only. m: operations manager, x: operations executive, co: both; h: plant head, s: shift supervisor, pl: both; full: may change setups; act: not read only."""
+    """Shown to one level only. co: management (operations manager and executive, same rights); h: plant head, s: shift supervisor, pl: both; full: may change setups (co and h)."""
     return f'<sc-if value="{{{{ui.{k}}}}}" hint-placeholder-val="{{{{ {str(on).lower()} }}}}">{h}</sc-if>'
 
 def app_menu(left=8, top=50):
@@ -391,7 +391,7 @@ def app_menu(left=8, top=50):
             '<span style="display:flex;flex-direction:column;min-width:0;line-height:1.2"><span style="font-weight:500;color:var(--ink-gray-9);font-size:14px">{{ui.un}}</span><span class="qs" style="font-size:12px">{{ui.ur}}</span></span></div>')
     main = (prof + mi(ic('users'), 'Profile', ic('ext', 'i s35')) + mi(ic('bell'), 'Notifications', '<span class="bd gray" style="height:18px;font-size:11px">3</span>') +
             mi(ic('moon'), 'Theme', '<span style="font-size:12px">Light</span>') + LV('s', mi(ic('lock'), 'Kiosk PIN', href='KioskPin.dc.html')) + sep +
-            mi(ic('grid'), 'Apps', ic('chev-r', 'i s35'), click='toggleApps') + LV('m', mi(ic('settings'), 'App settings', href='CompanyGeneral.dc.html')) + sep +
+            mi(ic('grid'), 'Apps', ic('chev-r', 'i s35'), click='toggleApps') + LV('co', mi(ic('settings'), 'App settings', href='CompanyGeneral.dc.html')) + sep +
             mi(ic('info'), 'Help and docs') + mi(ic('shield'), 'About') + sep + mi(ic('arrow-r'), 'Log out', href='Login.dc.html'))
     sub = (f'<div style="padding:4px 8px 6px;font-size:12px;color:var(--ink-gray-6)">Switch app</div>' +
            mi(app('oklch(0.205 0 0)', 'FF'), 'Frappe Factory', ic('check', 'i s35'), href='Dashboard.dc.html') + mi(app('oklch(0.45 0 0)', 'D'), 'Desk') + mi(app('oklch(0.55 0.16 252)', 'E'), 'ERPNext') + mi(app('oklch(0.6 0.15 150)', 'C'), 'CRM') +

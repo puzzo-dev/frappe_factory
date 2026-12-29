@@ -140,7 +140,7 @@
   chrome() {
     const S = this.state || {}, th = this.theme(), p = S.pop, u = {}, mini = this.saved('mini', '') === '1';
     const w = this.who(), pb = (KIT.pl && this.ctx()) ? KIT.pl[this.ctx()].b : KIT.me || 'K1', me = w === 'h' ? KIT.head[pb] || KIT.head.K1 : KIT.ppl[w];
-    Object.assign(u, { m: w === 'm', x: w === 'x', h: w === 'h', s: w === 's', co: 'mx'.includes(w), pl: 'hs'.includes(w), full: 'mh'.includes(w), act: w !== 'x', runs: pb !== 'PF', ui: me[0], un: me[1], ur: { m: 'Operations Manager', x: 'Operations Executive', h: 'Factory Manager', s: 'Floor Supervisor' }[w], ue: me[2], ro: w === 'x' ? 'ro' : '' });
+    Object.assign(u, { h: w === 'h', s: w === 's', co: 'mx'.includes(w), pl: 'hs'.includes(w), full: w !== 's', runs: pb !== 'PF', ui: me[0], un: me[1], ur: { m: 'Operations Manager', x: 'Operations Executive', h: 'Factory Manager', s: 'Floor Supervisor' }[w], ue: me[2] });
     u.went = () => this.store('ff.who', JSON.stringify({ v: this.who(), t: Date.now() }));
     u.theme = th; u.themeName = th === 'dark' ? 'Dark' : 'Light'; u.setTheme = () => this.run([['theme']]); u.key = (e) => this.key(e); u.dens = this.props.density === 'Relaxed' ? 'relaxed' : '';
     u.mini = mini ? 'mini' : ''; u.miniL = mini ? 'Expand' : 'Collapse'; u.miniF = () => this.keepv('mini', mini ? '' : '1');

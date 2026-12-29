@@ -191,6 +191,16 @@ qa = f'''{topbar(('GO', 'Grace O.', 'Quality Inspector'), ('K1', 'Quality lab ·
 <span class="qs" style="font-size:13px;text-align:center">Every result and decision is saved under your Frappe user.</span>
 </div>'''
 write('KioskQA.dc.html', kpage('Kiosk quality', qa))
+def swap(h, *rs):
+    for x, y in rs: assert h.count(x) == 1, (x, h.count(x)); h = h.replace(x, y)
+    return h
+qarel = swap(qa, ('var(--surface-red-2);border:1px solid var(--outline-red-3)', 'var(--surface-green-2);border:1px solid var(--outline-green-3)'), ('<span style="color:var(--ink-red-7);display:flex">' + ic("flask", "i"), '<span style="color:var(--ink-green-7);display:flex">' + ic("check-c", "i")),
+  ('TRIP-0007 is waiting for you: sample 2 is due now', 'Both samples passed: you can release the line <span data-x="krel" style="margin-left:6px">' + bd('Waiting for you', 'amber') + '</span>'),
+  ('Sample 1 at 08:36 read 2.1 µg/L. Take sample 2 at SP-1, at least 10 min later. The line stays stopped until you release it.', 'TRIP-0007 · 2.1 and 1.8 µg/L, both under 3. Only a Quality Inspector can release it, and whoever does can’t also restart the line.'),
+  ('>08:46<', '>09:18<'), ('under 3 for 8 of 10 min', 'under 3 for 10 min'),
+  ('<a href="KioskSample.dc.html" class="kb solid" style="height:48px">Record sample 2</a>', '<button type="button" class="kb solid" style="height:48px" data-act="qarelease">Release the line</button>'),
+  ('<button type="button" class="kb" style="height:60px" disabled>' + ic("lock") + 'QA release · needs sample 2</button>', '<button type="button" class="kb" style="height:60px" data-act="kkeep">' + ic("lock") + 'Keep the line stopped</button>'))
+write('KioskRelease.dc.html', kpage('Kiosk · release the line', qarel))
 
 # ================= Kiosk action dialogs (each over its view; every save is under the logged-in Frappe user)
 def kdialog(title, sub, body, foot_note, primary, w=760, back='#', h=None):
@@ -227,7 +237,7 @@ samp = f'''<div style="display:grid;grid-template-columns:minmax(0,1fr) 300px;ga
 <div style="display:flex;flex-direction:column;gap:10px">{klabel('Result')}{numpad('1.8', 'µg/L', 'Pass for release: under 3 µg/L.')}<div style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:var(--surface-green-2)"><span style="color:var(--ink-green-7);display:flex">{ic("check")}</span><span style="font-size:15px;color:var(--ink-gray-9)">Under 3 · passes</span></div></div>
 </div>'''
 write('KioskSample.dc.html', kpage('Kiosk · record a sample', qa, kdialog('Record sample 2', 'TRIP-0007 · lead trip at 08:14 · sample 1 read 2.1 µg/L at 08:36', samp,
-  'Saves Quality Sample S-6 on the trip. With ERPNext it also posts Quality Inspection QI-0932 (In Process, against Job Card JC-0412). After 2 passing results QA release opens.', '<a href="KioskQA.dc.html" class="kb solid">Save sample</a>', 960, 'KioskQA.dc.html')))
+  'Saves Quality Sample S-6 on the trip. With ERPNext it also posts Quality Inspection QI-0932 (In Process, against Job Card JC-0412). After 2 passing results QA release opens.', '<a href="KioskRelease.dc.html" class="kb solid">Save sample</a>', 960, 'KioskQA.dc.html')))
 
 # ---- Log rejects (Line view)
 rj = f'''<div style="display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px">

@@ -10,9 +10,8 @@ Rendered from the boards in `../boards`, in canvas order. Open them live on the 
 | 1.4 · A plant head with no plant yet | [LoginNoPlant.png](LoginNoPlant.png) |
 | 2.1 · Dashboard | [Dashboard.png](Dashboard.png) |
 | 2.2 · Management’s app menu and app switcher | [DashboardMenu.png](DashboardMenu.png) |
-| 2.3 · Dashboard, operations executive, read only | [DashboardExec.png](DashboardExec.png) |
-| 2.4 · Plants | [Plants.png](Plants.png) |
-| 2.5 · A plant opened from management | [MainManager.png](MainManager.png) |
+| 2.3 · Plants | [Plants.png](Plants.png) |
+| 2.4 · A plant opened from management | [MainManager.png](MainManager.png) |
 | 3.1 · Plant and kiosk setups | [CoSetups.png](CoSetups.png) |
 | 3.2 · What Koyo 1 changed | [SetupKoyo.png](SetupKoyo.png) |
 | 3.3 · What the poultry farm changed | [SetupPoultry.png](SetupPoultry.png) |
@@ -192,7 +191,8 @@ Rendered from the boards in `../boards`, in canvas order. Open them live on the 
 | 27.6 · Kiosk, request a spare part | [KioskSpare.png](KioskSpare.png) |
 | 27.7 · Kiosk, quality view | [KioskQA.png](KioskQA.png) |
 | 27.8 · Kiosk, record a sample | [KioskSample.png](KioskSample.png) |
-| 27.9 · Kiosk, decide a held lot | [KioskDecide.png](KioskDecide.png) |
+| 27.9 · Kiosk, release the line after both samples | [KioskRelease.png](KioskRelease.png) |
+| 27.10 · Kiosk, decide a held lot | [KioskDecide.png](KioskDecide.png) |
 | 28.1 · Kiosk, plant engineers, oil mill | [KioskEngineer.png](KioskEngineer.png) |
 | 28.2 · Kiosk, houses, poultry farm | [KioskPoultry.png](KioskPoultry.png) |
 | 29.1 · Edge box, log in | [EdgeLogin.png](EdgeLogin.png) |

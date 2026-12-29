@@ -1,6 +1,6 @@
 # Screen design sources
 
-- `boards/`: the 205 finished boards (`*.dc.html`) and `canvas.json`, the same files as [Frappe Factory screens](https://claude.ai/artifact/8NiCgasgTHvjFr3z7civXz). 168 are desktop, 18 kiosk and 19 phone. The canvas is grouped by level and starts with `LevelMap`, the map of who opens where.
+- `boards/`: the 205 finished boards (`*.dc.html`) and `canvas.json`, the same files as [Frappe Factory screens](https://claude.ai/artifact/8NiCgasgTHvjFr3z7civXz). 167 are desktop, 19 kiosk and 19 phone. The canvas is grouped by level and starts with `LevelMap`, the map of who opens where.
 - `screens/`: a picture of every board. `../images/screens/` holds the ones [screens.md](../screens.md) shows.
 - `review/`: the frappe-ui standards with a result for each, in [standards.md](review/standards.md), and the scripts that check them.
 - `build/`: the Python that generates every board.
@@ -46,7 +46,7 @@ The docs leave these open or disagree, so the screens keep the docs' default:
 | Level | Role | Opens on | Can change |
 | --- | --- | --- | --- |
 | 1 Management | Operations Manager (new) | `Dashboard`, every plant | Plants, templates, users, links, and any plant page or kiosk |
-| 1 Management | Operations Executive (new) | `DashboardExec`, every plant | Nothing. The same screens without the action buttons |
+| 1 Management | Operations Executive (new) | `Dashboard`, every plant | The same as an Operations Manager |
 | 2 Plant | Factory Manager, who is the plant head | `Main`, their assigned plant | That plant's page, kiosks, layouts, flow, units and people |
 | 2 Plant | Floor Supervisor | `MainSupervisor`, the same plant | Runs the shift. No Setup; proposes flow and layout changes through a Workflow |
 | 2 Plant | Storekeeper | Resources at their plant | Refills, stock and material requests |
@@ -55,7 +55,10 @@ The docs leave these open or disagree, so the screens keep the docs' default:
 | 3 Kiosk | Machine Operator | `KioskLine`, `KioskPoultry` | Counts, stop reasons, rejects |
 
 - **Two new roles, not three.** The Factory Manager role already runs one plant, so the plant head uses it with a Frappe User Permission on the plant. The Maintenance Technician role already has the jobs, faults and spare parts a plant engineer needs.
-- **Executives read only.** Proposed: they see and export everything and change nothing, so a mistake at the top can't reach a line. Giving someone the Operations Manager role instead is the way round it.
+- **Executives make changes too.** Decided by the user on 29 Dec 2026: "the executives should be able to make changes too". Both management roles start with the same rights on every screen. They stay two roles so a customer can take rights away from one of them in Frappe's Role Permissions Manager.
+- **Two-person rules compare people, not roles.** Management's rights don't get round them:
+  - A release with deviation is approved by the plant head or management, and never by whoever proposed it (`HoldDeviation`). `architecture.md` names only the Factory Manager; management is added because it can do whatever a plant head can.
+  - Only a Quality Inspector releases a line after a trip, on the quality kiosk with their PIN (`KioskRelease`). The plant page shows who it waits for and has no button to sign (`TripAwaitingRelease`). Whoever releases can't also restart the line, even with both roles.
 - **The highest level wins** when a person has several roles, because they can go down from there. A plant head with several plants opens on the last one and switches between theirs only.
 - **A plant head has no list of plants and no switcher.** Management opens the same plant page with All plants and the switcher added (`MainManager`), so there is one plant page to build, not two.
 - **A kiosk never leads out of itself**, and no menu outside it opens one. A kiosk role that logs in from a browser is sent to its tablet (`LoginKiosk`). Tablets are registered under Kiosks in settings. Only a supervisor has a Kiosk PIN in the menu, because they open and close the session.

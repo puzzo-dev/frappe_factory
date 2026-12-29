@@ -37,7 +37,7 @@ def rtabs(on):
     return f'<div class="tabs" role="tablist" style="padding:0;margin-top:16px">{t("Users", "CompanyUsers.dc.html", on == 0)}{t("Roles and levels", "CompanyRoles.dc.html", on == 1)}</div>'
 def levels_table():
     C = 'grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1.5fr)'
-    G = [('Management', 'Opens on the Dashboard of every plant', [('Operations Manager', 'Every plant', 'Runs and sets up all plants, plant pages and kiosks'), ('Operations Executive', 'Every plant, read only', 'Sees the same screens and exports; changes nothing')]),
+    G = [('Management', 'Opens on the Dashboard of every plant', [('Operations Manager', 'Every plant', 'Runs and sets up all plants, plant pages and kiosks'), ('Operations Executive', 'Every plant', 'The same rights as an Operations Manager')]),
          ('Plant', 'Opens on the plant they are assigned to', [('Factory Manager', 'Their plant', 'The plant head: runs it, sets it up, approves flows, layouts and deviations'), ('Floor Supervisor', 'Their plant, no setup', 'Alarms, trips, runs, stops and handover; proposes flow and layout changes'), ('Storekeeper', 'Resources at their plant', 'Refills, stock and material requests')]),
          ('Kiosk', 'Opens on the tablets they are assigned to', [('Maintenance Technician', 'Their kiosks', 'Plant engineers and technicians: equipment, readings, jobs, spare parts'), ('Quality Inspector', 'Their kiosks', 'Samples, held lots, QA release'), ('Machine Operator', 'Their kiosks', 'Counts, stop reasons, rejects')])]
     o = ''
@@ -48,6 +48,7 @@ def roles_panel():
     return f'''{title('Users and roles', 'Three levels. The role decides which one a person opens on.', btn("Invite user","plus"))}{rtabs(1)}
 <div style="display:flex;flex-direction:column;gap:28px;padding-top:24px">{levels_table()}
 {section('How it works', [
+  row('Two management roles', 'Both start with the same rights. To limit one of them, take rights away from that role in Frappe.', '<span class="qs">Frappe Role Permissions Manager</span>'),
   row('More than one role', 'The person opens on the highest level they have and can go down from there.', '<span class="qs">Highest wins</span>'),
   row('More than one plant', 'A plant head with two or more plants opens on the last one and switches between theirs only.', '<span class="qs">Frappe User Permission on Plant</span>'),
   row('Kiosk roles in a browser', 'They are sent to their kiosk. Add Floor Supervisor if someone also needs the plant pages.', '<span class="qs">Kiosk only</span>'),
@@ -55,10 +56,10 @@ def roles_panel():
 </div>'''
 def users():
     roles = [('Operations Manager', 1), ('Operations Executive', 1), ('Factory Manager', 6), ('Floor Supervisor', 4), ('Storekeeper', 2), ('Quality Inspector', 2), ('Maintenance Technician', 4), ('Machine Operator', 11)]
-    api_note = '<div class="qs" style="line-height:1.5">API keys are Frappe\'s own, on each User record. A key works as its user, with the same roles and plants: a Floor Supervisor\'s key sees their plant, an Operations Manager\'s sees every plant.</div>'
+    api_note = '<div class="qs" style="line-height:1.5">API keys are Frappe\'s own, on each User record. A key works as its user, with the same roles and plants: a Floor Supervisor\'s key sees their plant, a management key sees every plant.</div>'
     UC = 'grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 104px minmax(0,1fr) 20px'
     us = [('TB', 'Tunde B.', 'tunde.b@koyo.ng', 'Operations Manager, System Manager', 'All 6 plants', ('Management', 'gray')),
-          ('AK', 'Adaeze K.', 'adaeze.k@koyo.ng', 'Operations Executive', 'All 6 plants', ('Management, read only', 'gray')),
+          ('AK', 'Adaeze K.', 'adaeze.k@koyo.ng', 'Operations Executive', 'All 6 plants', ('Management', 'gray')),
           ('NE', 'Ngozi E.', 'ngozi.e@koyo1.ng', 'Factory Manager', 'Koyo 1', ('Koyo 1', 'gray')),
           ('ID', 'Ifeoma D.', 'ifeoma.d@koyo.ng', 'Factory Manager', 'Poultry farm', ('Poultry farm', 'gray')),
           ('MA', 'Musa A.', 'musa.a@koyo1.ng', 'Floor Supervisor', 'Koyo 1', ('Koyo 1', 'gray')),
@@ -75,9 +76,9 @@ def users():
 <div class="list" style="margin:0"><div class="lh" style="{UC};margin:0"><span>User</span><span>Roles</span><span>Plants</span><span>Opens on</span><span></span></div>{ur}</div>
 {api_note}
 {section('Rules', [
-  row('Restart and QA release need different people', 'The Quality Inspector who releases a line cannot also restart it as Floor Supervisor.', SW_ON),
-  row('Release with deviation needs a Factory Manager', 'A second signature, from someone who is not the inspector.', SW_ON),
-  row('Who edits process flows and layouts', 'The Factory Manager edits directly. Other roles only through a Frappe Workflow on Process Flow or Plant Floor Layout; with none set, they can only read.', f'<a href="AssetFlow.dc.html" class="btn">Workflow: 1 active</a>'),
+  row('Restart and QA release need different people', 'Only a Quality Inspector releases a line, on the quality kiosk. The same person cannot also restart it, even with both roles.', SW_ON),
+  row('Release with deviation needs a second person', 'The plant head or management agrees. Whoever proposed it can never approve it, whatever roles they have.', SW_ON),
+  row('Who edits process flows and layouts', 'The plant head and management edit directly. Other roles only through a Frappe Workflow on Process Flow or Plant Floor Layout; with none set, they can only read.', f'<a href="AssetFlow.dc.html" class="btn">Workflow: 1 active</a>'),
 ])}
 </div>'''
 

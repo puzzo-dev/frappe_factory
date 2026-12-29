@@ -64,32 +64,23 @@
    "expand": "fill",
    "is_interactive": true
   },
-  "DashboardExec.dc.html": {
-   "expand": "fill",
-   "is_interactive": true,
+  "Plants.dc.html": {
    "x": 1520,
    "y": 1160,
    "w": 1440,
    "h": 900,
-   "title": "2.3 · Dashboard, operations executive, read only"
-  },
-  "Plants.dc.html": {
-   "x": 3040,
-   "y": 1160,
-   "w": 1440,
-   "h": 900,
-   "title": "2.4 · Plants",
+   "title": "2.3 · Plants",
    "expand": "fill",
    "is_interactive": true
   },
   "MainManager.dc.html": {
    "expand": "fill",
    "is_interactive": true,
-   "x": 4560,
+   "x": 3040,
    "y": 1160,
    "w": 1440,
    "h": 900,
-   "title": "2.5 · A plant opened from management"
+   "title": "2.4 · A plant opened from management"
   },
   "CoSetups.dc.html": {
    "expand": "fill",
@@ -1702,12 +1693,21 @@
    "expand": "fill",
    "is_interactive": true
   },
-  "KioskDecide.dc.html": {
+  "KioskRelease.dc.html": {
+   "expand": "fill",
+   "is_interactive": true,
    "x": 8560,
    "y": 29968,
    "w": 1180,
    "h": 820,
-   "title": "27.9 · Kiosk, decide a held lot",
+   "title": "27.9 · Kiosk, release the line after both samples"
+  },
+  "KioskDecide.dc.html": {
+   "x": 9820,
+   "y": 29968,
+   "w": 1180,
+   "h": 820,
+   "title": "27.10 · Kiosk, decide a held lot",
    "expand": "fill",
    "is_interactive": true
   },
@@ -1863,7 +1863,6 @@
   "LoginNoPlant.dc.html",
   "Dashboard.dc.html",
   "DashboardMenu.dc.html",
-  "DashboardExec.dc.html",
   "Plants.dc.html",
   "MainManager.dc.html",
   "CoSetups.dc.html",
@@ -2045,6 +2044,7 @@
   "KioskSpare.dc.html",
   "KioskQA.dc.html",
   "KioskSample.dc.html",
+  "KioskRelease.dc.html",
   "KioskDecide.dc.html",
   "KioskEngineer.dc.html",
   "KioskPoultry.dc.html",

@@ -31,4 +31,4 @@ button.mi{width:100%;height:28px;display:flex;padding:0 8px;font-size:14px;color
 .kio .dialog .btn.ico{width:48px;height:48px}.phone .sh .btn{height:40px;padding:0 8px}
 .kio .dialog button.in{height:48px;font-size:16px;padding:0 14px}.kb[disabled]{background:var(--surface-gray-2);border-color:transparent;color:var(--ink-gray-6);cursor:not-allowed}
 
-.ro .acts>.btn:not([href]),.ro .acts>.solid,.ro .alr .btn,.ro .bulk,.ro .alert .ac .btn:not([href]),.ro .stb .btn,.ro .sact{display:none}.pchip:hover{background:none!important}
+.pchip:hover{background:none!important}

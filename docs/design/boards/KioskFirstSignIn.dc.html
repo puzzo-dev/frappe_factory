@@ -278,13 +278,13 @@ button.mi{width:100%;height:28px;display:flex;padding:0 8px;font-size:14px;color
 .kio .dialog .btn.ico{width:48px;height:48px}.phone .sh .btn{height:40px;padding:0 8px}
 .kio .dialog button.in{height:48px;font-size:16px;padding:0 14px}.kb[disabled]{background:var(--surface-gray-2);border-color:transparent;color:var(--ink-gray-6);cursor:not-allowed}
 
-.ro .acts>.btn:not([href]),.ro .acts>.solid,.ro .alr .btn,.ro .bulk,.ro .alert .ac .btn:not([href]),.ro .stb .btn,.ro .sact{display:none}.pchip:hover{background:none!important}
+.pchip:hover{background:none!important}
 .cn{cursor:pointer;outline:none}.cn .hit{stroke:transparent;stroke-width:16}.cn .hl{stroke:var(--ink-blue-7);stroke-width:calc(var(--cw,5) + 5);opacity:0}.cn:hover .hl,.cn:focus-visible .hl{opacity:.25}.cn.sel .hl{opacity:.45}.cn .le{fill:var(--surface-base);stroke:var(--ink-red-7);stroke-width:2.4}.nopi .cn{display:none}
 .wiring .sy{cursor:crosshair}.pt{fill:var(--surface-base);stroke:var(--ink-blue-7);stroke-width:1.6;cursor:crosshair}.pt.on,.pt:hover{fill:var(--ink-blue-7)}.ghost{fill:none;stroke:var(--ink-blue-7);stroke-width:2;stroke-dasharray:5 4;pointer-events:none}
 .cnseg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:2px;border-radius:8px;background:var(--surface-gray-2)}.cnseg button{appearance:none;border:0;background:none;font:inherit;font-size:13px;letter-spacing:0;height:24px;border-radius:6px;color:var(--ink-gray-7);cursor:pointer;padding:0;white-space:nowrap}.cnseg button.on{background:var(--surface-elevation-3);box-shadow:var(--shadow-sm);color:var(--ink-gray-9)}
 </style>
 </helmet>
-<div class="kroot kio {{ui.ro}}" data-theme="{{ui.theme}}" onKeyDown="{{ui.key}}" onClick="{{ui.went}}"><div style="position:relative;height:100vh"><div class="ff" style="flex-direction:column;font-size:16px" data-theme="{{ui.theme}}"><header style="height:64px;flex:0 0 64px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--outline-gray-1)">
+<div class="kroot kio" data-theme="{{ui.theme}}" onKeyDown="{{ui.key}}" onClick="{{ui.went}}"><div style="position:relative;height:100vh"><div class="ff" style="flex-direction:column;font-size:16px" data-theme="{{ui.theme}}"><header style="height:64px;flex:0 0 64px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--outline-gray-1)">
 <div style="display:flex;align-items:center;gap:12px"><span class="logo" style="width:36px;height:36px;flex-basis:36px">K1</span><span style="display:flex;flex-direction:column"><span style="font-size:16px;font-weight:600;color:var(--ink-gray-9)">Filling hall · F1 – F5</span><span class="qs">Koyo 1 · tablet T-02 · session KS-0221</span></span></div>
 <div style="display:flex;align-items:center;gap:20px"><span class="tab" style="font-size:20px;font-weight:600;color:var(--ink-gray-9)">08:46</span><span class="bd green" style="height:24px;font-size:13px"><span class="dot g"></span>Online</span><span class="qs" style="font-size:14px">Nobody logged in</span></div></header>
 <div style="flex:1;display:grid;grid-template-columns:minmax(0,1fr) 400px;min-height:0">
@@ -453,7 +453,7 @@ class Component extends DCLogic {
   chrome() {
     const S = this.state || {}, th = this.theme(), p = S.pop, u = {}, mini = this.saved('mini', '') === '1';
     const w = this.who(), pb = (KIT.pl && this.ctx()) ? KIT.pl[this.ctx()].b : KIT.me || 'K1', me = w === 'h' ? KIT.head[pb] || KIT.head.K1 : KIT.ppl[w];
-    Object.assign(u, { m: w === 'm', x: w === 'x', h: w === 'h', s: w === 's', co: 'mx'.includes(w), pl: 'hs'.includes(w), full: 'mh'.includes(w), act: w !== 'x', runs: pb !== 'PF', ui: me[0], un: me[1], ur: { m: 'Operations Manager', x: 'Operations Executive', h: 'Factory Manager', s: 'Floor Supervisor' }[w], ue: me[2], ro: w === 'x' ? 'ro' : '' });
+    Object.assign(u, { h: w === 'h', s: w === 's', co: 'mx'.includes(w), pl: 'hs'.includes(w), full: w !== 's', runs: pb !== 'PF', ui: me[0], un: me[1], ur: { m: 'Operations Manager', x: 'Operations Executive', h: 'Factory Manager', s: 'Floor Supervisor' }[w], ue: me[2] });
     u.went = () => this.store('ff.who', JSON.stringify({ v: this.who(), t: Date.now() }));
     u.theme = th; u.themeName = th === 'dark' ? 'Dark' : 'Light'; u.setTheme = () => this.run([['theme']]); u.key = (e) => this.key(e); u.dens = this.props.density === 'Relaxed' ? 'relaxed' : '';
     u.mini = mini ? 'mini' : ''; u.miniL = mini ? 'Expand' : 'Collapse'; u.miniF = () => this.keepv('mini', mini ? '' : '1');

@@ -9,7 +9,6 @@ The states each flow can be in, beyond the main screens. Each one is a board on 
 | `Login` | One log in page for everyone. The role decides the level that opens. |
 | `LoginKiosk` | A kiosk role logs in from a browser and is sent to their tablet. |
 | `LoginNoPlant` | A plant role with no plant assigned: who can assign one. |
-| `DashboardExec` | An operations executive sees every plant, with no action buttons. |
 | `MainManager` | Management opens a plant: the same page, with All plants and the switcher. |
 | `MainSupervisor` | A shift supervisor on their plant: no Setup and no plant settings. |
 
@@ -63,7 +62,8 @@ The states each flow can be in, beyond the main screens. Each one is a board on 
 
 | Board | State |
 | --- | --- |
-| `TripAwaitingRelease` | Both samples passed; only the Quality Inspector can release the line. |
+| `TripAwaitingRelease` | Both samples passed; the plant page waits for the Quality Inspector and can't sign for them. |
+| `KioskRelease` | The same moment on the quality kiosk, where the inspector releases the line with their PIN. |
 | `TripAwaitingReset` | QA released; the PLC interlock is reset only by the key at the panel. |
 | `TripRestarted` | Restarted after the key reset; the trip closes with its quality hold. |
 | `TripSampleFailed` | A failed release sample sends recovery back to sampling. |
@@ -74,7 +74,7 @@ The states each flow can be in, beyond the main screens. Each one is a board on 
 | --- | --- |
 | `HoldReadyClose` | Every lot decided: the hold can be closed and its stock moves posted. |
 | `HoldClosed` | A closed hold shows what was posted and closes its trip. |
-| `HoldDeviation` | A release with deviation waits for a second person, the Factory Manager. |
+| `HoldDeviation` | A release with deviation waits for a second person: the plant head or management, never the one who proposed it. |
 | `HoldPostFailed` | If ERPNext refuses a stock move, the hold stays open and says why. |
 
 ## Downtime reason

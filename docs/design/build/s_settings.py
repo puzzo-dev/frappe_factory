@@ -156,7 +156,7 @@ def commands_panel():
 <div style="display:flex;flex-direction:column;gap:44px;padding-top:24px">
 <div class="alert" style="background:var(--surface-gray-1);border-color:var(--outline-gray-1)"><span style="color:var(--ink-gray-6);display:flex">{ic("lock")}</span><div style="display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.5;color:var(--ink-gray-7)"><span class="ttl">Koyo 1 is monitor only</span>A command goes through only when all three switches below are on. Safety interlocks stay in the PLC whatever you set here; Frappe Factory can never bypass or reset them.</div></div>
 <section><h3 style="margin:0 0 2px;font-size:14px;font-weight:600;color:var(--ink-gray-8)">Three switches</h3><div class="divy">
-{sw('1 · Commands for this plant', 'Turned on here by a Factory Manager. Every command is logged with who, when and the value.', False, '<span class="sw"></span>')}
+{sw('1 · Commands for this plant', 'Turned on here by the plant head or management. Every command is logged with who, when and the value.', False, '<span class="sw"></span>')}
 {sw('2 · The tag is writable', 'Set per tag in Devices and tags. 0 of 132 tags are writable.', False, '<a href="Devices.dc.html" style="font-size:13px">Open tags</a>')}
 {sw('3 · The edge allows writes', 'allow_write in the OpsEdge K1 config file on the box. Only someone at the plant can change it.', False, '<span class="qs tab">allow_write = false</span>')}
 </div></section>
