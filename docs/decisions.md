@@ -86,3 +86,38 @@ These are flags, not legal advice.
 | Settings popups | App settings (all plants) opens centred from the app menu; Plant settings opens centred from the plant sidebar with the plant in its header; every option in either opens inside that popup | One pattern for both; the header says which scope you are changing |
 | MQTT broker | Two brokers per path: a local Mosquitto on each plant's edge box (installed automatically, never shared), and a cloud broker the app listens on, set in Plant settings → Connector. The edge box's own client, opsedge-uplink, connects out to it with per-plant credentials from a pairing code. A full edge Frappe site stays an option per plant for poor internet | The edge works without the internet, no plant needs open ports, and one plant's credentials reach only its own topics |
 | OpsEdge client and its page | One service (agent, uplink, web) per box. Its local page is for setting up and checking the box: status, pairing and network, devices, live tags read-only, scan, logs and updates. Config is edited only in Frappe Factory and pulled as numbered versions | One source of truth for tags and alarms, and a technician can still commission or fix a box with no internet |
+
+## 29 Dec 2026 · Default deployment model (security-first)
+
+**Decision (confirmed):**  
+**Default and recommended deployment is standalone Frappe Factory on the edge (plain Frappe) + remote ERPNext** via API key / secret (URL + credentials). Same-site install (Frappe Factory + ERPNext on one site) remains fully supported as an option.
+
+### Rationale
+
+- Physical access to an OpsEdge box or local server inside a factory is realistic. A full company ERPNext site on that box would expose chart of accounts, customers, suppliers, pricing, payroll-related data and other sensitive company records.
+- Keeping only the factory operations layer (MES, IoT, alarms, mimics, production runs, downtime, quality holds) on the edge dramatically reduces the value of a physical compromise.
+- This matches the pattern Frappe uses for Helpdesk and CRM: the operational app can run standalone and talk to ERPNext over the API, or live on the same site when the customer prefers it.
+
+### Deployment options (all supported)
+
+| Mode | Edge / Local | Remote | When to use |
+| --- | --- | --- | --- |
+| **Recommended default** | Frappe Factory only (plain Frappe) | ERPNext (OpsCloud, head office, or customer’s existing instance) | Most factories. Best security posture. |
+| Same-site | Frappe Factory + ERPNext together | Optional tunnel / remote access | Customer wants single install and accepts larger blast radius, or has strong physical security. |
+| Full edge + central | Full edge site (can include ERPNext) + sync to OpsCloud | OpsCloud / head office | Very poor connectivity or customer insists on complete local ERP. |
+
+### Integration contract
+
+- Factory Configuration (or dedicated ERPNext Connector settings) holds: ERPNext URL, API Key, API Secret, Company, default Cost Center / Warehouse, and per-document enable flags.
+- **Outbound (edge → ERPNext):** submitted Production Runs, Machine Stops, Interlock Trips, Quality results, Refill Entries / resource usage → corresponding ERPNext documents (Work Order updates, Stock Entries, Job Cards, Quality Inspections, etc.).
+- **Inbound (ERPNext → edge):** Work Orders released to the plant, Items / BOMs, limited Employee list for kiosk / attendance, Alarm Definitions and Downtime Reasons (masters).
+- Edge owns operational documents. ERPNext owns financial / company master documents. Stable external IDs and idempotent posting prevent double-posting after long outages.
+- Offline behaviour is unchanged: the plant continues fully; the outbox queues financial documents and posts them in order when the link returns.
+
+### Security notes for the edge box
+
+- Minimal data on the box: plant model, recent production numbers, telemetry, layouts, local alarms. No full company ledger.
+- Disk encryption, restricted OS users, no unnecessary open ports, outbound-only connectivity (Cloudflare Tunnel or similar only when remote human access is required).
+- Pairing / credential rotation for the remote ERPNext link must be possible without exposing the full company database.
+
+This decision also applies to the Hospitality PMS (see pms-frappe docs): the operational app stays local; money and company masters live in remote ERPNext by default.
