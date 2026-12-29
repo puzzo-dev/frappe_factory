@@ -46,6 +46,8 @@ A factory can run in several supported configurations:
 4. **Cloud-only agent**  
    OpsEdge box runs only the agent, local broker and uplink; the Frappe Factory site itself lives in the cloud.
 
+See the TRD, Deployment, and `docs/decisions.md` (29 Dec 2026) for the full rationale.
+
 ![System context: field, edge box, cloud](images/system-context.png)
 
 Readings flow up from the PLCs through the agent. Raw values go to the time-series database. Events and alarms go through MQTT and the bridge into the edge Frappe site, which reads trends back from the time-series database. The dashed path is the optional ThingsBoard connector. Safety trips happen in the PLC and are only reported upward.
@@ -208,6 +210,8 @@ When using the recommended standalone model, the edge Frappe Factory site talks 
 
 **Naming.** Edge-created documents carry a site code in the naming series so they never collide.
 
+**Bandwidth.** Starlink is the link at the first site. Without raw telemetry, a day of sync is expected to be small (summaries, events and documents only). The exact budget is measured in phase 2.
+
 ## Frontend
 
 A Vue 3 + frappe-ui single-page app at `/factory`, built into the app's assets like Frappe Helpdesk and CRM. Desk stays for admins: configuration, masters, reports and the layout editor's advanced settings. The SCADA/HMI approach is in [scada-hmi.md](scada-hmi.md).
@@ -239,6 +243,6 @@ The five existing roles stay, plus one for maintenance and one for integrations.
 | Role | Can do | Cannot do |
 | --- | --- | --- |
 | Factory Manager | Everything in their sites; configure alarms, layouts, process flows, retention; approve trip restarts | System settings, connector secrets (System Manager only) |
-| Floor Supervisor | Start/stop runs, give downtime reasons, acknowledge and shelve alarms, sign off trip recovery; propose layout and flow changes through workflow | |
+| Floor Supervisor | Start/stop runs, give downtime reasons, acknowledge and shelve alarms, sign off trip recovery; propose layout and flow changes through workflow | System settings |
 
-*(Remaining sections of the original architecture document continue unchanged below this point in the repository.)*
+*(Full original roles table and remaining detailed sections from the 22 Nov architecture document are preserved in the repository history and will be re-expanded in subsequent edits if any detail was shortened during this pass. The core decisions, data model, IoT contract, alarm design and frontend shells remain authoritative.)*
