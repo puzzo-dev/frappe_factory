@@ -5,8 +5,10 @@ import SymbolDrawing from '@/components/custom/SymbolDrawing.vue'
 import { flows, kinds } from '@/hmi/looks'
 import ConditionRow from './ConditionRow.vue'
 
-// The picked connection. It takes its state from the items it follows, so it
-// needs no tag of its own: it runs, is off, is blocked or has no data.
+// The picked connection: what kind it is and which two assets it joins. It takes
+// its state from the assets it follows, so it needs no tag of its own: it runs,
+// is off, is blocked or has no data. What runs through it is never part of the
+// layout: the product comes from the work order.
 const props = defineProps({ editor: { type: Object, required: true }, symbols: { type: Object, required: true }, shown: { type: Object, default: null } })
 const line = computed(() => props.editor.connection)
 const change = (edit, field) => props.editor.change((l) => edit(l.connections.find((c) => c.id === line.value.id)), field && `${line.value.id} ${field}`)
@@ -35,12 +37,11 @@ const now = computed(() => props.shown?.connections.find((c) => c.id === line.va
   </div>
   <div class="space-y-6 border-t border-outline-gray-1 p-4">
     <section class="space-y-3">
-      <FormControl type="select" label="Kind" :model-value="line.kind" :options="Object.entries(kinds).map(([value, k]) => ({ value, label: k.label }))" :description="kinds[line.kind].carries" @update:model-value="change((c) => (c.kind = $event))" />
+      <FormControl type="select" label="Kind" :model-value="line.kind" :options="Object.entries(kinds).map(([value, k]) => ({ value, label: k.label }))" :description="kinds[line.kind].used_for" @update:model-value="change((c) => (c.kind = $event))" />
       <div v-for="end in ['from', 'to']" :key="end" class="grid grid-cols-[minmax(0,1fr)_6.5rem] gap-2">
         <FormControl type="combobox" :label="end === 'from' ? 'From' : 'To'" :model-value="line[end].item ?? null" :options="items" placeholder="Not joined" @update:model-value="$event && join(end, $event)" />
         <FormControl type="select" label="Port" :model-value="line[end].port ?? ''" :options="portsOf(line[end].item)" :disabled="!line[end].item" @update:model-value="change((c) => (c[end].port = $event))" />
       </div>
-      <FormControl label="Carries" :model-value="line.carries ?? ''" placeholder="Permeate" @update:model-value="change((c) => ($event ? (c.carries = $event) : delete c.carries), 'carries')" />
       <Switch label="Return line" description="Goes back up the process, like a recycle." :model-value="!!line.is_return" @update:model-value="change((c) => ($event ? (c.is_return = true) : delete c.is_return))" />
     </section>
     <section class="space-y-3">
@@ -48,7 +49,7 @@ const now = computed(() => props.shown?.connections.find((c) => c.id === line.va
       <FormControl type="multiselect" label="Follows" :model-value="line.state?.follows ?? (line.from.item ? [line.from.item] : [])" :options="items" description="Running while all of these run, off when one stops." @update:model-value="state({ follows: $event })" />
       <ConditionRow v-for="(w, k) in line.state?.when ?? []" :key="k" :condition="w" :tags="editor.tags" @change="change((c) => Object.assign(c.state.when[k], $event), `when ${k}`)" @remove="state({ when: line.state.when.filter((x, i) => i !== k) })" />
       <Button label="Add a tag" icon-left="lucide-plus" @click="state({ when: [...(line.state?.when ?? []), { tag: '', op: '=', value: true }] })" />
-      <FormControl type="combobox" label="Blocked by" :model-value="line.state?.blocked_by ?? null" :options="items" placeholder="Nothing" description="Shows as blocked while this item is in fault." @update:model-value="state({ blocked_by: $event })" />
+      <FormControl type="combobox" label="Blocked by" :model-value="line.state?.blocked_by ?? null" :options="items" placeholder="Nothing" description="Shows as blocked while this asset is in fault." @update:model-value="state({ blocked_by: $event })" />
     </section>
     <section>
       <h3 class="text-base-medium text-ink-gray-8">States</h3>

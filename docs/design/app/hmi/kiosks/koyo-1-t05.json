@@ -1,29 +1,49 @@
 {
+ "doctype": "Kiosk",
  "kiosk_code": "koyo-1-t05",
  "plant": "koyo-1",
  "title": "Maintenance T-05",
- "based_on": "Maintenance view, from Sachet and bottled water v3",
+ "place": "Workshop",
  "tablet": "T-05",
- "positions": [
+ "runs_on": "OpsKiosk",
+ "login_again": "30 days",
+ "sign_out": "5 min",
+ "manages": [
   {
-   "title": "Plant engineer",
-   "people": [
-    "Ibrahim K.",
-    "Bola N."
+   "position": "Plant engineer",
+   "people": ["Ibrahim K.", "Bola N."],
+   "devices": [
+    "BH-1",
+    "P-101",
+    "MMF-101",
+    "CF-102",
+    "DS-1",
+    "CF-201",
+    "P-201",
+    "RO-1",
+    "P-301",
+    "DP-A",
+    "DP-B",
+    "DP-C",
+    "CF-301",
+    "UV-301",
+    "XV-301",
+    "P-401",
+    "P-501",
+    "IX-501",
+    "GRID",
+    "EM-1",
+    "ATS-1",
+    "DT-1",
+    "GEN-1",
+    "DB-RO",
+    "DB-FILL",
+    "DB-AUX"
    ]
   }
  ],
  "blocks": [
-  {
-   "id": "message",
-   "kind": "message",
-   "title": "Plant message",
-   "width": "full",
-   "shown_to": [],
-   "settings": {
-    "show": "banner"
-   }
-  },
+  {"id": "message", "kind": "message", "title": "Plant message", "width": "full", "shown_to": [], "settings": {"show": "banner"}},
   {
    "id": "machines",
    "kind": "machines",
@@ -31,77 +51,16 @@
    "width": "full",
    "shown_to": [],
    "settings": {
-    "items": [
-     "P-101",
-     "CF-102",
-     "RO-1",
-     "UV-301",
-     "DS-1",
-     "GEN-1",
-     "F9",
-     "IX-501"
-    ],
-    "state": "{item}.RUN",
-    "main": {
-     "label": "Reading",
-     "source": "{item}"
-    },
-    "second": {
-     "label": "Note",
-     "source": "{item}.note"
-    }
+    "devices": ["P-101", "CF-102", "RO-1", "UV-301", "DS-1", "GEN-1", "F9", "IX-501"],
+    "state": "{device}.RUN",
+    "main": {"label": "Reading", "source": "{device}"},
+    "second": {"label": "Note", "source": "{device}.note"}
    }
   },
-  {
-   "id": "jobs",
-   "kind": "jobs",
-   "title": "My jobs",
-   "width": "half",
-   "shown_to": [],
-   "settings": {
-    "assigned": "The person signed in"
-   }
-  },
-  {
-   "id": "alarms",
-   "kind": "message",
-   "title": "Machine alarms",
-   "width": "half",
-   "shown_to": [],
-   "settings": {
-    "show": "list",
-    "only": "Machines on this kiosk"
-   }
-  },
-  {
-   "id": "fault",
-   "kind": "record",
-   "title": "Report a fault",
-   "width": "quarter",
-   "shown_to": [],
-   "settings": {
-    "form": "fault"
-   }
-  },
-  {
-   "id": "spare",
-   "kind": "record",
-   "title": "Request a spare part",
-   "width": "quarter",
-   "shown_to": [],
-   "settings": {
-    "form": "spare"
-   }
-  },
-  {
-   "id": "call",
-   "kind": "call",
-   "title": "Call supervisor",
-   "width": "quarter",
-   "shown_to": [],
-   "settings": {
-    "calls": "Shift supervisor"
-   }
-  }
+  {"id": "jobs", "kind": "jobs", "title": "My jobs", "width": "half", "shown_to": [], "settings": {"assigned": "The person signed in"}},
+  {"id": "alarms", "kind": "message", "title": "Machine alarms", "width": "half", "shown_to": [], "settings": {"show": "list", "only": "Machines on this kiosk"}},
+  {"id": "fault", "kind": "record", "title": "Report a fault", "width": "quarter", "shown_to": [], "settings": {"form": "fault"}},
+  {"id": "spare", "kind": "record", "title": "Request a spare part", "width": "quarter", "shown_to": [], "settings": {"form": "spare"}},
+  {"id": "call", "kind": "call", "title": "Call supervisor", "width": "quarter", "shown_to": [], "settings": {"calls": "Shift supervisor"}}
  ]
 }

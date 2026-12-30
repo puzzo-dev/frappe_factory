@@ -1,25 +1,42 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "kiosk",
- "title": "Kiosk Profile",
- "description": "What one tablet shows. A kiosk is a list of blocks of twelve kinds, so a new type of factory needs no code. A block never gives a right: that comes from the person's Frappe role.",
+ "title": "Kiosk",
+ "description": "A record of the DocType `Kiosk`: one tablet at one plant. `manages` and `blocks` are JSON fields. A block or a part of the plant never gives a right: that comes from the person’s Frappe role.",
  "type": "object",
  "additionalProperties": false,
- "required": ["kiosk_code", "plant", "title", "based_on", "tablet", "positions", "blocks"],
+ "required": ["doctype", "kiosk_code", "plant", "title", "tablet", "manages", "blocks"],
  "properties": {
+  "doctype": {"const": "Kiosk"},
   "kiosk_code": {"type": "string", "pattern": "^[a-z0-9-]+$"},
   "plant": {"type": "string"},
   "title": {"type": "string", "minLength": 1},
-  "based_on": {"type": "string"},
   "tablet": {"type": "string"},
-  "positions": {
-   "type": "array", "minItems": 1,
-   "items": {"type": "object", "additionalProperties": false, "required": ["title", "people"], "properties": {"title": {"type": "string"}, "people": {"type": "array", "items": {"type": "string"}}}}
+  "place": {"type": "string", "description": "Where the tablet hangs."},
+  "runs_on": {"enum": ["OpsKiosk", "Cloud site"]},
+  "login_again": {"type": "string", "description": "How long a Frappe login on the kiosk lasts before it is asked for again."},
+  "sign_out": {"type": "string", "description": "After no taps."},
+  "manages": {
+   "description": "JSON field: who uses the kiosk, and the part of the plant each position manages. `devices` are `Device.device_code`s of the same plant.",
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["position", "people", "devices"],
+    "properties": {
+     "position": {"type": "string", "description": "Link to Position."},
+     "people": {"type": "array", "items": {"type": "string"}},
+     "devices": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Za-z0-9-]+$"}}
+    }
+   }
   },
   "blocks": {
-   "type": "array", "minItems": 1,
+   "type": "array",
+   "minItems": 1,
    "items": {
-    "type": "object", "additionalProperties": false,
+    "type": "object",
+    "additionalProperties": false,
     "required": ["id", "kind", "title", "width", "shown_to"],
     "properties": {
      "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
@@ -27,9 +44,10 @@
      "title": {"type": "string", "minLength": 1},
      "width": {"enum": ["quarter", "half", "full"]},
      "shown_to": {"type": "array", "items": {"type": "string"}, "description": "Positions that see it. Empty means everyone on this kiosk."},
-     "settings": {"type": "object", "description": "What the kind asks for: items and sources for machines, tags for readings, reasons for stops, a layout, a form."}
+     "settings": {"type": "object", "description": "What the kind asks for: devices and sources for machines, tags for readings, a layout, a form. A stops block shows the plant's Downtime Reasons."}
     }
-   }
+   },
+   "description": "JSON field: what the screen shows."
   }
  }
 }

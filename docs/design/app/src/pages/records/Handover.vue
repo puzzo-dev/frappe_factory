@@ -5,22 +5,32 @@ import { computed, ref } from 'vue'
 import RecordPage from '@/components/Record/RecordPage.vue'
 import RowsTable from '@/components/Record/RowsTable.vue'
 import { useRecord } from '@/data/records'
+import { user } from '@/stores/session'
 
-const props = defineProps({ plant: { type: String, required: true } })
-const record = useRecord('PlantHandover')
+const props = defineProps({ plant: { type: String, required: true }, handover: { type: String, default: 'HO-412' } })
+const record = useRecord('PlantHandover', props.handover || 'HO-412', 'handovers')
 const tabs = computed(() => [
   { key: 'shift', label: 'Shift', icon: 'lucide-gauge' },
   { key: 'items', label: 'Handed over', icon: 'lucide-list-todo', count: items.value.length },
   { key: 'checks', label: 'Checks', icon: 'lucide-list-checks', count: record.data?.checks.length },
 ])
-const added = ref([])
-const items = computed(() => [...(record.data?.items ?? []), ...added.value])
+const items = computed(() => record.data?.items ?? [])
 const text = ref('')
+// In the app: setValue on the Shift Handover while it is a draft, and its
+// Workflow for Submit and Accept.
 const add = () => {
-  added.value.push({ name: `N${added.value.length}`, title: text.value.trim(), who: 'Bola N.', by: 'Today' })
+  record.save({ items: [...items.value, { name: `N${items.value.length}`, title: text.value.trim(), who: 'Bola N.', by: 'Today' }] }, `added “${text.value.trim()}”`, { items: items.value.length + 1 })
   text.value = ''
 }
-const ticked = ref({})
+const tick = (c, done) => record.save({ checks: record.data.checks.map((x) => (x.label === c.label ? { ...x, done, by: done ? `08:46, ${user.value.name}` : 'Due by 14:00' } : x)) })
+const submit = () => {
+  record.save({ status: ['Submitted', 'blue'], draft: false, remind: true, alert: { theme: 'blue', title: 'Waiting for Bola N. to accept', text: `${user.value.name} submitted it at 08:46. The morning shift closes when Bola accepts.` } }, 'submitted the handover', { state: 'Submitted' })
+  toast.success('Handover submitted. Bola N. is told')
+}
+const remind = () => {
+  record.save({}, { text: 'reminded Bola N. on WhatsApp', icon: 'lucide-bell' })
+  toast.success('Bola N. was reminded')
+}
 const itemColumns = [
   { key: 'title', label: 'For the next shift', width: 2.4 },
   { key: 'who', label: 'Who', type: 'user', width: '9rem', phone: true },
@@ -37,10 +47,10 @@ const openColumns = [
 <template>
   <RecordPage :resource="record" :plant="plant" :parent="{ label: 'Shift handovers', route: { name: 'PlantHandovers', params: { plant } } }" :tabs="tabs">
     <template #actions>
-      <Button v-if="record.data.remind" label="Remind Bola N." icon-left="lucide-bell" @click="toast.success('Bola N. was reminded')" />
-      <Button v-if="record.data.draft" variant="solid" label="Submit handover" @click="toast.success('Handover submitted')" />
+      <Button v-if="record.data.remind" label="Remind Bola N." icon-left="lucide-bell" @click="remind" />
+      <Button v-if="record.data.draft" variant="solid" label="Submit handover" @click="submit" />
     </template>
-    <template #phone><Button v-if="record.data.draft" variant="ghost" label="Submit" @click="toast.success('Handover submitted')" /></template>
+    <template #phone><Button v-if="record.data.draft" variant="ghost" label="Submit" @click="submit" /></template>
 
     <template #shift="{ doc }">
       <div class="grid grid-cols-2 gap-4 xl:grid-cols-4">
@@ -49,12 +59,12 @@ const openColumns = [
       <div v-if="doc.openItems.length" class="mt-6">
         <RowsTable :columns="openColumns" :rows="doc.openItems" :route="(r) => r.route" />
       </div>
-      <FormControl v-if="doc.draft" type="textarea" label="Safety and quality" description="The incoming supervisor sees this first." :model-value="doc.safety" :rows="4" class="mt-6" />
+      <FormControl v-if="doc.draft" type="textarea" label="Safety and quality" description="The incoming supervisor sees this first." :model-value="doc.safety" :rows="4" class="mt-6" @update:model-value="(v) => record.save({ safety: v })" />
       <div v-else class="mt-6 space-y-2">
         <h2 class="text-base-medium text-ink-gray-8">Safety and quality</h2>
         <p class="text-p-base text-ink-gray-7">{{ doc.safety }}</p>
       </div>
-      <FormControl v-if="doc.draft" type="textarea" label="Anything else" :rows="2" class="mt-4" />
+      <FormControl v-if="doc.draft" type="textarea" label="Anything else" :rows="2" class="mt-4" :model-value="doc.other" @update:model-value="(v) => record.save({ other: v })" />
     </template>
 
     <template #items="{ doc }">
@@ -69,9 +79,9 @@ const openColumns = [
     <template #checks="{ doc }">
       <div class="divide-y divide-outline-gray-1">
         <div v-for="c in doc.checks" :key="c.label" class="flex items-center justify-between gap-3 py-3">
-          <Checkbox :model-value="ticked[c.label] ?? c.done" :label="c.label" :disabled="!doc.draft" @update:model-value="(v) => (ticked[c.label] = v)" />
-          <Badge v-if="!c.done && !ticked[c.label]" theme="amber" :label="c.by" />
-          <span v-else class="shrink-0 text-sm text-ink-gray-5">{{ c.done ? c.by : 'Just now' }}</span>
+          <Checkbox :model-value="c.done" :label="c.label" :disabled="!doc.draft" @update:model-value="(v) => tick(c, v)" />
+          <Badge v-if="!c.done" theme="amber" :label="c.by" />
+          <span v-else class="shrink-0 text-sm text-ink-gray-5">{{ c.by }}</span>
         </div>
       </div>
     </template>

@@ -1,5 +1,5 @@
 <script setup>
-import { Alert, Button, ScrollArea, Skeleton, toast } from 'frappe-ui'
+import { Alert, Button, ScrollArea, Skeleton } from 'frappe-ui'
 import { NumberCard } from 'frappe-ui/charts'
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
@@ -13,7 +13,8 @@ import { listForm } from '@/data/forms'
 import { publishedLayout, symbols, tagsOfPlant, valuesOf } from '@/data/hmi'
 import { plantById } from '@/data/plants'
 import { useResources } from '@/data/resources'
-import { user } from '@/stores/session'
+import { hasERPNext, user } from '@/stores/session'
+import { openSite } from '@/utils/openSite'
 
 // What the plant runs on and how long it lasts. Power is the plant's Utilities
 // layout, drawn from its JSON like the process on the plant page.
@@ -34,16 +35,16 @@ const columns = [
   { key: 'reorder', label: 'Reorder at', width: '6rem' },
   { key: 'store', label: 'In store', width: '9rem' },
   { key: 'state', label: 'Status', type: 'badge', theme: { Reorder: 'amber', Requested: 'blue' }, width: '6.5rem', phone: true },
-]
+].filter((c) => hasERPNext.value || c.key !== 'store')
 const asking = ref(false)
 const form = computed(() => listForm('materials', props.plant, page.data?.stock.filter((r) => r.state === 'Reorder')))
-const act = (alert) => (alert.route ? router.push({ name: alert.route, params: { plant: props.plant } }) : toast.info('Opens the Material Request in ERPNext'))
+const act = (alert) => (alert.route ? router.push({ name: alert.route, params: { plant: props.plant } }) : openSite('MR-0201', '/app/material-request/MR-0201'))
 </script>
 
 <template>
   <AppHeader :items="crumbs" :back="{ name: 'Plant', params: { plant } }">
-    <Button variant="solid" label="Request materials" icon-left="lucide-plus" @click="asking = true" />
-    <template #phone><Button variant="ghost" icon="lucide-plus" label="Request materials" @click="asking = true" /></template>
+    <Button v-if="hasERPNext" variant="solid" label="Request materials" icon-left="lucide-plus" @click="asking = true" />
+    <template #phone><Button v-if="hasERPNext" variant="ghost" icon="lucide-plus" label="Request materials" @click="asking = true" /></template>
   </AppHeader>
   <EmptyState v-if="page.error" icon="lucide-cloud-off" title="Resources could not load" :text="page.error.message" :action="{ label: 'Try again', iconLeft: 'lucide-refresh-cw', onClick: () => page.reload() }" />
   <div v-else-if="!page.data" class="grid grid-cols-2 gap-4 p-5 xl:grid-cols-4" aria-busy="true"><Skeleton v-for="i in 8" :key="i" class="h-28 rounded-6" /></div>

@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "check": "node checks/components.mjs && node checks/views.mjs && node checks/hmi.mjs && node checks/screens.mjs",
+    "check": "node checks/components.mjs && node checks/width.mjs && node checks/views.mjs && node checks/hmi.mjs && node checks/screens.mjs",
+    "canvas": "vite build --mode canvas-charts && vite build --mode canvas && node scripts/canvas.mjs ../boards",
     "preview-page": "vite build --mode artifact && node scripts/one-page.mjs"
   },
   "engines": {

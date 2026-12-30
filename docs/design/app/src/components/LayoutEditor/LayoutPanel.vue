@@ -9,7 +9,8 @@ const props = defineProps({ editor: { type: Object, required: true }, samples: {
 const values = defineModel('values', { type: String })
 const canvas = (key, v) => +v >= (key === 'grid' ? 1 : 200) && props.editor.change((l) => (l.canvas[key] = +v), `canvas ${key}`)
 const open = (p) => (p.item || p.connection) && props.editor.pick(p.item ? { item: p.item } : { connection: p.connection })
-const counts = computed(() => `${props.editor.layout.items.length} items, ${props.editor.layout.connections.length} connections`)
+const many = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`
+const counts = computed(() => `${many(props.editor.layout.items.length, 'asset')}, ${many(props.editor.layout.connections.length, 'connection')}`)
 </script>
 
 <template>

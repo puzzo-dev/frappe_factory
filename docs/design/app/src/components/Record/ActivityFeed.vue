@@ -1,15 +1,18 @@
 <script setup>
 import { Avatar, Button, Textarea, toast } from 'frappe-ui'
-import { ref } from 'vue'
-import { user } from '@/stores/session'
+import { computed, ref } from 'vue'
+import { useRoute } from 'vue-router'
+import { addNote, notes } from '@/data/records'
 
 // Versions, comments and messages of one record, newest first. In the app:
-// `frappe.desk.form.load.getdoc`'s docinfo, or CRM's own get_activities.
+// `frappe.desk.form.load.getdoc`'s docinfo, or CRM's own get_activities. A note is
+// `frappe.desk.form.utils.add_comment`.
 const props = defineProps({ items: { type: Array, required: true } })
-const added = ref([])
+const { path } = useRoute()
+const added = computed(() => notes[path] ?? [])
 const text = ref('')
 const send = () => {
-  added.value = [{ who: user.value.name, text: 'added a note', note: text.value.trim(), at: '08:46' }, ...added.value]
+  addNote(path, text.value.trim())
   text.value = ''
   toast.success('Note added')
 }

@@ -5,8 +5,8 @@ import { portAt } from '@/hmi/geometry'
 import { drawSymbol, flows, kinds, markers, states, tones } from '@/hmi/looks'
 
 // CUSTOM: frappe-ui has no process diagram. This is the only renderer: it takes a
-// `Plant Floor Layout` (JSON), the symbol library and the tag values of this
-// moment, and draws them. No plant has a drawing of its own.
+// drawing of the Plant's JSON field `layout` with its devices, the symbol library
+// and the tag values of this moment, and draws them. No plant has a drawing of its own.
 const props = defineProps({
   layout: { type: Object, required: true },
   symbols: { type: Object, required: true },
@@ -19,7 +19,10 @@ const props = defineProps({
   alarms: { type: Boolean, default: true },
   bare: Boolean,
   still: Boolean,
+  // The ids of the items one kiosk manages: the rest is drawn faint.
+  marked: { type: Array, default: null },
 })
+const faint = (...ids) => props.marked && !ids.every((id) => props.marked.includes(id)) ? 0.22 : null
 const emit = defineEmits(['item', 'connection', 'port'])
 const uid = useId()
 
@@ -118,9 +121,9 @@ const flowKey = computed(() => ['running', 'off', 'blocked', 'nodata'].filter((f
       >
         <slot name="under" />
         <g stroke-linejoin="round">
-          <path v-for="l in thin" :key="l.id" :d="l.d" :stroke="l.look.edge" stroke-width="1.2" stroke-dasharray="3 2.5" pointer-events="none" />
+          <path v-for="l in thin" :key="l.id" :d="l.d" :opacity="faint(l.from.item, l.to.item)" :stroke="l.look.edge" stroke-width="1.2" stroke-dasharray="3 2.5" pointer-events="none" />
           <path v-for="l in thin" :key="`${l.id} hit`" :d="l.d" stroke="transparent" stroke-width="10" pointer-events="stroke" @pointerdown="emit('connection', l.id, $event)" />
-          <g v-for="run in runs" :key="run.id">
+          <g v-for="run in runs" :key="run.id" :opacity="marked && 0.22">
             <path v-for="l in run.lines" :key="l.id" :d="l.d" stroke="var(--surface-base)" :stroke-width="l.kind.case + 5" stroke-linecap="butt" pointer-events="none" />
             <path
               v-for="l in run.lines"
@@ -144,10 +147,11 @@ const flowKey = computed(() => ['running', 'off', 'blocked', 'nodata'].filter((f
             </template>
           </g>
         </g>
-        <g v-for="{ item, at, svg, now } in items" :key="item.id" :data-item="item.id" :data-state="now.state" @pointerdown="emit('item', item.id, $event)">
-          <g :transform="at" fill="none" v-html="svg" />
+        <g v-for="{ item, at, svg, now } in items" :key="item.id" :data-item="item.id" :data-state="now.state" :opacity="faint(item.id)" @pointerdown="emit('item', item.id, $event)">
+          <rect v-if="item.missing" :x="item.x" :y="item.y" :width="item.w" :height="item.h" rx="4" stroke="var(--ink-gray-4)" stroke-width="1.2" stroke-dasharray="4 3" />
+          <g v-else :transform="at" fill="none" v-html="svg" />
         </g>
-        <g v-for="{ item, now, texts } in items" :key="item.id" pointer-events="none">
+        <g v-for="{ item, now, texts } in items" :key="item.id" :opacity="faint(item.id)" pointer-events="none">
           <text
             v-for="(t, i) in texts"
             :key="i"
@@ -166,7 +170,6 @@ const flowKey = computed(() => ['running', 'off', 'blocked', 'nodata'].filter((f
             <text y="3.8" text-anchor="middle" fill="var(--surface-base)" font-size="10.5" font-weight="600">{{ now.alarm }}</text>
           </g>
         </g>
-        <text v-for="(t, i) in layout.texts ?? []" :key="i" :x="t.x" :y="t.y" :text-anchor="t.anchor" :fill="tones.plain" stroke="var(--surface-base)" stroke-width="3" paint-order="stroke">{{ t.text }}</text>
         <template v-if="ports">
           <g v-for="{ item } in items" :key="item.id">
             <circle v-for="p in portsOf(item)" :key="p.port_id" :cx="p.x" :cy="p.y" r="3.2" fill="var(--surface-base)" stroke="var(--ink-blue-6)" stroke-width="1.4" @pointerdown.stop="emit('port', item.id, p.port_id, $event)" />
@@ -175,6 +178,9 @@ const flowKey = computed(() => ['running', 'off', 'blocked', 'nodata'].filter((f
         <path v-if="chosen" :d="chosen.d" stroke="var(--ink-blue-6)" stroke-width="2" pointer-events="none" />
         <template v-for="c in loose" :key="c.id">
           <circle :cx="c.x" :cy="c.y" r="6" fill="var(--surface-red-2)" stroke="var(--ink-red-7)" stroke-width="1.5" pointer-events="none" />
+        </template>
+        <template v-if="marked">
+          <rect v-for="{ item } in items.filter((i) => marked.includes(i.item.id))" :key="item.id" :x="item.x - 3" :y="item.y - 3" :width="item.w + 6" :height="item.h + 3" rx="4" stroke="var(--ink-blue-6)" stroke-width="1.5" pointer-events="none" />
         </template>
         <rect v-if="box" :x="box.x - 3" :y="box.y - 3" :width="box.w + 6" :height="box.h + 6" rx="4" stroke="var(--ink-blue-6)" stroke-width="1.5" pointer-events="none" />
         <slot name="over" :shown="shown" />

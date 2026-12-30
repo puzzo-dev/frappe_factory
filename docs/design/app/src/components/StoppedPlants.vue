@@ -4,12 +4,13 @@ import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { plantById } from '@/data/plants'
 import { useOpenTrips } from '@/data/trips'
+import { sees } from '@/stores/session'
 
 // Every plant that an interlock has stopped, one Alert each.
 const props = defineProps({ plant: { type: String, default: null } })
 const router = useRouter()
 const trips = useOpenTrips()
-const stopped = computed(() => (trips.data ?? []).filter((t) => !props.plant || t.plant === props.plant))
+const stopped = computed(() => (trips.data ?? []).filter((t) => sees(t.plant)).filter((t) => !props.plant || t.plant === props.plant))
 </script>
 
 <template>

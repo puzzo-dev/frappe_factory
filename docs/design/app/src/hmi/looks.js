@@ -21,7 +21,7 @@ export const states = {
 // The state a value's own quality gives, before any rule is read.
 export const byQuality = { Offline: 'offline', Stale: 'stale', None: 'unmeasured' }
 
-export const contents = { water: 'var(--surface-blue-3)', quarantine: 'var(--surface-amber-3)', solid: 'var(--surface-gray-4)', oil: 'var(--surface-yellow-3)', diesel: 'var(--surface-gray-5)' }
+export const contents = { liquid: 'var(--surface-blue-3)', held: 'var(--surface-amber-3)', solid: 'var(--surface-gray-4)' }
 export const tones = { red: ink('red-7'), amber: ink('amber-7'), old: ink('gray-5'), plain: ink('gray-6'), strong: ink('gray-8') }
 export const markers = { 1: 'var(--surface-red-7)', 2: 'var(--surface-red-7)', 3: 'var(--surface-amber-6)' }
 

@@ -1,36 +1,45 @@
 <script setup>
 import { Alert, Button, Dialog, toast } from 'frappe-ui'
 import { computed, ref, watch } from 'vue'
+import { useRouter } from 'vue-router'
 import FormSections from '@/components/FormSections.vue'
+import { isMissing, startValues } from '@/utils/form'
 
 // The one form dialog, as in CRM's quick entry: a new record or a picked one. A
 // form is data: { title, sections: [{ label, fields | choices | table }], save }.
-// `large` is for the tablets. A form with `then` opens another one.
+// `large` is for the tablets. A form with `then` opens another one. `insert` saves
+// a new record and gives the route that opens it.
 const props = defineProps({ form: { type: Object, default: null }, large: Boolean, failing: Boolean })
 const emit = defineEmits(['saved'])
 const open = defineModel('open', { type: Boolean })
+const router = useRouter()
 
 const size = computed(() => (props.large ? 'lg' : 'sm'))
 const values = ref({})
-watch(() => [props.form, open.value], ([f]) => (values.value = Object.fromEntries((f?.sections ?? []).flatMap((s) => s.fields ?? []).map((x) => [x.label, x.value]))), { immediate: true })
-const missing = computed(() => (props.form?.sections ?? []).flatMap((s) => s.fields ?? []).some((x) => x.required && !String(values.value[x.label] ?? '').trim()))
+watch(() => [props.form, open.value], ([f, now]) => now && (values.value = startValues(f?.sections)), { immediate: true })
+// A form can look at what was filled in: `check(values)` gives an alert or nothing.
+const notice = computed(() => props.form?.check?.(values.value) ?? props.form?.alert ?? null)
+const missing = computed(() => isMissing(props.form?.sections, values.value))
 // When the save doesn't get through, the form stays open and tries again.
 const retrying = ref(false)
 watch(open, () => (retrying.value = false))
 const save = () => {
   if (props.failing) return (retrying.value = true)
   const saved = props.form
+  const given = { ...values.value }
   open.value = false
-  if (saved.done !== null) toast.success(saved.done ?? 'Saved')
-  emit('saved', saved)
+  const to = saved.insert?.(given)
+  if (saved.done !== null) toast.success(typeof saved.done === 'function' ? saved.done(given) : (saved.done ?? 'Saved'))
+  emit('saved', saved, given)
+  if (to) router.push(to)
 }
 </script>
 
 <template>
   <Dialog v-if="form" v-model:open="open" :title="form.title" :size="form.size ?? 'xl'">
     <div class="space-y-6">
-      <Alert v-if="retrying" theme="amber" title="The plant’s box did not answer" description="Trying again every 10 seconds. Nothing is lost: this stays here until it is saved." :dismissible="false" />
-      <Alert v-if="form.alert" :theme="form.alert.theme" :title="form.alert.title" :description="form.alert.text" :dismissible="false" />
+      <Alert v-if="retrying" theme="amber" title="It could not be saved yet" description="Trying again every 10 seconds. Nothing is lost: this stays here until it is saved." :dismissible="false" />
+      <Alert v-if="notice" :theme="notice.theme" :title="notice.title" :description="notice.text" :dismissible="false" />
       <FormSections v-model:values="values" :sections="form.sections" :large="large" />
     </div>
     <template #actions>

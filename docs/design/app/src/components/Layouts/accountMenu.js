@@ -1,15 +1,17 @@
-import { toast, useColorScheme, useResolvedColorScheme } from 'frappe-ui'
+import { useColorScheme, useResolvedColorScheme } from 'frappe-ui'
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { usePreviewMenu } from '@/sample/previewMenu'
 import { isPhone } from '@/composables/screen'
 import { account } from '@/stores/account'
 import { user } from '@/stores/session'
+import { openSite } from '@/utils/openSite'
+import { offline } from '@/utils/preview'
 
 // The page that hosts the one-page preview owns `data-theme`, so there the
 // theme is read from it and only written on a click.
 function useTheme() {
-  if (import.meta.env.MODE !== 'artifact') {
+  if (!offline) {
     const { resolvedColorScheme, toggleColorScheme } = useColorScheme()
     return { scheme: resolvedColorScheme, toggle: toggleColorScheme }
   }
@@ -24,15 +26,11 @@ export function useAccountMenu() {
   const { scheme, toggle } = useTheme()
   const previewMenu = usePreviewMenu()
 
-  // Both lead out of the portal, to pages Frappe already has.
-  const leave = (url) => () =>
-    import.meta.env.MODE === 'artifact' ? toast.info('That is off in this preview') : window.location.assign(url)
-
   return computed(() => [
     {
       label: 'Apps',
       icon: 'lucide-layout-grid',
-      submenu: [{ label: 'Desk', icon: 'lucide-app-window', onClick: leave('/app') }],
+      submenu: [{ label: 'Desk', icon: 'lucide-app-window', onClick: () => openSite('Desk', '/app') }],
     },
     ...(user.value.edits
       ? [{ label: 'Settings', icon: 'lucide-settings', onClick: () => router.push({ name: 'Settings' }) }]

@@ -3,12 +3,12 @@ import { Button } from 'frappe-ui'
 import { computed } from 'vue'
 import RecordPage from '@/components/Record/RecordPage.vue'
 import RowsTable from '@/components/Record/RowsTable.vue'
-import { useSetupPage } from '@/data/setupPages'
+import { useMasterPage } from '@/data/masterPages'
 
 // A position at one plant: what it looks after, checks and writes down. Rights
 // come from its Frappe role, never from here.
 const props = defineProps({ position: { type: String, required: true } })
-const record = useSetupPage('Position', props.position)
+const record = useMasterPage('Position', props.position)
 const tabs = computed(() => [
   { key: 'checks', label: 'Checks', icon: 'lucide-list-checks', count: record.data?.checks.length },
   { key: 'records', label: 'Records', icon: 'lucide-notebook-pen', count: record.data?.records.length },

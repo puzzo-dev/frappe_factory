@@ -1,0 +1,105 @@
+{
+ "doctype": "Kiosk",
+ "kiosk_code": "lagos-bakery-packing",
+ "plant": "lagos-bakery",
+ "title": "Packing",
+ "place": "Packing",
+ "tablet": "T-04",
+ "runs_on": "OpsKiosk",
+ "login_again": "30 days",
+ "sign_out": "5 min",
+ "manages": [
+  {
+   "position": "Packer",
+   "people": [],
+   "devices": []
+  },
+  {
+   "position": "Plant engineer",
+   "people": [],
+   "devices": []
+  }
+ ],
+ "blocks": [
+  {
+   "id": "message",
+   "kind": "message",
+   "title": "Plant message",
+   "width": "full",
+   "shown_to": [],
+   "settings": {
+    "show": "banner"
+   }
+  },
+  {
+   "id": "machines",
+   "kind": "machines",
+   "title": "Packing line",
+   "width": "full",
+   "shown_to": [
+    "Packer"
+   ],
+   "settings": {
+    "devices": [
+     "SL-1",
+     "MD-1"
+    ],
+    "state": "{device}.RUN",
+    "main": {
+     "label": "Rate",
+     "source": "{device}.RATE"
+    },
+    "second": {
+     "label": "Rejects",
+     "source": "{device}.REJECT"
+    }
+   }
+  },
+  {
+   "id": "count",
+   "kind": "count",
+   "title": "Bags packed",
+   "width": "half",
+   "shown_to": [
+    "Packer"
+   ],
+   "settings": {
+    "devices": [
+     "SL-1"
+    ],
+    "unit": "bags",
+    "adds_to": "Production run"
+   }
+  },
+  {
+   "id": "jobs",
+   "kind": "jobs",
+   "title": "My jobs",
+   "width": "half",
+   "shown_to": [
+    "Plant engineer"
+   ],
+   "settings": {}
+  },
+  {
+   "id": "fault",
+   "kind": "record",
+   "title": "Report a fault",
+   "width": "quarter",
+   "shown_to": [],
+   "settings": {
+    "form": "fault"
+   }
+  },
+  {
+   "id": "call",
+   "kind": "call",
+   "title": "Call supervisor",
+   "width": "quarter",
+   "shown_to": [],
+   "settings": {
+    "calls": "Shift supervisor"
+   }
+  }
+ ]
+}

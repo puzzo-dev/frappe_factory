@@ -1,0 +1,23 @@
+{
+ "ACC-ASS-2025-00101": {"name": "ACC-ASS-2025-00101", "asset_name": "Silo 1", "item_code": "SILO", "asset_category": "Tank", "location": "Press hall - Oil mill", "status": "Submitted"},
+ "ACC-ASS-2025-00102": {"name": "ACC-ASS-2025-00102", "asset_name": "Bucket elevator 1", "item_code": "BUCKET-ELEVATOR", "asset_category": "Conveyor", "location": "Press hall - Oil mill", "status": "Submitted"},
+ "ACC-ASS-2025-00103": {"name": "ACC-ASS-2025-00103", "asset_name": "Pre-cleaner", "item_code": "PRE-CLEANER", "asset_category": "Filter", "location": "Press hall - Oil mill", "status": "Submitted"},
+ "ACC-ASS-2025-00104": {"name": "ACC-ASS-2025-00104", "asset_name": "Cooker", "item_code": "COOKER", "asset_category": "Machine", "location": "Press hall - Oil mill", "status": "Submitted"},
+ "ACC-ASS-2025-00105": {"name": "ACC-ASS-2025-00105", "asset_name": "Expeller 1", "item_code": "EXPELLER", "asset_category": "Machine", "location": "Press hall - Oil mill", "status": "Submitted"},
+ "ACC-ASS-2025-00106": {"name": "ACC-ASS-2025-00106", "asset_name": "Expeller 2", "item_code": "EXPELLER", "asset_category": "Machine", "location": "Press hall - Oil mill", "status": "Submitted"},
+ "ACC-ASS-2025-00107": {"name": "ACC-ASS-2025-00107", "asset_name": "Expeller 3", "item_code": "EXPELLER", "asset_category": "Machine", "location": "Press hall - Oil mill", "status": "Out of Order"},
+ "ACC-ASS-2025-00108": {"name": "ACC-ASS-2025-00108", "asset_name": "Screw conveyor", "item_code": "CONVEYOR-SCREW", "asset_category": "Conveyor", "location": "Press hall - Oil mill", "status": "Submitted"},
+ "ACC-ASS-2025-00109": {"name": "ACC-ASS-2025-00109", "asset_name": "Settling tank", "item_code": "TANK-VERTICAL", "asset_category": "Tank", "location": "Press hall - Oil mill", "status": "Submitted"},
+ "ACC-ASS-2025-00110": {"name": "ACC-ASS-2025-00110", "asset_name": "Filter press", "item_code": "FILTER-PRESS", "asset_category": "Filter", "location": "Press hall - Oil mill", "status": "Submitted"},
+ "ACC-ASS-2025-00111": {"name": "ACC-ASS-2025-00111", "asset_name": "Neutralizer", "item_code": "REACTOR", "asset_category": "Tank", "location": "Refinery - Oil mill", "status": "Submitted"},
+ "ACC-ASS-2025-00112": {"name": "ACC-ASS-2025-00112", "asset_name": "Bleacher", "item_code": "REACTOR", "asset_category": "Tank", "location": "Refinery - Oil mill", "status": "Submitted"},
+ "ACC-ASS-2025-00113": {"name": "ACC-ASS-2025-00113", "asset_name": "Heat exchanger", "item_code": "HEAT-EXCHANGER", "asset_category": "Machine", "location": "Refinery - Oil mill", "status": "Submitted"},
+ "ACC-ASS-2025-00114": {"name": "ACC-ASS-2025-00114", "asset_name": "Deodorizer", "item_code": "DEODORIZER", "asset_category": "Machine", "location": "Refinery - Oil mill", "status": "Submitted"},
+ "ACC-ASS-2025-00115": {"name": "ACC-ASS-2025-00115", "asset_name": "Storage tank", "item_code": "TANK-VERTICAL", "asset_category": "Tank", "location": "Refinery - Oil mill", "status": "Submitted"},
+ "ACC-ASS-2025-00116": {"name": "ACC-ASS-2025-00116", "asset_name": "Bottle filler", "item_code": "BOTTLE-FILLER", "asset_category": "Filler", "location": "Bottling hall - Oil mill", "status": "Submitted"},
+ "ACC-ASS-2025-00117": {"name": "ACC-ASS-2025-00117", "asset_name": "Capper", "item_code": "MACHINE-GENERIC", "asset_category": "Machine", "location": "Bottling hall - Oil mill", "status": "Submitted"},
+ "ACC-ASS-2025-00118": {"name": "ACC-ASS-2025-00118", "asset_name": "Labeller", "item_code": "LABELLER", "asset_category": "Filler", "location": "Bottling hall - Oil mill", "status": "Submitted"},
+ "ACC-ASS-2025-00119": {"name": "ACC-ASS-2025-00119", "asset_name": "Cartoner", "item_code": "MACHINE-GENERIC", "asset_category": "Machine", "location": "Bottling hall - Oil mill", "status": "Submitted"},
+ "ACC-ASS-2025-00120": {"name": "ACC-ASS-2025-00120", "asset_name": "Steam boiler", "item_code": "MACHINE-GENERIC", "asset_category": "Machine", "location": "Refinery - Oil mill", "status": "Submitted"},
+ "ACC-ASS-2025-00121": {"name": "ACC-ASS-2025-00121", "asset_name": "Cooling tower", "item_code": "MACHINE-GENERIC", "asset_category": "Machine", "location": "Refinery - Oil mill", "status": "Submitted"}
+}

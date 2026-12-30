@@ -4,7 +4,9 @@ import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import LoginBox from '@/components/LoginBox.vue'
 import { signIn } from '@/data/login'
+import { lineCount } from '@/data/productLines'
 import { homeFor } from '@/stores/session'
+import { openSite } from '@/utils/openSite'
 
 // Frappe's own session, so one login for Desk and the portal. After it, each
 // person lands on their level: all plants, their plant, or a word that their
@@ -46,6 +48,19 @@ const again = () => toast.info('No plant yet')
       <Button class="flex-1" label="Log out" @click="router.push({ name: 'Login' })" />
       <Button class="flex-1" variant="solid" label="Check again" @click="again" />
     </div>
+  </LoginBox>
+  <LoginBox v-else-if="at === 'planner'" title="Your planning is in ERPNext" :text="`This company runs ${lineCount()} product lines, so its production managers run the plants here.`">
+    <dl class="divide-y divide-outline-gray-1 text-p-base">
+      <div v-for="[k, v] in [['Signed in as', 'Segun A.'], ['Role', 'Operations Manager'], ['Runs the plants', 'Tunde B., Bola T.']]" :key="k" class="flex gap-4 py-2.5 first:pt-0">
+        <dt class="w-32 shrink-0 text-ink-gray-5">{{ k }}</dt>
+        <dd class="text-ink-gray-8">{{ v }}</dd>
+      </div>
+    </dl>
+    <div class="mt-4 flex gap-2">
+      <Button class="flex-1" label="Log out" @click="router.push({ name: 'Login' })" />
+      <Button class="flex-1" variant="solid" label="Open ERPNext" icon-left="lucide-external-link" @click="openSite('Manufacturing', '/app/manufacturing')" />
+    </div>
+    <template #after>ERPNext’s reports there read what Frappe Factory records.</template>
   </LoginBox>
   <LoginBox v-else title="Log in to Frappe Factory">
     <form class="space-y-4" @submit.prevent="submit">

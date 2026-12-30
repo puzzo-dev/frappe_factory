@@ -20,7 +20,12 @@
   "UT-1": {"value": 94, "quality": "Good", "at": "2026-11-22T08:46:00"},
   "FT-3": {"value": 3.0, "quality": "Good", "at": "2026-11-22T08:46:00"},
   "BF-1.RATE": {"value": 2950, "quality": "Good", "at": "2026-11-22T08:46:00"},
-  "LB-1.GOOD": {"value": 99.6, "quality": "Good", "at": "2026-11-22T08:46:00"}
+  "LB-1.GOOD": {"value": 99.6, "quality": "Good", "at": "2026-11-22T08:46:00"},
+  "AT-11.COND": {"value": 14, "quality": "Good", "at": "2026-11-22T08:46:00"},
+  "AT-12.TURB": {"value": 0.12, "quality": "Good", "at": "2026-11-22T08:46:00"},
+  "PT-11": {"value": 6.2, "quality": "Good", "at": "2026-11-22T08:46:00"}
  },
- "alarms": {"RO-1": 3}
+ "alarms": {
+  "RO-1": 3
+ }
 }

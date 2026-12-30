@@ -1,7 +1,7 @@
 <script setup>
 import { Badge, Button, Checkbox, FormControl, MultiSelect } from 'frappe-ui'
 import { computed } from 'vue'
-import { layoutsOf, tagsOfPlant } from '@/data/hmi'
+import { assetOf, devicesOfPlant, layoutsOf, tagsOfPlant } from '@/data/hmi'
 import { kinds } from '@/data/kiosks'
 
 // The picked block. Every field is a key of the kiosk's JSON; which ones show
@@ -13,26 +13,28 @@ const settings = computed(() => (props.block.settings ??= {}))
 const pick = (...o) => o.map((x) => (typeof x === 'string' ? { label: x, value: x } : x))
 const fields = computed(() => ({
   message: [{ key: 'show', label: 'Shows', type: 'select', options: pick({ label: 'The most important one, as a banner', value: 'banner' }, { label: 'All of them, as a list', value: 'list' }) }],
-  machines: [{ key: 'items', label: 'Machines or areas', type: 'commas' }, { key: 'state', label: 'State from', type: 'text' }, { key: 'main', label: 'Main number', type: 'source' }, { key: 'second', label: 'Second number', type: 'source' }],
+  machines: [{ key: 'devices', label: 'Devices', type: 'devices' }, { key: 'state', label: 'State from', type: 'text' }, { key: 'main', label: 'Main number', type: 'source' }, { key: 'second', label: 'Second number', type: 'source' }],
   readings: [{ key: 'tags', label: 'Tags', type: 'tags' }],
-  count: [{ key: 'items', label: 'Counted for', type: 'commas' }, { key: 'unit', label: 'Unit', type: 'text' }, { key: 'adds_to', label: 'Adds to', type: 'select', options: pick('Production run', 'Nothing') }],
+  count: [{ key: 'devices', label: 'Counted for', type: 'devices' }, { key: 'unit', label: 'Unit', type: 'text' }, { key: 'adds_to', label: 'Adds to', type: 'select', options: pick('Production run', 'Nothing') }],
   check: [{ key: 'checks', label: 'Checks', type: 'select', options: pick('All checks of the position', 'One check') }],
   record: [{ key: 'form', label: 'Record', type: 'select', options: pick({ label: 'Machine fault', value: 'fault' }, { label: 'Rejects', value: 'rejects' }, { label: 'Spare part request', value: 'spare' }, { label: 'Customer complaint', value: 'complaint' }, { label: 'Dead birds', value: 'dead' }, { label: 'Dead bird examination', value: 'examine' }, { label: 'Vaccination', value: 'vaccine' }) }],
   round: [{ key: 'points', label: 'Points, one on each line', type: 'lines' }],
   jobs: [{ key: 'assigned', label: 'Shows jobs', type: 'select', options: pick({ label: 'Of the person signed in', value: 'The person signed in' }, 'From the flock plan', { label: 'Of every machine on this kiosk', value: 'Machines on this kiosk' }) }],
-  stops: [{ key: 'reasons', label: 'Reasons, one on each line', type: 'lines' }],
+  stops: [], // the plant's own Downtime Reasons, in their order
   holds: [{ key: 'hold', label: 'Shows', type: 'select', options: pick('Open holds of this plant') }],
   layout: [{ key: 'layout', label: 'Layout', type: 'select', options: layoutsOf(props.kiosk.plant).map((l) => ({ label: l.title, value: l.name })) }],
   call: [{ key: 'calls', label: 'Calls', type: 'select', options: pick('Shift supervisor', 'Plant engineer', 'Everyone, with the siren') }],
 }[props.block.kind]))
 const tags = computed(() => Object.entries(tagsOfPlant(props.kiosk.plant)).map(([value, t]) => ({ value, label: value, description: t.label })))
+// A plant still being set up has names before it has devices.
+const devices = computed(() => [...new Set([...Object.keys(devicesOfPlant(props.kiosk.plant)), ...(settings.value.devices ?? [])])].map((value) => ({ value, label: value, description: assetOf(props.kiosk.plant, value)?.asset_name })))
 const widths = pick({ label: 'A quarter', value: 'quarter' }, { label: 'Half', value: 'half' }, { label: 'The full width', value: 'full' })
-const split = (text, by) => text.split(by).map((x) => x.trim()).filter(Boolean)
+const split = (text) => text.split('\n').map((x) => x.trim()).filter(Boolean)
 const source = (key, part, value) => (settings.value[key] = { label: '', source: '', ...settings.value[key], [part]: value })
 // Empty means everyone, so all ticked is kept as empty.
 const sees = (title) => !props.block.shown_to.length || props.block.shown_to.includes(title)
 const show = (title, on) => {
-  const all = props.kiosk.positions.map((p) => p.title)
+  const all = props.kiosk.manages.map((m) => m.position)
   const next = all.filter((t) => (t === title ? on : sees(t)))
   props.block.shown_to = next.length === all.length ? [] : next
 }
@@ -55,16 +57,16 @@ const show = (title, on) => {
         <FormControl type="text" label="From" :model-value="settings[f.key]?.source" @update:model-value="source(f.key, 'source', $event)" />
       </div>
       <MultiSelect v-else-if="f.type === 'tags'" v-model="settings.tags" :label="f.label" :options="tags" placeholder="Pick tags" />
-      <FormControl v-else-if="f.type === 'commas'" type="text" :label="f.label" :model-value="settings[f.key]?.join(', ')" @update:model-value="settings[f.key] = split($event, ',')" />
-      <FormControl v-else-if="f.type === 'lines'" type="textarea" :rows="6" :label="f.label" :model-value="settings[f.key]?.join('\n')" @update:model-value="settings[f.key] = split($event, '\n')" />
+      <MultiSelect v-else-if="f.type === 'devices'" :model-value="settings.devices ?? []" :label="f.label" :options="devices" placeholder="Pick devices" @update:model-value="settings.devices = $event" />
+      <FormControl v-else-if="f.type === 'lines'" type="textarea" :rows="6" :label="f.label" :model-value="settings[f.key]?.join('\n')" @update:model-value="settings[f.key] = split($event)" />
       <FormControl v-else v-model="settings[f.key]" :type="f.type" :label="f.label" :options="f.options" />
     </template>
     <FormControl v-model="block.width" label="Width" type="select" :options="widths" />
   </div>
-  <section v-if="kiosk.positions.length > 1" class="border-t border-outline-gray-1 p-4">
+  <section v-if="kiosk.manages.length > 1" class="border-t border-outline-gray-1 p-4">
     <h3 class="text-base-medium text-ink-gray-8">Shown to</h3>
     <div class="mt-3 flex flex-col items-start gap-3">
-      <Checkbox v-for="p in kiosk.positions" :key="p.title" :label="p.title" :model-value="sees(p.title)" @update:model-value="show(p.title, $event)" />
+      <Checkbox v-for="{ position: p } in kiosk.manages" :key="p" :label="p" :model-value="sees(p)" @update:model-value="show(p, $event)" />
     </div>
   </section>
 </template>

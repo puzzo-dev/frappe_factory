@@ -1,0 +1,38 @@
+{
+ "doctype": "Kiosk",
+ "kiosk_code": "plant-b-t01",
+ "plant": "plant-b",
+ "title": "Filler T-01",
+ "place": "Bottling hall",
+ "tablet": "T-01",
+ "runs_on": "Cloud site",
+ "login_again": "30 days",
+ "sign_out": "5 min",
+ "manages": [
+  {"position": "Filler operator", "people": ["Peter E."], "devices": ["BF-1", "CV-1", "LB-1", "SW-1"]}
+ ],
+ "blocks": [
+  {"id": "message", "kind": "message", "title": "Plant message", "width": "full", "shown_to": [], "settings": {"show": "banner"}},
+  {
+   "id": "line",
+   "kind": "machines",
+   "title": "Bottle line",
+   "width": "full",
+   "shown_to": [],
+   "settings": {"devices": ["BF-1", "CV-1", "LB-1", "SW-1"], "state": "{device}.RUN", "main": {"label": "Bottles", "source": "{device}.good"}, "second": {"label": "A minute", "source": "{device}.rate"}}
+  },
+  {"id": "readings", "kind": "readings", "title": "Water to the filler", "width": "half", "shown_to": [], "settings": {"tags": ["AT-11.COND", "AT-12.TURB", "PT-11"]}},
+  {"id": "checks", "kind": "check", "title": "Checks", "width": "half", "shown_to": [], "settings": {"form": "measure", "checks": "All checks of the position"}},
+  {
+   "id": "why",
+   "kind": "stops",
+   "title": "Why it stopped",
+   "width": "full",
+   "shown_to": [],
+   "settings": {}
+  },
+  {"id": "rejects", "kind": "record", "title": "Log rejects", "width": "quarter", "shown_to": [], "settings": {"form": "rejects"}},
+  {"id": "fault", "kind": "record", "title": "Report a fault", "width": "quarter", "shown_to": [], "settings": {"form": "fault"}},
+  {"id": "call", "kind": "call", "title": "Call supervisor", "width": "quarter", "shown_to": [], "settings": {"calls": "Shift supervisor"}}
+ ]
+}

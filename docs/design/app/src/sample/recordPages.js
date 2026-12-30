@@ -1,7 +1,9 @@
 // Sample records for the pages a list row opens. Each page has one full record
 // with its states; any other id gets the fields its list row has.
+import { hasERPNext } from '@/stores/session'
 import { inERPNext, sampleLists } from './lists'
 import { preview } from './preview'
+import { rowPages } from './rowPages'
 import { workOrderTheme } from '../lists'
 
 const to = (name, params) => ({ name, params: { plant: 'koyo-1', ...params } })
@@ -39,7 +41,7 @@ const alarm = {
   ],
   activity: alarmSeen,
 }
-const setField = (sections, changes) => sections.map((s) => ({ ...s, fields: s.fields.map((f) => (f.label in changes ? { ...f, ...(typeof changes[f.label] === 'object' ? changes[f.label] : { value: changes[f.label] }) } : f)) }))
+export const setField = (sections, changes) => sections.map((s) => ({ ...s, fields: s.fields.map((f) => (f.label in changes ? { ...f, ...(typeof changes[f.label] === 'object' ? changes[f.label] : { value: changes[f.label] }) } : f)) }))
 const alarmStates = {
   acknowledged: { status: ['Acknowledged', 'blue'], open: false, sections: setField(alarm.sections, { 'Acknowledged by': { value: 'Musa A.', user: true } }), activity: [A('08:44', 'Musa A.', 'acknowledged it', 'Going to T4 now.'), ...alarmSeen] },
   cleared: { status: ['Cleared, not acknowledged', 'amber'], alert: { theme: 'amber', title: 'The reading is back inside its limit, but nobody has acknowledged the alarm', text: 'It keeps escalating until somebody does.' }, activity: [A('08:41', null, 'Cleared, 4.8 µg/L', null, 'lucide-check'), ...alarmSeen] },
@@ -118,7 +120,7 @@ const runBase = {
 }
 const runStates = {
   refused: { status: ['Ended, not posted', 'amber'], canEnd: false, retry: true, alert: { theme: 'red', title: 'ERPNext didn’t accept the Manufacture entry', text: '“Job Card JC-0412 is already completed.” The counts are kept. Reopen the job card in ERPNext, then try again.' }, activity: [A('14:06', null, 'ERPNext refused the Manufacture entry', null, 'lucide-circle-x'), A('14:05', 'Musa A.', 'ended the run'), ...runBase.activity] },
-  alone: { alert: { theme: 'blue', title: 'ERPNext isn’t linked', text: 'Counts, OEE and stops work the same, but nothing posts to stock.', action: 'Link ERPNext', route: { ...to('PlantSettings'), query: { tab: 'connector' } } }, sections: runBase.sections.filter((s) => s.label !== 'In ERPNext') },
+  alone: { alert: { theme: 'blue', title: 'ERPNext isn’t linked', text: 'Counts, OEE and stops work the same, but nothing posts to stock.', action: 'Open connector', route: { ...to('PlantSettings'), query: { tab: 'connector' } } }, sections: runBase.sections.filter((s) => s.label !== 'In ERPNext') },
 }
 
 // ---- Shift handover
@@ -126,7 +128,7 @@ const handItems = [{ name: 'H1', title: 'Finish TRIP-0007: second sample, cause,
 const handCards = (final) => (final ? [{ title: 'Good output', value: 4910, target: 7200, deltaCaption: 'Bags' }, { title: 'Downtime', value: '1 h 31 min', deltaCaption: '1 h 18 min from the trip' }, { title: 'Alarms', value: 6, deltaCaption: 'All acknowledged' }, { title: 'Rejects', value: 1.5, suffix: '%', deltaCaption: '1,480 sachets' }] : [{ title: 'Good output', value: 1743, target: 2490, deltaCaption: 'Bags, plan to now' }, { title: 'Downtime', value: '45 min', deltaCaption: '32 min still running' }, { title: 'Alarms', value: 4, deltaCaption: '1 not acknowledged' }, { title: 'Rejects', value: 1.4, suffix: '%', deltaCaption: '500 sachets' }])
 const checks = (n) => [['Lead grab sample every 2 hours', '06:30 and 08:30, Grace O.'], ['Filler seal and date code check', '07:05, Kemi E.'], ['Diesel dip reading logged', '13:40, Funmi T.'], ['Filling hall cleaned', '13:50, Sani I.']].map(([label, done], i) => ({ label, done: i < n, by: i < n ? done : 'Due by 14:00' }))
 const handBase = {
-  id: 'Morning to afternoon', title: 'Morning to afternoon', subtitle: 'Koyo 1, 22 Nov', icon: 'lucide-handshake', status: ['Draft', 'gray'], draft: true,
+  id: 'Morning to afternoon', row: 'HO-412', title: 'Morning to afternoon', subtitle: 'Koyo 1, 22 Nov', icon: 'lucide-handshake', status: ['Draft', 'gray'], draft: true,
   cards: handCards(false), items: handItems, checks: checks(2),
   openItems: [{ name: 'O1', title: 'TRIP-0007 is still open', text: 'Lead interlock at 08:14, 2 of 7 steps done', state: 'Tripped', route: trip }, { name: 'O2', title: '3 stops have no reason', text: 'All fillers at 07:40, F7 at 05:32, F3 at 01:18', state: 'Needs a reason', route: { ...to('PlantDowntime'), query: { state: 'Needs a reason' } } }, { name: 'O3', title: 'Antiscalant 22 h, diesel 41 h', text: 'MR-0193 is raised for antiscalant', state: 'Low', route: to('PlantResources') }],
   safety: 'Lead spike started after the grid dropped at 07:40 and the borehole pump restarted. Suspect sediment from T1. The T4 batch from 07:55 to 08:14 is in T5, do not release it.',
@@ -146,45 +148,46 @@ const handStates = {
 // ---- Machine stop
 const stopBase = {
   id: 'STOP-1040', title: 'All fillers, 3 min', subtitle: 'Koyo 1, stopped at 07:40', icon: 'lucide-clock', status: ['Needs a reason', 'amber'], given: '',
-  sections: [{ label: 'Details', fields: [F('Machine', 'All fillers'), F('Started', 'Today, 07:40'), F('Ended', 'Today, 07:43'), F('Type', 'Unplanned', { badge: 'amber' }), F('Logged by', 'PLC'), F('Output lost', 'About 45 bags')] }, { label: 'Linked records', fields: [F('Production run', 'RUN-0412', { route: to('Run', { run: 'RUN-0412' }) })] }],
-  activity: [A('07:43', null, 'The fillers restarted', null, 'lucide-play'), A('07:40', null, 'The PLC saw all fillers stop', null, 'lucide-square')],
+  sections: [{ label: 'Details', fields: [F('Machine', 'All fillers'), F('Started', 'Today, 07:40'), F('Ended', 'Today, 07:43'), F('Type', 'Unplanned', { badge: 'amber' }), F('Logged by', 'Automatic'), F('Output lost', 'About 45 bags')] }, { label: 'Linked records', fields: [F('Production run', 'RUN-0412', { route: to('Run', { run: 'RUN-0412' }) })] }],
+  activity: [A('07:43', null, 'The fillers restarted', null, 'lucide-play'), A('07:40', null, 'All fillers stopped', null, 'lucide-square')],
   hint: 'The grid dropped at 07:40.',
 }
-export const stopReasons = ['Power dip', 'Generator changeover', 'Jaw jam', 'Film change or splice', 'Seal temperature low', 'Waiting for treated water', 'Waiting for film', 'No operator']
 const stopStates = { given: { status: ['Over', 'gray'], given: 'Power dip', activity: [A('08:46', 'Musa A.', 'gave the reason, power dip'), ...stopBase.activity] } }
 
 // ---- Work order, from its list row
 const dated = (iso) => new Date(`${iso.slice(0, 10)}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
 const qty = (r, key) => `${r[key].toLocaleString('en-US')} ${r.unit}`
 function workOrder(id) {
-  const o = sampleLists.workOrders.find((r) => r.name === id) ?? sampleLists.workOrders[0]
+  const o = sampleLists.workOrders.find((r) => r.name === id)
+  if (!o) return null
   const at = inERPNext[o.plant]
+  const erp = hasERPNext.value
   const cards = sampleLists.jobCards.filter((c) => c.order === o.name)
   const runs = sampleLists.production.filter((r) => r.order === o.name)
   const open = !['Completed', 'Closed'].includes(o.state)
   return {
     id: o.name, title: o.item, subtitle: `${o.site}, ${qty(o, 'planned')}`, icon: 'lucide-clipboard-list', status: [o.state, workOrderTheme[o.state]], open, row: o,
-    cards: [{ title: 'Produced', value: o.made, target: o.planned, deltaCaption: o.unit }, { title: 'Done', value: o.done, suffix: '%' }, { title: 'Job cards', value: cards.length }, { title: 'Runs', value: runs.length }],
+    cards: [{ title: 'Produced', value: o.made, target: o.planned, deltaCaption: o.unit }, { title: 'Done', value: o.done, suffix: '%' }, ...(erp ? [{ title: 'Job cards', value: cards.length }] : [{ title: 'Still to make', value: Math.max(0, o.planned - o.made), deltaCaption: o.unit }]), { title: 'Runs', value: runs.length }],
     jobCards: cards, runs,
     materials: o.code === 'PW-50CL'
       ? [{ name: 'Printed film, 50 cl', code: 'FILM-50CL', needed: '432 kg', moved: '149 kg', used: '107 kg' }, { name: 'Outer bag', code: 'BAG-20', needed: '7,200', moved: '2,490', used: '1,768' }, { name: 'Antiscalant', code: 'AS-20L', needed: '3.5 L', moved: '1.2 L', used: '0.8 L' }]
       : [],
     sections: [
-      { label: 'Details', fields: [F('Item', o.code), F('To make', qty(o, 'planned')), F('Produced', qty(o, 'made'), { progress: o.done }), F('Planned start', dated(o.start)), F('Planned end', dated(o.due)), F('BOM', `BOM-${o.code}-001`)] },
-      { label: 'Plant', fields: [F('Plant', o.site, { route: { name: 'Plant', params: { plant: o.plant } } }), F('Company', at.company), F('Plant floor', at.floor), F('Source', at.source), F('In progress', at.wip), F('Finished', at.finished)] },
+      { label: 'Details', fields: [...(erp ? [F('Item', o.code)] : []), F('To make', qty(o, 'planned')), F('Produced', qty(o, 'made'), { progress: o.done }), F('Planned start', dated(o.start)), F('Planned end', dated(o.due)), ...(erp ? [F('BOM', `BOM-${o.code}-001`)] : [F('Ordered for', o.customer || 'Stock'), ...(o.notes ? [F('Notes', o.notes)] : [])])] },
+      { label: 'Plant', fields: [F('Plant', o.site, { route: { name: 'Plant', params: { plant: o.plant } } }), ...(!erp ? [] : [F('Company', at.company), F('Plant floor', at.floor), F('Source', at.source), F('In progress', at.wip), F('Finished', at.finished)])] },
     ],
-    activity: [...(o.made ? [A('06:00', 'Musa A.', `started ${runs[0]?.name ?? 'a run'}`)] : []), A(dated(o.start), 'Halima S.', 'submitted the work order')],
+    activity: [...(o.made ? [A('06:00', 'Musa A.', `started ${runs[0]?.name ?? 'a run'}`)] : []), A(o.own ? 'Today, 08:46' : dated(o.start), o.own ?? 'Bisi O.', erp ? 'submitted the work order in ERPNext' : 'created the work order')],
   }
 }
 
 const pages = { WorkOrder: workOrder, Alarm: [alarm, alarmStates], Trip: [tripBase, tripStates], Hold: [holdBase, holdStates], Run: [runBase, runStates], PlantHandover: [handBase, handStates], Stop: [stopBase, stopStates] }
 
-// The record a page asks for. Another id than the sample's shows that id with
-// the fields its list row has.
+// The record a page asks for: one of the records above in the state picked under
+// Preview, or the page made from the list row with that id.
 export function sampleRecord(page, id, listKey) {
   if (typeof pages[page] === 'function') return pages[page](id)
   const [base, states] = pages[page]
-  const doc = { ...base, ...states[preview.state] }
-  const row = id && id !== base.id && sampleLists[listKey]?.find((r) => r.name === id)
-  return row ? { ...doc, id, title: row.title ?? row.item ?? row.interlock ?? row.reason ?? row.where ?? id } : doc
+  if (!id || id === base.id || id === base.row) return { ...base, ...states[preview.state] }
+  const row = sampleLists[listKey]?.find((r) => r.name === id)
+  return row ? rowPages[page](row) : null
 }

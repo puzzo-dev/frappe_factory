@@ -8,6 +8,7 @@ import RowsTable from '@/components/Record/RowsTable.vue'
 import { isPhone } from '@/composables/screen'
 import { plantById } from '@/data/plants'
 import { ranges, savedTrends, trendEvents, trendSeries, trendTags } from '@/data/trends'
+import { exportCsv } from '@/utils/exportCsv'
 import { number } from '@/utils/format'
 import { user } from '@/stores/session'
 
@@ -58,15 +59,19 @@ const save = ({ close }) => {
   close()
 }
 const open = computed(() => saved.value.find((s) => s.tags.join() === picked.value.join())?.label)
-const exportCsv = () => toast.success('Trends exported as CSV')
+// One row a moment, one column a tag, with the unit in the heading.
+const download = () => exportCsv(`trends-${props.plant}-${range.value}.csv`, [
+  ['Time', ...charts.value.map(({ tag }) => `${tag.label}, ${tag.unit}`)],
+  ...(charts.value[0]?.data ?? []).map((d, i) => [d.time, ...charts.value.map((c) => c.data[i]?.value ?? '')]),
+])
 </script>
 
 <template>
   <AppHeader :items="crumbs" :back="{ name: 'Plant', params: { plant } }">
-    <Button label="Export CSV" icon-left="lucide-download" :disabled="!picked.length" @click="exportCsv" />
+    <Button label="Export CSV" icon-left="lucide-download" :disabled="!picked.length" @click="download" />
     <Button label="Save this set" icon-left="lucide-bookmark" :disabled="!picked.length || !!open" @click="naming = true" />
     <template #phone>
-      <Dropdown align="end" :options="[{ label: 'Save this set', icon: 'lucide-bookmark', onClick: () => (naming = true) }, { label: 'Export CSV', icon: 'lucide-download', onClick: exportCsv }]"><Button variant="ghost" icon="lucide-ellipsis" label="More" /></Dropdown>
+      <Dropdown align="end" :options="[{ label: 'Save this set', icon: 'lucide-bookmark', onClick: () => (naming = true) }, { label: 'Export CSV', icon: 'lucide-download', onClick: download }]"><Button variant="ghost" icon="lucide-ellipsis" label="More" /></Dropdown>
     </template>
   </AppHeader>
   <component :is="isPhone ? 'div' : ScrollArea" class="min-h-0 flex-1">

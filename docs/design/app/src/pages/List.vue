@@ -17,12 +17,13 @@ import SortButton from '@/components/Lists/SortButton.vue'
 import ViewSwitcher from '@/components/Lists/ViewSwitcher.vue'
 import PlantCards from '@/components/PlantCards.vue'
 import StoppedPlants from '@/components/StoppedPlants.vue'
-import { isPhone } from '@/composables/screen'
+import { belowLg, belowXl, isPhone } from '@/composables/screen'
 import { listForm } from '@/data/forms'
+import { anyLines, hasLines, titlesOf } from '@/data/productLines'
 import { passes, useListRows } from '@/data/lists'
 import { plantById, plantOptions } from '@/data/plants'
 import { lists } from '@/lists'
-import { user } from '@/stores/session'
+import { hasERPNext, user } from '@/stores/session'
 import { lastType } from '@/stores/views'
 import { exportCsv } from '@/utils/exportCsv'
 import { timeAgo } from '@/utils/format'
@@ -35,22 +36,39 @@ const router = useRouter()
 
 // The page header changes the view, the list holds the filters. So a type is
 // only a way to look at the same records: List, Kanban or Gantt.
-const list = computed(() => lists[route.meta.list])
+const list = computed(() => {
+  const { own, ...entry } = lists[route.meta.list]
+  return own && !hasERPNext.value ? { ...entry, ...own } : entry
+})
 const type = computed(() => [props.viewType, lastType[list.value.key]].find((t) => list.value.types.includes(t)) ?? list.value.types[0])
 watch([type, list], () => (lastType[list.value.key] = type.value), { immediate: true })
 const openType = (viewType) => router.push({ name: route.name, params: { ...route.params, viewType } })
 
-const fields = computed(() => list.value.columns.filter((c) => !(props.plant && c.type === 'plant')))
+const quick = ref({})
+// Line shows only where a plant has more than one, and across plants it starts hidden.
+const lined = computed(() => (props.plant ? hasLines(props.plant) : anyLines()))
+const fields = computed(() => list.value.columns.filter((c) => !(props.plant && c.type === 'plant') && !(c.type === 'line' && !lined.value) && !(c.erp && !hasERPNext.value)).map((c) => (c.type === 'line' ? { ...c, hidden: !props.plant, options: titlesOf(props.plant ?? quick.value.plant) } : c.alone && !hasERPNext.value ? { ...c, label: c.alone } : c)))
 const filterFields = computed(() => fields.value.filter((f) => !(onePlant.value && f.key === 'plant')))
 const sortable = computed(() => fields.value.filter((f) => f.type !== 'symbol'))
 const byKey = (key) => fields.value.find((f) => f.key === key)
 const quickFields = computed(() => list.value.quick.map(byKey).filter(Boolean))
-const defaults = () => fields.value.filter((f) => !f.hidden).map((f) => f.key)
 
-const quick = ref({})
+const rem = (c) => (typeof c.width === 'number' ? 5.5 * c.width : parseFloat(c.width)) + 1
+// On a tablet or a small laptop a list opens with the columns that fit: the
+// first one, the status, then the others in order. Columns adds the rest.
+const chosen = ref(null)
+const room = computed(() => (belowLg.value ? 40 : belowXl.value ? 58 : Infinity))
+const fitting = () => {
+  const all = fields.value.filter((f) => !f.hidden).map((c) => ({ ...c, width: c.width ?? 1 }))
+  const first = [all[0], ...all.slice(1).filter((c) => c.type === 'badge')]
+  let left = room.value - 2 - first.reduce((sum, c) => sum + rem(c), 0)
+  const rest = all.filter((c) => !first.includes(c) && (left -= rem(c)) >= 0)
+  return all.filter((c) => first.includes(c) || rest.includes(c)).map((c) => c.key)
+}
+const shown = computed({ get: () => chosen.value ?? fitting(), set: (keys) => (chosen.value = keys) })
+
 const filters = ref([])
 const sort = ref([])
-const shown = ref([])
 const selected = ref([])
 // A link can bring its own filter: /downtime?state=Needs a reason
 const fromLink = () => Object.entries(route.query).filter(([key]) => byKey(key))
@@ -60,16 +78,16 @@ const reset = () => {
   quick.value = Object.fromEntries(link.filter(([key]) => isQuick(key)))
   filters.value = link.length ? link.filter(([key]) => !isQuick(key)).map(([key, value]) => ({ key, op: 'is', value })) : (list.value.filters ?? []).map((f) => ({ ...f }))
   sort.value = [...(list.value.sort ?? [])]
-  shown.value = defaults()
+  chosen.value = null
 }
 watch([list, () => props.plant], reset, { immediate: true })
 watch(() => route.query, () => fromLink().length && reset())
-const current = () => ({ type: type.value, quick: { ...quick.value }, filters: [...filters.value], sort: [...sort.value], shown: [...shown.value] })
+const current = () => ({ type: type.value, quick: { ...quick.value }, filters: [...filters.value], sort: [...sort.value], shown: chosen.value && [...chosen.value] })
 const apply = (saved) => {
   quick.value = saved.quick
   filters.value = saved.filters
   sort.value = saved.sort
-  shown.value = saved.shown
+  chosen.value = saved.shown
   openType(saved.type)
 }
 
@@ -107,7 +125,7 @@ const planned = (row, dates) => {
 }
 const columns = computed(() => shown.value.map(byKey).filter(Boolean).map((c) => ({ ...c, align: c.align ?? 'left', width: c.width ?? 1 })))
 // Below this the list scrolls sideways instead of squeezing its columns.
-const minWidth = computed(() => `${columns.value.reduce((sum, c) => sum + (typeof c.width === 'number' ? 5.5 * c.width : parseFloat(c.width)) + 1, 2)}rem`)
+const minWidth = computed(() => `${columns.value.reduce((sum, c) => sum + rem(c), 2)}rem`)
 const toggleSort = (c) => {
   const now = sort.value[0]
   sort.value = [{ key: c.key, direction: now?.key === c.key && now.direction === 'asc' ? 'desc' : 'asc' }]
@@ -139,8 +157,12 @@ const more = computed(() => [
 ])
 const bulk = computed(() => (list.value.bulk ?? []).filter((b) => user.value.edits || b.everyone))
 const run = (action, names, clearPicked) => {
-  if (action.values) rows.update(names, action.values(user.value))
-  toast.success(`${action.done} ${names.length} ${names.length === 1 ? list.value.noun[0] : list.value.noun[1]}`)
+  const fit = action.only ? rows.data.filter((r) => names.includes(r.name) && action.only(r)).map((r) => r.name) : names
+  const count = (n) => `${n} ${n === 1 ? list.value.noun[0] : list.value.noun[1]}`
+  if (action.values) rows.update(fit, action.values(user.value))
+  // Some picked rows can't take it: a P1 alarm is never shelved.
+  if (fit.length < names.length) toast.info(`${action.done} ${count(fit.length)}`, { description: `Not possible for ${count(names.length - fit.length)}` })
+  else toast.success(`${action.done} ${count(fit.length)}`)
   clearPicked()
 }
 const textOf = (row) => {
@@ -178,7 +200,7 @@ const endOf = (row) => {
           <Button icon="lucide-refresh-cw" label="Refresh" :loading="rows.loading" @click="rows.reload()" />
           <FilterButton v-model="filters" :fields="filterFields" />
           <SortButton v-model="sort" :fields="sortable" />
-          <ColumnsButton v-if="type === 'list'" v-model="shown" :fields="fields" @reset="shown = defaults()" />
+          <ColumnsButton v-if="type === 'list'" v-model="shown" :fields="fields" @reset="chosen = null" />
           <Dropdown :options="more" align="end">
             <Button icon="lucide-ellipsis" label="More" />
           </Dropdown>

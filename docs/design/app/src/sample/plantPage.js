@@ -1,4 +1,5 @@
 import { preview } from './preview'
+import { sourceOf } from '@/data/hmi'
 
 // What each plant page shows. A pinned tag is { tag, value, unit, limit, state }
 // with state '' (in limits), 'alert', 'trip', 'old' or 'none' (never received).
@@ -112,6 +113,22 @@ export const samplePages = {
         trend: { title: 'Seed feed', subtitle: 't/h, last hour', unit: 't/h', data: hour([...wave(15, 2.7, 0.08, 2), ...wave(16, 2.7, 0.08, 5)]), limits: [{ value: 3.5, label: 'Alert under 3.5', color: 'amber', dashed: true }] },
         output: { title: 'Oil per hour', subtitle: 'This shift', unit: 't', data: bars([['06:00', 2.6], ['07:00', 2.1], ['08:00', 1.4]]), plan: 2.8 },
         timeLeft: [['Seed in silo', '1.9 days', 70], ['Bleaching earth', '26 h', 30, true], ['1 L bottles', '3.2 days', 64]],
+        // The figures of the second product line. The page's own are the first one's.
+        lines: {
+          bottled: {
+            area: 'Bottling', note: null,
+            pins: [
+              P('Bottles this shift', 6990, '', '582 cartons of 12', '', null),
+              P('Bottles', 42, '/min', 'Rated 45', '', wave(31, 42, 0.8, 2, 0)),
+              P('Refined oil tank', 62, '%', '18.6 of 30 t', '', wave(31, 61, 1, 5, 0)),
+            ],
+            more: [],
+            shift: [{ title: 'Cartons', value: 582, target: 1800, deltaCaption: 'Plan for the shift', progress: { value: 32 } }, { title: 'Uptime', value: 97, suffix: '%', deltaCaption: '1 stop, label roll 5 min' }, { title: 'Rejects', value: 0.7, suffix: '%', deltaCaption: '49 bottles' }],
+            trend: { title: 'Bottles a minute', subtitle: 'Last hour', unit: '/min', data: hour(wave(31, 42, 0.8, 2, 0)), limits: [], min: 35, max: 50 },
+            output: { title: 'Cartons per hour', subtitle: 'This shift', unit: 'cartons', data: bars([['06:00', 205], ['07:00', 214], ['08:00', 163]]), plan: 225 },
+            timeLeft: [['1 L bottles', '3.2 days', 64], ['Caps', '4.5 days', 70], ['Labels', '1.6 days', 38], ['Cartons', '2.4 days', 52]],
+          },
+        },
       },
     },
   },
@@ -127,8 +144,8 @@ export const samplePages = {
         pins: [
           P('Bottles today', 14200, '', '1,183 packs of 12', '', null),
           P('RO salt rejection', 96.1, '%', 'Alert under 97', 'alert', [97.6, 97.5, 97.4, 97.3, 97.2, 97.1, 97.0, 96.8, 96.6, 96.4, 96.3, 96.2, 96.1]),
-          P('Permeate conductivity', 14, 'µS/cm', 'Limit 20', '', wave(31, 14, 0.8, 2, 0)),
-          P('Turbidity', 0.12, 'NTU', 'Trip at 1', '', wave(31, 0.12, 0.01, 3, 2)),
+          P('Permeate conductivity', 14, 'µS/cm', 'Alert at 20, trip at 40', '', wave(31, 14, 0.8, 2, 0)),
+          P('Turbidity', 0.12, 'NTU', 'Alert at 1, trip at 4', '', wave(31, 0.12, 0.01, 3, 2)),
           P('Filler rate', 2950, '/h', 'Rated 3,000', '', wave(31, 2950, 40, 4, 0)),
           P('Treated water T2', 58, '%', '5.8 of 10 m³', '', wave(31, 58, 2, 5, 0)),
         ],
@@ -239,7 +256,7 @@ samplePages['plant-d'].states.connecting = {
   live: 'Waiting for first data',
   status: 'Connecting',
   values: 'plant-d.connecting',
-  note: { theme: 'blue', title: 'Waiting for the first data from OpsEdge D1', description: 'Paired 2 min ago. If nothing arrives in 5 minutes, check the box on Devices and tags.', action: 'Open devices', route: 'PlantDevices' },
+  note: { theme: 'blue', title: 'Waiting for the first data from OpsEdge D1', description: 'If nothing arrives in 5 minutes, look at the plant’s Connector settings.', action: 'Open devices', route: 'PlantDevices' },
   pins: koyoD.pins.map((p) => ({ ...p, value: null, limit: '', state: 'none' })),
   timeLeft: koyoD.timeLeft.map(([n]) => [n, '—', 0]),
 }
@@ -249,12 +266,31 @@ samplePages['oil-mill'].states.delayed = {
   label: 'Values arriving late',
   live: 'Delayed 1 min 40 s',
   values: 'oil-mill.late',
-  note: { theme: 'amber', title: 'Values are 1 min 40 s old', description: 'The edge box is connected but slow, with 1,200 messages waiting. Alarms raised on the box still fire on time.', action: 'Open devices', route: 'PlantDevices' },
+  note: { theme: 'amber', title: 'Values are 1 min 40 s old', description: 'OpsEdge O1 is connected but slow, with 1,200 messages waiting. Alarms at the plant still fire on time.', action: 'Open devices', route: 'PlantDevices' },
+}
+const bottles = samplePages['plant-b'].states.alert
+samplePages['plant-b'].states.down = {
+  ...bottles,
+  label: 'ThingsBoard does not answer',
+  live: 'Last data 08:21',
+  status: 'Offline',
+  values: 'plant-b.down',
+  note: { theme: 'red', icon: 'lucide-wifi-off', title: 'ThingsBoard has sent nothing since 08:21', description: 'Alarms from this plant can’t arrive until it answers. Watch the machines at the plant, and check the server or its link.', action: 'Open connector', route: 'PlantSettings', query: { tab: 'connector' } },
+  pins: bottles.pins.map((p) => ({ ...p, limit: 'At 08:21', state: 'old', history: null })),
 }
 samplePages['rice-mill'].states.nolayout = { ...samplePages['rice-mill'].states.run, label: 'No layout yet', values: null }
 
 // The plant's own state, or the one picked under Preview in the account menu.
+// A plant that was added here has sent nothing yet.
+const nothing = (plant, source = sourceOf(plant)) => ({
+  label: 'Waiting for first data', live: 'Waiting for first data', status: 'Connecting', values: null, pins: [], more: [], timeLeft: [],
+  note: { theme: 'blue', title: `Waiting for the first data from ${source}`, description: 'The page fills in with the first readings that arrive.', action: 'Open devices', route: 'PlantDevices' },
+  shift: ['Good output', 'Uptime', 'Rejects'].map((title) => ({ title, value: null })),
+  trend: { title: 'First pinned tag', subtitle: 'No reading yet', data: [], limits: [] },
+  output: { title: 'Good output per hour', subtitle: 'No run yet', data: [], plan: 0 },
+})
+export const pageOf = (plant) => samplePages[plant] ?? { states: { connecting: nothing(plant) } }
 export const sampleState = (plant) => {
-  const { states } = samplePages[plant]
+  const { states } = pageOf(plant)
   return states[preview.state] ?? Object.values(states)[0]
 }

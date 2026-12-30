@@ -1,6 +1,8 @@
 // The Settings window for the whole company. In the app each panel is a single
-// DocType or a list: Factory Settings, User, Kiosk Profile, Process Template,
+// DocType or a list: Factory Settings, User, Process Template,
 // ERPNext Connector, Webhook, WhatsApp Settings.
+import { sourceOf, toolOf } from '@/data/hmi'
+import { plants } from '../plants'
 import { S, badge, button, pick, row, value } from './rows'
 
 const roles = {
@@ -21,15 +23,14 @@ export const appSettings = [
         sections: [
           { rows: [
             row('Company name', '', { type: 'text', value: 'Koyo Industries' }),
-            row('ERPNext company', 'Used for stock, work orders and quality records.', pick('Koyo Industries Ltd', 'Koyo Farms Ltd')),
+            { ...row('ERPNext company', 'Used for stock, work orders and quality records.', pick('Koyo Industries Ltd', 'Koyo Farms Ltd')), erp: true },
             row('Default time zone', '', pick('Africa/Lagos', 'Africa/Accra', 'Europe/London')),
             row('Default shift pattern', 'New plants start with this.', pick('3 shifts of 8 h', '2 shifts of 12 h')),
             row('Shift handover is required', 'A shift can’t close until the outgoing supervisor signs the handover.', S(true)),
             row('Show the machine unit next to packs', 'For example 1,743 bags, 34,860 sachets. A plant can turn it off.', S(true)),
           ] },
           { label: 'Data', rows: [
-            row('Keep raw readings', 'Every reading at full rate, then 1-minute averages.', pick('90 days', '30 days', '180 days', '1 year')),
-            row('Keep summaries', 'Hourly and shift summaries, trips, holds and stops.', pick('5 years', '2 years', '10 years')),
+            row('Keep summaries', 'Hourly and shift summaries, trips, holds and stops. Readings stay in each plant’s edge tool.', pick('5 years', '2 years', '10 years')),
           ] },
         ],
       },
@@ -37,6 +38,7 @@ export const appSettings = [
         key: 'users', label: 'Users', icon: 'lucide-users', title: 'Users', text: 'Frappe users with a Frappe Factory role.', actions: [button('Invite user', 'lucide-plus', 'invite')],
         sections: [
           { search: 'user', filter: 'opens', table: {
+            edit: 'invite',
             columns: [
               { key: 'user', label: 'User', type: 'user', width: 1.3 },
               { key: 'role', label: 'Role', width: 1.3 },
@@ -45,7 +47,7 @@ export const appSettings = [
               { key: 'opens', label: 'Opens on', type: 'badge', theme: { Management: 'violet', Plant: 'blue', Kiosk: 'gray' }, width: '7rem' },
             ],
             rows: [
-              ['Tunde B.', 'Operations Manager', '', 'All 6', 'Management'], ['Adaeze K.', 'Operations Executive', '', 'All 6', 'Management'], ['Ngozi E.', 'Factory Manager', 'Plant head', 'Koyo 1', 'Plant'],
+              ['Tunde B.', 'Production Manager', '', 'All 6', 'Management'], ['Bola T.', 'Production Manager', '', 'Koyo 1, Plant B, Plant D', 'Management'], ['Adaeze K.', 'Operations Executive', '', 'All 6', 'Management'], ['Ngozi E.', 'Factory Manager', 'Plant head', 'Koyo 1', 'Plant'],
               ['Ifeoma D.', 'Factory Manager', 'Plant head', 'Poultry farm', 'Plant'], ['Musa A.', 'Floor Supervisor', 'Shift supervisor', 'Koyo 1', 'Plant'], ['Ibrahim K.', 'Maintenance Technician', 'Plant engineer', 'Koyo 1', 'Kiosk'],
               ['Grace O.', 'Quality Inspector', 'Quality engineer', 'Koyo 1', 'Kiosk'], ['Kemi E.', 'Machine Operator', 'Filling operator', 'Koyo 1', 'Kiosk'], ['Yusuf B.', 'Machine Operator', 'Filling operator', 'Koyo 1', 'Kiosk'],
             ].map(([user, role, position, plants, opens]) => ({ name: user, user, role, position, plants, opens })),
@@ -53,19 +55,19 @@ export const appSettings = [
           { label: 'Rules', rows: [
             row('Restart and QA release need different people', 'Even when one person has both roles.', badge('Always on', 'gray')),
             row('A release with deviation needs a second person', 'The plant head or management approves, never the person who proposed it.', badge('Always on', 'gray')),
-            row('Who edits process flows and layouts', 'Plant heads and management edit directly. Other roles propose a change through a Frappe Workflow.', value('1 workflow')),
+            row('Who edits process flows and layouts', 'Plant heads and management publish a change themselves. Other roles send it for approval.', value('Factory Manager')),
           ] },
         ],
       },
       {
-        key: 'roles', label: 'Roles and levels', icon: 'lucide-shield-check', title: 'Roles and levels', text: 'The role decides which level a person opens on. The highest one wins.',
+        key: 'roles', label: 'Roles and levels', icon: 'lucide-shield-check', title: 'Roles and levels', text: 'The role decides what a person may do. The plants they are given decide where they open: one plant opens that plant, more than one opens the dashboard with those plants.',
         sections: [
-          { label: 'Management', table: { ...roles, rows: [R('Operations Manager', 'Dashboard, every plant', 'Runs and sets up all plants, their pages and kiosks'), R('Operations Executive', 'Dashboard, every plant', 'The same as an Operations Manager')] } },
+          { label: 'Management', table: { ...roles, rows: [R('Production Manager', 'Dashboard, or their one plant', 'In a company with several product lines, runs and sets up the plants they are given, their pages and kiosks'), R('Operations Manager', 'Dashboard, or their one plant', 'The same, in a company with one product line. With several lines, even in one plant, they plan in ERPNext and need no role here'), R('Operations Executive', 'Dashboard', 'The same as a Production Manager, for every plant')] } },
           { label: 'Plant', table: { ...roles, rows: [R('Factory Manager', 'Their plant', 'Runs and sets up the plant, approves changes and deviations'), R('Floor Supervisor', 'Their plant, no setup', 'Alarms, trips, runs, stops and handover'), R('Storekeeper', 'Resources at their plant', 'Refills, stock and material requests')] } },
           { label: 'Kiosk', table: { ...roles, rows: [R('Maintenance Technician', 'Their kiosks', 'Equipment, readings, jobs and spare parts'), R('Quality Inspector', 'Their kiosks', 'Checks, held product and QA release'), R('Machine Operator', 'Their kiosks', 'Counts, stops and records')] } },
           { label: 'In Frappe', rows: [
             row('Change what a role may do', 'Rights come from Frappe, not from here.', button('Role Permissions Manager', 'lucide-external-link', 'desk')),
-            row('Give a person one plant only', 'With a User Permission on the plant.', button('User Permission', 'lucide-external-link', 'desk')),
+            row('Give a person some plants only', 'With a User Permission on each plant. Without one they see every plant.', button('User Permission', 'lucide-external-link', 'desk')),
           ] },
         ],
       },
@@ -75,31 +77,14 @@ export const appSettings = [
     label: 'Floor',
     panels: [
       {
-        key: 'kiosks', label: 'Kiosks', icon: 'lucide-tablet', title: 'Kiosks', text: 'Every tablet at every plant. Plant heads manage their own.', actions: [button('New kiosk', 'lucide-plus', 'kiosk')],
-        sections: [{ search: 'name', filter: 'plant', table: {
-          edit: 'kiosk',
-          columns: [
-            { key: 'name', label: 'Kiosk', type: 'title', width: 1.4 },
-            { key: 'plant', label: 'Plant', type: 'plant', width: '6.5rem' },
-            { key: 'from', label: 'Started from', width: 1 },
-            { key: 'runs', label: 'Runs on', type: 'badge', theme: { OpsKiosk: 'blue', 'Cloud site': 'gray' }, width: '6.5rem' },
-            { key: 'users', label: 'Users', type: 'number', align: 'right', width: '4rem' },
-          ],
-          rows: [
-            ['Filling hall T-02', 'koyo-1', 'Line', 'OpsKiosk', 5], ['Filling hall T-03', 'koyo-1', 'Line', 'OpsKiosk', 4], ['Maintenance T-05', 'koyo-1', 'Maintenance', 'OpsKiosk', 3], ['Quality lab T-06', 'koyo-1', 'Quality', 'OpsKiosk', 2],
-            ['Bottling T-01', 'oil-mill', 'Line', 'Cloud site', 4], ['Engineers T-03', 'oil-mill', 'Maintenance', 'OpsKiosk', 2], ['Houses T-01', 'poultry-farm', 'Houses', 'OpsKiosk', 3], ['Flock and egg lab T-02', 'poultry-farm', 'Quality', 'OpsKiosk', 1],
-          ].map(([name, plant, from, runs, users]) => ({ name, plant, from, runs, users })),
-        } }],
-      },
-      {
-        key: 'templates', label: 'Process templates', icon: 'lucide-copy', title: 'Process templates', text: 'What a new plant starts with for its industry. Plants keep their own changes.', actions: [button('New template', 'lucide-plus', 'saved')],
+        key: 'templates', label: 'Process templates', icon: 'lucide-copy', title: 'Process templates', text: 'The first values a new plant gets for its industry. A plant is not linked to its template afterwards.', actions: [button('New template', 'lucide-plus', 'template')],
         sections: [
           { table: {
             columns: [
-              { key: 'name', label: 'Template', type: 'title', width: 1.5 }, { key: 'version', label: 'Version', width: '5rem' }, { key: 'used', label: 'Used by', width: 1.6 },
+              { key: 'name', label: 'Template', type: 'title', width: 1.5 }, { key: 'fills', label: 'Fills in', width: 2 },
               { key: 'units', label: 'Units', type: 'number', align: 'right', width: '4rem' }, { key: 'alarms', label: 'Alarms', type: 'number', align: 'right', width: '4.5rem' }, { key: 'kiosks', label: 'Kiosks', type: 'number', align: 'right', width: '4.5rem' },
             ],
-            rows: [['Sachet and bottled water', 'v3', 'Koyo 1, Plant B, Plant D', 6, 21, 3], ['Rice milling', 'v2', 'Rice mill', 5, 17, 3], ['Edible oil', 'v1', 'Oil mill', 6, 19, 3], ['Poultry farm', 'v1', 'Poultry farm', 7, 16, 2], ['Blank', 'v1', '', 0, 0, 0]].map(([name, version, used, units, alarms, kiosks]) => ({ name, version, used, units, alarms, kiosks })),
+            rows: [['Sachet and bottled water', 'Treatment and filling', 6, 21, 3], ['Rice milling', 'Intake to bagging', 5, 17, 3], ['Edible oil', 'Pressing and refining', 6, 19, 3], ['Poultry farm', 'Feed mill, houses and egg room', 7, 16, 2], ['Blank', 'Nothing', 0, 0, 0]].map(([name, fills, units, alarms, kiosks]) => ({ name, fills, units, alarms, kiosks })),
           } },
         ],
       },
@@ -119,16 +104,17 @@ export const appSettings = [
       {
         key: 'erpnext', label: 'ERPNext', icon: 'lucide-boxes', title: 'ERPNext', text: 'Work orders, stock, quality and downtime shared between the two apps.', actions: [button('Sync log', 'lucide-external-link', 'desk')],
         sections: [
-          { rows: [row('Link ERPNext', 'Without it, Frappe Factory works on its own.', S(true)), row('Status', 'ERPNext 15.42 on this site, Koyo Industries Ltd. Last record at 08:45.', badge('Connected', 'green'))] },
-          { label: 'Where ERPNext runs', choices: { value: 'this', options: [{ value: 'this', label: 'On this site', description: 'The two apps share their records, so there is no address or key.' }, { value: 'other', label: 'On another site', description: 'Linked by its address and an API key.' }] } },
-          { label: 'What is posted', rows: [
+          { rows: [{ ...row('Link ERPNext', 'Without it, Frappe Factory makes its own work orders and keeps its own products and machine details.', S(true)), alone: { control: S(false, true), text: 'ERPNext isn’t installed here, so Frappe Factory makes its own work orders and keeps its own products and machine details. Nothing posts to stock.' } }, { ...row('Status', 'ERPNext 15.42 on this site, Koyo Industries Ltd. Last record at 08:45.', badge('Connected', 'green')), erp: true }] },
+          { erp: true, label: 'Where ERPNext runs', choices: { value: 'this', options: [{ value: 'this', label: 'On this site', description: 'The two apps share their records, so there is no address or key.' }, { value: 'other', label: 'On another site', description: 'Linked by its address and an API key.' }] } },
+          { erp: true, label: 'The other site', when: ['Where ERPNext runs', 'other'], rows: [row('Address', '', { type: 'text', value: 'https://erp.ivarse.ng', wide: true }), row('API key', 'Of a user there with the Manufacturing and Stock roles.', button('Set key', '', 'key'))] },
+          { erp: true, label: 'What is posted', rows: [
             row('A run starts from a work order', 'Its counts and times update the Job Card.', S(true)),
             row('Post stock when a run ends', 'A Manufacture entry with the good quantity. Rejects go in as scrap.', S(true)),
             row('Send stops as Downtime Entry', 'With the operator and the reason.', S(true)),
             row('Set the Workstation status', 'So that ERPNext’s Plant Floor matches the machines.', S(false)),
             row('Warehouses', 'Each plant has its own, in its settings under In ERPNext.', value('Set per plant')), row('Default cost center', '', pick('Main, KI', 'Factories, KI')),
           ] },
-          { label: 'Plants', table: {
+          { erp: true, label: 'Plants', table: {
             columns: [{ key: 'plant', label: 'Plant', type: 'plant', width: 1 }, { key: 'runs', label: 'Runs on', width: 1.4 }, { key: 'key', label: 'API key', width: 1, blank: 'Not needed' }, { key: 'waiting', label: 'Waiting', type: 'number', align: 'right', width: '5rem', blank: '—' }, { key: 'state', label: 'Status', type: 'badge', theme: { Connected: 'green', 'No news for 3 h': 'amber', 'Same site': 'gray' }, width: '8.5rem' }],
             rows: [['koyo-1', 'Own box', 'Ends in a4f2', 0, 'Connected'], ['poultry-farm', 'Own box', 'Ends in 91c0', 0, 'Connected'], ['plant-d', 'Own box', 'Ends in 5be7', null, 'No news for 3 h'], ['rice-mill', 'Own box, with ERPNext', 'Ends in 20dd', 0, 'Connected'], ['oil-mill', 'This site', '', null, 'Same site'], ['plant-b', 'This site', '', null, 'Same site']].map(([plant, runs, key, waiting, state]) => ({ name: plant, plant, runs, key, waiting, state })),
           } },
@@ -143,13 +129,14 @@ export const appSettings = [
             row('API reference', '', button('Open reference', 'lucide-external-link', 'desk')),
           ] },
           { label: 'Webhooks', text: 'Signed, and tried again for 24 h.', table: {
-            columns: [{ key: 'doc', label: 'Record', type: 'title', width: 1 }, { key: 'when', label: 'When', width: 1 }, { key: 'url', label: 'Address', width: 2 }, { key: 'state', label: 'Last delivery', type: 'badge', theme: { Delivered: 'green', 'Trying again': 'amber' }, width: '7.5rem' }],
+            edit: 'webhook',
+            columns: [{ key: 'doc', label: 'Record', type: 'title', width: 1 }, { key: 'when', label: 'When', width: 1 }, { key: 'url', label: 'Address', width: 2 }, { key: 'state', label: 'Last delivery', type: 'badge', theme: { Delivered: 'green', 'Trying again': 'amber' }, width: '7.5rem', blank: 'Not sent yet' }],
             rows: [['Shift Summary', 'Closed', 'sap-bridge.ivarse.ng/hooks/shift', 'Delivered'], ['Machine Stop', 'Closed', 'sap-bridge.ivarse.ng/hooks/stop', 'Delivered'], ['Interlock Trip', 'Opened', 'sap-bridge.ivarse.ng/hooks/trip', 'Delivered'], ['Alarm', 'P1 raised', 'hooks.example-mes.com/ff', 'Trying again']].map(([doc, when, url, state]) => ({ name: doc, doc, when, url, state })),
           } },
         ],
       },
       {
-        key: 'whatsapp', label: 'WhatsApp', icon: 'lucide-message-circle', title: 'WhatsApp', text: 'Messages through the frappe_whatsapp_openwa app.', actions: [button('Send a test', 'lucide-send', 'saved')],
+        key: 'whatsapp', label: 'WhatsApp', icon: 'lucide-message-circle', title: 'WhatsApp', text: 'Messages through the frappe_whatsapp_openwa app.', actions: [button('Send a test', 'lucide-send', 'sent')],
         sections: [
           { rows: [row('Status', 'Last message at 08:14, about TRIP-0007.', badge('Connected', 'green')), row('Quiet hours', 'P1 alarms and trips always go.', pick('22:00 to 06:00', 'None')), row('Acknowledge by reply', 'Replying ACK acknowledges the alarm as that person.', S(true))] },
           { label: 'Who gets what', table: {
@@ -159,12 +146,14 @@ export const appSettings = [
         ],
       },
       {
-        key: 'thingsboard', label: 'ThingsBoard', icon: 'lucide-radio-tower', title: 'ThingsBoard', text: 'For plants whose readings already go to a ThingsBoard server.', actions: [button('Test connection', 'lucide-activity', 'tested')],
+        key: 'thingsboard', label: 'ThingsBoard', icon: 'lucide-radio-tower', title: 'ThingsBoard', text: 'For the plants that use ThingsBoard as their edge tool.', actions: [button('Test connection', 'lucide-activity', 'tested')],
         sections: [
-          { rows: [row('Server', '', { type: 'text', value: 'https://tb.ivarse.ng', wide: true }), row('Tenant API key', '', button('Replace key', '', 'key')), row('Status', 'ThingsBoard CE 3.8, 1 plant.', badge('Connected', 'green'))] },
-          { label: 'Where each plant’s readings come from', table: {
-            columns: [{ key: 'plant', label: 'Plant', type: 'plant', width: 1 }, { key: 'source', label: 'Source', width: 1 }, { key: 'how', label: 'How', width: 1.4 }, { key: 'state', label: 'Status', type: 'badge', theme: { Live: 'green', Offline: 'gray' }, width: '6rem' }],
-            rows: [['koyo-1', 'Edge box', 'Own box, 2 s', 'Live'], ['plant-b', 'ThingsBoard', 'Rule chain, 5 s', 'Live'], ['plant-d', 'Edge box', 'Own box, 2 s', 'Offline'], ['oil-mill', 'Edge box', 'Uplink, 2 s', 'Live'], ['rice-mill', 'Edge box', 'Own box, 2 s', 'Live'], ['poultry-farm', 'Edge box', 'Own box, 10 s', 'Live']].map(([plant, source, how, state]) => ({ name: plant, plant, source, how, state })),
+          { rows: [row('Server', '', { type: 'text', value: 'https://tb.ivarse.ng', wide: true }), row('Tenant API key', '', button('Replace key', '', 'key')), row('Status', 'ThingsBoard CE 3.8.', badge('Connected', 'green'))] },
+          { label: 'What reads each plant', table: {
+            columns: [{ key: 'plant', label: 'Plant', type: 'plant', width: 1 }, { key: 'source', label: 'Edge tool', width: 1 }, { key: 'how', label: 'How', width: 1.4 }, { key: 'state', label: 'Status', type: 'badge', theme: { Live: 'green', Offline: 'gray', Waiting: 'blue' }, width: '6rem' }],
+            // Each plant picks its own, in its Connector settings.
+            get rows() { return plants.map((p) => ({ name: p.id, plant: p.id, source: toolOf(p.id), how: toolOf(p.id) === 'OpsEdge' ? sourceOf(p.id) : 'Its rule chain', state: { Offline: 'Offline', Connecting: 'Waiting' }[p.status] ?? 'Live' })) },
+            set rows(v) {},
           } },
         ],
       },

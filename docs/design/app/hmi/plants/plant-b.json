@@ -1,0 +1,87 @@
+{
+ "doctype": "Plant",
+ "name": "plant-b",
+ "plant_name": "Plant B",
+ "plant_code": "PB",
+ "is_active": 1,
+ "industry": "Sachet and bottled water",
+ "address": "14 Water Works Road, Koyo",
+ "time_zone": "Africa/Lagos",
+ "plant_head": "Tunde B.",
+ "edge_tool": "ThingsBoard",
+ "runs_on": "On the ERPNext site",
+ "edge_box": "",
+ "company": "Koyo Industries Ltd",
+ "plant_floor": "Plant B",
+ "source_warehouse": "Plant B Stores - KI",
+ "wip_warehouse": "Plant B WIP - KI",
+ "fg_warehouse": "Plant B Finished Goods - KI",
+ "scrap_warehouse": "Plant B Scrap - KI",
+ "pinned_tags": [
+  "RO conductivity",
+  "Turbidity",
+  "UV intensity",
+  "Filler line 1 air",
+  "Bottles an hour",
+  "T2 level"
+ ],
+ "shift_numbers": [
+  "Good output",
+  "Downtime",
+  "Open run",
+  "Supervisor"
+ ],
+ "show_power": 1,
+ "layout_version": 4,
+ "layout": {
+  "drawings": [
+   {
+    "name": "plant-b-bottling",
+    "area": "Process",
+    "title": "Treatment and bottling",
+    "description": "Raw water tank to pack store",
+    "canvas": {"width": 900, "height": 350, "grid": 10},
+    "assets": [
+     {"device": "T1", "x": 20, "y": 34, "w": 60, "h": 60, "label": {"at": "bottom"}},
+     {"device": "P-101", "x": 110, "y": 34, "w": 60, "h": 60, "label": {"at": "bottom"}},
+     {"device": "MMF-101", "x": 200, "y": 34, "w": 60, "h": 60, "label": {"at": "bottom"}},
+     {"device": "CF-201", "x": 280, "y": 34, "w": 60, "h": 60, "label": {"at": "bottom"}},
+     {"device": "P-201", "x": 365, "y": 34, "w": 60, "h": 60, "label": {"at": "bottom"}},
+     {"device": "T2", "x": 610, "y": 34, "w": 60, "h": 60, "label": {"at": "bottom"}},
+     {"device": "UV-301", "x": 705, "y": 34, "w": 60, "h": 60, "label": {"at": "bottom"}},
+     {"device": "P-301", "x": 800, "y": 34, "w": 60, "h": 60, "label": {"at": "bottom"}},
+     {"device": "RO-1", "x": 455, "y": 34, "w": 120, "h": 60, "label": {"at": "bottom"}},
+     {"device": "BF-1", "x": 770, "y": 240, "w": 60, "h": 60, "flip": true, "label": {"at": "bottom", "dy": 3.9}},
+     {"device": "CV-1", "x": 660, "y": 238.8, "w": 60, "h": 60, "flip": true, "label": {"at": "bottom", "dy": 5.1}},
+     {"device": "LB-1", "x": 550, "y": 240.1, "w": 60, "h": 60, "flip": true, "label": {"at": "bottom", "dy": 3.8}},
+     {"device": "SW-1", "x": 440, "y": 243.9, "w": 60, "h": 60, "flip": true, "label": {"at": "bottom"}},
+     {"device": "ST-1", "x": 310, "y": 240.1, "w": 60, "h": 60, "label": {"at": "bottom", "dy": 3.8}},
+     {"device": "DR-1", "x": 664, "y": 124, "w": 52, "h": 52, "label": {"at": "right"}}
+    ],
+    "connections": [
+     {"id": "C01", "kind": "pipe", "from": {"device": "T1", "port": "right"}, "to": {"device": "P-101", "port": "in"}, "state": {"follows": ["P-101"]}},
+     {"id": "C02", "kind": "pipe", "from": {"device": "P-101", "port": "out"}, "to": {"device": "MMF-101", "port": "in"}, "state": {"follows": ["P-101"]}},
+     {"id": "C03", "kind": "pipe", "from": {"device": "MMF-101", "port": "out"}, "to": {"device": "CF-201", "port": "in"}, "state": {"follows": ["P-101"]}},
+     {"id": "C04", "kind": "pipe", "from": {"device": "CF-201", "port": "out"}, "to": {"device": "P-201", "port": "in"}, "state": {"follows": ["P-201"]}},
+     {"id": "C05", "kind": "pipe", "from": {"device": "P-201", "port": "out"}, "to": {"device": "RO-1", "port": "in"}, "state": {"follows": ["P-201"]}},
+     {"id": "C06", "kind": "pipe", "from": {"device": "RO-1", "port": "out"}, "to": {"device": "T2", "port": "left"}, "state": {"follows": ["P-201"]}},
+     {"id": "C07", "kind": "pipe", "from": {"device": "T2", "port": "right"}, "to": {"device": "UV-301", "port": "in"}, "state": {"follows": ["P-301"]}},
+     {"id": "C08", "kind": "pipe", "from": {"device": "UV-301", "port": "out"}, "to": {"device": "P-301", "port": "in"}, "state": {"follows": ["P-301"]}},
+     {
+      "id": "C09",
+      "kind": "pipe",
+      "from": {"device": "P-301", "port": "out"},
+      "to": {"device": "BF-1", "port": "top"},
+      "route": [[880, 64], [880, 216], [800, 216]],
+      "state": {"follows": ["P-301", "BF-1"]}
+     },
+     {"id": "C10", "kind": "pipe", "from": {"device": "RO-1", "port": "bottom"}, "to": {"device": "DR-1", "port": "in"}, "route": [[560, 150]], "state": {"follows": ["P-201"]}},
+     {"id": "C11", "kind": "belt", "from": {"device": "BF-1", "port": "out"}, "to": {"device": "CV-1", "port": "in"}, "state": {"follows": ["BF-1"]}},
+     {"id": "C12", "kind": "belt", "from": {"device": "CV-1", "port": "out"}, "to": {"device": "LB-1", "port": "in"}, "state": {"follows": ["CV-1"]}},
+     {"id": "C13", "kind": "belt", "from": {"device": "LB-1", "port": "out"}, "to": {"device": "SW-1", "port": "in"}, "state": {"follows": ["LB-1"]}},
+     {"id": "C14", "kind": "belt", "from": {"device": "SW-1", "port": "out"}, "to": {"device": "ST-1", "port": "out"}, "state": {"follows": ["SW-1"]}}
+    ]
+   }
+  ]
+ }
+}

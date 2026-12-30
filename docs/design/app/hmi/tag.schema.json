@@ -1,0 +1,27 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "tag",
+ "title": "Tag",
+ "description": "The Tags of one plant, by key. A tag is one value read from one Device.",
+ "type": "object",
+ "additionalProperties": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["device", "label", "unit", "decimals"],
+  "properties": {
+   "device": {"type": "string", "pattern": "^[A-Za-z0-9-]+$", "description": "`Device.device_code` of the same plant."},
+   "edge_tag": {
+    "description": "The tag on the edge box it comes from, when its key is another one. Its register, read rate and scaling are set up there.",
+    "type": "string"
+   },
+   "label": {"type": "string"},
+   "unit": {"description": "Empty for a signal that is on or off.", "type": "string"},
+   "decimals": {"type": "integer", "minimum": 0, "maximum": 4},
+   "lo_lo": {"type": "number"},
+   "lo": {"type": "number"},
+   "hi": {"type": "number"},
+   "hi_hi": {"type": "number"},
+   "is_interlock": {"type": "boolean"}
+  }
+ }
+}

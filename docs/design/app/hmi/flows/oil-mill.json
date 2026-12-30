@@ -22,6 +22,9 @@
   {"from_asset": "BL-1", "to_asset": "HX-1", "medium": "product", "from_port": "out", "to_port": "in"},
   {"from_asset": "HX-1", "to_asset": "DO-1", "medium": "product", "from_port": "out", "to_port": "in"},
   {"from_asset": "DO-1", "to_asset": "T-R", "medium": "product", "from_port": "out", "to_port": "left"},
-  {"from_asset": "T-R", "to_asset": "BF-1", "medium": "product", "from_port": "right", "to_port": "in"}
+  {"from_asset": "T-R", "to_asset": "BF-1", "medium": "product", "from_port": "right", "to_port": "in"},
+  {"from_asset": "BF-1", "to_asset": "CP-1", "medium": "product", "from_port": "out", "to_port": "in"},
+  {"from_asset": "CP-1", "to_asset": "LB-1", "medium": "product", "from_port": "out", "to_port": "in"},
+  {"from_asset": "LB-1", "to_asset": "CT-1", "medium": "product", "from_port": "out", "to_port": "in"}
  ]
 }

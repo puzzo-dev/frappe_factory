@@ -47,7 +47,10 @@ if (!/plant: \{ type: String, required: true \}/.test(boardFile) || !/r\.plant =
 const buttonsFor = {
   'pages/Dashboard.vue': 'the period, the dashboard’s own filter, on the page and not in its header',
   'pages/Trends.vue': 'the time the charts show, on the page and not in its header',
+  'pages/records/Plant.vue': 'the layout field as a drawing or as its JSON',
+  'pages/records/Kiosk.vue': 'the manages field as a drawing or as its JSON, and the position it is for',
   'components/Gantt/GanttView.vue': 'the scale of the time line',
+  'pages/Plant.vue': 'the product line whose live page shows: a page, not a list',
 }
 const pickers = new Set(['Select', 'TabButtons', 'Tabs', 'MultiSelect', 'Combobox', 'Checkbox', 'TextInput'])
 for (const file of fs.readdirSync('src', { recursive: true }).filter((f) => f.endsWith('.vue'))) {

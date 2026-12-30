@@ -56,7 +56,7 @@ const toTask = (row) => {
     tone: tones[status.value.theme[value]],
     status: value,
     progress: progress ? row[progress] : undefined,
-    change: planned ? { was: { start: date(row[planned[0]]), end: date(row[planned[1]]) } } : undefined,
+    change: planned && row[planned[0]] ? { was: { start: date(row[planned[0]]), end: date(row[planned[1]]) } } : undefined,
     editable: props.edits && !!gantt.value.move,
     resizable: true,
     row,

@@ -1,0 +1,107 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "device",
+ "title": "Device",
+ "description": "The Devices of one plant, by code. One for each ERPNext Asset that is read or drawn: the asset, which device of the edge box its values come from, its icon and how its tags move it. Named {plant}-{device_code}.",
+ "type": "object",
+ "additionalProperties": {"$ref": "#/$defs/device"},
+ "$defs": {
+  "device": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["device_code", "asset", "symbol", "symbol_version", "shows"],
+   "properties": {
+    "device_code": {"type": "string", "pattern": "^[A-Za-z0-9-]+$", "description": "The asset's code on the floor, such as P-101. Unique in the plant."},
+    "asset": {"description": "The ERPNext Asset. Its name, item, category, location and status are read from there, never kept here.", "type": "string"},
+    "symbol": {"description": "Its icon: `HMI Symbol.symbol_code`; the version is pinned.", "type": "string"},
+    "symbol_version": {"type": "integer", "minimum": 1},
+    "label": {"description": "A short name for drawings. Its code when empty.", "type": "string"},
+    "part_of": {"type": "string", "pattern": "^[A-Za-z0-9-]+$", "description": "The device it stands inside, such as the house of a fan."},
+    "lines": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "The product lines it works for, on a plant with more than one. Empty when it serves them all, like a boiler or a generator."},
+    "edge_device": {
+     "description": "The device on the plant's edge box that gives its values. Its protocol, address and registers are set up there, in OpsEdge, never here. Empty when it has no signal.",
+     "type": "string"
+    },
+    "shows": {
+     "description": "How it looks on every layout.",
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "state": {
+       "description": "Rules are read in order and the first that holds gives the state. `follows` is for a part with no signal of its own: it runs while all it follows run.",
+       "oneOf": [
+        {
+         "type": "object",
+         "additionalProperties": false,
+         "required": ["rules", "otherwise"],
+         "properties": {
+          "rules": {
+           "type": "array",
+           "minItems": 1,
+           "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["state", "when"],
+            "properties": {"state": {"$ref": "#/$defs/state"}, "label": {"type": "string"}, "when": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/condition"}}}
+           }
+          },
+          "otherwise": {"$ref": "#/$defs/state"}
+         }
+        },
+        {
+         "type": "object",
+         "additionalProperties": false,
+         "required": ["follows"],
+         "properties": {"follows": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/id"}}}
+        }
+       ]
+      },
+      "level": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": ["tag"],
+       "properties": {"tag": {"$ref": "#/$defs/tag"}, "min": {"type": "number", "default": 0}, "max": {"type": "number", "default": 100}}
+      },
+      "contents": {"description": "The look of the fill: a liquid, a liquid that is held, or solids. Never the product.", "enum": ["liquid", "held", "solid"]},
+      "figures": {
+       "description": "Values shown by the item. Unit, decimals and limits come from the `Tag` unless set here.",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "oneOf": [{"required": ["tag"]}, {"required": ["text"]}, {"required": ["show_state"]}],
+        "properties": {
+         "tag": {"$ref": "#/$defs/tag"},
+         "text": {"type": "string"},
+         "show_state": {"description": "Shows the state in words.", "const": true},
+         "slot": {"description": "`center`, `right` or a slot of the symbol. Without one it stands under the label.", "type": "string"},
+         "prefix": {"type": "string"},
+         "unit": {"type": "string"},
+         "decimals": {"type": "integer", "minimum": 0, "maximum": 4},
+         "state_when_stopped": {"description": "Shows the state's name instead of a value while the item isn't running.", "type": "boolean"}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "state": {
+   "description": "`offline`, `stale` and `unmeasured` come from a value's quality, never from a rule.",
+   "enum": ["running", "stopped", "fault", "blocked"]
+  },
+  "condition": {
+   "description": "True when the tag's value compares so. With no good value the quality decides the state instead.",
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["tag", "value"],
+   "properties": {
+    "tag": {"$ref": "#/$defs/tag"},
+    "op": {"enum": ["=", "!=", ">", ">=", "<", "<="], "default": "="},
+    "value": {"type": ["boolean", "number", "string"]}
+   }
+  },
+  "id": {"type": "string", "pattern": "^[A-Za-z0-9-]+$"},
+  "tag": {"description": "`Tag.name` of the same plant.", "type": "string", "pattern": "^[A-Za-z0-9.-]+$"}
+ }
+}

@@ -1,0 +1,161 @@
+{
+ "doctype": "Plant",
+ "name": "poultry-farm",
+ "plant_name": "Poultry farm",
+ "plant_code": "PF",
+ "is_active": 1,
+ "industry": "Poultry farm",
+ "address": "Ijebu Road, Ogun",
+ "time_zone": "Africa/Lagos",
+ "plant_head": "Ifeoma D.",
+ "edge_tool": "OpsEdge",
+ "runs_on": "Own box, ERPNext on another site",
+ "edge_box": "OpsEdge P1",
+ "company": "Koyo Farms Ltd",
+ "plant_floor": "Poultry farm",
+ "source_warehouse": "Poultry farm Stores - KI",
+ "wip_warehouse": "Poultry farm WIP - KI",
+ "fg_warehouse": "Poultry farm Finished Goods - KI",
+ "scrap_warehouse": "Poultry farm Scrap - KI",
+ "pinned_tags": [
+  "Eggs so far today",
+  "Lay rate",
+  "H3 temperature",
+  "H3 ammonia",
+  "Feed per bird",
+  "Water per bird"
+ ],
+ "shift_numbers": [
+  "Eggs and trays",
+  "Birds",
+  "Feed made",
+  "Supervisor"
+ ],
+ "show_power": 0,
+ "layout_version": 1,
+ "layout": {
+  "drawings": [
+   {
+    "name": "poultry-farm-houses",
+    "area": "Process",
+    "title": "Layer houses and egg room",
+    "description": "Feed mill, water line, four layer houses and the egg room",
+    "canvas": {"width": 900, "height": 450, "grid": 10},
+    "assets": [
+     {"device": "MS-1", "x": 16, "y": 24, "w": 56, "h": 56, "label": {"at": "bottom"}},
+     {"device": "E-1", "x": 90, "y": 24, "w": 56, "h": 56, "label": {"at": "bottom"}},
+     {"device": "HM-1", "x": 166, "y": 21.7, "w": 56, "h": 56, "label": {"at": "bottom", "dy": 2.3}},
+     {"device": "MX-1", "x": 248, "y": 24, "w": 56, "h": 56, "label": {"at": "bottom"}},
+     {"device": "FB-1", "x": 338, "y": 24, "w": 56, "h": 56, "label": {"at": "bottom"}},
+     {"device": "WT-1", "x": 512, "y": 24, "w": 56, "h": 56, "label": {"at": "bottom"}},
+     {"device": "MD-1", "x": 602, "y": 24, "w": 56, "h": 56, "label": {"at": "bottom"}},
+     {"device": "P-1", "x": 688, "y": 24, "w": 56, "h": 56, "label": {"at": "bottom"}},
+     {"device": "H1", "x": 10, "y": 176, "w": 214, "h": 132, "label": {"at": "none"}},
+     {"device": "H1-PAD", "x": 21, "y": 219, "w": 38, "h": 38, "label": {"at": "none"}},
+     {"device": "H1-FEED", "x": 68, "y": 209, "w": 96, "h": 34, "label": {"at": "none"}},
+     {"device": "H1-WATER", "x": 68, "y": 238, "w": 96, "h": 32, "label": {"at": "none"}},
+     {"device": "H1-FAN1", "x": 182, "y": 212, "w": 24, "h": 24, "label": {"at": "none"}},
+     {"device": "H1-FAN2", "x": 182, "y": 240, "w": 24, "h": 24, "label": {"at": "none"}},
+     {"device": "H2", "x": 232, "y": 176, "w": 214, "h": 132, "label": {"at": "none"}},
+     {"device": "H2-PAD", "x": 243, "y": 219, "w": 38, "h": 38, "label": {"at": "none"}},
+     {"device": "H2-FEED", "x": 290, "y": 209, "w": 96, "h": 34, "label": {"at": "none"}},
+     {"device": "H2-WATER", "x": 290, "y": 238, "w": 96, "h": 32, "label": {"at": "none"}},
+     {"device": "H2-FAN1", "x": 404, "y": 212, "w": 24, "h": 24, "label": {"at": "none"}},
+     {"device": "H2-FAN2", "x": 404, "y": 240, "w": 24, "h": 24, "label": {"at": "none"}},
+     {"device": "H3", "x": 454, "y": 176, "w": 214, "h": 132, "label": {"at": "none"}},
+     {"device": "H3-PAD", "x": 465, "y": 219, "w": 38, "h": 38, "label": {"at": "none"}},
+     {"device": "H3-FEED", "x": 512, "y": 209, "w": 96, "h": 34, "label": {"at": "none"}},
+     {"device": "H3-WATER", "x": 512, "y": 238, "w": 96, "h": 32, "label": {"at": "none"}},
+     {"device": "H3-FAN1", "x": 626, "y": 212, "w": 24, "h": 24, "label": {"at": "none"}},
+     {"device": "H3-FAN2", "x": 626, "y": 240, "w": 24, "h": 24, "label": {"at": "none"}},
+     {"device": "H4", "x": 676, "y": 176, "w": 214, "h": 132, "label": {"at": "none"}},
+     {"device": "H4-PAD", "x": 687, "y": 219, "w": 38, "h": 38, "label": {"at": "none"}},
+     {"device": "H4-FEED", "x": 734, "y": 209, "w": 96, "h": 34, "label": {"at": "none"}},
+     {"device": "H4-WATER", "x": 734, "y": 238, "w": 96, "h": 32, "label": {"at": "none"}},
+     {"device": "H4-FAN1", "x": 848, "y": 212, "w": 24, "h": 24, "label": {"at": "none"}},
+     {"device": "H4-FAN2", "x": 848, "y": 240, "w": 24, "h": 24, "label": {"at": "none"}},
+     {"device": "EG-1", "x": 610, "y": 349.8, "w": 60, "h": 60, "label": {"at": "bottom"}},
+     {"device": "PK-1", "x": 710, "y": 346, "w": 60, "h": 60, "label": {"at": "bottom", "dy": 3.8}},
+     {"device": "CR-1", "x": 810, "y": 346, "w": 60, "h": 60, "label": {"at": "bottom", "dy": 3.8}}
+    ],
+    "connections": [
+     {"id": "C01", "kind": "chute", "from": {"device": "MS-1", "port": "out"}, "to": {"device": "E-1", "port": "in"}, "state": {"follows": ["E-1"]}},
+     {"id": "C02", "kind": "chute", "from": {"device": "E-1", "port": "out"}, "to": {"device": "HM-1", "port": "in"}, "state": {"follows": ["HM-1"]}},
+     {"id": "C03", "kind": "chute", "from": {"device": "HM-1", "port": "out"}, "to": {"device": "MX-1", "port": "in"}, "state": {"follows": ["HM-1"]}},
+     {"id": "C04", "kind": "chute", "from": {"device": "MX-1", "port": "out"}, "to": {"device": "FB-1", "port": "in"}, "state": {"follows": ["MX-1"]}},
+     {
+      "id": "C05",
+      "kind": "chute",
+      "from": {"device": "FB-1", "port": "out"},
+      "to": {"device": "H1", "port": "feed"},
+      "route": [[430, 52], [430, 142], [117, 142]],
+      "state": {"follows": ["H1-FEED"]}
+     },
+     {
+      "id": "C06",
+      "kind": "pipe",
+      "from": {"device": "P-1", "port": "out"},
+      "to": {"device": "H1", "port": "water"},
+      "route": [[790, 52], [790, 158], [145.2, 158]],
+      "state": {"follows": ["P-1", "H1"]}
+     },
+     {"id": "C07", "kind": "belt", "from": {"device": "H1", "port": "eggs"}, "to": {"device": "EG-1", "port": "in"}, "route": [[117, 372]], "state": {"follows": ["EG-1", "H1"]}},
+     {
+      "id": "C08",
+      "kind": "chute",
+      "from": {"device": "FB-1", "port": "out"},
+      "to": {"device": "H2", "port": "feed"},
+      "route": [[430, 52], [430, 142], [339, 142]],
+      "state": {"follows": ["H2-FEED"]}
+     },
+     {
+      "id": "C09",
+      "kind": "pipe",
+      "from": {"device": "P-1", "port": "out"},
+      "to": {"device": "H2", "port": "water"},
+      "route": [[790, 52], [790, 158], [367.2, 158]],
+      "state": {"follows": ["P-1", "H2"]}
+     },
+     {"id": "C10", "kind": "belt", "from": {"device": "H2", "port": "eggs"}, "to": {"device": "EG-1", "port": "in"}, "route": [[339, 372]], "state": {"follows": ["EG-1", "H2"]}},
+     {
+      "id": "C11",
+      "kind": "chute",
+      "from": {"device": "FB-1", "port": "out"},
+      "to": {"device": "H3", "port": "feed"},
+      "route": [[430, 52], [430, 142], [561, 142]],
+      "state": {"follows": ["H3-FEED"]}
+     },
+     {
+      "id": "C12",
+      "kind": "pipe",
+      "from": {"device": "P-1", "port": "out"},
+      "to": {"device": "H3", "port": "water"},
+      "route": [[790, 52], [790, 158], [589.2, 158]],
+      "state": {"follows": ["P-1", "H3"]}
+     },
+     {"id": "C13", "kind": "belt", "from": {"device": "H3", "port": "eggs"}, "to": {"device": "EG-1", "port": "in"}, "route": [[561, 372]], "state": {"follows": ["EG-1", "H3"]}},
+     {
+      "id": "C14",
+      "kind": "chute",
+      "from": {"device": "FB-1", "port": "out"},
+      "to": {"device": "H4", "port": "feed"},
+      "route": [[430, 52], [430, 142], [783, 142]],
+      "state": {"follows": ["H4-FEED"]}
+     },
+     {
+      "id": "C15",
+      "kind": "pipe",
+      "from": {"device": "P-1", "port": "out"},
+      "to": {"device": "H4", "port": "water"},
+      "route": [[790, 52], [790, 158], [811.2, 158]],
+      "state": {"follows": ["P-1", "H4"]}
+     },
+     {"id": "C16", "kind": "pipe", "from": {"device": "WT-1", "port": "right"}, "to": {"device": "MD-1", "port": "in"}, "state": {"follows": ["P-1"]}},
+     {"id": "C17", "kind": "pipe", "from": {"device": "MD-1", "port": "out"}, "to": {"device": "P-1", "port": "in"}, "state": {"follows": ["P-1"]}},
+     {"id": "C18", "kind": "belt", "from": {"device": "EG-1", "port": "out"}, "to": {"device": "PK-1", "port": "in"}, "state": {"follows": ["EG-1"]}},
+     {"id": "C19", "kind": "belt", "from": {"device": "PK-1", "port": "out"}, "to": {"device": "CR-1", "port": "in"}, "state": {"follows": ["PK-1"]}}
+    ]
+   }
+  ]
+ }
+}

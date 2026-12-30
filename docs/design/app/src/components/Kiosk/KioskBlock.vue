@@ -4,7 +4,8 @@ import { NumberCard } from 'frappe-ui/charts'
 import { ref, watch } from 'vue'
 import PickOne from '@/components/PickOne.vue'
 import PlantDrawing from '@/components/custom/PlantDrawing.vue'
-import { layouts, symbols, tagsOfPlant, valuesOf } from '@/data/hmi'
+import { reasonsOf } from '@/data/records'
+import { layoutByName, symbols, tagsOfPlant, valuesOf } from '@/data/hmi'
 
 // One block of a kiosk, drawn by its kind. The settings come from the kiosk's
 // JSON and the values from the plant's box.
@@ -12,26 +13,33 @@ const props = defineProps({
   block: { type: Object, required: true },
   data: { type: [Array, Object], default: null },
   live: { type: Object, required: true },
+  plant: { type: String, required: true },
   still: Boolean,
 })
-const emit = defineEmits(['act'])
+const emit = defineEmits(['act', 'press'])
 const size = props.still ? 'sm' : 'lg'
 
 const reason = ref(null)
-const saved = ref(false)
 const counts = ref([])
 const ticks = ref([])
-const gone = ref([])
 watch(() => props.data, () => {
   counts.value = props.block.kind === 'count' ? (props.data ?? []).map((r) => ({ ...r })) : []
   ticks.value = props.block.kind === 'round' ? props.block.settings.points.map((_, i) => props.data?.[i] ?? false) : []
 }, { immediate: true })
 const act = (row) => {
   if (row.action.form) return emit('act', row.action.form, row.action.row ?? row.title)
-  gone.value.push(row.title)
-  toast.success({ 'Start job': 'Job started', Acknowledge: 'Alarm acknowledged' }[row.action.label] ?? 'Saved')
+  emit('press', row)
 }
-const layout = layouts[props.block.settings?.layout]
+// The round's numbers become the last round, and the next one starts from them.
+const saveCount = () => {
+  counts.value.forEach((c, i) => Object.assign(props.data[i], { last: +c.value, value: +c.value }))
+  toast.success('Round saved')
+}
+const tick = (i, on) => {
+  ticks.value[i] = on
+  if (props.data) props.data[i] = on
+}
+const layout = layoutByName(props.block.settings?.layout)
 </script>
 
 <template>
@@ -52,15 +60,15 @@ const layout = layouts[props.block.settings?.layout]
     </div>
 
     <div v-else class="flex h-full flex-col rounded-6 border border-outline-gray-1 p-4">
-      <h3 class="text-lg-semibold text-ink-gray-8">{{ block.kind === 'stops' && data ? data.title : block.title }}</h3>
+      <h3 class="text-lg-semibold text-ink-gray-8">{{ block.kind === 'stops' && data && !data.done ? data.title : block.title }}</h3>
 
       <template v-if="block.kind === 'stops'">
-        <template v-if="data && !saved">
+        <template v-if="data && !data.done">
           <p class="mt-1 text-p-base text-ink-gray-6">{{ data.note }}</p>
-          <PickOne v-model="reason" class="mt-4" :options="block.settings.reasons" :size="size" />
+          <PickOne v-model="reason" class="mt-4" :options="reasonsOf(plant)" :size="size" />
           <div class="mt-4 flex justify-end gap-2">
-            <Button label="Skip for now" :size="size" variant="ghost" @click="saved = true" />
-            <Button label="Save reason" :size="size" variant="solid" :disabled="!reason" @click="((saved = true), toast.success(`Saved: ${reason}`))" />
+            <Button label="Skip for now" :size="size" variant="ghost" @click="data.done = true" />
+            <Button label="Save reason" :size="size" variant="solid" :disabled="!reason" @click="((data.done = true), toast.success(`Saved: ${reason}`))" />
           </div>
         </template>
         <p v-else class="mt-2 text-p-base text-ink-gray-5">Every stop has a reason</p>
@@ -80,12 +88,12 @@ const layout = layouts[props.block.settings?.layout]
         </ul>
         <div class="mt-auto flex items-center justify-between gap-3 pt-3">
           <p class="text-base text-ink-gray-5">In {{ block.settings.unit }}</p>
-          <Button label="Save round" :size="size" variant="solid" @click="toast.success('Round saved')" />
+          <Button label="Save round" :size="size" variant="solid" @click="saveCount" />
         </div>
       </template>
 
       <ul v-else-if="block.kind === 'round'" class="mt-2 divide-y divide-outline-gray-1">
-        <li v-for="(p, i) in block.settings.points" :key="p" :class="still ? 'py-2' : 'py-4'"><Checkbox v-model="ticks[i]" :label="p" :size="still ? 'sm' : 'md'" /></li>
+        <li v-for="(p, i) in block.settings.points" :key="p" :class="still ? 'py-2' : 'py-4'"><Checkbox :model-value="ticks[i]" @update:model-value="tick(i, $event)" :label="p" :size="still ? 'sm' : 'md'" /></li>
       </ul>
 
       <PlantDrawing v-else-if="block.kind === 'layout' && layout" class="mt-3" :layout="layout" :symbols="symbols" :tags="tagsOfPlant(layout.plant)" :live="valuesOf(live.values)" bare />
@@ -97,7 +105,7 @@ const layout = layouts[props.block.settings?.layout]
             <p class="mt-1 text-p-base text-ink-gray-6">{{ r.note }}</p>
           </div>
           <Badge v-if="r.badge" :theme="r.badge[1]" :label="r.badge[0]" :size="still ? 'sm' : 'lg'" />
-          <Button v-if="r.action && !gone.includes(r.title)" :label="r.action.label" :size="size" @click="act(r)" />
+          <Button v-if="r.action" :label="r.action.label" :size="size" @click="act(r)" />
         </li>
       </ul>
       <p v-else class="mt-2 text-p-base text-ink-gray-5">Nothing here now</p>

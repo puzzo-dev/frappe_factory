@@ -17,7 +17,7 @@ import { exportCsv } from '@/utils/exportCsv'
 const router = useRouter()
 const period = ref('today')
 const plant = ref('all')
-const options = [{ label: 'All plants', value: 'all' }, ...plantOptions]
+const options = computed(() => [{ label: 'All plants', value: 'all' }, ...plantOptions.value])
 
 const plants = usePlants()
 const dashboard = useDashboard(period, plant)
@@ -72,7 +72,7 @@ const exportFigures = () =>
   />
 
   <div v-else-if="!view" class="space-y-4 px-3 pb-10 pt-5 sm:px-5" aria-busy="true">
-    <div class="grid grid-cols-2 gap-4 lg:grid-cols-5">
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
       <Skeleton v-for="i in 10" :key="i" class="h-24 rounded-6" />
     </div>
     <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -93,7 +93,7 @@ const exportFigures = () =>
 
     <StoppedPlants :plant="plant === 'all' ? null : plant" />
 
-    <div class="grid grid-cols-2 gap-4 lg:grid-cols-5">
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
       <Tooltip v-for="{ help, ...card } in everyPlant ? view.plantCards : view.cards" :key="card.title" :text="help">
         <NumberCard v-bind="card" />
       </Tooltip>

@@ -1,49 +1,119 @@
 <script setup>
-import { Alert, Badge, Button, ScrollArea, toast } from 'frappe-ui'
+import { Alert, Button, ScrollArea, toast } from 'frappe-ui'
 import { Stepper } from 'frappe-ui/experimental'
-import { computed, ref, watch } from 'vue'
+import { computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import FormSections from '@/components/FormSections.vue'
 import AppHeader from '@/components/Layouts/AppHeader.vue'
 import RowsTable from '@/components/Record/RowsTable.vue'
 import PlantDrawing from '@/components/custom/PlantDrawing.vue'
 import { isPhone } from '@/composables/screen'
-import { layouts, symbols, tagsOfPlant } from '@/data/hmi'
-import { newPlant, templates } from '@/data/newPlant'
+import { devicesOfPlant, plantDocs, sourceOf, symbols } from '@/data/hmi'
+import { kiosksOf } from '@/data/kiosks'
+import { createPlant, draftDevices, draftLayout, draftLines, newPlant, startAgain, templates, wrongCodes } from '@/data/newPlant'
+import { resolve } from '@/hmi/assets'
+import { hasERPNext } from '@/stores/session'
+import { isMissing } from '@/utils/form'
 
 // A new plant in steps. A template fills the plant in; a type of factory that has
-// none gets four more steps, and can be kept as a template at the end.
+// none gets four more steps, and can be kept as a template at the end. The draft is
+// kept until the plant is created, so it can be left and opened again.
 const route = useRoute()
 const router = useRouter()
 const type = computed(() => (route.query.type === 'blank' ? 'blank' : 'template'))
-const plant = computed(() => newPlant(type.value))
-const steps = computed(() => plant.value.steps)
-const at = computed(() => (route.query.step === 'done' ? steps.value.length : Math.max(0, steps.value.findIndex((s) => s.value === route.query.step))))
-const step = computed(() => steps.value[at.value])
-const go = (i) => router.push({ name: 'AddPlant', query: { ...(type.value === 'blank' ? { type: 'blank' } : {}), step: i >= steps.value.length ? 'done' : steps.value[i].value } })
+const draft = computed(() => newPlant(type.value))
+const steps = computed(() => draft.value.steps)
+const done = computed(() => route.query.step === 'done')
+const at = computed(() => (done.value ? steps.value.length : Math.max(0, steps.value.findIndex((s) => s.value === route.query.step))))
+const lines = computed(() => draftLines(draft.value))
+// With several lines, each device says which one it is for.
+const step = computed(() => {
+  const s = steps.value[at.value]
+  if (s?.value !== 'devices' || lines.value.length < 2) return s
+  const options = ['All lines', ...lines.value.map((l) => l.title)]
+  return { ...s, sections: s.sections.map((x) => ({ ...x, table: { ...x.table, columns: [...x.table.columns, { key: 'line', label: 'Product line', type: 'select', options, width: 1.1 }] } })) }
+})
+watch(step, (s) => {
+  if (s?.value !== 'devices' || lines.value.length < 2) return
+  const options = ['All lines', ...lines.value.map((l) => l.title)]
+  for (const r of draft.value.values.devices.Devices) Object.assign(r, { line: options.includes(r.line) ? r.line : 'All lines', options: { ...r.options, line: options } })
+}, { immediate: true })
+const name = computed(() => draft.value.values.details['Plant name'] || 'the plant')
+const go = (value, kind = type.value) => router.push({ name: 'AddPlant', query: { ...(kind === 'blank' ? { type: 'blank' } : {}), step: value } })
 
-const values = ref({})
-watch(type, () => (values.value = Object.fromEntries(steps.value.flatMap((s) => s.sections ?? []).flatMap((s) => s.fields ?? []).map((x) => [x.label, x.value]))), { immediate: true })
-const missing = computed(() => (step.value?.sections ?? []).flatMap((s) => s.fields ?? []).some((x) => x.required && !String(values.value[x.label] ?? '').trim()))
-
-const chosen = ref(null)
-watch(step, () => (chosen.value = step.value?.sections?.[0]?.choices?.value ?? null), { immediate: true })
+const values = computed({ get: () => draft.value.values[step.value.value], set: (v) => (draft.value.values[step.value.value] = v) })
+const chosen = computed(() => values.value?.['part 0'])
 const template = computed(() => step.value?.value === 'industry' && templates.find((t) => t.id === chosen.value))
+const wrong = computed(() => (step.value?.value === 'devices' ? wrongCodes(draft.value) : null))
+const missing = computed(() => isMissing(step.value?.sections, values.value ?? {}) || !!wrong.value)
+const drawing = computed(() => {
+  if (step.value?.value !== 'layout' || chosen.value !== 'place') return null
+  return resolve(draftLayout(draft.value), draftDevices(draft.value))
+})
+
+watch([step, draft], () => (draft.value.step = step.value?.value ?? null), { immediate: true })
+// The last page shows the plant as it was made.
+const made = computed(() => plantDocs[draft.value.id])
+watch(done, (now) => now && !made.value && createPlant(draft.value), { immediate: true })
 const next = () => {
-  if (step.value.value === 'industry' && (chosen.value === 'blank') !== (type.value === 'blank')) return router.push({ name: 'AddPlant', query: chosen.value === 'blank' ? { type: 'blank', step: 'positions' } : { step: 'box' } })
-  if (at.value === steps.value.length - 1) toast.success(`${plant.value.name} is set up`)
-  go(at.value + 1)
+  if (step.value.value === 'industry') {
+    const other = chosen.value === 'blank' ? 'blank' : 'template'
+    if (other !== type.value) {
+      // What was typed so far goes along to the other set of steps.
+      const to = newPlant(other)
+      to.values.details = { ...draft.value.values.details }
+      to.values.industry = { ...values.value }
+      values.value = { 'part 0': draft.value.pick }
+      return go(other === 'blank' ? 'positions' : 'box', other)
+    }
+  }
+  if (at.value < steps.value.length - 1) return go(steps.value[at.value + 1].value)
+  createPlant(draft.value)
+  toast.success(`${name.value} is set up`)
+  go('done')
 }
-const drawing = computed(() => (step.value?.layout && ['starter', 'copy'].includes(chosen.value) ? layouts[step.value.layout] : null))
+const later = () => {
+  toast.info(`${name.value} is kept as a draft. New plant opens it where you left`)
+  router.push({ name: 'Plants' })
+}
+
 const columns = [{ key: 'name', label: 'Part', width: '10rem', phone: true }, { key: 'value', label: 'How many', width: 1, phone: true }]
-const nextStep = (n) => (n.to ? go(steps.value.findIndex((s) => s.value === n.to)) : toast.info(`${n.label} opens once the plant is created`))
-const crumbs = computed(() => [{ label: 'Plants', route: { name: 'Plants' } }, { label: step.value ? 'New plant' : plant.value.name }])
+const has = computed(() => {
+  const from = templates.find((t) => t.id === draft.value.values.industry['part 0']) ?? { sets: [] }
+  const setBy = (part) => from.sets.find((s) => s.name === part)?.value
+  const placed = made.value.layout.drawings.reduce((n, d) => n + d.assets.length, 0)
+  return [
+    ...(lines.value.length > 1 ? [['Product lines', lines.value.map((l) => l.title).join(', ')]] : []),
+    ['Devices', `${Object.keys(devicesOfPlant(draft.value.id)).length}${hasERPNext.value ? ', each on an ERPNext asset' : ''}`],
+    ['Layout', placed ? `${placed} devices placed, no connections yet` : 'Nothing drawn yet'],
+    ['Tags', `None yet. They come from ${sourceOf(draft.value.id)}`],
+    ...(draft.value.blank
+      ? [['Positions', `${draft.value.values.positions.Positions.length}, in your own titles`], ['Checks and records', draft.value.values.checks['Checks and records'].length], ['Template', `${draft.value.values.template['Template name']}, ${draft.value.values.template['Who can use it'].toLowerCase()}`]]
+      : ['Alarm definitions', 'Downtime reasons', 'Positions'].map((p) => [p, setBy(p)])),
+    ['Kiosks', kiosksOf(draft.value.id).length],
+  ].map(([part, value]) => ({ name: part, value }))
+})
+const to = (page, params) => ({ name: page, params: { plant: draft.value.id, ...params } })
+const nexts = computed(() => [
+  { title: `Connect ${sourceOf(draft.value.id)}`, text: 'Its readings start then.', label: 'Open connector', route: { ...to('PlantSettings'), query: { tab: 'connector' } } },
+  { title: 'Link what reads each device', text: `Pick on each one what ${sourceOf(draft.value.id)} calls it, then the tags you want.`, label: 'Open devices', route: to('PlantDevices') },
+  ...(draft.value.values.layout['part 0'] === 'flow'
+    ? [{ title: 'Draw the process flow', text: 'Say which device feeds which. The layout is drawn from it.', label: 'Open the flow', route: to('PlantFlow') }]
+    : [{ title: 'Match the layout to the floor', text: 'Move the devices to where they stand and connect them.', label: 'Edit layout', route: to('Layout', { layout: made.value?.layout.drawings[0]?.name }) }]),
+  { title: 'Invite people', text: 'Give each person a position and a kiosk.', label: 'Open people', route: { ...to('PlantSettings'), query: { tab: 'people' } } },
+])
+const open = () => {
+  const route = to('PlantRecord')
+  startAgain(type.value)
+  router.push(route)
+}
+const crumbs = computed(() => [{ label: 'Plants', route: { name: 'Plants' } }, { label: done.value ? name.value : 'New plant' }])
 </script>
 
 <template>
   <AppHeader :items="crumbs" :back="{ name: 'Plants' }">
-    <Button v-if="step" label="Finish later" :route="{ name: 'Plants' }" />
-    <Button v-else variant="solid" label="Open the plant" :route="{ name: 'Plants' }" />
+    <Button v-if="step" label="Finish later" @click="later" />
+    <Button v-else variant="solid" label="Open the plant" @click="open" />
   </AppHeader>
   <div class="shrink-0 overflow-x-auto border-b border-outline-gray-1 px-3 py-4 sm:px-5">
     <Stepper :class="isPhone && 'w-max'" :steps="steps.map(({ value, label }) => ({ value, label }))" :model-value="step?.value ?? null" :completed="!step" />
@@ -52,8 +122,9 @@ const crumbs = computed(() => [{ label: 'Plants', route: { name: 'Plants' } }, {
     <div v-if="step" class="px-3 pb-10 pt-6 sm:px-5">
       <h1 class="text-xl-semibold text-ink-gray-9">{{ step.title }}</h1>
       <p class="mt-1.5 text-p-base text-ink-gray-6">{{ step.text }}</p>
-      <div class="mt-6 grid gap-8" :class="(template || step.pair) && 'xl:grid-cols-2'">
-        <FormSections v-if="step.sections" v-model:values="values" :sections="step.sections" @choose="chosen = $event" />
+      <div class="mt-6 grid gap-8" :class="template && 'xl:grid-cols-2'">
+        <FormSections v-if="step.sections" v-model:values="values" :sections="step.sections" />
+        <Alert v-if="wrong" theme="red" :title="wrong" :dismissible="false" />
         <section v-if="template">
           <h2 class="mb-2 text-lg-semibold text-ink-gray-8">{{ template.name }} sets up</h2>
           <dl class="divide-y divide-outline-gray-1">
@@ -63,18 +134,8 @@ const crumbs = computed(() => [{ label: 'Plants', route: { name: 'Plants' } }, {
             </div>
           </dl>
         </section>
-        <section v-if="step.pair">
-          <h2 class="text-lg-semibold text-ink-gray-8">Pair the box</h2>
-          <p class="mt-1.5 text-p-base text-ink-gray-6">Run this on the box at the plant, or type the code on its own page. The code works for 24 hours.</p>
-          <div class="mt-4 flex items-center justify-between gap-4 rounded-4 bg-surface-gray-2 px-3 py-2">
-            <p class="font-mono text-base text-ink-gray-8">{{ step.pair }}</p>
-            <Button icon-left="lucide-copy" label="Copy" @click="toast.success('Copied')" />
-          </div>
-          <div class="mt-4 flex items-center gap-2"><Badge theme="amber" label="Waiting for the box" /><span class="text-base text-ink-gray-6">Not paired yet</span></div>
-          <Alert class="mt-6" theme="blue" title="You can finish without the box" description="The plant shows as never connected until it pairs, and its alarms start once data arrives." :dismissible="false" />
-        </section>
         <section v-if="drawing">
-          <PlantDrawing :layout="drawing" :symbols="symbols" :tags="tagsOfPlant('rice-mill')" :live="{ tags: {}, alarms: {} }" />
+          <PlantDrawing :layout="drawing" :symbols="symbols" :tags="{}" :live="{ tags: {}, alarms: {} }" />
         </section>
         <div v-if="step.kiosks" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <section v-for="k in step.kiosks" :key="k.name" class="rounded-6 border border-outline-gray-1 p-4">
@@ -92,23 +153,23 @@ const crumbs = computed(() => [{ label: 'Plants', route: { name: 'Plants' } }, {
         </div>
       </div>
     </div>
-    <div v-else class="px-3 pb-10 pt-6 sm:px-5">
-      <h1 class="text-xl-semibold text-ink-gray-9">{{ plant.name }} is set up</h1>
-      <p class="mt-1.5 text-p-base text-ink-gray-6">It shows as never connected until its box pairs.</p>
+    <div v-else-if="made" class="px-3 pb-10 pt-6 sm:px-5">
+      <h1 class="text-xl-semibold text-ink-gray-9">{{ name }} is set up</h1>
+      <p class="mt-1.5 text-p-base text-ink-gray-6">It waits for its first data from {{ sourceOf(draft.id) }}.</p>
       <div class="mt-6 grid gap-8 xl:grid-cols-2">
         <section>
           <h2 class="mb-2 text-lg-semibold text-ink-gray-8">What it has</h2>
-          <RowsTable :columns="columns" :rows="plant.made.map(([name, value]) => ({ name, value }))" />
+          <RowsTable :columns="columns" :rows="has" />
         </section>
         <section>
           <h2 class="mb-2 text-lg-semibold text-ink-gray-8">What to do next</h2>
           <ul class="divide-y divide-outline-gray-1">
-            <li v-for="n in plant.next" :key="n.title" class="flex items-center justify-between gap-4 py-3">
+            <li v-for="n in nexts" :key="n.title" class="flex items-center justify-between gap-4 py-3">
               <div>
                 <h3 class="text-base-medium text-ink-gray-8">{{ n.title }}</h3>
                 <p class="mt-1 text-p-base text-ink-gray-6">{{ n.text }}</p>
               </div>
-              <Button :label="n.label" @click="nextStep(n)" />
+              <Button :label="n.label" :route="n.route" @click="n.onClick?.()" />
             </li>
           </ul>
         </section>
@@ -116,7 +177,7 @@ const crumbs = computed(() => [{ label: 'Plants', route: { name: 'Plants' } }, {
     </div>
   </component>
   <div v-if="step" class="flex shrink-0 items-center justify-between border-t border-outline-gray-1 px-3 py-3 sm:px-5">
-    <Button label="Back" :disabled="!at" @click="go(at - 1)" />
+    <Button label="Back" :disabled="!at" @click="go(steps[at - 1].value)" />
     <Button variant="solid" :label="at === steps.length - 1 ? 'Create plant' : 'Continue'" :disabled="missing" @click="next" />
   </div>
 </template>

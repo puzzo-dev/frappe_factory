@@ -11,6 +11,7 @@ import {
 } from 'frappe-ui'
 import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { belowXl } from '@/composables/screen'
 import { useCounts } from '@/data/counts'
 import { plantById, plantOptions } from '@/data/plants'
 import { user } from '@/stores/session'
@@ -20,7 +21,9 @@ import { managementNav, plantNav } from './sidebarMenu'
 const route = useRoute()
 const router = useRouter()
 const menu = useAccountMenu()
-const collapsed = ref(null)
+// Icons only on a tablet or a small laptop, until someone opens it.
+const chosen = ref(null)
+const collapsed = computed({ get: () => chosen.value ?? belowXl.value, set: (v) => (chosen.value = v) })
 
 const plant = computed(() => plantById[route.params.plant])
 const groups = computed(() =>

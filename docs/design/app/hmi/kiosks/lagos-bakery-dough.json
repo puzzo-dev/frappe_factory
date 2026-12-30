@@ -1,0 +1,103 @@
+{
+ "doctype": "Kiosk",
+ "kiosk_code": "lagos-bakery-dough",
+ "plant": "lagos-bakery",
+ "title": "Dough room",
+ "place": "Dough room",
+ "tablet": "T-03",
+ "runs_on": "OpsKiosk",
+ "login_again": "30 days",
+ "sign_out": "5 min",
+ "manages": [
+  {
+   "position": "Mixer operator",
+   "people": [],
+   "devices": []
+  }
+ ],
+ "blocks": [
+  {
+   "id": "message",
+   "kind": "message",
+   "title": "Plant message",
+   "width": "full",
+   "shown_to": [],
+   "settings": {
+    "show": "banner"
+   }
+  },
+  {
+   "id": "machines",
+   "kind": "machines",
+   "title": "Mixers",
+   "width": "full",
+   "shown_to": [],
+   "settings": {
+    "devices": [
+     "M1",
+     "M2"
+    ],
+    "state": "{device}.RUN",
+    "main": {
+     "label": "Dough temperature",
+     "source": "{device}.TEMP"
+    },
+    "second": {
+     "label": "Time left",
+     "source": "{device}.LEFT"
+    }
+   }
+  },
+  {
+   "id": "count",
+   "kind": "count",
+   "title": "Batches mixed",
+   "width": "half",
+   "shown_to": [],
+   "settings": {
+    "devices": [
+     "M1",
+     "M2"
+    ],
+    "unit": "batches",
+    "adds_to": "Production run"
+   }
+  },
+  {
+   "id": "round",
+   "kind": "round",
+   "title": "Clean-down",
+   "width": "half",
+   "shown_to": [],
+   "settings": {
+    "points": [
+     "Bowl and hook washed",
+     "Scale wiped",
+     "Flour spills swept",
+     "Floor drain clear",
+     "Guards back on"
+    ]
+   }
+  },
+  {
+   "id": "fault",
+   "kind": "record",
+   "title": "Report a fault",
+   "width": "quarter",
+   "shown_to": [],
+   "settings": {
+    "form": "fault"
+   }
+  },
+  {
+   "id": "call",
+   "kind": "call",
+   "title": "Call supervisor",
+   "width": "quarter",
+   "shown_to": [],
+   "settings": {
+    "calls": "Shift supervisor"
+   }
+  }
+ ]
+}

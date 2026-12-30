@@ -53,10 +53,10 @@ const empty = (e) => {
   } else props.editor.pick(null)
 }
 const drop = (e) => {
-  const code = e.dataTransfer.getData('symbol')
+  const code = e.dataTransfer.getData('device')
   if (!code) return
   const p = at(e)
-  props.editor.addSymbol(code, p.x, p.y)
+  props.editor.place(code, p.x, p.y)
 }
 const nudge = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }
 const key = (e) => {
@@ -88,7 +88,7 @@ onBeforeUnmount(() => window.removeEventListener('pointerup', up))
     :class="editor.tool || editor.from ? 'cursor-crosshair' : ''"
     tabindex="0"
     role="application"
-    :aria-label="`${editor.layout.title}, drawing. Pick an item in the list to change it, arrow keys move it.`"
+    :aria-label="`${editor.layout.title}, drawing. Pick an asset to change it, arrow keys move it.`"
     @pointerdown="empty"
     @pointermove="move"
     @keydown="key"

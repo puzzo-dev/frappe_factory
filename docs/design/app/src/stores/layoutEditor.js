@@ -1,8 +1,9 @@
-// One layout being edited. Every change goes through `change`, which keeps the
+// One drawing being edited: its assets and its connections. Every change goes through `change`, which keeps the
 // JSON before it for undo; the drawing, the panels and the checks only read.
 import { computed, reactive, ref, watch } from 'vue'
-import { flowOfPlant, symbols, tagsOfPlant } from '@/data/hmi'
+import { devicesOfPlant, flowOfPlant, layoutsOf, symbols, tagsOfPlant } from '@/data/hmi'
 import { openDraft, publishLayout } from '@/data/layouts'
+import { itemOf, resolve, toAsset, toLayout } from '@/hmi/assets'
 import { diffLayouts, mergeLayouts } from '@/hmi/diff'
 import { generateLayout } from '@/hmi/generate'
 import { compareWithFlow, validateLayout } from '@/hmi/validate'
@@ -51,17 +52,12 @@ export function useLayoutEditor(name) {
   const connection = computed(() => layout.value.connections.find((c) => c.id === picked.value?.connection) ?? null)
   const problems = computed(() => {
     const flow = layout.value.area === 'Process' && flowOfPlant(layout.value.plant)
-    return [...validateLayout(layout.value, { symbols, tags: tags.value }), ...(flow && layout.value.items.length ? compareWithFlow(layout.value, flow) : [])]
+    return [...validateLayout(layout.value, { symbols, tags: tags.value }), ...(flow && layout.value.items.length ? compareWithFlow(layout.value, flow, layoutsOf(layout.value.plant).filter((l) => l.name !== layout.value.name && l.area === 'Process')) : [])]
   })
   const errors = computed(() => problems.value.filter((p) => p.level === 'error'))
   const changes = computed(() => diffLayouts(base.value, layout.value))
 
   const snap = (v) => Math.round(v / layout.value.canvas.grid) * layout.value.canvas.grid
-  const free = (stem, taken) => {
-    let n = 1
-    while (taken.includes(`${stem}-${n}`)) n++
-    return `${stem}-${n}`
-  }
 
   const editor = reactive({
     layout, base, theirs, picked, tool, from, tags, item, connection, problems, errors, changes,
@@ -72,13 +68,29 @@ export function useLayoutEditor(name) {
     redo: () => step(undone, done),
     pick: (what) => (picked.value = what),
 
-    addSymbol(code, x, y) {
-      const symbol = symbols[code]
+    // Puts a device of the plant on the drawing. Its icon and its tags come along,
+    // because they are the device's own.
+    place(code, x, y) {
+      if (layout.value.items.some((i) => i.id === code)) return void (picked.value = { item: code })
+      const device = devicesOfPlant(layout.value.plant)[code]
+      const symbol = symbols[device.symbol]
       const w = symbol.width > 48 ? symbol.width : 60
       const h = (w * symbol.height) / symbol.width
-      const id = free(symbol.asset_types[0]?.toUpperCase().replace(/\W+/g, '-') ?? 'ITEM', layout.value.items.map((i) => i.id))
-      change((l) => l.items.push({ id, asset: id, symbol: code, symbol_version: symbol.version, x: snap(x - w / 2), y: snap(y - h / 2), w, h, label: { text: symbol.symbol_name, at: 'bottom' } }))
-      picked.value = { item: id }
+      change((l) => l.items.push(copy(itemOf({ device: code, x: snap(x - w / 2), y: snap(y - h / 2), w, h, label: { at: 'bottom' } }, device))))
+      picked.value = { item: code }
+    },
+    // Another device takes this place, and the lines stay joined.
+    swap(code) {
+      const old = item.value
+      change((l) => {
+        l.items = l.items.map((i) => (i.id === old.id ? copy(itemOf({ ...toAsset(old), device: code }, devicesOfPlant(l.plant)[code])) : i))
+        for (const c of l.connections) {
+          for (const e of [c.from, c.to]) if (e.item === old.id) e.item = code
+          if (c.state?.follows) c.state.follows = c.state.follows.map((f) => (f === old.id ? code : f))
+          if (c.state?.blocked_by === old.id) c.state.blocked_by = code
+        }
+      })
+      picked.value = { item: code }
     },
     move(id, x, y, group) {
       change((l) => Object.assign(l.items.find((i) => i.id === id), { x: snap(x), y: snap(y) }), group)
@@ -100,28 +112,18 @@ export function useLayoutEditor(name) {
       if (c) change((l) => (l.connections = l.connections.filter((x) => x.id !== c)))
       picked.value = null
     },
-    duplicate() {
-      const source = item.value
-      const id = free(source.id, layout.value.items.map((i) => i.id))
-      change((l) => l.items.push({ ...copy(source), id, asset: id, x: source.x + 20, y: source.y + 20 }))
-      picked.value = { item: id }
-    },
     fromFlow() {
-      const flow = flowOfPlant(layout.value.plant)
-      const known = Object.fromEntries(base.value.items.map((i) => [i.asset, i.symbol]))
-      const made = generateLayout(flow, { symbols, symbolOf: (a) => known[a] ?? guess(a) })
-      // An asset that was drawn before keeps its tags. A new one runs on its own
-      // `.RUN` tag when the plant has one.
-      for (const i of made.items) {
-        const was = base.value.items.find((b) => b.asset === i.asset)
-        for (const k of ['state', 'level', 'contents', 'figures']) if (was?.[k]) i[k] = copy(was[k])
-        if (!was && tags.value[`${i.id}.RUN`]) i.state = { rules: [{ state: 'running', when: [{ tag: `${i.id}.RUN`, op: '=', value: true }] }], otherwise: 'stopped' }
-      }
-      change((l) => Object.assign(l, { canvas: made.canvas, items: made.items, connections: made.connections, texts: [] }))
+      const { plant } = layout.value
+      const devices = devicesOfPlant(plant)
+      const made = generateLayout(flowOfPlant(plant), { symbols, symbolOf: (a) => devices[a]?.symbol })
+      change((l) => Object.assign(l, { canvas: made.canvas, items: made.items.map((i) => copy(itemOf(toAsset(i), devices[i.id]))), connections: made.connections }))
       picked.value = null
     },
+    // The drawing's JSON as it is saved: assets and connections.
+    read: () => toLayout(layout.value),
     replace(json) {
-      change((l) => Object.assign(l, { canvas: json.canvas, items: json.items, connections: json.connections, texts: json.texts ?? [] }))
+      const { items, connections } = resolve(json, devicesOfPlant(layout.value.plant))
+      change((l) => Object.assign(l, { canvas: json.canvas, items: copy(items), connections: copy(connections) }))
       picked.value = null
     },
     merge() {
@@ -147,7 +149,3 @@ export function useLayoutEditor(name) {
   })
   return editor
 }
-
-// The symbol an asset gets when nobody has picked one: by its code.
-const codes = [[/^T\d|^T-/, 'tank-vertical'], [/^P-/, 'pump-centrifugal'], [/^MMF/, 'filter-media'], [/^CF/, 'filter-cartridge'], [/^RO/, 'ro-array'], [/^UV/, 'uv-unit'], [/^XV/, 'valve-diverter'], [/^F\d/, 'sachet-filler'], [/^BH/, 'borehole'], [/^IX/, 'ion-exchange'], [/^RJ|^ST|^DR/, 'store']]
-const guess = (asset) => codes.find(([re]) => re.test(asset))?.[1]

@@ -1,6 +1,8 @@
 // Water, power and consumables of each plant, dated 22 Nov 2026 at 08:46.
+import { reactive } from 'vue'
+import { user } from '@/stores/session'
 import { today } from './dates'
-import { samplePages } from './plantPage'
+import { pageOf } from './plantPage'
 import { plantById } from './plants'
 import { preview } from './preview'
 
@@ -33,7 +35,7 @@ const states = {
   grid: { values: 'koyo-1.grid' },
   unmeasured: {
     values: 'koyo-1.no-power-signal',
-    alert: { theme: 'amber', title: 'Grid and generator can’t be told apart yet', description: 'No tag has the power source role. Wire the changeover contact to a PLC input, or log changes by hand.', action: 'Add the tag', route: 'PlantTags' },
+    alert: { theme: 'amber', title: 'Grid and generator can’t be told apart yet', description: 'No tag of this plant says which one is on. Ask for the changeover switch’s signal on the edge box, then add it as a tag, or log changes by hand.', action: 'Add the tag', route: 'PlantTags' },
   },
 }
 // The other plants count down what their plant page does: used by, on hand, use
@@ -46,7 +48,7 @@ const used = {
   'plant-d': { 'Raw water T1': ['RO', '12.4 m³', '', '', ''], 'Sachet film': ['Fillers F1 to F6', '21 rolls', '', '24 h', '30 rolls'], Diesel: ['Generator', '420 L', '', '36 h', 'None'] },
 }
 const others = (plant) => {
-  const rows = Object.values(samplePages[plant].states)[0].timeLeft
+  const rows = Object.values(pageOf(plant).states)[0].timeLeft
   return {
     cards: rows.slice(0, 4).map(([title, left, pct]) => card(title, pct, /\d (h|days?)$/.test(left) ? `${left} left` : left, null)),
     stock: rows.map(([title, left, pct, low]) => {
@@ -56,7 +58,36 @@ const others = (plant) => {
     values: null,
   }
 }
+// What was logged or asked for here, on top of the sample.
+const changed = reactive({})
+const amountOf = (text) => [parseFloat(text.replace(/,/g, '')), text.replace(/^[\d,.]+\s*/, '')]
+function withStock(plant, r) {
+  const c = changed[`${plant}/${r.name}`]
+  if (!c) return r
+  const row = { ...r, ...(c.asked && { state: 'Requested' }) }
+  if (!c.added) return row
+  const [have, unit] = amountOf(r.have)
+  const [rate, per] = amountOf(r.rate || '0')
+  row.have = `${(+(have + c.added).toFixed(1)).toLocaleString('en')}${unit ? ` ${unit}` : ''}`
+  const hours = rate ? ((have + c.added) / rate) * (/day/.test(per) ? 24 : 1) : null
+  if (hours) row.left = hours < 48 ? `${Math.round(hours)} h` : `${+(hours / 24).toFixed(1)} days`
+  const [limit, limitUnit] = amountOf(r.reorder || '0')
+  if (hours && hours > limit * (/day/.test(limitUnit) ? 24 : 1) && !c.asked) row.state = ''
+  return row
+}
+const entry = (plant, id) => (changed[`${plant}/${id}`] ??= { added: 0, asked: '', refills: [] })
+export function logRefill(plant, id, { amount, batch }) {
+  const c = entry(plant, id)
+  const unit = amountOf(sampleResources(plant).stock.find((r) => r.name === id).have)[1]
+  c.added += amount
+  c.refills.unshift({ name: `STE-${1883 + Object.values(changed).reduce((n, x) => n + x.refills.length, 0)}`, at: '2026-11-22T08:46:00', amount: `${amount} ${unit}`, batch, by: user.value.name })
+}
+export const requestItems = (plant, ids) => ids.forEach((id) => (entry(plant, id).asked = 'MR-0202'))
 export function sampleResources(plant) {
+  const page = resourcesOf(plant)
+  return { ...page, stock: page.stock.map((r) => withStock(plant, r)) }
+}
+function resourcesOf(plant) {
   if (plant !== 'koyo-1') return others(plant)
   const { change, ...state } = states[preview.state] ?? states.live
   return { cards: water, stock: koyo.map((r) => (r.name === change?.name ? { ...r, ...change } : r)), ...state }
@@ -71,6 +102,7 @@ const refills = [
 ]
 export function sampleResource(plant, id) {
   const row = sampleResources(plant).stock.find((r) => r.name === id) ?? koyo[0]
+  const c = changed[`${plant}/${id}`]
   return {
     id: row.name, title: row.title, subtitle: `${row.left} left`, icon: 'lucide-package', row,
     status: row.state ? [row.state === 'Reorder' ? 'Under its reorder point' : 'Requested', row.state === 'Reorder' ? 'amber' : 'blue'] : ['Enough', 'green'],
@@ -80,11 +112,11 @@ export function sampleResource(plant, id) {
       { title: 'Use rate', value: row.rate || 'Not measured' },
     ],
     chart: { title: 'On hand', unit: row.have.replace(/^[\d,.]+\s*/, ''), data: history.map((v, i) => ({ day: `2026-11-${14 + i}`, value: v })) },
-    refills,
+    refills: [...(c?.refills ?? []), ...(plant === 'koyo-1' ? refills : [])],
     sections: [
       { label: 'Stock', fields: [F('Reorder at', row.reorder ? `${row.reorder} of use` : 'Not set'), F('In store', row.store), F('Used by', row.where), F('Use rate from', plant === 'koyo-1' && /^DP-/.test(row.where) ? 'The dosing pump’s stroke counter, checked against the tank each shift' : 'What was used over the last 7 days')] },
-      { label: 'In ERPNext', fields: [F('Item', row.name), F('Warehouse', `${plantById[plant].name} Stores`), F('Material request', row.state === 'Requested' ? 'MR-0201, waiting for approval' : 'None open')] },
+      { label: 'In ERPNext', fields: [F('Item', row.name), F('Warehouse', `${plantById[plant].name} Stores`), F('Material request', row.state === 'Requested' ? `${c?.asked || 'MR-0201'}, waiting for approval` : 'None open')] },
     ],
-    activity: [{ at: '20 Nov, 09:10', who: 'Halima S.', text: 'logged a refill of 25 L', icon: 'lucide-droplet' }, { at: '17 Nov, 14:32', who: 'Halima S.', text: 'logged a refill of 25 L', icon: 'lucide-droplet' }, { at: today('06:00'), who: null, text: 'Under its reorder point', icon: 'lucide-triangle-alert' }].map((a) => ({ note: null, ...a, at: a.at.startsWith('2026') ? 'Today, 06:00' : a.at })),
+    activity: [...(c?.asked ? [{ at: '08:46', who: user.value.name, text: `asked for more, ${c.asked}`, icon: 'lucide-plus' }] : []), ...(c?.refills ?? []).map((x) => ({ at: '08:46', who: x.by, text: `logged a refill of ${x.amount}`, icon: 'lucide-droplet' })), { at: '20 Nov, 09:10', who: 'Halima S.', text: 'logged a refill of 25 L', icon: 'lucide-droplet' }, { at: '17 Nov, 14:32', who: 'Halima S.', text: 'logged a refill of 25 L', icon: 'lucide-droplet' }, { at: today('06:00'), who: null, text: 'Under its reorder point', icon: 'lucide-triangle-alert' }].map((a) => ({ note: null, ...a, at: a.at.startsWith('2026') ? 'Today, 06:00' : a.at })),
   }
 }

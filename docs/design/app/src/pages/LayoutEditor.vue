@@ -1,16 +1,18 @@
 <script setup>
-import { Alert, Badge, Button, Dialog, Dropdown, ScrollArea, Textarea, toast } from 'frappe-ui'
+import { Alert, Badge, Button, Dialog, Dropdown, Popover, ScrollArea, Textarea, toast } from 'frappe-ui'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import EmptyState from '@/components/EmptyState.vue'
+import FormDialog from '@/components/FormDialog.vue'
 import AppHeader from '@/components/Layouts/AppHeader.vue'
+import AssetPanel from '@/components/LayoutEditor/AssetPanel.vue'
 import ConnectionPanel from '@/components/LayoutEditor/ConnectionPanel.vue'
-import ItemPanel from '@/components/LayoutEditor/ItemPanel.vue'
 import LayoutPanel from '@/components/LayoutEditor/LayoutPanel.vue'
-import SymbolPalette from '@/components/LayoutEditor/SymbolPalette.vue'
+import DevicePalette from '@/components/LayoutEditor/DevicePalette.vue'
 import LayoutCanvas from '@/components/custom/LayoutCanvas.vue'
 import PlantDrawing from '@/components/custom/PlantDrawing.vue'
-import { isPhone } from '@/composables/screen'
+import { belowLg, isPhone } from '@/composables/screen'
+import { listForm } from '@/data/forms'
 import { samplesOf, symbols, tagsOfPlant, valuesOf } from '@/data/hmi'
 import { plantById } from '@/data/plants'
 import { evaluate } from '@/hmi/engine'
@@ -19,8 +21,8 @@ import { inShort } from '@/hmi/validate'
 import { user } from '@/stores/session'
 import { useLayoutEditor } from '@/stores/layoutEditor'
 
-// The editor of one Plant Floor Layout. It edits the layout's JSON and nothing
-// else; the drawing in the middle is the plant page's own renderer.
+// The editor of the Plant's JSON field `layout`, one drawing at a time. It edits
+// that JSON and nothing else; the drawing in the middle is the plant page's own renderer.
 const props = defineProps({ plant: { type: String, required: true }, layout: { type: String, required: true } })
 const router = useRouter()
 const editor = useLayoutEditor(props.layout)
@@ -29,10 +31,10 @@ const values = ref((samples.value.find((s) => s.key.endsWith('.running')) ?? sam
 const live = computed(() => valuesOf(values.value))
 const preview = ref(false)
 const shown = computed(() => evaluate(editor.layout, { symbols, tags: tagsOfPlant(props.plant), live: live.value }))
-const list = { name: 'PlantLayouts', params: { plant: props.plant } }
+const list = { name: 'PlantRecord', params: { plant: props.plant } }
 const crumbs = computed(() => [
-  ...(user.value.level === 'management' ? [{ label: plantById[props.plant].name, route: { name: 'Plant', params: { plant: props.plant } } }] : []),
-  { label: 'Layouts', route: list },
+  ...(user.value.level === 'management' ? [{ label: 'Plants', route: { name: 'Plants' } }] : []),
+  { label: plantById[props.plant].name, route: list },
   { label: editor.layout.title },
 ])
 
@@ -55,7 +57,7 @@ const scale = (by) => {
 
 // JSON in and out
 const showing = ref(null) // 'json' | 'import'
-const text = computed(() => JSON.stringify(editor.layout, null, 1))
+const text = computed(() => JSON.stringify(editor.read(), null, 1))
 const pasted = ref('')
 const wrong = ref('')
 const copyJson = async () => {
@@ -65,7 +67,8 @@ const copyJson = async () => {
 const importJson = ({ close }) => {
   try {
     const json = JSON.parse(pasted.value)
-    if (!Array.isArray(json.items) || !Array.isArray(json.connections) || !json.canvas) throw new Error('It has no items, connections or canvas.')
+    if (!Array.isArray(json.assets) || !Array.isArray(json.connections) || !json.canvas) throw new Error('It has no assets, connections or canvas.')
+    if (json.assets.some((a) => !a.device)) throw new Error('Every asset names its device.')
     editor.replace(json)
     toast.success('Layout imported into this draft')
     pasted.value = ''
@@ -75,6 +78,14 @@ const importJson = ({ close }) => {
     wrong.value = `This isn’t a layout. ${e.message}`
   }
 }
+
+// A device that is missing is added here, without leaving the draft.
+const adding = ref(false)
+const form = computed(() => {
+  const f = adding.value && listForm('device', props.plant)
+  return f ? { ...f, insert: (v) => void f.insert(v) } : null
+})
+const added = (f, v) => editor.place(v.Code.trim(), editor.layout.canvas.width / 2, editor.layout.canvas.height / 2)
 
 // Publishing
 const publishing = ref(false)
@@ -108,6 +119,11 @@ const more = computed(() => [
 
 <template>
   <AppHeader :items="crumbs" :back="list">
+    <!-- Below `lg` there is no room for the palette beside the drawing. -->
+    <Popover v-if="belowLg && !preview" align="end">
+      <template #trigger><Button label="Add to the drawing" icon-left="lucide-plus" /></template>
+      <div class="h-96 w-64"><DevicePalette :editor="editor" :symbols="symbols" :plant="plant" @add="adding = true" /></div>
+    </Popover>
     <Badge :theme="editor.layout.status === 'Pending approval' ? 'amber' : 'gray'" size="lg" :label="`${editor.layout.status}, version ${editor.layout.version}`" />
     <Button variant="ghost" icon="lucide-undo-2" label="Undo" :disabled="!editor.canUndo || preview" @click="editor.undo()" />
     <Button variant="ghost" icon="lucide-redo-2" label="Redo" :disabled="!editor.canRedo || preview" @click="editor.redo()" />
@@ -121,9 +137,9 @@ const more = computed(() => [
     <p class="text-p-base text-ink-gray-5">Open this layout on a computer to change it.</p>
   </div>
 
-  <div v-else class="flex min-h-0 flex-1">
-    <aside v-if="!preview" class="w-60 shrink-0 border-r border-outline-gray-1"><SymbolPalette :editor="editor" :symbols="symbols" /></aside>
-    <main ref="stage" class="relative flex min-w-0 flex-1 flex-col bg-surface-base">
+  <div v-else class="flex min-h-0 flex-1 max-lg:flex-col">
+    <aside v-if="!preview && !belowLg" class="w-60 shrink-0 border-r border-outline-gray-1"><DevicePalette :editor="editor" :symbols="symbols" :plant="plant" @add="adding = true" /></aside>
+    <main ref="stage" class="relative flex min-h-0 min-w-0 flex-1 flex-col bg-surface-base">
       <div v-if="editor.tool || editor.from" class="absolute inset-x-0 top-3 z-10 flex justify-center">
         <div class="flex items-center gap-3 rounded-4 bg-surface-elevation-2 py-1.5 pe-1.5 ps-3 text-base text-ink-gray-7 shadow-lg">
           {{ editor.from ? 'Select the port it ends at' : 'Select the port it starts from' }}
@@ -135,7 +151,7 @@ const more = computed(() => [
         class="flex-1"
         icon="lucide-layout-dashboard"
         title="This layout is empty"
-        text="Add symbols from the left, or start from the process flow."
+        text="Place the plant’s devices from the left, or start from the process flow."
         :action="{ label: 'Draw from the process flow', variant: 'solid', onClick: () => editor.fromFlow() }"
       />
       <ScrollArea v-else class="min-h-0 flex-1" orientation="both">
@@ -148,14 +164,16 @@ const more = computed(() => [
         <Button variant="ghost" icon="lucide-maximize" label="Fit" @click="(fitted = true), fit()" />
       </div>
     </main>
-    <aside class="w-80 shrink-0 border-l border-outline-gray-1">
+    <aside class="w-80 shrink-0 border-l border-outline-gray-1 max-lg:h-2/5 max-lg:w-full max-lg:border-l-0 max-lg:border-t">
       <ScrollArea class="h-full">
         <LayoutPanel v-if="preview || (!editor.item && !editor.connection)" v-model:values="values" :preview="preview" :editor="editor" :samples="samples" />
-        <ItemPanel v-else-if="editor.item" :key="editor.item.id" :editor="editor" :symbols="symbols" />
+        <AssetPanel v-else-if="editor.item" :key="editor.item.id" :editor="editor" :symbols="symbols" :plant="plant" />
         <ConnectionPanel v-else :editor="editor" :symbols="symbols" :shown="shown" />
       </ScrollArea>
     </aside>
   </div>
+
+  <FormDialog v-model:open="adding" :form="form" @saved="added" />
 
   <Dialog
     v-model:open="publishing"

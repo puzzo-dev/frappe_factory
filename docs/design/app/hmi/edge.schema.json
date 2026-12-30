@@ -1,0 +1,41 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "edge",
+ "title": "OpsEdge set-up",
+ "description": "What the edge box of one plant reads: its devices and their tags. It belongs to OpsEdge, on the box, beside its TimescaleDB. Frappe Factory only reads the names and the values.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["box", "devices", "tags"],
+ "properties": {
+  "box": {"type": "string"},
+  "devices": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["name", "read_through", "protocol", "address"],
+    "properties": {
+     "name": {"type": "string"},
+     "read_through": {"description": "The PLC, controller or gateway, or its own port.", "type": "string"},
+     "protocol": {"enum": ["Modbus TCP", "Modbus RTU", "OPC UA", "MQTT", "Simulator"]},
+     "address": {"type": "string"}
+    }
+   }
+  },
+  "tags": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["device", "register", "every", "scale", "deadband"],
+    "properties": {
+     "device": {"type": "string"},
+     "register": {"type": "string"},
+     "every": {"type": "string"},
+     "scale": {"type": "string"},
+     "deadband": {"type": ["number", "null"]}
+    }
+   }
+  }
+ }
+}

@@ -4,11 +4,11 @@ import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import EdgePage from '@/components/Edge/EdgePage.vue'
 import EmptyState from '@/components/EmptyState.vue'
+import FormDialog from '@/components/FormDialog.vue'
 import RowsTable from '@/components/Record/RowsTable.vue'
 import { edge } from '@/data/edge'
 
-// Looks for devices on the plant's networks. It only reads, and what it finds goes
-// to Frappe Factory, where someone names the tags.
+// Looks for devices on the plant's networks. It only reads.
 const route = useRoute()
 const none = computed(() => route.query.state === 'empty')
 const network = ref(none.value ? '10.0.2.0/24' : '192.168.10.0/24')
@@ -17,15 +17,22 @@ const port = ref('COM2, 9600 8N1')
 const as = (...o) => o.map((x) => ({ label: x, value: x }))
 const columns = [{ key: 'address', label: 'Address', width: 1.2, phone: true }, { key: 'what', label: 'What answered', width: 1.2 }, { key: 'looks', label: 'Looks like', width: 1.4 }, { key: 'state', label: 'Status', type: 'badge', theme: { Found: 'blue', Known: 'gray' }, width: '6rem', phone: true }]
 const registers = [{ key: 'name', label: 'Register', width: '7rem', phone: true }, { key: 'value', label: 'Value', width: 1, phone: true }, { key: 'looks', label: 'Looks like', width: 1 }]
-const count = edge.found.filter((f) => f.state === 'Found').length
+// A found one is added to this box here. Frappe Factory can link it after that.
+const form = ref(null)
+const open = ref(false)
+const add = (row) => {
+  form.value = edge.forms.device({ title: row.looks, through: 'Its own port', protocol: row.what.split(',')[0], address: row.address })
+  adding.value = row
+  open.value = true
+}
+const adding = ref(null)
+const added = () => (adding.value.state = 'Known')
+const scan = () => toast.promise(new Promise((done) => setTimeout(done, 900)), { loading: `Scanning ${network.value}`, success: none.value ? 'Nothing answered' : `${edge.found.length} answered`, error: 'The scan stopped' })
 </script>
 
 <template>
   <EdgePage title="Scan">
-    <template #actions>
-      <Button label="Scan again" icon-left="lucide-radar" @click="toast.success('Scan finished')" />
-      <Button v-if="!none" variant="solid" :label="`Send ${count} to Frappe Factory`" @click="toast.success('They are in Devices, as found on the network')" />
-    </template>
+    <template #actions><Button variant="solid" label="Scan again" icon-left="lucide-radar" @click="scan" /></template>
     <div class="grid gap-4 md:grid-cols-3">
       <FormControl v-model="network" type="select" label="Network" :options="as('192.168.10.0/24', '10.0.1.0/24', '10.0.2.0/24')" />
       <FormControl v-model="protocol" type="select" label="Protocols" :options="as('Modbus TCP and MQTT', 'OPC UA', 'All of them')" />
@@ -35,12 +42,15 @@ const count = edge.found.filter((f) => f.state === 'Found').length
     <template v-else>
       <section>
         <h2 class="mb-2 text-lg-semibold text-ink-gray-8">What answered</h2>
-        <RowsTable :columns="columns" :rows="edge.found" />
+        <RowsTable :columns="columns" :rows="edge.found" end="4rem">
+          <template #end="{ row }"><Button v-if="row.state === 'Found'" label="Add" @click="add(row)" /></template>
+        </RowsTable>
       </section>
       <section>
         <h2 class="mb-2 text-lg-semibold text-ink-gray-8">First registers of 192.168.10.44</h2>
         <RowsTable :columns="registers" :rows="edge.registers" />
       </section>
     </template>
+    <FormDialog v-model:open="open" :form="form" @saved="added" />
   </EdgePage>
 </template>

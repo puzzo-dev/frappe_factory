@@ -1,10 +1,11 @@
 <script setup>
 import { Avatar, Badge, Button, Progress } from 'frappe-ui'
 import { ref } from 'vue'
+import { openSite } from '@/utils/openSite'
 
 // The panel beside a record: collapsible groups of label and value, as in CRM.
-// A field is { label, value } and may have `badge` (a theme), `route`, `user`
-// or `progress`.
+// A field is { label, value } and may have `badge` (a theme), `route`, `user`,
+// `progress`, or `site`: a page of ERPNext, which opens beside this one.
 defineProps({ sections: { type: Array, required: true } })
 const closed = ref([])
 const toggle = (label) => (closed.value = closed.value.includes(label) ? closed.value.filter((l) => l !== label) : [...closed.value, label])
@@ -26,6 +27,7 @@ const toggle = (label) => (closed.value = closed.value.includes(label) ? closed.
         <dd class="min-w-0 flex-1 text-ink-gray-8">
           <Badge v-if="f.badge" :theme="f.badge" :label="f.value" />
           <RouterLink v-else-if="f.route" :to="f.route" class="underline decoration-outline-gray-3 underline-offset-2 hover:decoration-outline-gray-5">{{ f.value }}</RouterLink>
+          <Button v-else-if="f.site" variant="ghost" class="-my-1.5 -ms-2 !max-w-full" icon-right="lucide-external-link" :label="f.value" @click="openSite(f.value, f.site)" />
           <span v-else-if="f.user" class="flex items-center gap-2"><Avatar :label="f.value" size="sm" />{{ f.value }}</span>
           <span v-else-if="f.progress != null" class="block space-y-1.5 pt-1">
             <Progress :value="f.progress" size="sm" :aria-label="f.label" />

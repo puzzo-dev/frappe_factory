@@ -1,108 +1,31 @@
 {
+ "doctype": "Kiosk",
  "kiosk_code": "lagos-bakery-ovens",
  "plant": "lagos-bakery",
  "title": "Ovens",
- "based_on": "Made from the positions and checks",
+ "place": "Oven room",
  "tablet": "",
- "positions": [
-  {
-   "title": "Oven operator",
-   "people": []
-  },
-  {
-   "title": "Shift supervisor",
-   "people": []
-  }
+ "runs_on": "OpsKiosk",
+ "login_again": "30 days",
+ "sign_out": "5 min",
+ "manages": [
+  {"position": "Oven operator", "people": [], "devices": []},
+  {"position": "Shift supervisor", "people": [], "devices": []}
  ],
  "blocks": [
-  {
-   "id": "message",
-   "kind": "message",
-   "title": "Plant message",
-   "width": "full",
-   "shown_to": [],
-   "settings": {
-    "show": "banner"
-   }
-  },
+  {"id": "message", "kind": "message", "title": "Plant message", "width": "full", "shown_to": [], "settings": {"show": "banner"}},
   {
    "id": "ovens",
    "kind": "machines",
    "title": "Ovens",
    "width": "full",
    "shown_to": [],
-   "settings": {
-    "items": [
-     "O1",
-     "O2",
-     "O3"
-    ],
-    "state": "{item}.RUN",
-    "main": {
-     "label": "Temperature",
-     "source": "{item}.TEMP"
-    },
-    "second": {
-     "label": "Time left",
-     "source": "{item}.LEFT"
-    }
-   }
+   "settings": {"devices": ["O1", "O2", "O3"], "state": "{device}.RUN", "main": {"label": "Temperature", "source": "{device}.TEMP"}, "second": {"label": "Time left", "source": "{device}.LEFT"}}
   },
-  {
-   "id": "loaves",
-   "kind": "count",
-   "title": "Loaves baked",
-   "width": "half",
-   "shown_to": [],
-   "settings": {
-    "items": [
-     "O1",
-     "O2"
-    ],
-    "unit": "loaves",
-    "adds_to": "Production run"
-   }
-  },
-  {
-   "id": "checks",
-   "kind": "check",
-   "title": "Checks",
-   "width": "half",
-   "shown_to": [],
-   "settings": {
-    "form": "measure",
-    "checks": "All checks of the position"
-   }
-  },
-  {
-   "id": "burnt",
-   "kind": "record",
-   "title": "Log burnt loaves",
-   "width": "quarter",
-   "shown_to": [],
-   "settings": {
-    "form": "rejects"
-   }
-  },
-  {
-   "id": "fault",
-   "kind": "record",
-   "title": "Report a fault",
-   "width": "quarter",
-   "shown_to": [],
-   "settings": {
-    "form": "fault"
-   }
-  },
-  {
-   "id": "call",
-   "kind": "call",
-   "title": "Call supervisor",
-   "width": "quarter",
-   "shown_to": [],
-   "settings": {
-    "calls": "Shift supervisor"
-   }
-  }
+  {"id": "loaves", "kind": "count", "title": "Loaves baked", "width": "half", "shown_to": [], "settings": {"devices": ["O1", "O2"], "unit": "loaves", "adds_to": "Production run"}},
+  {"id": "checks", "kind": "check", "title": "Checks", "width": "half", "shown_to": [], "settings": {"form": "measure", "checks": "All checks of the position"}},
+  {"id": "burnt", "kind": "record", "title": "Log burnt loaves", "width": "quarter", "shown_to": [], "settings": {"form": "rejects"}},
+  {"id": "fault", "kind": "record", "title": "Report a fault", "width": "quarter", "shown_to": [], "settings": {"form": "fault"}},
+  {"id": "call", "kind": "call", "title": "Call supervisor", "width": "quarter", "shown_to": [], "settings": {"calls": "Shift supervisor"}}
  ]
 }

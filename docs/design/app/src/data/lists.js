@@ -13,6 +13,8 @@ import { computed, reactive, ref, watch } from 'vue'
 import { sampleLists } from '@/sample/lists'
 import { preview } from '@/sample/preview'
 import { sampleResource } from '@/sample/resource'
+import { lineOf } from '@/data/productLines'
+import { sees } from '@/stores/session'
 
 const test = {
   is: (a, b) => String(a ?? '') === String(b),
@@ -33,7 +35,7 @@ export function useListRows({ list, plant, filters, sort, all: everything }) {
   watch([pageLength, list, filters, sort], () => (shown.value = pageLength.value), { deep: true })
 
   const all = computed(() => {
-    const rows = sampleLists[list.value.key].filter((r) => (!plant.value || r.plant === plant.value) && filters.value.every((f) => passes(r, f)))
+    const rows = sampleLists[list.value.key].filter((r) => sees(r.plant) && (!plant.value || r.plant === plant.value)).map((r) => ({ ...r, product_line: lineOf(list.value.key, r) })).filter((r) => filters.value.every((f) => passes(r, f)))
     return rows.sort((a, b) => {
       for (const s of sort.value) {
         const by = compare(a[s.key], b[s.key])

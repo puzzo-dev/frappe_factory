@@ -36,7 +36,7 @@ const text = computed(() => {
   </div>
   <div v-else-if="column.type === 'symbol'" class="flex min-w-0 items-center gap-3">
     <SymbolDrawing v-if="row.kind" :kind="row.kind" class="size-7 shrink-0" />
-    <SymbolDrawing v-else-if="symbolById(row.name)" :symbol="symbolById(row.name)" class="size-7 shrink-0" />
+    <SymbolDrawing v-else-if="symbolById(row.symbol ?? row.name)" :symbol="symbolById(row.symbol ?? row.name)" class="size-7 shrink-0" />
     <span class="truncate text-base">{{ value }}</span>
   </div>
   <div v-else class="truncate text-base" :class="[/number|percent|duration/.test(column.type) && 'tabular-nums', !value && value !== 0 && 'text-ink-gray-4']">

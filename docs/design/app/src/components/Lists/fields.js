@@ -5,7 +5,7 @@ const pick = ['is', 'is not', 'is set', 'is not set']
 const count = ['is more than', 'is less than', 'is']
 
 export const optionsFor = (f) => {
-  if (f.type === 'plant') return plantOptions
+  if (f.type === 'plant') return plantOptions.value
   const options = f.options ?? (f.theme && Object.keys(f.theme))
   return options?.map((o) => ({ label: f.labels?.[o] ?? o, value: o }))
 }

@@ -4,12 +4,13 @@ The pages of the Frappe Factory portal as a Vue 3 app on the real `frappe-ui` pa
 
 Only the portal at `/factory` is drawn. The workspace comes from Frappe by itself.
 
-**Built:** every page of the portal, the kiosk (OpsKiosk) and the edge box's own page (OpsEdge). [SCREENS.md](SCREENS.md) lists each page with its route and states.
+**Built:** every page of the portal, the kiosk (OpsKiosk) and the edge box's own page (OpsEdge). [SCREENS.md](SCREENS.md) lists each page with its route and its boards.
 
 ```sh
 npm install
 npm run dev           # http://localhost:5173/factory
 npm run check         # fails on anything that is not frappe-ui, see below
+npm run canvas        # the app and its boards, into ../boards
 npm run preview-page  # one HTML file, dist-artifact/page.html
 ```
 
@@ -31,7 +32,6 @@ The same split as Frappe CRM's `frontend/src`.
 
 A composable in `data/` returns what `useList` and `useCall` return: `{ data, loading, error, reload }`, with `data` null until it has loaded. No page or component imports `sample/`; the check fails if one does. Three things still need a line changed when `sample/` goes: `stores/session.js` (the user), `components/Layouts/accountMenu.js` (the Preview group) and the names and options in `data/plants.js`.
 
-
 ## The page header changes the view, the list holds the filters
 
 A rule from the user, for every page, phone and kiosk included. The header reads Production / List, Production / Kanban or Production / Gantt, with the plant's name in front inside a plant. A filter never sits in that menu.
@@ -48,23 +48,46 @@ A rule from the user, for every page, phone and kiosk included. The header reads
 
 **Packages for this:** `frappe-gantt` 1.4.2, Frappe's own. Its `timeline` entry is the one behind Desk's Gantt view, and it already uses Frappe's design tokens. `vuedraggable`, as in Frappe CRM's Kanban.
 
+## Every page follows the window
+
+A rule from the user, 30 Dec 2026, after a page stopped short of the window: "fix all of them, i don't want the dev thinking that is normal". A page fills whatever it is opened in, from a phone to a wide desktop. Nothing is cut off, and the page never scrolls sideways.
+
+| Window | Sidebar | Side panel | Lists | Charts and cards |
+| --- | --- | --- | --- | --- |
+| Under 640 px, phone | Tabs at the bottom | Under the page; a record's fields are its first tab | Rows with a title, a line and a status | One column |
+| 640 to 1023 px, tablet | Icons, until the user opens it | Under the page; a record's fields are its first tab; behind a button in an editor | Columns keep a width they can be read at; the list scrolls, never the page | Two columns |
+| 1024 to 1279 px, laptop | Icons, until the user opens it | Beside the page | The same | Two columns |
+| 1280 px and over | Open | Beside the page | Text columns take what is left | Two or three; figures never in one long line of empty space |
+
+- **The shell owns the width.** `PageWithPanel` and `RecordPage` place the panel, and no page sets a width of its own: no `max-w-*`, `container`, `mx-auto` or width in pixels. Use the space with more columns, not wider ones.
+- **Write for the phone, then add.** `grid lg:grid-cols-2`, never `grid-cols-2` alone for blocks of text.
+- **What can't shrink scrolls inside its own box**, with `overflow-x-auto` around it: a drawing, a board, a Gantt, a table with many columns.
+- **Text gives way first.** `min-w-0` and `truncate` on the text in a row, `shrink-0` on badges, numbers and buttons.
+- These stay smaller because they are not pages: dialogs, popovers, menus, toasts and the log in box. None is wider than the window.
+- `isPhone`, `belowLg` and `belowXl` in `composables/screen.js` are for what CSS can't do, such as another component on a phone. Don't measure the window anywhere else.
+
+`checks/width.mjs` reads every template and fails on a width that a page can't give up; what is allowed one is listed there with its reason. It can't see a page, so also open each new page at 390, 820, 1024, 1440 and 1920 pixels.
+
 ## A plant in ERPNext
 
 Read in ERPNext version 15's source on 30 Dec 2026. ERPNext has no Plant field on a Work Order, so this is how a record finds its plant:
 
 | Here | In ERPNext | How it belongs to the plant |
 | --- | --- | --- |
-| Plant Area | Plant Floor: `floor_name`, `company`, `warehouse` | Plant settings, General, In ERPNext: company, plant floor and four warehouses |
-| Plant Asset | Workstation: `plant_floor`, `workstation_type`, `status` | Its `plant_floor` |
+| Plant | Plant Floor: `floor_name`, `company`, `warehouse` | Fields on the plant: company, plant floor and four warehouses |
+| Device | Asset: `asset_name`, `item_code`, `asset_category`, `location`, `status` | The device's `plant`. One device for each asset; the asset's own fields are read, never copied |
+| Line | Workstation: `plant_floor`, `workstation_type`, `status` | Its `plant_floor` |
 | Work orders | Work Order: `production_item`, `bom_no`, `qty`, `produced_qty`, `planned_start_date`, `planned_end_date`, `status`, `source_warehouse`, `wip_warehouse`, `fg_warehouse`, `scrap_warehouse`, `company` | `fg_warehouse` is the plant's finished goods warehouse. List and count with that filter |
 | Job cards | Job Card: `work_order`, `operation`, `workstation`, `for_quantity`, `total_completed_qty`, `expected_start_date`, `expected_end_date`, `status` | Its workstation's `plant_floor` |
 | Production Run | Ours. One Work Order, one workstation, one shift | The plant it was started in. Its counts and times go to the Job Card, its good quantity to a Stock Entry of type Manufacture |
 
 - Statuses are ERPNext's own words. Work Order: Draft, Submitted, Not Started, In Process, Completed, Stopped, Closed, Cancelled. Job Card: Open, Work In Progress, Partially Transferred, Material Transferred, On Hold, Submitted, Completed, Cancelled. A Kanban starts with the rare ones hidden; Add column brings them back.
 - Nobody drags a work order or a job card. ERPNext sets both from job cards, time logs and stock entries.
-- A run or a work order started from a plant has that plant's warehouses filled in.
+- **With ERPNext, planning is ERPNext's.** The user, 30 Dec 2026: the BOM, the production plan and the work order are made there, and the Factory app shows a plant's work orders and starts runs from them. No page here makes one. A run has the plant's warehouses filled in.
+- **Without ERPNext the app makes its own work orders.** `hasERPNext` in `stores/session.js` is the one switch; [the design README](../README.md#with-erpnext-and-without-it) says what replaces each ERPNext record. Preview → Rice mill, no ERPNext shows it.
+- Whoever plans needs two ERPNext roles, Manufacturing User and Manufacturing Manager: in version 15 only Manufacturing User may create and submit a Work Order and a Production Plan (read by the coordinating session in ERPNext's own files, 30 Dec 2026).
 - Several plants may share a finished goods warehouse in ERPNext. Then a Work Order can't tell them apart, so Plant settings has to refuse a warehouse that another plant already uses. **To build.**
-- Without ERPNext a plant has runs and no work orders or job cards.
+- **Product lines** are Plant Area records of type Line. `data/productLines.js` is where a page asks for them, and it hides the field, the column and the filter in a plant with one.
 
 The Dashboard shows output, OEE, alarms, trips, holds, downtime, maintenance and work orders a row a plant, and each figure opens that plant's own list. Its five cards count plants, never records added up across plants.
 
@@ -83,10 +106,10 @@ DocTypes and methods are the ones in `../../erd.md` and `../../trd.md` unless ma
 | | Work orders, shortages, inspections, production plan | ERPNext: Work Order, Quality Inspection, Production Plan. Leave these cards and the list out when a plant has no ERPNext |
 | | Stopped plant alert | Interlock Trip: `steps` done of all, `tripped_at` |
 | Any list | Rows, filters, sort, count | `useList` on the DocType in its `lists/` entry, and `frappe.client.get_count`. The call is written out at the top of `data/lists.js`. A saved view is Frappe's own List View Settings and List Filter |
-| Plants | Cards and list | `plants.list()` from Plant Status: `state`, `good_qty_shift`, `open_alarms_p1` to `p3`, `last_seen`. OEE and the day's plan are **new** on it. What a plant runs on and its edge box are columns, from Factory Configuration and IoT Device Registry |
+| Plants | Cards and list | `plants.list()` from Plant Status: `state`, `good_qty_shift`, `open_alarms_p1` to `p3`, `last_seen`. OEE and the day's plan are **new** on it. What a plant runs on and its edge box are columns, from Factory Configuration and the box's own record |
 | Plant | Pinned tags | `plant.get_snapshot(area)`, Tag: `label`, `unit`, `lo`, `hi`, `lo_lo`, `hi_hi`; the last 60 minutes from `plant.get_series`. Which tags are pinned, and their order, is a **new** record per plant |
 | | Alert at the top | The open Interlock Trip, else the worst Alarm, else `last_seen` |
-| | Layout | Plant Floor Layout with its widgets, and HMI Symbol |
+| | Layout | The plant's `layout`, its Devices and HMI Symbol |
 | | This shift | Production Run: `good_qty`, `reject_qty`; Machine Stop; the plan from Work Order |
 | | Charts | `plant.get_series` with the tag's limits as reference lines; good output an hour from the counter tag |
 | | Active alarms, Acknowledge | Alarm with its Alarm Definition; `alarms.acknowledge(alarm, comment)` |
@@ -94,15 +117,15 @@ DocTypes and methods are the ones in `../../erd.md` and `../../trd.md` unless ma
 | Resources | Tanks, power, consumables | Resource Meter, Bin and Item in ERPNext; the Utilities layout for power. Request makes a Material Request, a refill a Stock Entry |
 | Trends | Charts, sets | `plant.get_series(tags, from, to)`; a saved set is **new** |
 | Maintenance job | Steps, parts | Maintenance Job with its steps; parts are a Stock Entry of type Material Issue |
-| Device, tag, symbol | Details, used by | IoT Device Registry, Tag, HMI Symbol. "Used by" is **new**: `layout.where_used` |
-| Position, setup | Checks, what the plant changed | Factory Position, Floor Check; `setup.compare(name)` is **new** and sets a plant against its Process Template |
-| New plant | Steps | Plant Area as a draft, Process Template, a pairing code for the box |
-| Kiosk | Blocks | `kiosk.get(code)` for the Kiosk Profile, then the socket. Records go to the box |
+| Device, tag, symbol | Details, used by | Device, Tag, HMI Symbol, and the Asset through the ERPNext link. "Used by" is **new**: `layout.where_used` |
+| Position | Checks, records, people | Factory Position, Floor Check |
+| New plant | Steps | Plant as a draft, Process Template, the Assets of a location, a pairing code for the box |
+| Kiosk | Blocks | `kiosk.get(code)` for the Kiosk, then the socket. Records go to the box |
 | Edge box | Every page | The agent's local endpoints on the box, not Frappe |
 | Sidebar | Counts | **New**: one call for open alarms, trips, holds and stops with no reason |
 | Settings | Company | Frappe Factory Settings, User and Role, Process Template, Quality Hold Template, ERPNext Settings, Webhook, WhatsApp |
-| | Plant | Plant Area with the ERPNext links above, Factory Position, Floor Check, Kiosk Profile, Shift Type, Downtime Reason, Alarm Definition, Factory Notification, ERPNext Connector. `units` and `reading_units` per plant are **new** |
-| Session | Level and rights | The user's roles, and their User Permission on Plant Area |
+| | Plant | Plant with the ERPNext links above, Factory Position, Floor Check, Kiosk, Shift Type, Downtime Reason, Alarm Definition, Factory Notification, ERPNext Connector. `units` and `reading_units` per plant are **new** |
+| Session | Level and rights | The user's roles, and their User Permissions on Plant |
 
 Rights are checked on the server. Hiding a button for a shift supervisor is only so they don't press something that would be refused.
 
@@ -118,23 +141,51 @@ The kiosk's PIN pad and its big answer buttons are frappe-ui Buttons.
 
 ## Kiosks
 
-A kiosk is data too: one Kiosk Profile, JSON in `hmi/kiosks/<code>.json` with `hmi/kiosk.schema.json`. It has the positions that use the tablet and a list of blocks. There are twelve kinds of block: message, machines and areas, readings, count, check, record, round, jobs, stop reasons, held product, layout and call. They fit any factory; what makes a kiosk a water plant's or a poultry farm's is the names, the checks and the settings.
+A Kiosk is one tablet at one plant. The user, 30 Dec 2026: it is a DocType like any other, with fields and "some form of json too to show what part of the plant each kiosk users manage". Records are in `hmi/kiosks/<code>.json`, held by `hmi/kiosk.schema.json`. Two fields are JSON:
 
-- `components/Kiosk/KioskScreen.vue` is the one renderer. The tablet (`pages/Kiosk.vue`), the builder and its preview (`pages/KioskEdit.vue`) all use it.
+- `manages`: for each position on the tablet, its people and the devices of the plant they look after.
+- `blocks`: what the screen shows. Twelve kinds: message, machines and areas, readings, count, check, record, round, jobs, stop reasons, held product, layout and call. They fit any factory; what makes a kiosk a water plant's or a poultry farm's is the names, the checks and the settings. Stop reasons come from the plant's Downtime Reasons and are not kept on the block.
+
+- `components/Kiosk/KioskScreen.vue` is the one renderer. The tablet (`pages/Kiosk.vue`), the builder and its preview (`pages/KioskEdit.vue`) and the record all use it.
 - `shown_to` on a block lists the positions that see it. Empty is everyone. It never gives a right: those come from the person's Frappe role and are checked on the server.
 - Signing in is a Frappe user with a PIN, both checked on the plant's box, so it works without internet. A person with two positions says which one. Forms carry the person's name.
 - Buttons on a tablet are 48 px high or more, and one of a few answers is `PickOne.vue`, not a dropdown.
-- `checks/hmi.mjs` holds each kiosk to the schema, and to positions and layouts that exist.
+- `checks/hmi.mjs` holds each kiosk to the schema, and to positions, devices and layouts that exist.
 
-**To build:** the values a block shows are named by a source such as `{item}.STATE`. The server turns a source into a tag or into a number it adds up itself, such as good count, rate or lay rate.
+**To build:** the values a block shows are named by a source such as `{device}.STATE`. The server turns a source into a tag or into a number it adds up itself, such as good count, rate or lay rate.
 
-## New plant
+## New plant, and Duplicate
 
-`pages/NewPlant.vue` is one page with steps, and each step is a form as data in `data/newPlant.js`. A Process Template fills the plant in. A type of factory with no template gets four more steps (positions, checks, kiosks, template), and can be kept as a template at the end. **To build:** the draft is saved after each step, so "Finish later" works.
+`pages/NewPlant.vue` is one page with steps, and each step is a form as data in `sample/newPlant.js`. A Process Template fills in units, alarm definitions, downtime reasons, positions, checks and kiosks. A type of factory with no template gets four more steps (positions, checks, kiosks, template), and can be kept as a template at the end. The Devices step lists the ERPNext Assets at the plant's location: each one kept becomes a Device with a code and an icon. **To build:** the draft is saved after each step, so "Finish later" works; `plant.create(draft)` makes everything in one transaction.
+
+A plant is not copied from another one and has no way back to a template. The user, 30 Dec 2026: "no 2 plants are the same", "but we can always use doctype item duplicate". So the plant and the kiosk have Frappe's Duplicate in their menu, and it behaves as Frappe's does: a new record opens with the copied fields, and nothing exists until it is saved.
+
+| DocType | Fields to mark **No Copy** | What a duplicate then has |
+| --- | --- | --- |
+| Plant | `plant_name`, `plant_code`, `address`, `edge_box`, `plant_floor`, `source_warehouse`, `wip_warehouse`, `fg_warehouse`, `scrap_warehouse`, `pinned_tags`, `layout_version`, `layout_draft`, `layout_draft_status`, `layout_draft_by` | Industry, company, plant head, time zone, where it runs, the shift numbers and `layout`. No devices, tags, kiosks or process flow: those are records of the first plant that link to it, and Duplicate copies one record |
+| Kiosk | `kiosk_code`, `title`, `tablet` | Plant, place, sign-in rules, `manages` and `blocks` |
+| Device | `device_code`, `asset`, `edge_device` | Icon and what it shows. An asset has one device, so it can't be copied |
+
+- `plant_code`, `kiosk_code` and `Device.asset` are unique, so a copy without a new value is refused on save.
+- The copied `layout` names devices by their code. Until the new plant has a device with that code its place is drawn as a dashed box, and the layout can't be published.
+- When a duplicated kiosk goes to another plant, devices, tags, positions and layouts that plant doesn't have are left out of the two JSON fields, and the form names them. People are never taken along to another plant.
+- Read: Frappe's page on duplicating a record, and that a field marked No Copy stays empty. **Not read, to check in Frappe's code:** that child rows are copied, and that `name`, `amended_from` and `docstatus` are reset.
 
 ## The edge box
 
-`pages/edge/` is served by the box itself on the plant network, with technician accounts of its own, so it opens without internet and without Frappe. It shows whether the box reaches its devices. Nothing is set up there except pairing: devices, tags, alarms and layouts are changed in Frappe Factory and arrive as a new config version.
+OpsEdge is its own app on the plant's box, and `pages/edge/` are its pages. The user, 30 Dec 2026: "its the edge that sends the data that the factory app reads, the factory app shouldnt read from the modbus directly", and "the edge is where the timescaledb lives". It is served on the plant network with technician accounts of its own, so it opens without internet and without Frappe.
+
+| | OpsEdge, on the box | Frappe Factory |
+| --- | --- | --- |
+| Device | Protocol, address, PLC, how often it is read, scan | The ERPNext Asset, the icon, which edge device it reads from, whether data arrives |
+| Tag | Register, scaling, deadband, live value | Name, unit, decimals, how it shows, which edge tag it is. Limits are its Alarm Definitions |
+| Readings | Kept in TimescaleDB on the box, with how long; sent on when the link is back | Asked for from the box for a trend. No page sets up a database |
+
+Turning machines on and off is OpsEdge's too, and only its: `Machines.vue`, `Commands.vue` and `Control.vue`, with the rules in [the design README](../README.md#turning-machines-on-and-off). In `sample/edgeControl.js` the machines answer by themselves after a moment, refuse or don't answer, so every case can be seen.
+
+A plant on ThingsBoard has no OpsEdge. `sourceOf(plant)` and `toolOf(plant)` in `data/hmi.js` give the words and the state for either, so no page asks which one it is.
+
+No page of one shows the other's settings. `checks/hmi.mjs` fails when a Factory page names a protocol, a register or the readings database.
 
 ## Plant drawings
 
@@ -142,15 +193,19 @@ A plant drawing is data, not a picture. `PlantDrawing.vue` takes three things an
 
 | What | Where here | In the app |
 | --- | --- | --- |
-| Layout: items, connections, tag bindings, state rules | `hmi/layouts/*.json`, `layout.schema.json` | Plant Floor Layout, its Plant Floor Widget rows for the items |
+| Layout: which devices stand where, and the connections between them. Nothing else: no text, no product | `layout` in `hmi/plants/<plant>.json`, `layout.schema.json` | The JSON field `layout` of the Plant |
+| Devices: asset, icon, what the drawing shows of it | `hmi/devices/<plant>.json`, `device.schema.json` | Device |
+| Assets | `hmi/assets/<plant>.json`, `asset.schema.json` | ERPNext's Asset, read only |
 | Symbol library: drawing, ports, parts that react | `hmi/symbols/*.json`, `symbol.schema.json` | HMI Symbol with HMI Symbol Port and HMI Symbol Binding |
 | Kinds of connection: pipe, chute, belt, duct, power, signal | `hmi/connections.json` | the same file, shipped with the app |
-| Tags: label, unit, decimals, limits | `hmi/tags/<plant>.json` | Tag |
+| Tags: device, label, unit, decimals; limits as the server joins them from the Alarm Definitions | `hmi/tags/<plant>.json`, `tag.schema.json` | Tag, Alarm Definition |
+| What the box reads and how, Koyo 1 only | `hmi/edge/koyo-1.json`, `edge.schema.json` | OpsEdge's own configuration |
 | Values of this moment, with their quality, and active alarms | `hmi/samples/<plant>.<state>.json`, `values.schema.json` | the live socket |
 | Process flow: which asset feeds which | `hmi/flows/<plant>.json`, `flow.schema.json` | Process Flow with Process Flow Link |
 
 The code in `src/hmi` has no Vue in it, so the page, the editor, the kiosk and the checks share it:
 
+- `assets.js` joins a saved layout with the devices into the `items` the rest works with, and turns them back to save. A device brings its icon, its state rules and its figures to every drawing.
 - `engine.js` reads a layout with the values and says what each item and line shows. Rules are read in order and the first that holds gives the state: running, stopped, fault or blocked. Offline, old value and not measured come from a value's quality, never from a rule. A part with no signal of its own follows others.
 - `looks.js` is the one table of what a state changes. Symbols carry `ff-*` classes and no colours.
 - `geometry.js` finds ports after size, flip and rotation, and routes a line between two of them.
@@ -163,8 +218,8 @@ The layout editor (`pages/LayoutEditor.vue`, `components/LayoutEditor/`, `stores
 
 What the DocTypes in `docs/trd.md` and `docs/erd.md` don't have yet and this needs:
 
-- Plant Floor Layout: the connections, with their kind, ports, route, what they carry and what they follow. A child table (Plant Floor Connection) or a JSON field.
-- Plant Floor Widget: `rotation`, `flip`, the label's place, state rules, figures and level range.
+- Plant: the JSON fields `layout` and `layout_draft`, with `layout_version`. They replace Plant Floor Layout and Plant Floor Widget.
+- Device: `asset`, `symbol`, `symbol_version`, `part_of`, `edge_device` and `shows` (state rules, level, figures).
 - HMI Symbol: named places for figures (`slots`) and other words for a state (`states`), such as Open for a valve.
 - HMI Symbol: the moving parts are found by class instead of id, because one symbol stands on a page many times.
 - Tag value quality in the socket message, so that an old value never looks live.
@@ -211,6 +266,7 @@ frappe-ui's recipes cap a dashboard's width. Every page here fills the space bes
 - a component that is not from frappe-ui or this app
 - a colour that is not one of frappe-ui's tokens
 - a page that reads sample data directly
-- a board that has no page in SCREENS.md, or two
+- a page or a block with a width of its own, see [Every page follows the window](#every-page-follows-the-window)
+- a board whose route has no page
 
 It proves where components come from. It does not prove that a page looks right; that takes looking.

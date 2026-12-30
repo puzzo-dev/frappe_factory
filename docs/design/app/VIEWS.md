@@ -15,7 +15,8 @@ Written by `checks/views.mjs` from `src/lists/index.js`, and part of `npm run ch
 
 | List | DocType | Statuses | Start and end | Views | Opens | Why no Kanban |
 | --- | --- | --- | --- | --- | --- | --- |
-| Plants | Plant Status | Status: Tripped, Offline, Alert, Running | None | Cards, List | Everywhere | Cards and List: the cards already show each plant’s state |
+| Plants | Plant | Status: Tripped, Offline, Alert, Running, Connecting | None | List, Cards | Everywhere | List and Cards: the server works a plant’s status out, so nobody can move a card to another column |
+| Kiosks | Kiosk | Status: Online, Offline, Not registered | None | List | In a plant and across plants | Not a status people set: the tablet answers or it doesn’t |
 | Alarms | Alarm | State: Unacknowledged, Acknowledged, Cleared, not acknowledged, Shelved, Closed | Raised to cleared or shelved until | List, Kanban, Gantt | In a plant and across plants |  |
 | Interlock trips | Interlock Trip | Status: Draining, Sampling, Finding the cause, Waiting for QA, Waiting for the key, Restarted, Closed | Tripped to restarted | List, Kanban, Gantt | In a plant and across plants |  |
 | Interlocks | Alarm Definition | None | None | List | In a plant and across plants |  |
@@ -25,11 +26,9 @@ Written by `checks/views.mjs` from `src/lists/index.js`, and part of `npm run ch
 | Work orders | Work Order | Status: Draft, Submitted, Not Started, In Process, Stopped, Completed, Closed, Cancelled | Planned start to planned end | List, Kanban, Gantt | In a plant and across plants |  |
 | Job cards | Job Card | Status: Open, Work In Progress, Partially Transferred, Material Transferred, On Hold, Submitted, Completed, Cancelled | Expected start to actual end or expected end | List, Kanban, Gantt | In a plant only |  |
 | Maintenance | Maintenance Job | Status: Open, In progress, Waiting for parts, Overdue, Done | Planned start to due | List, Kanban, Gantt | In a plant and across plants |  |
-| Shift handovers | Shift Handover | Status: Draft, Signed, Signed late | None | List, Kanban | In a plant only |  |
-| Devices | IoT Device Registry | Status: Offline, Online, Found | None | List, Kanban | In a plant only |  |
-| Tags | Tag | Quality: Bad, Good, Old | None | List | In a plant only | Not a status: the quality of the last reading |
+| Shift handovers | Shift Handover | Status: Draft, Submitted, Signed, Signed late | None | List, Kanban | In a plant only |  |
+| Devices | Device | Status: No data, Not linked, Reporting, Not read, Ignored | None | List, Kanban | In a plant only |  |
+| Tags | Tag | Quality: Bad, Good, Old, No value | None | List | In a plant only | Not a status: the quality of the last reading |
 | Config versions | Version | Status: Live, Replaced | None | List | In a plant only |  |
-| Plant and kiosk setups | Kiosk Profile | Against the template: Same, Changed, New version | None | List | In a plant and across plants | Not a status: a comparison with the template |
-| Positions | Position | Against the template: Same, Changed | None | List | In a plant and across plants |  |
-| Layouts | Plant Floor Layout | Status: Draft open, Pending approval, Published | None | List | In a plant only | A plant has one layout an area, so there is nothing to sort into columns |
+| Positions | Position | None | None | List | In a plant and across plants |  |
 | Symbol library | HMI Symbol | None | None | List | Everywhere |  |

@@ -4,7 +4,7 @@ import { computed } from 'vue'
 import AppHeader from '@/components/Layouts/AppHeader.vue'
 import { isPhone } from '@/composables/screen'
 import { plantById } from '@/data/plants'
-import { comparePositions } from '@/data/setupPages'
+import { comparePositions } from '@/data/masterPages'
 
 // The same title at several plants, side by side. The role is the same, the work isn't.
 const props = defineProps({ title: { type: String, required: true } })

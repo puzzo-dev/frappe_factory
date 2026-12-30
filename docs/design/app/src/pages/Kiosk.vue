@@ -1,12 +1,15 @@
 <script setup>
 import { Alert, Avatar, Badge, Button, Dialog, Dropdown, FormControl, toast } from 'frappe-ui'
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import EmptyState from '@/components/EmptyState.vue'
 import FormDialog from '@/components/FormDialog.vue'
 import KioskScreen from '@/components/Kiosk/KioskScreen.vue'
 import PinPad from '@/components/Kiosk/PinPad.vue'
-import { kioskById, kioskForm, kioskLive, peopleOf } from '@/data/kiosks'
+import { useKioskWork } from '@/composables/kioskWork'
+import { isPhone } from '@/composables/screen'
+import { hasBox } from '@/data/hmi'
+import { kioskById, kioskLive, peopleOf } from '@/data/kiosks'
 import { plantById } from '@/data/plants'
 import { useKioskSession } from '@/stores/kiosk'
 
@@ -19,6 +22,7 @@ const profile = computed(() => kioskById(props.kiosk))
 const people = computed(() => peopleOf(profile.value))
 const live = computed(() => kioskLive(props.kiosk, route.query.state))
 const offline = computed(() => route.query.state === 'offline')
+const boxed = computed(() => hasBox(profile.value?.plant))
 const session = useKioskSession(props.kiosk)
 
 // Signing in
@@ -44,13 +48,15 @@ const choosing = computed(() => session.person && !session.position)
 const screen = computed(() => (!session.person ? 'names' : choosing.value ? 'positions' : 'work'))
 
 // Forms
-const form = ref(null)
-const act = (name, row) => (form.value = kioskForm(name, { kiosk: props.kiosk, row, block: profile.value.blocks.find((b) => b.title === row) }, session.person.name))
-const open = computed({ get: () => !!form.value, set: (v) => !v && (form.value = null) })
-const then = (f) => f.then && act(f.then, f.row)
+const { form, open, ask, saved, press } = useKioskWork(profile, live, computed(() => session.person?.name))
 
-const idle = ref(route.query.state === 'idle')
-const closing = ref(route.query.state === 'closing')
+const idle = ref(false)
+const closing = ref(false)
+watch(screen, (now) => {
+  if (now !== 'work') return
+  idle.value = route.query.state === 'idle'
+  closing.value = route.query.state === 'closing'
+}, { immediate: true })
 const menu = computed(() => [
   ...(session.person?.positions.length > 1 ? [{ label: 'Switch position', icon: 'lucide-repeat', onClick: () => (session.position = null) }] : []),
   { label: 'Close this kiosk', icon: 'lucide-power', onClick: () => (closing.value = true) },
@@ -61,22 +67,22 @@ const plant = computed(() => plantById[profile.value?.plant]?.name ?? 'Lagos bak
 </script>
 
 <template>
-  <EmptyState v-if="!profile" icon="lucide-tablet" title="This kiosk doesn’t exist" text="Ask the plant head to add it in Plant settings." />
+  <EmptyState v-if="!profile" icon="lucide-tablet" title="This kiosk doesn’t exist" text="Ask the plant head to add it under Kiosks." />
   <div v-else class="flex h-full flex-col">
-    <header class="flex shrink-0 items-center gap-3 border-b border-outline-gray-1 px-5 py-3">
+    <header class="flex shrink-0 items-center gap-3 border-b border-outline-gray-1 px-3 py-3 sm:px-5">
       <div class="min-w-0 flex-1">
         <h1 class="truncate text-xl-semibold text-ink-gray-9">{{ profile.title }}</h1>
         <p class="mt-1 truncate text-base text-ink-gray-5">{{ plant }}, {{ live.place }}</p>
       </div>
-      <Badge size="lg" :theme="offline ? 'amber' : 'green'" :label="offline ? 'Working without internet' : 'Online'" />
+      <Badge size="lg" :theme="offline ? 'amber' : 'green'" :label="!offline ? 'Online' : boxed ? 'Working without internet' : 'Not connected'" />
       <span class="text-xl-semibold tabular-nums text-ink-gray-8">08:46</span>
       <Dropdown v-if="session.person" align="end" :options="menu">
-        <Button size="lg" icon-right="lucide-chevron-down" :label="session.position ? `${session.person.name}, ${session.position}` : session.person.name" />
+        <Button size="lg" icon-right="lucide-chevron-down" :label="session.position && !isPhone ? `${session.person.name}, ${session.position}` : session.person.name" />
       </Dropdown>
     </header>
 
     <div class="flex min-h-0 flex-1 flex-col" :class="screen !== 'work' && 'overflow-y-auto'">
-      <div v-if="screen === 'names'" class="grid gap-10 p-5 md:grid-cols-2">
+      <div v-if="screen === 'names'" class="grid gap-10 p-5 md:grid-cols-[minmax(0,1fr)_24rem]">
         <section>
           <h2 class="text-xl-semibold text-ink-gray-9">Who is working here?</h2>
           <p class="mt-1.5 text-p-base text-ink-gray-6">Tap your name, then enter your PIN.</p>
@@ -92,16 +98,16 @@ const plant = computed(() => plantById[profile.value?.plant]?.name ?? 'Lagos bak
               </Button>
             </li>
           </ul>
-          <p class="mt-5 text-p-base text-ink-gray-5">Not in the list? The plant head adds people to this kiosk in Plant settings.</p>
+          <p class="mt-5 text-p-base text-ink-gray-5">Not in the list? The plant head adds people on this kiosk’s record.</p>
         </section>
-        <section v-if="picked" class="md:max-w-sm">
+        <section v-if="picked">
           <h2 class="text-xl-semibold text-ink-gray-9">{{ picked.name }}</h2>
           <p class="mt-1.5 text-p-base text-ink-gray-6">{{ picked.user }}{{ picked.until ? `, signed in on this kiosk until ${picked.until}` : '' }}</p>
           <Alert v-if="locked" class="mt-5" theme="red" title="Too many wrong PINs" :description="`${picked.name} is locked on every kiosk of this plant until 09:02. A Factory Manager can unlock them sooner in Plant settings.`" :dismissible="false" />
           <template v-else-if="picked.first && !session.checked">
             <div class="mt-5 space-y-4">
               <FormControl label="Frappe user" type="text" size="lg" :model-value="picked.user" disabled />
-              <FormControl v-model="password" label="Frappe password" type="password" size="lg" description="Asked once every 7 days on this kiosk. It is checked on the plant’s own box, so it works without the internet." />
+              <FormControl v-model="password" label="Frappe password" type="password" size="lg" :description="`Asked once every 7 days on this kiosk.${boxed ? ' It is checked at the plant, so it works without the internet.' : ''}`" />
               <Button class="!h-12 w-full" size="lg" variant="solid" label="Next, choose a PIN" :disabled="!password" @click="session.checked = true" />
             </div>
           </template>
@@ -129,12 +135,12 @@ const plant = computed(() => plantById[profile.value?.plant]?.name ?? 'Lagos bak
       </div>
 
       <template v-else>
-        <Alert v-if="offline" class="mx-5 mt-5" theme="amber" title="No internet since 08:43. Everything here still works" description="Entries are saved on the plant’s own box, and alarms still sound. 2 records go to ERPNext when the internet is back." :dismissible="false" />
-        <KioskScreen class="min-h-0 flex-1" :kiosk="profile" :live="live" :position="session.position" @act="act" />
+        <Alert v-if="offline" class="mx-5 mt-5" :theme="boxed ? 'amber' : 'red'" :title="boxed ? 'No internet since 08:43. Everything here still works' : 'No connection since 08:43. What you see is from then'" :description="boxed ? 'Entries are saved at the plant, and alarms still sound. 2 records are sent on when the internet is back.' : 'What you enter is kept on this tablet and sent when the connection is back. Alarms can’t reach this tablet until then.'" :dismissible="false" />
+        <KioskScreen class="min-h-0 flex-1" :kiosk="profile" :live="live" :position="session.position" @act="ask" @press="press" />
       </template>
     </div>
 
-    <FormDialog v-model:open="open" large :form="form" :failing="route.query.state === 'retry'" @saved="then" />
+    <FormDialog v-model:open="open" large :form="form" :failing="route.query.state === 'retry'" @saved="saved" />
     <Dialog v-model:open="idle" :title="`Still there, ${session.person?.name.split(' ')[0]}?`" size="md" :actions="[{ label: 'I’m here', variant: 'solid', size: 'lg', onClick: () => (idle = false) }, { label: 'Log out now', size: 'lg', onClick: () => ((idle = false), leave()) }]">
       <p class="text-p-base text-ink-gray-7">Nobody has tapped for 9 minutes. This kiosk logs you out in 28 seconds, so nobody else saves under your name.</p>
     </Dialog>

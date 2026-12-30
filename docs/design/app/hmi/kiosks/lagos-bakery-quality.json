@@ -1,0 +1,83 @@
+{
+ "doctype": "Kiosk",
+ "kiosk_code": "lagos-bakery-quality",
+ "plant": "lagos-bakery",
+ "title": "Quality bench",
+ "place": "Quality room",
+ "tablet": "T-02",
+ "runs_on": "OpsKiosk",
+ "login_again": "30 days",
+ "sign_out": "5 min",
+ "manages": [
+  {
+   "position": "Quality engineer",
+   "people": [],
+   "devices": []
+  }
+ ],
+ "blocks": [
+  {
+   "id": "message",
+   "kind": "message",
+   "title": "Plant message",
+   "width": "full",
+   "shown_to": [],
+   "settings": {
+    "show": "banner"
+   }
+  },
+  {
+   "id": "checks",
+   "kind": "check",
+   "title": "Checks",
+   "width": "half",
+   "shown_to": [],
+   "settings": {
+    "form": "measure",
+    "checks": "All checks of the position"
+   }
+  },
+  {
+   "id": "held",
+   "kind": "holds",
+   "title": "Held product",
+   "width": "half",
+   "shown_to": [],
+   "settings": {}
+  },
+  {
+   "id": "readings",
+   "kind": "readings",
+   "title": "Readings",
+   "width": "full",
+   "shown_to": [],
+   "settings": {
+    "tags": [
+     "O1.TEMP",
+     "O2.TEMP",
+     "O3.TEMP"
+    ]
+   }
+  },
+  {
+   "id": "fault",
+   "kind": "record",
+   "title": "Report a fault",
+   "width": "quarter",
+   "shown_to": [],
+   "settings": {
+    "form": "fault"
+   }
+  },
+  {
+   "id": "call",
+   "kind": "call",
+   "title": "Call supervisor",
+   "width": "quarter",
+   "shown_to": [],
+   "settings": {
+    "calls": "Shift supervisor"
+   }
+  }
+ ]
+}

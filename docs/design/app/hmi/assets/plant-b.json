@@ -1,0 +1,22 @@
+{
+ "ACC-ASS-2025-00161": {"name": "ACC-ASS-2025-00161", "asset_name": "Raw water tank", "item_code": "TANK-VERTICAL", "asset_category": "Tank", "location": "Treatment room - Plant B", "status": "Submitted"},
+ "ACC-ASS-2025-00162": {"name": "ACC-ASS-2025-00162", "asset_name": "Raw water pump", "item_code": "PUMP-CENTRIFUGAL", "asset_category": "Pump", "location": "Treatment room - Plant B", "status": "Submitted"},
+ "ACC-ASS-2025-00163": {"name": "ACC-ASS-2025-00163", "asset_name": "Media filter", "item_code": "FILTER-MEDIA", "asset_category": "Filter", "location": "Treatment room - Plant B", "status": "Submitted"},
+ "ACC-ASS-2025-00164": {"name": "ACC-ASS-2025-00164", "asset_name": "Cartridge filter, 5 µm", "item_code": "FILTER-CARTRIDGE", "asset_category": "Filter", "location": "Treatment room - Plant B", "status": "Submitted"},
+ "ACC-ASS-2025-00165": {"name": "ACC-ASS-2025-00165", "asset_name": "High pressure pump", "item_code": "PUMP-CENTRIFUGAL", "asset_category": "Pump", "location": "Treatment room - Plant B", "status": "Submitted"},
+ "ACC-ASS-2025-00166": {"name": "ACC-ASS-2025-00166", "asset_name": "Permeate tank", "item_code": "TANK-VERTICAL", "asset_category": "Tank", "location": "Treatment room - Plant B", "status": "Submitted"},
+ "ACC-ASS-2025-00167": {"name": "ACC-ASS-2025-00167", "asset_name": "UV unit", "item_code": "UV-UNIT", "asset_category": "UV", "location": "Treatment room - Plant B", "status": "Submitted"},
+ "ACC-ASS-2025-00168": {"name": "ACC-ASS-2025-00168", "asset_name": "Transfer pump", "item_code": "PUMP-CENTRIFUGAL", "asset_category": "Pump", "location": "Treatment room - Plant B", "status": "Submitted"},
+ "ACC-ASS-2025-00169": {"name": "ACC-ASS-2025-00169", "asset_name": "Reverse osmosis", "item_code": "RO-ARRAY", "asset_category": "Membrane", "location": "Treatment room - Plant B", "status": "Submitted"},
+ "ACC-ASS-2025-00170": {"name": "ACC-ASS-2025-00170", "asset_name": "Rinser, filler and capper", "item_code": "BOTTLE-FILLER", "asset_category": "Filler", "location": "Bottling hall - Plant B", "status": "Submitted"},
+ "ACC-ASS-2025-00171": {"name": "ACC-ASS-2025-00171", "asset_name": "Conveyor", "item_code": "CONVEYOR-BELT", "asset_category": "Conveyor", "location": "Bottling hall - Plant B", "status": "Submitted"},
+ "ACC-ASS-2025-00172": {"name": "ACC-ASS-2025-00172", "asset_name": "Labeller", "item_code": "LABELLER", "asset_category": "Filler", "location": "Bottling hall - Plant B", "status": "Submitted"},
+ "ACC-ASS-2025-00173": {"name": "ACC-ASS-2025-00173", "asset_name": "Shrink wrapper", "item_code": "BAGGER", "asset_category": "Filler", "location": "Bottling hall - Plant B", "status": "Submitted"},
+ "ACC-ASS-2025-00174": {"name": "ACC-ASS-2025-00174", "asset_name": "Pack store", "item_code": "STORE", "asset_category": "Machine", "location": "Bottling hall - Plant B", "status": "Submitted"},
+ "ACC-ASS-2025-00175": {"name": "ACC-ASS-2025-00175", "asset_name": "Drain", "item_code": "STORE", "asset_category": "Machine", "location": "Treatment room - Plant B", "status": "Submitted"},
+ "ACC-ASS-2025-00176": {"name": "ACC-ASS-2025-00176", "asset_name": "Air compressor", "item_code": "MACHINE-GENERIC", "asset_category": "Machine", "location": "Bottling hall - Plant B", "status": "Submitted"},
+ "ACC-ASS-2025-00177": {"name": "ACC-ASS-2025-00177", "asset_name": "Blow moulder", "item_code": "MACHINE-GENERIC", "asset_category": "Machine", "location": "Bottling hall - Plant B", "status": "Submitted"},
+ "ACC-ASS-2025-00178": {"name": "ACC-ASS-2025-00178", "asset_name": "Conductivity analyser", "item_code": "ANALYSER", "asset_category": "Instrument", "location": "Treatment room - Plant B", "status": "Submitted"},
+ "ACC-ASS-2025-00179": {"name": "ACC-ASS-2025-00179", "asset_name": "Turbidity analyser", "item_code": "ANALYSER", "asset_category": "Instrument", "location": "Treatment room - Plant B", "status": "Submitted"},
+ "ACC-ASS-2025-00180": {"name": "ACC-ASS-2025-00180", "asset_name": "Grid energy meter", "item_code": "ENERGY-METER", "asset_category": "Meter", "location": "Bottling hall - Plant B", "status": "Submitted"}
+}

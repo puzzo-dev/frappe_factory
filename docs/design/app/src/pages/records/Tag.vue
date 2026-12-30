@@ -7,18 +7,18 @@ import ReadingChart from '@/components/ReadingChart.vue'
 import RecordPage from '@/components/Record/RecordPage.vue'
 import RowsTable from '@/components/Record/RowsTable.vue'
 import { listForm } from '@/data/forms'
-import { useSetupPage } from '@/data/setupPages'
+import { useMasterPage } from '@/data/masterPages'
 
-// One tag: its last hour, and everything that reads it.
+// One tag, what is read from a device: its last hour, and everything that reads it.
 const props = defineProps({ plant: { type: String, required: true }, tag: { type: String, required: true } })
-const record = useSetupPage('Tag', props.tag)
+const record = useMasterPage('Tag', props.tag, props.plant)
 const tabs = computed(() => [
   { key: 'reading', label: 'Reading', icon: 'lucide-chart-line' },
   { key: 'uses', label: 'Used by', icon: 'lucide-link', count: record.data?.uses.length },
 ])
 const columns = [{ key: 'title', label: 'Used by', width: 1.6 }, { key: 'kind', label: 'Kind', width: 1, phone: true }]
 const editing = ref(false)
-const form = computed(() => listForm('tag', props.plant))
+const form = computed(() => listForm('tag', props.plant, record.data?.row))
 </script>
 
 <template>

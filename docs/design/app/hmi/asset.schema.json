@@ -1,0 +1,20 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "asset",
+ "title": "Asset (ERPNext)",
+ "description": "What Frappe Factory reads of an ERPNext Asset. Never written, and no price, depreciation or custodian.",
+ "type": "object",
+ "additionalProperties": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "asset_name", "item_code", "asset_category", "location", "status"],
+  "properties": {
+   "name": {"type": "string"},
+   "asset_name": {"type": "string"},
+   "item_code": {"type": "string"},
+   "asset_category": {"type": "string"},
+   "location": {"type": "string"},
+   "status": {"type": "string"}
+  }
+ }
+}

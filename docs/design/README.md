@@ -1,10 +1,12 @@
 # Screen design sources
 
-- `app/`: **the pages in real frappe-ui components**, as a Vue app with sample data. Start here to build a page. [Its README](app/README.md) has the layout, the data each page needs and the custom parts; [SCREENS.md](app/SCREENS.md) says which boards become which page. The boards below are made from these pages.
-- `boards/`: the boards (`*.dc.html`) and `canvas.json`, the same files as [Frappe Factory screens](https://claude.ai/artifact/8NiCgasgTHvjFr3z7civXz). Every board is one of the app's own pages in one state, drawn from its real HTML and CSS.
+- `app/`: **the pages in real frappe-ui components**, as a Vue app with sample data. Start here to build a page. [Its README](app/README.md) has the layout, the data each page needs and the custom parts; [SCREENS.md](app/SCREENS.md) lists every page with its boards.
+- `boards/`: the boards (`*.dc.html`), `canvas.json` and the app as three files, the same boards as [Frappe Factory screens](https://claude.ai/artifact/8NiCgasgTHvjFr3z7civXz). Every board runs the app itself and only says where it starts. `npm run canvas` in `app/` writes them.
 - `screens/`: pictures of the first hand-drawn boards, kept for the record. They are not the design any more. `../images/screens/` holds the ones [screens.md](../screens.md) shows.
-- `review/`: the frappe-ui standards with a result for each, in [standards.md](review/standards.md), and the scripts that check them.
-- `build/`: the Python that made the first hand-drawn boards. Not used any more.
+- `review/`: the frappe-ui standards with a result for each, in [standards.md](review/standards.md), written for the first hand-drawn boards. The checks that count now are in `app/checks`.
+- `build/`: the Python that made those first boards. Not used any more.
+
+`CONTROLS.md` lists every button, menu, tab, filter and form of the app and what each does.
 
 ## Where a plant runs
 
@@ -24,13 +26,13 @@ What a plant gets from its link depends on whether Frappe Factory is installed o
 - It never deletes old copies from the bucket. TimescaleDB readings are not in it.
 - Google Drive is not drawn. Its sign-in returns to the site's own address, and Google accepts only public HTTPS addresses, so a box on the plant network can't finish it. It could work if the box is opened from outside the plant for the sign-in; that is untested.
 
-Plant settings → Connector has three setups. The four in `architecture.md` map to them like this:
+Plant settings → Connector asks two things: what reads the machines (see [the edge tool](#the-edge-tool-opsedge-or-thingsboard)) and where Frappe Factory runs. For the second there are three setups. The four in `architecture.md` map to them like this:
 
 | Setup on screen | In `architecture.md` |
 | --- | --- |
 | On the plant's own box (recommended) | 1, standalone edge with remote ERPNext |
 | On the plant's own box, with ERPNext | 3, full edge with a central site. With copying to head office off, also 2 when that site is at the plant |
-| On the ERPNext site, with an edge box | 4, cloud-only agent, and 2 when that site is in the cloud or at the office |
+| On the ERPNext site | 4, cloud-only agent, and 2 when that site is in the cloud or at the office |
 
 **Decided 29 Dec 2026:** Alarm Definitions and Downtime Reasons are edited in Frappe Factory, per plant. They are not pulled from ERPNext, which replaces what `decisions.md` on `v15-dev` lists. The ERPNext stop reason on each downtime reason is only the value sent when a stop is posted.
 
@@ -40,14 +42,84 @@ The docs leave these open or disagree, so the screens keep the docs' default:
 - The docs don't say how a new box gets its Frappe Factory site. The screens use one pairing code from Add plant.
 - `trd.md` sends the nightly backup to object storage at the central site. The screens show it going to the linked ERPNext site when Frappe Factory is there. The same gap exists for a plant with its own ERPNext and copying to head office off; that state is not drawn.
 
+## The edge tool: OpsEdge or ThingsBoard
+
+**Decided by the user, 30 Dec 2026:** "frappe factory is being designed to handle opsedge or things board depending on which edge tool is used by the factory". So it is a choice on each **plant**, not on the site: a company can have some plants on one and some on the other. Koyo 1 reads from OpsEdge and Plant B from ThingsBoard.
+
+| | OpsEdge | ThingsBoard |
+| --- | --- | --- |
+| Chosen | New plant → Edge tool, or Plant settings → Connector | The same |
+| A device links to | A device of the plant's box | A device of the ThingsBoard server |
+| Readings are kept | In TimescaleDB on the box | In ThingsBoard, read through its API |
+| Alarms | Rules run on the box | Rule chains post to Frappe Factory |
+| Alarm limits | Edited in Frappe Factory, sent to the box | Edited in Frappe Factory, sent to the device in ThingsBoard, where its alarm rule reads them. **Assumed, to confirm** |
+| Source stops answering | "Edge box offline"; the box keeps readings and sends them later | "ThingsBoard does not answer"; screens show the last values |
+| OpsEdge's own pages | Yes | None. ThingsBoard has its own, which are not drawn |
+| Turning machines on and off | In OpsEdge | Not from our apps |
+
+Everything else is the same page: devices, tags, layouts, alarms, trends, kiosks, runs. Changing a plant's edge tool empties the device links, because the two name their devices differently; changing back brings the old links back.
+
+## Product lines
+
+**Decided by the user, 30 Dec 2026:** a product line "depends on how the plant is configured, it can be configured to have multiple lines in one factory or one line a factory".
+
+- **A line is the repo's own Plant Area with `area_type` Line** (`erd.md`), under its Plant. ERPNext 15 has no DocType for one, and Plant Area is already in the tree and on Production Run, so nothing new is needed.
+- **ERPNext finds it through the workstations.** A line has a list of Workstations. A Work Order belongs to the line its operations' workstations are in, and a Job Card to its own workstation's line. A workstation is in one line only.
+- **A machine can serve several lines.** Device has a list of lines; empty means all of them, such as the borehole or the generator.
+- **One line shows nothing extra.** The Line field, column and filter appear only in a plant with two or more, so Koyo 1 looks as it did. The Oil mill has two, Refined oil and Bottled oil.
+- With several lines the live page has a switch for the line, each with its own layout and figures. Lists get a Product line filter. A Kanban is still one plant.
+
+## With ERPNext, and without it
+
+**Decided by the user, 30 Dec 2026:** "Work Orders can be created in the Factory App, but only when Erpnext is not installed, if erpnext is installed, work orders is created from erpnext and read from inside the factory app". So `required_apps` can only name `frappe`.
+
+| With ERPNext | Without it |
+| --- | --- |
+| Work Order, made in ERPNext, read here | **Factory Work Order** (new DocType): product, quantity, plant, line, planned start and end, ordered for, status. Made here with New work order; its Kanban cards can be moved. The name differs from ERPNext's, because one site can't have two DocTypes of the same name |
+| Job Card | None. The run holds the counts and times |
+| Item | The plant's own list of products, in Plant settings → Units |
+| BOM | None, and no list of materials on a run. What a run uses isn't tracked |
+| Asset | Name, category, location, maker and serial number are fields on the Device |
+| Workstation | The device, or the line |
+| Warehouse, Bin | None. Tank and store levels are Resource Meters |
+| Employee | Frappe's User |
+| Quality Inspection | Quality Sample and Quality Hold, which are ours |
+| Company, Plant Floor | None |
+| Shift Type | The plant's own shifts |
+| Material Request, Production Plan | Hidden |
+
+A company that installs ERPNext later keeps its finished runs. Moving open work orders over is not drawn. **To decide.**
+
+## Turning machines on and off
+
+**Decided by the user, 30 Dec 2026:** in release 1, "the opsedge should be able to control each machine inside the factory, turn them on and off individually or all at once", and asked whether the Factory app should have the buttons too: "No, only in OpsEdge". So the Factory app and the kiosks show whether a machine runs and never switch it, for either edge tool.
+
+On OpsEdge, `pages/edge/Machines.vue`, `Commands.vue` and `Control.vue`:
+
+- **On and off come from the machine's own running signal**, never from the command. Until it answers the machine reads Starting or Stopping; after 10 seconds without it, No confirmation.
+- **The PLC can refuse.** The refusal shows with its reason. Interlocks and the emergency stop stay in the PLC and the wiring, and nothing here goes round them.
+- **A machine that is tripped, locked out, on Local or not answering can't be turned on**, and the row says why. Sensors and analysers have no buttons.
+- **All on goes one machine after another in the plant's own order, all off the other way round.** The order, the wait after each machine and what the PLC wants running first are settings. It shows how far it is, can be halted, and lists what did not change and why. One product line can be switched the same way (added by the design).
+- **Every command asks for a reason** and is kept with who, when, what it reached and the result. The list can't be edited.
+- **Only the plant head and the shift supervisor may switch machines.** Decided by the user, 30 Dec 2026. It is a right on the box's own accounts.
+- **A second person's approval is a setting, off for turning on and off.** Decided by the user, 30 Dec 2026, because it would slow every shift. The other choices are "all machines or a line" and "every command".
+- The order, the waits and the rest of Koyo 1's and the Oil mill's figures are samples.
+
 ## Three levels
 
-**Decided 29 Dec 2026:** the app has three levels. A person's role decides which level they open on, and the plant or kiosk they are assigned to decides which one. The user set the levels, that plant pages and kiosks are customised per plant with management managing it, and that shift supervisors open on the plant with fewer rights. The rest of this section is how the screens carry that out, each with its reason.
+**Decided 29 Dec 2026, narrowed 30 Dec 2026:** the app has three levels, and the plants a person is given decide where they open, not their job title. One plant opens that plant. More than one opens the management level with those plants and no others. A kiosk role opens on its kiosk. The rest of this section is how the screens carry that out, each with its reason.
+
+Who has the Factory app follows the company, in the user's words of 30 Dec 2026: "operations manager can open factory app if its just one product line, if its multiple product lines then product manager does the factory access while operations manager manages production planning with the production manager and reports in erpnext reads everything that happens in the factory app". "Product manager" and "production manager" are taken to be one person.
+
+- **One product line:** the operations manager has the Factory app.
+- **Several product lines:** the production manager has it, for the plants they are given. The operations manager plans in ERPNext and reads ERPNext's reports, and needs no role here.
+- **What counts is product lines, not plants.** One plant with two lines already makes it several. Access is still given by plant; access to one line of a plant is not drawn.
 
 | Level | Role | Opens on | Can change |
 | --- | --- | --- | --- |
-| 1 Management | Operations Manager (new) | `Dashboard`, every plant | Plants, templates, users, links, and any plant page or kiosk |
-| 1 Management | Operations Executive (new) | `Dashboard`, every plant | The same as an Operations Manager |
+| 1 Management | Production Manager (new) | `Dashboard` with the plants they are given, or their one plant | Those plants: templates, people, links, plant pages and kiosks |
+| 1 Management | Operations Manager (new) | The same, in a company with one product line | The same |
+| 1 Management | Operations Executive (new) | `Dashboard`, every plant | The same as a Production Manager |
 | 2 Plant | Factory Manager, who is the plant head | `Main`, their assigned plant | That plant's page, kiosks, layouts, flow, units and people |
 | 2 Plant | Floor Supervisor | `MainSupervisor`, the same plant | Runs the shift. No Setup; proposes flow and layout changes through a Workflow |
 | 2 Plant | Storekeeper | Resources at their plant | Refills, stock and material requests |
@@ -57,12 +129,12 @@ The docs leave these open or disagree, so the screens keep the docs' default:
 
 The role is the same at every plant. The job title is a position, which each plant sets up; see [Positions, checks and kiosks](#positions-checks-and-kiosks).
 
-- **Two new roles, not three.** The Factory Manager role already runs one plant, so the plant head uses it with a Frappe User Permission on the plant. The Maintenance Technician role already has the jobs, faults and spare parts a plant engineer needs.
-- **Executives make changes too.** Decided by the user on 29 Dec 2026: "the executives should be able to make changes too". Both management roles start with the same rights on every screen. They stay two roles so a customer can take rights away from one of them in Frappe's Role Permissions Manager.
+- **Three new roles, and none for the plant head or the plant engineer.** The Factory Manager role already runs one plant, so the plant head uses it with a Frappe User Permission on the plant. The Maintenance Technician role already has the jobs, faults and spare parts a plant engineer needs.
+- **Executives make changes too.** Decided by the user on 29 Dec 2026: "the executives should be able to make changes too". The management roles start with the same rights on every screen. They stay separate so a customer can take rights away from one of them in Frappe's Role Permissions Manager.
 - **Two-person rules compare people, not roles.** Management's rights don't get round them:
   - A release with deviation is approved by the plant head or management, and never by whoever proposed it (`HoldDeviation`). `architecture.md` names only the Factory Manager; management is added because it can do whatever a plant head can.
   - Only a Quality Inspector releases a line after a trip, on the quality kiosk with their PIN (`KioskRelease`). The plant page shows who it waits for and has no button to sign (`TripAwaitingRelease`). Whoever releases can't also restart the line, even with both roles.
-- **The highest level wins** when a person has several roles, because they can go down from there. A plant head with several plants opens on the last one and switches between theirs only.
+- **The plants come from User Permissions on Plant.** Frappe then applies them to every list, count and link by itself. With none, a person sees every plant. A plant head who is given a second plant opens on the dashboard with both.
 - **A plant head has no list of plants and no switcher.** Management opens the same plant page with All plants and the switcher added (`MainManager`), so there is one plant page to build, not two.
 - **A kiosk never leads out of itself**, and no menu outside it opens one. A kiosk role that logs in from a browser is sent to its tablet (`LoginKiosk`). Tablets are registered under Kiosks in settings. Only a supervisor has a Kiosk PIN in the menu, because they open and close the session.
 - **Someone with a plant role and no plant** gets `LoginNoPlant`, which says who can assign one.
@@ -76,16 +148,16 @@ On the phone, management has Home, Plants, Alarms and You; the plant level has P
 
 | | Width |
 | --- | --- |
-| Sidebar | 14rem, or 48 px collapsed |
+| Sidebar | 15rem, or icons only |
 | Page | All the rest, with 20 px on each side. No `max-width` and no centred column, on any screen size |
-| Side panel of a record or editor | 20rem on every page, against the right edge |
+| Side panel | 20rem against the right edge; a record's own fields 18 to 22rem on the left, as in CRM |
 
 - **Use the space, don't stretch it.** Forms go to three columns (two beside a panel), a chart sits beside its table, and a list of facts goes to two or three columns.
 - **Lists always fill.** Give text columns `minmax(0, 1fr)` and numbers, dates and badges a fixed width.
 - **One line of help text can be short.** The page and its blocks are what fill, not every sentence.
 - **These stay smaller, because they are not pages:** dialogs and the settings popups, menus, toasts, and the log in boxes. Kiosks and phones fill their own screen.
 
-In Vue, one page layout component owns the header, the 20 px gutter and the optional side panel, and no page sets its own width. So leave out `max-w-*`, `container` and `mx-auto` on page wrappers, frappe-ui's own examples included. `review/width.mjs` fails on any page that breaks this.
+In Vue, one page layout component owns the header, the 20 px gutter and the optional side panel, and no page sets its own width. So leave out `max-w-*`, `container` and `mx-auto` on page wrappers, frappe-ui's own examples included. `npm run check` fails on any page that breaks this, see [how a page follows the window](app/README.md#every-page-follows-the-window).
 
 ## Built to fit the operation
 
@@ -93,7 +165,7 @@ Every plant starts from its Process Template and can differ from it. Nothing is 
 
 - **Plant page** (`SettingsPlantPage`): up to 6 readings at the top, which blocks show, the shift numbers and the menu. Alarms can't be turned off, because hiding them is unsafe.
 - **Positions, checks and kiosks**: see the next section.
-- **Who builds:** the plant head builds for their plant, since they know the work. Management sees what each plant changed against its template (`CoSetups`, `SetupKoyo`), copies a setup to other plants (`SetupCopy`) and sets one back (`SetupReset`).
+- **Who builds:** the plant head builds for their plant, since they know the work. There is no copying of one plant's setup to another and no way back to the template; Frappe's Duplicate copies a plant or a kiosk (the user, 30 Dec 2026).
 - **A new template version never changes a plant by itself.** People on shift must not find a different screen.
 
 ## Positions, checks and kiosks
@@ -132,8 +204,9 @@ New DocTypes, unless marked. Names follow the ones in `erd.md`.
 | ↳ Floor Check Action | when (fails, adds up to), action (hold, call, alarm, photo, open a check), target, amount | What a failure does |
 | Floor Entry | check, check_version, position, user, session, asset, batch, status, client_id (unique), entered_at | Submittable. Extends Quality Sample to every kind of plant; a trip's samples keep their link to the Interlock Event |
 | ↳ Floor Entry Value | line, sample_no, value, passed, file | |
-| Kiosk Profile (exists) | drop the fixed `view`; add blocks and positions | `machines` and `allowed_actions` move to the block and the role |
-| ↳ Kiosk Block | kind, label, width (1, 2 or 4), positions, settings (JSON), template_row | `settings` is checked against the kind's schema when saved |
+| Kiosk (was Kiosk Profile) | plant, title, place, tablet, runs_on, login_again, sign_out, `manages` (JSON), `blocks` (JSON) | Decided by the user, 30 Dec 2026: an ordinary DocType with fields and JSON for the part of the plant its people manage. Both JSON fields are checked against `app/hmi/kiosk.schema.json` when saved. Drop the fixed `view` |
+| Plant (was Plant Area) | the plant's fields, `layout` (JSON), `layout_draft` (JSON), `layout_version` | Decided by the user, 30 Dec 2026. There is no DocType for a plant's or a kiosk's setup |
+| Device (was IoT Device Registry) | plant, device_code, asset, symbol, part_of, edge_device, shows (JSON) | One for each ERPNext Asset. No protocol, address or credentials: those are OpsEdge's |
 | Process Template (exists) | `kiosk_views` becomes child rows for positions, checks and kiosk blocks | Each row has a key that never changes, see Template updates |
 
 A new Doctype for each type of factory was ruled out: every new customer would need a developer. Free JSON for the values was ruled out too, because reports and trends need rows.
@@ -181,7 +254,7 @@ The kiosk talks to the plant's own box, which holds the full records, so losing 
 
 ### Template updates
 
-`SetupUpdate` shows one. Rows are matched by `template_row`, never by title, since plants rename things. Each row is compared three ways: the old template, the new template and the plant.
+No screen shows this: the user took the setups pages out on 30 Dec 2026. The rule is kept here for when a template changes. **To confirm before it is built.** Rows are matched by `template_row`, never by title, since plants rename things. Each row is compared three ways: the old template, the new template and the plant.
 
 | At the plant | In the new version | Result |
 | --- | --- | --- |
@@ -224,7 +297,9 @@ Plant settings → Units has two parts, because a plant counts what it makes and
 
 ## Connections in the layout editor
 
-A connection is an item in the editor, with five kinds: pipe, chute, belt, air duct and power line. It is drawn from one symbol's port to another's and follows them when they move (`LayoutConnect`, `LayoutConnection`).
+**Decided by the user, 30 Dec 2026:** a layout holds two things, assets and connections. An asset on it is one of the plant's devices and where it stands. A connection is what it is, what it joins and its state. No product is named on a layout: that comes from the work order.
+
+A connection has six kinds: pipe, chute, belt, air duct, power line and signal line. It is drawn from one symbol's port to another's and follows them when they move (`LayoutConnect`, `LayoutConnection`).
 
 | State | Drawn as | When |
 | --- | --- | --- |
@@ -239,31 +314,62 @@ A connection is an item in the editor, with five kinds: pipe, chute, belt, air d
 - **Process flow stays the source of truth.** Removing a line only removes the drawing; a new line is added to Process flow when the layout is published. Power and fuel lines are drawn but are not part of the flow, which carries product.
 - **A loose end is listed as a problem** before publishing (`LayoutLooseEnd`).
 
+## What ERPNext's reports read
+
+The Factory app draws no reports. The user, 30 Dec 2026: "reports in erpnext reads everything that happens in the factory app". Reports belong to the workspace. This says where each figure is, from the repo's integration docs; the last column names what they leave open.
+
+| What a report needs | On the same site | ERPNext on another site | Open |
+| --- | --- | --- | --- |
+| Runs, good and reject counts | Production Run: `good_qty`, `reject_qty`, `rejects`. Its good quantity is a Stock Entry of type Manufacture, which updates Work Order `produced_qty`; its counts and times are on the Job Card | The Stock Entry, the Work Order and the Job Card time log. The box pushes the run when it is submitted (`architecture.md` 202, `decisions.md` 112) | The reject **reasons** have no ERPNext field. Workstation process loss holds one number |
+| Stops with reasons | Machine Stop with its Downtime Reason | Downtime Entry: `workstation`, `from_time`, `to_time`, `stop_reason` | ERPNext's `stop_reason` is a fixed list, so the plant's own reason goes in `remarks` (`trd.md` 303) |
+| Quality results | Quality Sample | Quality Inspection, type In Process, against the Job Card (`trd.md` 324) | Only for a check that tests an item. Drinking water, swabs and dead birds stay in Frappe Factory |
+| Holds and what was decided | Quality Hold, Hold Lot | Batch `disabled`, Non Conformance, and a Material Issue for scrap (`trd.md` 324) | Lots, their quantities and "released with deviation" have no ERPNext record |
+| Materials used | Stock Entry of the run | The same Stock Entry | Fuel and chemicals: Refill Entry to Stock Entry is optional in `architecture.md` 148, so use without a refill entry is not in stock |
+| Trips | Interlock Trip | Pushed (`architecture.md` 202) | **Gap:** no doc says which ERPNext record a trip becomes. ERPNext has none for it. The stop it caused is a Downtime Entry |
+| Output by shift | Shift Production Summary: `good_qty`, `reject_qty`, `uptime_min`, `downtime_min`, `oee` | Not in the list of what is pushed | **Gap.** Job Card time logs carry an employee and times and no shift |
+
+With Frappe Factory installed on the ERPNext site too, the box sends its own records there and a report reads them directly: runs, stops, trips, holds and shift summaries. Without it, a report sees only the ERPNext records in the third column. So a company that wants reports on trips, holds or shifts needs Frappe Factory on that site. **To confirm:** installing it stays optional, as the user decided on 29 Dec 2026, and this is what is lost without it.
+
+## Where the docs need changing
+
+The user's decisions of 30 Dec 2026 go against these lines of `v15-dev`. They are for the coding session: nothing outside `docs/design` was changed.
+
+| Line | Says | Should say |
+| --- | --- | --- |
+| `trd.md` 38 | The protocol is a field on IoT Device Registry | It is OpsEdge's own setting |
+| `trd.md` 281 | Devices, tags and scaling are edited in Frappe Factory only; the box never edits config | Devices, registers, scaling and read rates are set up on OpsEdge. Alarm definitions and interlock monitors still go from Frappe Factory to the box |
+| `trd.md` 282 | Poll rate, scaling and deadband come from that config | They come from OpsEdge |
+| `trd.md` 287 | Scan results go to `edge.suggest_devices` and show in Devices | A scan is used on OpsEdge. Frappe Factory gets the names of the box's devices and tags to link to |
+| `trd.md` 133, 382 | `plant.get_series` reads TimescaleDB through a read-only Frappe user | It asks OpsEdge, which owns the database |
+| `architecture.md` 190; `decisions.md` 41, 47; `prd.md` 11, 44, 178; `scada-hmi.md` 7, 18; `trd.md` 17, 286 | Release 1 is monitor-only; the command path ships switched off | Turning machines on and off is in release 1, in OpsEdge. Setpoints stay for later |
+| `trd.md` 52, 53, 162 to 184 | Commands start in Frappe: Device Command, `Factory Configuration.enable_commands`, `Tag.writable`, `IoTConnector.send_command`, the ThingsBoard adapter's RPC, role Factory Operator Command | They start and are kept on OpsEdge, with one switch, a right on the box's accounts, and which machines may be switched. Frappe Factory sends none, for either edge tool. If head office should see them, the box sends its list up, read only |
+| `architecture.md` 190; `trd.md` 175 | Each command needs an approval; the status always goes through Approved | A reason and a record on every command. The approval is the setting `trd.md` 178 already has, off for turning on and off, and Approved is only a step when it is on |
+| `trd.md` 291, `decisions.md` 88 | The box's own page has Status, Pairing, Devices, Live tags (read-only), Scan, Logs and update | Add Machines, Commands and Control settings |
+| `architecture.md` 57; `trd.md` 144 | Every site picks one connector | Every plant does |
+| `frappe_factory/hooks.py` 8, `pyproject.toml` 25 | `required_apps = ["erpnext"]` | Only `frappe`. ERPNext is used when it is there |
+| `decisions.md` 71, `prd.md` 123, `trd.md` 299, `screens.md` 5, `erd.md` 7 | Production needs ERPNext; without it, it is hidden | Without ERPNext, work orders and runs are made in Frappe Factory; see [With ERPNext, and without it](#with-erpnext-and-without-it) |
+| `trd.md` 32, 433, 437 | Raw readings go to a cloud TimescaleDB every minute | Not settled: `architecture.md` says raw readings never leave the box |
+| `erd.md` 25 | IoT Device Registry has `protocol`, `address`, `credentials` | Device: `asset`, `symbol`, `part_of`, `edge_device` |
+| `erd.md` 26 | Tag has `scale`, `offset`, `register_or_node`, `data_type`, `sample_ms` | Tag: `device`, `edge_tag`, `label`, `unit`, `decimals` |
+| `erd.md` 62, 63 | Machine Telemetry reads TimescaleDB; Factory Configuration holds its connection and retention | Machine Telemetry asks OpsEdge; the connection and the retention are OpsEdge's |
+| `erd.md` 24 and its links in 33, 37, 45 to 48, 70, 84 | Plant Asset | Device, which links to ERPNext's Asset |
+| `architecture.md` 76, 118 | Device credentials and protocol in Frappe | On the box, in OpsEdge |
+| `architecture.md` 92, 154 | Frappe reads TimescaleDB through `frappe_factory/timeseries/`, and sets the retention | OpsEdge does both |
+| `architecture.md` 117; `decisions.md` 80; `scada-hmi.md` 54, 63, 82; `trd.md` 195, 205, 239, 243 | Plant Asset | Device |
+| `architecture.md` 200, `decisions.md` 113 | Item, BOM, Employee, Alarm Definition and Downtime Reason are pulled from ERPNext | Add **Asset**. Take out Alarm Definition and Downtime Reason, which are edited in Frappe Factory |
+| `erd.md` 81 | Process Template has a layout and assets | Neither: a layout holds a plant's own devices |
+
 ## To build for these
 
-- The Operations Manager and Operations Executive roles, and landing by role after login. `architecture.md` lists the roles without them.
+- The Production Manager, Operations Manager and Operations Executive roles, and landing by the plants a person is given after login. `architecture.md` lists the roles without them.
 - Process Template: a child table for several products with their counter, machine unit, pack and planning unit.
-- Layout data: kind, what it carries and what its state follows, for each connection.
-- Records for the plant page setup, with a history of changes against the template.
+- Layout data: kind and what its state follows, for each connection.
+- Factory Work Order and the plant's own products, for a site without ERPNext.
+- Plant: `edge_tool`. Plant Area of type Line: its workstations. Device: `lines`.
+- OpsEdge: switching a machine, the command list, the start order and the rights.
 - Positions, checks and kiosk blocks, as listed under [Records](#records). In `erd.md` Kiosk Profile has only three fixed views and Quality Sample covers only trips and holds.
+- The changes to `trd.md`, `erd.md`, `architecture.md`, `decisions.md` and `scada-hmi.md` under [Where the docs need changing](#where-the-docs-need-changing).
 
-## Build
+## How the boards are made
 
-`cd build && python3 build_all.py` draws each board into `raw/` (not committed), then `kit.py` wires it and writes `../boards/`. `python3 canvas_layout.py <live canvas.json>` lays the canvas out by flow.
-
-| File | Holds |
-| --- | --- |
-| `ff.py` | The shell: tokens, sidebar, page header, and the CSS that mirrors frappe-ui's components |
-| `ui.py` | One helper per page pattern: list, record with a meta panel, settings popup, strip, alert, empty state |
-| `data.py` | One set of sample records, so a plant list and the company list can't disagree |
-| `kit.js`, `kit.css`, `kit_chrome.html` | Behaviour every board shares: select, menu, dialog, toast, sort, search, selection, theme |
-| `kit_wire.py`, `kit_actions.py`, `kit_editor.py`, `kit_layout.js` | What each control does, and the layout editor |
-| `p_*.py`, `s_*.py` | The boards. `p_mobile.py` has the phone screens, `s_states.py` most states |
-| `s_levels.py`, `s_screens.py`, `s_units.py` | The level map, log in and management's view of setups; the plant page and kiosk builders; units |
-| `s_positions.py` | Positions, the check and record builder, a type of factory from blank, and the poultry quality engineer's kiosk |
-| `conn.py` | Connections: kinds, states, legend and the editor's side panel |
-| `symbols.py`, `symbols_ind.py` | Machinery figures |
-
-`s_alarms.py`, `s_handover.py`, `s_qhold.py`, `s_downtime.py`, `regen_main.py`, `render_dc.py`, `sheet.py` and `shot.py` are from the first version and are no longer run.
-
-These are design references for the code agent, not app code. The real screens are Vue components built with frappe-ui; class names here (`.si`, `.lr`, `.bd`) map to `SidebarItem`, `ListRow`, `Badge`.
+`npm run canvas` in `app/` builds the app into `boards/app/` and writes one board for each entry of `src/canvas/screens.js`, where each says its route, who is signed in and what is pressed first. `canvas.json` places them. Change a page in the app, never a board.

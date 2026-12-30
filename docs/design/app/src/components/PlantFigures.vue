@@ -9,14 +9,17 @@ import { number } from '@/utils/format'
 // What management sees of every plant: one row a plant, nothing added up. Each
 // figure opens that plant's own list, with the same records in it.
 defineProps({ rows: { type: Array, required: true } })
+// `wide`: only where there is room for it, from `lg` up. The plant's page has them all.
 const figures = [
   { key: 'alarms', label: 'Alarms', to: 'PlantAlarms', width: '4.5rem' },
-  { key: 'trips', label: 'Trips', to: 'PlantTrips', width: '3.5rem' },
-  { key: 'holds', label: 'Holds', to: 'PlantHolds', width: '3.5rem' },
+  { key: 'trips', label: 'Trips', to: 'PlantTrips', width: '3.5rem', wide: true },
+  { key: 'holds', label: 'Holds', to: 'PlantHolds', width: '3.5rem', wide: true },
   { key: 'down', label: 'Downtime', to: 'PlantDowntime', width: '6.5rem' },
-  { key: 'jobs', label: 'Maintenance', to: 'PlantMaintenance', width: '6.5rem' },
-  { key: 'orders', label: 'Work orders', to: 'PlantWorkOrders', width: '6.5rem' },
+  { key: 'jobs', label: 'Maintenance', to: 'PlantMaintenance', width: '6.5rem', wide: true },
+  { key: 'orders', label: 'Work orders', to: 'PlantWorkOrders', width: '6.5rem', wide: true },
 ]
+const tracks = (list) => ['minmax(0,1.1fr)', '5.5rem', 'minmax(0,1.5fr)', '3.5rem', ...list.map((f) => f.width)]
+const columns = { base: tracks(figures.filter((f) => !f.wide)), lg: tracks(figures) }
 const text = (row, f) => (row[f.key] == null ? '—' : f.key === 'down' ? minutes(row.down) : String(row[f.key]))
 const to = (row, name) => ({ name, params: { plant: row.id } })
 </script>
@@ -43,13 +46,13 @@ const to = (row, name) => ({ name, params: { plant: row.id } })
       </div>
     </div>
 
-    <List v-else class="-mx-3 mt-2 list-gap-4 list-row-px-3" :columns="['minmax(0,1.1fr)', '5.5rem', 'minmax(0,1.5fr)', '3.5rem', ...figures.map((f) => f.width)]" :row-height="52">
+    <List v-else class="-mx-3 mt-2 list-gap-4 list-row-px-3" :columns="columns" :row-height="52">
       <ListHeader>
         <ListHeaderCell>Plant</ListHeaderCell>
         <ListHeaderCell>Status</ListHeaderCell>
         <ListHeaderCell>Output today</ListHeaderCell>
         <ListHeaderCell class="justify-end">OEE</ListHeaderCell>
-        <ListHeaderCell v-for="f in figures" :key="f.key" class="justify-end">{{ f.label }}</ListHeaderCell>
+        <ListHeaderCell v-for="f in figures" :key="f.key" class="justify-end" :class="f.wide && 'max-lg:hidden'">{{ f.label }}</ListHeaderCell>
       </ListHeader>
       <ListRows v-slot="{ item: row }" :items="rows" row-key="id">
         <ListRow>
@@ -62,7 +65,7 @@ const to = (row, name) => ({ name, params: { plant: row.id } })
             </RouterLink>
           </ListCell>
           <ListCell class="justify-end tabular-nums text-ink-gray-7">{{ row.oee == null ? '—' : `${row.oee}%` }}</ListCell>
-          <ListCell v-for="f in figures" :key="f.key" class="justify-end">
+          <ListCell v-for="f in figures" :key="f.key" class="justify-end" :class="f.wide && 'max-lg:hidden'">
             <Button variant="ghost" class="-me-2 tabular-nums" :class="!row[f.key] && '!text-ink-gray-4'" :label="text(row, f)" :aria-label="`${row.name}, ${f.label.toLowerCase()}`" :route="to(row, f.to)" />
           </ListCell>
         </ListRow>

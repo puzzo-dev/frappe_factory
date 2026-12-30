@@ -25,7 +25,11 @@
   "W-1.LOAD": {"value": 74, "quality": "Good", "at": "2026-11-22T08:46:00"},
   "W-2.LOAD": {"value": 96, "quality": "Good", "at": "2026-11-22T08:46:00"},
   "CS-1.REJ": {"value": 1.1, "quality": "Good", "at": "2026-11-22T08:46:00"},
-  "B-1.RATE": {"value": 7, "quality": "Good", "at": "2026-11-22T08:46:00"}
+  "B-1.RATE": {"value": 7, "quality": "Good", "at": "2026-11-22T08:46:00"},
+  "MD-1.REJECT": {"value": 0, "quality": "Good", "at": "2026-11-22T08:46:00"}
  },
- "alarms": {"S-2": 3, "W-2": 3}
+ "alarms": {
+  "S-2": 3,
+  "W-2": 3
+ }
 }

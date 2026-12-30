@@ -1,6 +1,7 @@
 // Dashboard figures per plant and period, as [this period, the one before].
 // Every total on the page is worked out from these, so the cards, the charts
 // and the plant filter always agree.
+import { hasERPNext, sees } from '@/stores/session'
 import { plants, plantById } from './plants'
 import { alarms, trips } from './records'
 import { sampleLists } from './lists'
@@ -79,8 +80,8 @@ const daily = {
 }
 
 const openOrder = (w) => ['Not Started', 'In Process', 'Stopped'].includes(w.state)
-const reporting = Object.keys(hours)
-const pick = (plant) => (plant ? reporting.filter((id) => id === plant) : reporting)
+const mine = () => plants.filter((p) => sees(p.id))
+const pick = (plant) => Object.keys(hours).filter((id) => (plant ? id === plant : sees(id)))
 const mean = (table, ids, i) =>
   ids.length ? ids.reduce((s, id) => s + table[id][i] * hours[id], 0) / ids.reduce((s, id) => s + hours[id], 0) : null
 const sum = (list) => list.reduce((a, b) => a + b, 0)
@@ -90,7 +91,8 @@ export const minutes = (m) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${
 
 export function dashboard(period, plant) {
   const ids = pick(plant)
-  const all = plant ? [plant] : plants.map((p) => p.id)
+  const all = plant ? [plant] : mine().map((p) => p.id)
+  const from = (id) => erp[id] ?? { short: [], inspected: [0, 0], done: [0, 0, 0, 0], plan: null }
   const at = periods.findIndex((p) => p.value === period)
   const { before, words } = periods[at]
   const percent = (table) => {
@@ -107,14 +109,14 @@ export function dashboard(period, plant) {
   const downBefore = sum(ids.map((id) => lostBefore[period][id]))
   const active = alarms.filter((a) => all.includes(a.plant))
   const open = trips.filter((t) => all.includes(t.plant) && t.open)
-  const rows = all.map((id) => erp[id])
+  const rows = all.map(from)
   const short = rows.flatMap((r) => r.short)
-  const shortAt = all.filter((id) => erp[id].short.length).map((id) => plantById[id].name)
+  const shortAt = all.filter((id) => from(id).short.length).map((id) => plantById[id].name)
   const inspected = sum(rows.map((r) => r.inspected[0]))
   const rejected = sum(rows.map((r) => r.inspected[1]))
   const orders = sampleLists.workOrders.filter((w) => all.includes(w.plant) && openOrder(w)).sort((a, b) => a.due.localeCompare(b.due))
   const due = orders.filter((w) => w.due === '2026-11-22').length
-  const planned = all.filter((id) => erp[id].plan !== null && hours[id])
+  const planned = all.filter((id) => from(id).plan !== null && hours[id])
 
   // One row a plant: what needs somebody there, and what it makes. Nothing here
   // is added up across plants.
@@ -131,17 +133,17 @@ export function dashboard(period, plant) {
       orders: orders.filter((w) => w.plant === id).length,
     }
   })
-  const many = (n, help) => ({ value: n, suffix: ` of ${plants.length}`, help })
+  const many = (n, help) => ({ value: n, suffix: ` of ${mine().length}`, help })
 
   return {
     byPlant,
     // For every plant: how many plants, never a sum of their records.
     plantCards: [
-      { title: 'Plants running', ...many(plants.filter((p) => p.status === 'Running').length, 'Running with no alarm above P3') },
+      { title: 'Plants running', ...many(mine().filter((p) => p.status === 'Running').length, 'Running with no alarm above P3') },
       { title: 'Stopped by a trip', ...many(new Set(open.map((t) => t.plant)).size, 'Plants with a line that a safety interlock has stopped') },
       { title: 'Alarms waiting', ...many(new Set(active.filter((a) => !a.by).map((a) => a.plant)).size, 'Plants where nobody has acknowledged an alarm yet') },
       { title: 'Behind plan', ...many(ids.filter((id) => attainment[period][id][0] < 90).length, 'Plants under 90% of their plan') },
-      { title: 'Not reporting', ...many(plants.filter((p) => p.status === 'Offline').length, 'Plants whose edge box is offline') },
+      { title: 'Not reporting', ...many(mine().filter((p) => p.status === 'Offline').length, 'Plants that send no readings') },
     ],
     cards: [
       { title: 'OEE', ...percent(oee), target: 80, help: 'Availability × performance × quality, weighted by planned hours' },
@@ -153,11 +155,11 @@ export function dashboard(period, plant) {
       { title: 'Open interlock trips', value: open.length, help: open.length ? `Lines a safety interlock has stopped. ${plantById[open[0].plant].name}, ${open[0].stopped} min` : 'Lines a safety interlock has stopped' },
       { title: 'Open work orders', value: orders.length, help: `Submitted Work Orders that are not complete. ${due} due today` },
       { title: 'Completed work orders', value: sum(rows.map((r) => r.done[at])), help: `Work Orders completed ${words}` },
-      { title: 'Material shortages', value: short.length, help: short.length ? `Items short for open Work Orders. ${plant ? list.format(short) : `At ${list.format(shortAt)}`}` : 'Items short for open Work Orders' },
+      ...(hasERPNext.value ? [{ title: 'Material shortages', value: short.length, help: short.length ? `Items short for open Work Orders. ${plant ? list.format(short) : `At ${list.format(shortAt)}`}` : 'Items short for open Work Orders' },
       { title: 'Quality inspections', value: inspected, help: `Quality Inspections submitted today. ${rejected} rejected` },
-      { title: 'Production plan', value: planned.length ? Math.round(sum(planned.map((id) => erp[id].plan * hours[id])) / sum(planned.map((id) => hours[id]))) : null, suffix: '%', help: 'Produced against this week’s Production Plan, PP-2026-047' },
+      { title: 'Production plan', value: planned.length ? Math.round(sum(planned.map((id) => erp[id].plan * hours[id])) / sum(planned.map((id) => hours[id]))) : null, suffix: '%', help: 'Produced against this week’s Production Plan, PP-2026-047' }] : []),
     ],
-    oeeByPlant: reporting.map((id) => ({ plant: plantById[id].name, id, oee: oee[period][id][0] })).sort((a, b) => b.oee - a.oee),
+    oeeByPlant: pick().map((id) => ({ plant: plantById[id].name, id, oee: oee[period][id][0] })).sort((a, b) => b.oee - a.oee),
     lostByReason: byReason.slice(0, 6),
     lostByPlant: byPlant.filter((r) => r.down).map((r) => ({ plant: r.name, id: r.id, minutes: r.down })).sort((a, b) => b.minutes - a.minutes),
     attainment: Array.from({ length: 14 }, (_, i) => ({
