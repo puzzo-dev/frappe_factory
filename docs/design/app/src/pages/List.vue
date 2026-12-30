@@ -1,0 +1,252 @@
+<script setup>
+import { Badge, Button, Dropdown, Skeleton, toast } from 'frappe-ui'
+import { ListFooter, ListHeader, ListHeaderItem, ListRow, ListRowItem, ListRows, ListSelectBanner, ListView } from 'frappe-ui/experimental'
+import { List, ListCell, ListRow as FeedRow, ListRows as FeedRows } from 'frappe-ui/list'
+import { computed, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import EmptyState from '@/components/EmptyState.vue'
+import AppHeader from '@/components/Layouts/AppHeader.vue'
+import ColumnsButton from '@/components/Lists/ColumnsButton.vue'
+import FilterButton from '@/components/Lists/FilterButton.vue'
+import ListValue from '@/components/Lists/ListValue.vue'
+import QuickFilters from '@/components/Lists/QuickFilters.vue'
+import SortButton from '@/components/Lists/SortButton.vue'
+import PlantCards from '@/components/PlantCards.vue'
+import StoppedPlants from '@/components/StoppedPlants.vue'
+import { isPhone } from '@/composables/screen'
+import { useListRows } from '@/data/lists'
+import { plantById } from '@/data/plants'
+import { lists } from '@/lists'
+import { user } from '@/stores/session'
+import { exportCsv } from '@/utils/exportCsv'
+import { timeAgo } from '@/utils/format'
+
+// Every list in the portal is this page. What a list shows is its entry in
+// `lists/`, the way CRM's GenericList reads a DocType.
+const props = defineProps({ plant: { type: String, default: null } })
+const route = useRoute()
+const router = useRouter()
+
+// A view is a named set of filters, as a saved view in CRM. One may show
+// another DocType: Production has runs and work orders.
+const base = computed(() => lists[route.meta.list])
+const views = computed(() => (base.value.views ?? [{ label: 'List', icon: 'lucide-list' }]).filter((v) => !v.only || v.only === (props.plant ? 'plant' : 'all')))
+const view = computed(() => views.value.find((v) => v.key === route.query.view) ?? views.value[0])
+const list = computed(() => (view.value.list ? lists[view.value.list] : base.value))
+const title = computed(() => (props.plant && base.value.plantTitle) || base.value.title)
+const viewOptions = computed(() =>
+  views.value.map((v) => ({
+    label: v.label,
+    icon: v.icon ?? 'lucide-list',
+    selected: v === view.value,
+    onClick: () => router.push({ ...route, query: v.key ? { view: v.key } : {} }),
+  })),
+)
+
+const fields = computed(() => list.value.columns.filter((c) => !(props.plant && c.type === 'plant')))
+const sortable = computed(() => fields.value.filter((f) => f.type !== 'symbol'))
+const byKey = (key) => fields.value.find((f) => f.key === key)
+const quickFields = computed(() => (view.value.quick ?? list.value.quick).map(byKey).filter(Boolean))
+const defaults = () => fields.value.filter((f) => !f.hidden && !view.value.hide?.includes(f.key)).map((f) => f.key)
+
+const quick = ref({})
+const filters = ref([])
+const sort = ref([])
+const shown = ref([])
+const selected = ref([])
+const reset = () => {
+  quick.value = {}
+  filters.value = []
+  sort.value = [...(view.value.sort ?? list.value.sort ?? [])]
+  shown.value = defaults()
+}
+watch([list, view, () => props.plant], reset, { immediate: true })
+
+const applied = computed(() => [
+  ...filters.value,
+  ...Object.entries(quick.value).filter(([, v]) => v).map(([key, value]) => ({ key, value, op: byKey(key)?.type && byKey(key).type !== 'title' ? 'is' : 'contains' })),
+])
+const filtered = computed(() => applied.value.length > 0)
+const clear = () => {
+  quick.value = {}
+  filters.value = []
+}
+
+const rows = useListRows({ list, plant: computed(() => props.plant), view, filters: applied, sort })
+const columns = computed(() => shown.value.map(byKey).filter(Boolean).map((c) => ({ ...c, align: c.align ?? 'left', width: c.width ?? 1 })))
+// Below this the list scrolls sideways instead of squeezing its columns.
+const minWidth = computed(() => `${columns.value.reduce((sum, c) => sum + (typeof c.width === 'number' ? 5.5 * c.width : parseFloat(c.width)) + 1, 2)}rem`)
+const toggleSort = (c) => {
+  const now = sort.value[0]
+  sort.value = [{ key: c.key, direction: now?.key === c.key && now.direction === 'asc' ? 'desc' : 'asc' }]
+}
+const directionOf = (key) => sort.value.find((s) => s.key === key)?.direction
+
+const openRow = (row) => list.value.route?.(row)
+const crumbs = computed(() => {
+  const own = { label: title.value, route: { name: route.name, params: route.params } }
+  return props.plant && user.value.level === 'management'
+    ? [{ label: plantById[props.plant].name, route: { name: 'Plant', params: { plant: props.plant } } }, own]
+    : [own]
+})
+
+const create = computed(() => {
+  const c = view.value.create ?? list.value.create
+  return c && (user.value.edits || c.everyone) && (!c.only || props.plant) ? c : null
+})
+const createNow = () => (create.value.route ? router.push(create.value.route(props.plant)) : toast.info('That comes with its own page'))
+const download = (only) => {
+  const picked = rows.data.filter((r) => !only || only.includes(r.name))
+  exportCsv(`${base.value.key}.csv`, [columns.value.map((c) => c.label), ...picked.map((r) => columns.value.map((c) => (c.type === 'plant' ? plantById[r.plant]?.name : r[c.key]) ?? ''))])
+}
+const more = computed(() => [
+  { label: 'Export', icon: 'lucide-download', onClick: () => download() },
+  { label: 'Save as view', icon: 'lucide-bookmark-plus', onClick: () => toast.success('View saved for you') },
+])
+const bulk = computed(() => (list.value.bulk ?? []).filter((b) => user.value.edits || b.everyone))
+const run = (action, names, clearPicked) => {
+  if (action.values) rows.update(names, action.values(user.value))
+  toast.success(`${action.done} ${names.length} ${names.length === 1 ? list.value.noun[0] : list.value.noun[1]}`)
+  clearPicked()
+}
+const endOf = (row) => {
+  const { end } = list.value.phone(row, props.plant)
+  return byKey(end)?.type === 'date' ? timeAgo(row[end]) : row[end]
+}
+</script>
+
+<template>
+  <AppHeader :items="crumbs" :back="plant ? { name: 'Plant', params: { plant } } : null">
+    <template #view>
+      <Dropdown :options="viewOptions">
+        <Button variant="ghost" class="!px-1 text-lg-medium" :label="view.label" icon-right="lucide-chevron-down" :icon-left="view.icon ?? 'lucide-list'" />
+      </Dropdown>
+    </template>
+    <Button v-if="create" variant="solid" :label="create.label" icon-left="lucide-plus" @click="createNow" />
+    <template #phone>
+      <Button v-if="create" variant="ghost" icon="lucide-plus" :label="create.label" @click="createNow" />
+    </template>
+  </AppHeader>
+
+  <div class="flex min-h-0 flex-1 flex-col">
+    <StoppedPlants v-if="list.key === 'plants'" class="mx-3 mt-4 sm:mx-5" />
+    <div class="flex items-start justify-between gap-2 px-3 pb-3 pt-4 sm:px-5">
+      <template v-if="isPhone">
+        <Dropdown v-if="views.length > 1 && list.phone" :options="viewOptions">
+          <Button :label="view.label" icon-right="lucide-chevron-down" />
+        </Dropdown>
+        <QuickFilters v-model="quick" :fields="[fields[0]]" class="flex-1" />
+        <FilterButton v-model="filters" :fields="fields" />
+      </template>
+      <template v-else>
+        <QuickFilters v-model="quick" :fields="quickFields" />
+        <div class="flex shrink-0 items-center gap-2">
+          <Button icon="lucide-refresh-cw" label="Refresh" :loading="rows.loading" @click="rows.reload()" />
+          <FilterButton v-model="filters" :fields="fields" />
+          <SortButton v-model="sort" :fields="sortable" />
+          <ColumnsButton v-if="!view.cards" v-model="shown" :fields="fields" @reset="shown = defaults()" />
+          <Dropdown :options="more" align="end">
+            <Button icon="lucide-ellipsis" label="More" />
+          </Dropdown>
+        </div>
+      </template>
+    </div>
+
+    <EmptyState
+      v-if="rows.error"
+      icon="lucide-cloud-off"
+      :title="`${title} could not load`"
+      :text="rows.error.message"
+      :action="{ label: 'Try again', iconLeft: 'lucide-refresh-cw', onClick: () => rows.reload() }"
+      class="flex-1"
+    />
+    <div v-else-if="!rows.data" class="flex-1 space-y-2 px-3 sm:px-5" aria-busy="true">
+      <Skeleton class="h-8 rounded-4" />
+      <Skeleton v-for="i in 10" :key="i" class="h-9 rounded-4" />
+    </div>
+    <EmptyState
+      v-else-if="!rows.data.length"
+      :icon="filtered ? 'lucide-search-x' : list.icon"
+      :title="`No ${list.noun[1]} found`"
+      :text="filtered ? 'Nothing matches these filters.' : (view.empty ?? list.empty)"
+      :action="filtered ? { label: 'Clear filters', onClick: clear } : create ? { label: create.label, iconLeft: 'lucide-plus', onClick: createNow } : undefined"
+      class="flex-1"
+    />
+
+    <div v-else-if="view.cards || (isPhone && !list.phone)" class="flex-1 overflow-y-auto px-3 pb-5 sm:px-5">
+      <PlantCards :rows="rows.data" />
+    </div>
+
+    <List v-else-if="isPhone" class="list-row-px-3" :columns="['minmax(0,1fr)', 'auto']">
+      <FeedRows v-slot="{ item }" :items="rows.data">
+        <FeedRow :route="openRow(item)" class="py-3">
+          <ListCell>
+            <div class="min-w-0">
+              <div class="truncate text-base-medium text-ink-gray-8">{{ list.phone(item, plant).title }}</div>
+              <div class="mt-1.5 truncate text-sm text-ink-gray-5">{{ list.phone(item, plant).text }}</div>
+            </div>
+          </ListCell>
+          <ListCell class="flex-col !items-end gap-1.5">
+            <ListValue v-if="list.phone(item, plant).badge" :column="byKey(list.phone(item, plant).badge)" :row="item" />
+            <span v-if="list.phone(item, plant).end" class="text-sm text-ink-gray-5">{{ endOf(item) }}</span>
+          </ListCell>
+        </FeedRow>
+      </FeedRows>
+    </List>
+
+    <ListView
+      v-else
+      :key="list.key + (view.key ?? '')"
+      class="h-full"
+      :style="{ width: '100%', minWidth }"
+      :columns="columns"
+      :rows="rows.data"
+      row-key="name"
+      :options="{
+        getRowRoute: list.route ? openRow : null,
+        selectable: true,
+        showTooltip: false,
+        resizeColumn: true,
+        rowHeight: 40,
+        selectionText: (n) => `${n} ${n === 1 ? list.noun[0] : list.noun[1]} selected`,
+      }"
+      @update:selections="(s) => (selected = [...s])"
+    >
+      <ListHeader class="mx-3 sm:mx-5">
+        <ListHeaderItem v-for="c in columns" :key="c.key" :item="c">
+          <Button
+            variant="ghost"
+            size="sm"
+            class="!h-4 !px-0 !text-sm !font-normal !text-ink-gray-5 hover:!bg-transparent hover:!text-ink-gray-8"
+            :label="c.label"
+            :icon-right="directionOf(c.key) ? (directionOf(c.key) === 'asc' ? 'lucide-arrow-up' : 'lucide-arrow-down') : undefined"
+            @click="toggleSort(c)"
+          />
+        </ListHeaderItem>
+      </ListHeader>
+      <ListRows class="flex-1">
+        <ListRow v-for="row in rows.data" :key="row.name" v-slot="{ column }" :row="row" class="mx-3 sm:mx-5">
+          <ListRowItem :column="column" :row="row" :item="row[column.key]" :align="column.align">
+            <ListValue :column="column" :row="row" />
+          </ListRowItem>
+        </ListRow>
+      </ListRows>
+      <ListSelectBanner>
+        <template #actions="{ selections, unselectAll }">
+          <div class="flex items-center gap-1">
+            <Button v-for="b in bulk" :key="b.label" variant="ghost" :label="b.label" :icon-left="b.icon" @click="run(b, [...selections], unselectAll)" />
+            <Button variant="ghost" label="Export" icon-left="lucide-download" @click="download([...selections])" />
+          </div>
+        </template>
+      </ListSelectBanner>
+    </ListView>
+
+    <ListFooter
+      v-if="rows.data?.length"
+      v-model="rows.pageLength"
+      class="border-t border-outline-gray-1 px-3 py-2 sm:px-5"
+      :options="{ rowCount: rows.data.length, totalCount: rows.total, pageLengthOptions: [20, 50, 100] }"
+      @load-more="rows.loadMore()"
+    />
+  </div>
+</template>

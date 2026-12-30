@@ -82,20 +82,19 @@
    "x": 0,
    "y": 2955,
    "w": 1440,
-   "h": 937,
+   "h": 900,
    "title": "Plants",
    "page": "app",
    "is_interactive": true
   },
   "CoSetups.dc.html": {
-   "expand": "fill",
-   "is_interactive": true,
-   "x": -1520,
-   "y": 2320,
+   "x": 0,
+   "y": 26372,
    "w": 1440,
    "h": 900,
-   "title": "OLD · 3.1 · Plant and kiosk setups",
-   "page": "old"
+   "title": "Plant and kiosk setups",
+   "page": "app",
+   "is_interactive": true
   },
   "SetupKoyo.dc.html": {
    "expand": "fill",
@@ -158,114 +157,85 @@
    "page": "old"
   },
   "CoPositions.dc.html": {
-   "expand": "fill",
-   "is_interactive": true,
-   "x": 0,
-   "y": 3480,
+   "x": 1520,
+   "y": 26372,
    "w": 1440,
-   "h": 900,
-   "title": "OLD · 4.2 · Positions at every plant",
-   "page": "old"
+   "h": 922,
+   "title": "Positions",
+   "page": "app",
+   "is_interactive": true
   },
   "CoAlarms.dc.html": {
-   "x": -1520,
-   "y": 4640,
+   "x": 0,
+   "y": 15427,
    "w": 1440,
    "h": 900,
-   "title": "OLD · 5.1 · Alarms, all plants",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
+   "title": "Alarms, all plants",
+   "page": "app",
+   "is_interactive": true
   },
   "ListLoading.dc.html": {
-   "x": 0,
-   "y": 4640,
-   "w": 1440,
-   "h": 900,
-   "title": "OLD · 5.2 · List, loading",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
-  },
-  "ListEmpty.dc.html": {
    "x": 1520,
-   "y": 4640,
+   "y": 16817,
    "w": 1440,
    "h": 900,
-   "title": "OLD · 5.3 · List, empty",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
-  },
-  "ListNoResults.dc.html": {
-   "x": 3040,
-   "y": 4640,
-   "w": 1440,
-   "h": 900,
-   "title": "OLD · 5.4 · List, no results",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
+   "title": "Any list, loading",
+   "page": "app",
+   "is_interactive": true
   },
   "ListFailed.dc.html": {
-   "x": 4560,
-   "y": 4640,
+   "x": 3040,
+   "y": 16817,
    "w": 1440,
    "h": 900,
-   "title": "OLD · 5.5 · List, failed to load",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
+   "title": "Any list, could not load",
+   "page": "app",
+   "is_interactive": true
   },
   "CoTrips.dc.html": {
-   "x": 6080,
-   "y": 4640,
+   "x": 0,
+   "y": 18137,
    "w": 1440,
-   "h": 900,
-   "title": "OLD · 5.6 · Interlock trips, all plants",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
+   "h": 963,
+   "title": "Interlock trips, all plants",
+   "page": "app",
+   "is_interactive": true
   },
   "CoProduction.dc.html": {
-   "x": 7600,
-   "y": 4640,
+   "x": 0,
+   "y": 20903,
    "w": 1440,
-   "h": 900,
-   "title": "OLD · 5.7 · Production, all plants, needs ERPNext",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
+   "h": 963,
+   "title": "Production runs, all plants",
+   "page": "app",
+   "is_interactive": true
   },
   "CoDowntime.dc.html": {
-   "x": 9120,
-   "y": 4640,
+   "x": 0,
+   "y": 22286,
    "w": 1440,
-   "h": 900,
-   "title": "OLD · 5.8 · Downtime, all plants",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
+   "h": 963,
+   "title": "Downtime, all plants",
+   "page": "app",
+   "is_interactive": true
   },
   "CoHolds.dc.html": {
-   "x": 10640,
-   "y": 4640,
+   "x": 0,
+   "y": 19520,
    "w": 1440,
-   "h": 900,
-   "title": "OLD · 5.9 · Quality holds, all plants",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
+   "h": 963,
+   "title": "Quality holds, all plants",
+   "page": "app",
+   "is_interactive": true
   },
   "CoMaint.dc.html": {
-   "x": 12160,
-   "y": 4640,
+   "x": 0,
+   "y": 23669,
    "w": 1440,
    "h": 900,
-   "title": "OLD · 5.10 · Maintenance, all plants",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
+   "title": "Maintenance",
+   "page": "app",
+   "is_interactive": true
   },
   "CoReports.dc.html": {
    "x": 13680,
@@ -490,44 +460,23 @@
    "x": 3040,
    "y": 2955,
    "w": 390,
-   "h": 1635,
+   "h": 1346,
    "title": "Phone: plants",
    "page": "app",
    "is_interactive": true
   },
   "MAlarms.dc.html": {
-   "expand": "fill",
-   "is_interactive": true,
-   "x": -580,
-   "y": 9280,
+   "x": 7600,
+   "y": 15427,
    "w": 390,
-   "h": 844,
-   "title": "OLD · 9.3 · Phone: alarms, all plants",
-   "page": "old"
-  },
-  "MAlarmsLoading.dc.html": {
-   "expand": "fill",
-   "is_interactive": true,
-   "x": -110,
-   "y": 9280,
-   "w": 390,
-   "h": 844,
-   "title": "OLD · 9.4 · Phone: alarms, loading",
-   "page": "old"
-  },
-  "MAlarmsNone.dc.html": {
-   "expand": "fill",
-   "is_interactive": true,
-   "x": 360,
-   "y": 9280,
-   "w": 390,
-   "h": 844,
-   "title": "OLD · 9.5 · Phone: alarms, none active",
-   "page": "old"
+   "h": 970,
+   "title": "Phone: alarms, all plants",
+   "page": "app",
+   "is_interactive": true
   },
   "MPlantOffline.dc.html": {
    "x": 6080,
-   "y": 12835,
+   "y": 12546,
    "w": 390,
    "h": 2461,
    "title": "Phone: Plant D, offline",
@@ -546,7 +495,7 @@
   },
   "Main.dc.html": {
    "x": 0,
-   "y": 5010,
+   "y": 4721,
    "w": 1440,
    "h": 1782,
    "title": "Koyo 1, stopped by a trip",
@@ -555,7 +504,7 @@
   },
   "MainSupervisor.dc.html": {
    "x": 1520,
-   "y": 8585,
+   "y": 8296,
    "w": 1440,
    "h": 1782,
    "title": "Koyo 1, shift supervisor, fewer rights",
@@ -574,7 +523,7 @@
   },
   "PlantConnecting.dc.html": {
    "x": 1520,
-   "y": 12835,
+   "y": 12546,
    "w": 1440,
    "h": 1536,
    "title": "Plant D, waiting for first data",
@@ -583,7 +532,7 @@
   },
   "PlantDelayed.dc.html": {
    "x": 3040,
-   "y": 12835,
+   "y": 12546,
    "w": 1440,
    "h": 1628,
    "title": "Oil mill, values arriving late",
@@ -592,7 +541,7 @@
   },
   "PlantD.dc.html": {
    "x": 0,
-   "y": 12835,
+   "y": 12546,
    "w": 1440,
    "h": 1557,
    "title": "Plant D, offline",
@@ -601,7 +550,7 @@
   },
   "PlantNoLayout.dc.html": {
    "x": 4560,
-   "y": 12835,
+   "y": 12546,
    "w": 1440,
    "h": 1311,
    "title": "Rice mill, no layout yet",
@@ -610,7 +559,7 @@
   },
   "PinnedTags.dc.html": {
    "x": 6080,
-   "y": 5010,
+   "y": 4721,
    "w": 1440,
    "h": 1000,
    "title": "Edit pinned tags",
@@ -619,7 +568,7 @@
   },
   "PlantB.dc.html": {
    "x": 1520,
-   "y": 10787,
+   "y": 10498,
    "w": 1440,
    "h": 1628,
    "title": "Plant B, bottled water",
@@ -628,7 +577,7 @@
   },
   "RiceMill.dc.html": {
    "x": 3040,
-   "y": 10787,
+   "y": 10498,
    "w": 1440,
    "h": 1484,
    "title": "Rice mill",
@@ -637,7 +586,7 @@
   },
   "OilMill.dc.html": {
    "x": 0,
-   "y": 10787,
+   "y": 10498,
    "w": 1440,
    "h": 1628,
    "title": "Oil mill",
@@ -646,7 +595,7 @@
   },
   "PoultryFarm.dc.html": {
    "x": 4560,
-   "y": 10787,
+   "y": 10498,
    "w": 1440,
    "h": 1619,
    "title": "Poultry farm",
@@ -654,14 +603,13 @@
    "is_interactive": true
   },
   "Alarms.dc.html": {
-   "x": -1520,
-   "y": 12704,
+   "x": 1520,
+   "y": 15427,
    "w": 1440,
    "h": 900,
-   "title": "OLD · 12.1 · Alarms, Koyo 1",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
+   "title": "Alarms, Koyo 1",
+   "page": "app",
+   "is_interactive": true
   },
   "AlarmDetail.dc.html": {
    "expand": "fill",
@@ -674,24 +622,22 @@
    "page": "old"
   },
   "AlarmsShelved.dc.html": {
-   "x": 1520,
-   "y": 12704,
+   "x": 4560,
+   "y": 15427,
    "w": 1440,
    "h": 900,
-   "title": "OLD · 12.3 · Alarms, shelved",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
+   "title": "Alarms, shelved",
+   "page": "app",
+   "is_interactive": true
   },
   "AlarmsHistory.dc.html": {
-   "x": 3040,
-   "y": 12704,
+   "x": 6080,
+   "y": 15427,
    "w": 1440,
-   "h": 900,
-   "title": "OLD · 12.4 · Alarms, history",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
+   "h": 963,
+   "title": "Alarms, history",
+   "page": "app",
+   "is_interactive": true
   },
   "AlarmsCleared.dc.html": {
    "x": 4560,
@@ -713,35 +659,23 @@
    "is_interactive": true,
    "page": "old"
   },
-  "AlarmsFlood.dc.html": {
-   "x": 7600,
-   "y": 12704,
-   "w": 1440,
-   "h": 900,
-   "title": "OLD · 12.7 · Alarm flood held under one trip",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
-  },
   "AlarmsNone.dc.html": {
-   "x": 9120,
-   "y": 12704,
+   "x": 0,
+   "y": 16817,
    "w": 1440,
    "h": 900,
-   "title": "OLD · 12.8 · Alarms, none active",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
+   "title": "Alarms, none shelved",
+   "page": "app",
+   "is_interactive": true
   },
   "TripList.dc.html": {
-   "x": -1520,
-   "y": 13864,
+   "x": 1520,
+   "y": 18137,
    "w": 1440,
    "h": 900,
-   "title": "OLD · 13.1 · Interlock trips, Koyo 1",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
+   "title": "Interlock trips, Koyo 1",
+   "page": "app",
+   "is_interactive": true
   },
   "Trip.dc.html": {
    "x": 0,
@@ -794,14 +728,13 @@
    "page": "old"
   },
   "HoldList.dc.html": {
-   "x": -1520,
-   "y": 15024,
+   "x": 1520,
+   "y": 19520,
    "w": 1440,
-   "h": 900,
-   "title": "OLD · 14.1 · Quality holds, Koyo 1",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
+   "h": 963,
+   "title": "Quality holds, Koyo 1",
+   "page": "app",
+   "is_interactive": true
   },
   "QualityHold.dc.html": {
    "x": 0,
@@ -854,14 +787,13 @@
    "page": "old"
   },
   "Runs.dc.html": {
-   "x": -1520,
-   "y": 16184,
+   "x": 1520,
+   "y": 20903,
    "w": 1440,
-   "h": 900,
-   "title": "OLD · 15.1 · Production runs, Koyo 1",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
+   "h": 963,
+   "title": "Production runs, Koyo 1",
+   "page": "app",
+   "is_interactive": true
   },
   "RunStart.dc.html": {
    "x": 0,
@@ -914,34 +846,13 @@
    "page": "old"
   },
   "Downtime.dc.html": {
-   "x": -1520,
-   "y": 17344,
-   "w": 1440,
-   "h": 900,
-   "title": "OLD · 16.1 · Downtime, Koyo 1",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
-  },
-  "DowntimeSaved.dc.html": {
-   "x": 0,
-   "y": 17344,
-   "w": 1440,
-   "h": 900,
-   "title": "OLD · 16.2 · Downtime, reason saved",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
-  },
-  "DowntimeAllGiven.dc.html": {
    "x": 1520,
-   "y": 17344,
+   "y": 22286,
    "w": 1440,
-   "h": 900,
-   "title": "OLD · 16.3 · Downtime, every stop has a reason",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
+   "h": 963,
+   "title": "Downtime, Koyo 1",
+   "page": "app",
+   "is_interactive": true
   },
   "Resources.dc.html": {
    "x": -1520,
@@ -1234,54 +1145,31 @@
    "page": "old"
   },
   "Devices.dc.html": {
-   "x": -1520,
-   "y": 23144,
+   "x": 0,
+   "y": 24989,
    "w": 1440,
    "h": 900,
-   "title": "OLD · 21.1 · Devices and tags",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
+   "title": "Devices",
+   "page": "app",
+   "is_interactive": true
   },
   "DevicesSuggestions.dc.html": {
-   "x": 0,
-   "y": 23144,
-   "w": 1440,
-   "h": 900,
-   "title": "OLD · 21.2 · Devices, new ones found",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
-  },
-  "DevicesOffline.dc.html": {
-   "x": 1520,
-   "y": 23144,
-   "w": 1440,
-   "h": 900,
-   "title": "OLD · 21.3 · Device, offline",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
-  },
-  "DevicesBadTag.dc.html": {
    "x": 3040,
-   "y": 23144,
+   "y": 24989,
    "w": 1440,
    "h": 900,
-   "title": "OLD · 21.4 · Tag, out of range",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
+   "title": "Devices found on the network",
+   "page": "app",
+   "is_interactive": true
   },
   "DevicesConfigHistory.dc.html": {
    "x": 4560,
-   "y": 23144,
+   "y": 24989,
    "w": 1440,
    "h": 900,
-   "title": "OLD · 21.5 · Devices, config versions",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
+   "title": "Device config versions",
+   "page": "app",
+   "is_interactive": true
   },
   "AlarmDefs.dc.html": {
    "x": 6080,
@@ -1294,24 +1182,22 @@
    "page": "old"
   },
   "Symbols.dc.html": {
-   "x": 7600,
-   "y": 23144,
+   "x": 0,
+   "y": 27714,
    "w": 1440,
-   "h": 900,
-   "title": "OLD · 21.7 · Symbol library",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
+   "h": 963,
+   "title": "Symbol library",
+   "page": "app",
+   "is_interactive": true
   },
   "SymbolsConnection.dc.html": {
-   "expand": "fill",
-   "is_interactive": true,
-   "x": 9120,
-   "y": 23144,
+   "x": 1520,
+   "y": 27714,
    "w": 1440,
    "h": 900,
-   "title": "OLD · 21.8 · Symbol library, a pipe and its four states",
-   "page": "old"
+   "title": "Symbol library, connections",
+   "page": "app",
+   "is_interactive": true
   },
   "AssetFlow.dc.html": {
    "x": -1520,
@@ -1815,22 +1701,12 @@
   },
   "MPlant.dc.html": {
    "x": 7600,
-   "y": 5010,
+   "y": 4721,
    "w": 390,
    "h": 3155,
    "title": "Phone: Koyo 1",
    "page": "app",
    "is_interactive": true
-  },
-  "MAlarmsPlant.dc.html": {
-   "expand": "fill",
-   "is_interactive": true,
-   "x": -1050,
-   "y": 31264,
-   "w": 390,
-   "h": 844,
-   "title": "OLD · 28.2 · Phone: alarms, this plant only",
-   "page": "old"
   },
   "MAlarm.dc.html": {
    "expand": "fill",
@@ -1860,16 +1736,6 @@
    "w": 390,
    "h": 844,
    "title": "OLD · 28.5 · Phone: quality hold",
-   "page": "old"
-  },
-  "MDowntime.dc.html": {
-   "expand": "fill",
-   "is_interactive": true,
-   "x": 830,
-   "y": 31264,
-   "w": 390,
-   "h": 844,
-   "title": "OLD · 28.6 · Phone: downtime",
    "page": "old"
   },
   "MReason.dc.html": {
@@ -2333,14 +2199,14 @@
    "x": 1520,
    "y": 2955,
    "w": 1440,
-   "h": 1043,
+   "h": 900,
    "title": "Plants, as a list",
    "page": "app",
    "is_interactive": true
   },
   "MainAlert.dc.html": {
    "x": 1520,
-   "y": 5010,
+   "y": 4721,
    "w": 1440,
    "h": 1782,
    "title": "Koyo 1, over an alert limit",
@@ -2349,7 +2215,7 @@
   },
   "MainRun.dc.html": {
    "x": 3040,
-   "y": 5010,
+   "y": 4721,
    "w": 1440,
    "h": 1638,
    "title": "Koyo 1, running",
@@ -2358,7 +2224,7 @@
   },
   "PlantLoading.dc.html": {
    "x": 4560,
-   "y": 5010,
+   "y": 4721,
    "w": 1440,
    "h": 900,
    "title": "Koyo 1, loading",
@@ -2367,10 +2233,55 @@
   },
   "MainHead.dc.html": {
    "x": 0,
-   "y": 8585,
+   "y": 8296,
    "w": 1440,
    "h": 1782,
    "title": "Koyo 1, plant head opens here",
+   "page": "app",
+   "is_interactive": true
+  },
+  "AlarmsPicked.dc.html": {
+   "x": 3040,
+   "y": 15427,
+   "w": 1440,
+   "h": 900,
+   "title": "Alarms, three picked",
+   "page": "app",
+   "is_interactive": true
+  },
+  "Interlocks.dc.html": {
+   "x": 3040,
+   "y": 18137,
+   "w": 1440,
+   "h": 900,
+   "title": "Interlocks",
+   "page": "app",
+   "is_interactive": true
+  },
+  "WorkOrders.dc.html": {
+   "x": 3040,
+   "y": 20903,
+   "w": 1440,
+   "h": 900,
+   "title": "Work orders",
+   "page": "app",
+   "is_interactive": true
+  },
+  "DowntimeReasons.dc.html": {
+   "x": 3040,
+   "y": 22286,
+   "w": 1440,
+   "h": 900,
+   "title": "Downtime, needs a reason",
+   "page": "app",
+   "is_interactive": true
+  },
+  "DevicesTags.dc.html": {
+   "x": 1520,
+   "y": 24989,
+   "w": 1440,
+   "h": 963,
+   "title": "Tags",
    "page": "app",
    "is_interactive": true
   }
@@ -2401,29 +2312,46 @@
   "PlantDelayed.dc.html",
   "PlantNoLayout.dc.html",
   "MPlantOffline.dc.html",
+  "CoAlarms.dc.html",
+  "Alarms.dc.html",
+  "AlarmsPicked.dc.html",
+  "AlarmsShelved.dc.html",
+  "AlarmsHistory.dc.html",
+  "MAlarms.dc.html",
+  "AlarmsNone.dc.html",
+  "ListLoading.dc.html",
+  "ListFailed.dc.html",
+  "CoTrips.dc.html",
+  "TripList.dc.html",
+  "Interlocks.dc.html",
+  "CoHolds.dc.html",
+  "HoldList.dc.html",
+  "CoProduction.dc.html",
+  "Runs.dc.html",
+  "WorkOrders.dc.html",
+  "CoDowntime.dc.html",
+  "Downtime.dc.html",
+  "DowntimeReasons.dc.html",
+  "CoMaint.dc.html",
+  "Devices.dc.html",
+  "DevicesTags.dc.html",
+  "DevicesSuggestions.dc.html",
+  "DevicesConfigHistory.dc.html",
+  "CoSetups.dc.html",
+  "CoPositions.dc.html",
+  "Symbols.dc.html",
+  "SymbolsConnection.dc.html",
   "LevelMap.dc.html",
   "Login.dc.html",
   "LoginKiosk.dc.html",
   "LoginNoPlant.dc.html",
   "DashboardMenu.dc.html",
-  "CoSetups.dc.html",
   "SetupKoyo.dc.html",
   "SetupPoultry.dc.html",
   "SetupCopy.dc.html",
   "SetupReset.dc.html",
   "SetupUpdate.dc.html",
   "PositionCompare.dc.html",
-  "CoPositions.dc.html",
-  "CoAlarms.dc.html",
-  "ListLoading.dc.html",
-  "ListEmpty.dc.html",
-  "ListNoResults.dc.html",
-  "ListFailed.dc.html",
-  "CoTrips.dc.html",
-  "CoProduction.dc.html",
-  "CoDowntime.dc.html",
-  "CoHolds.dc.html",
-  "CoMaint.dc.html",
   "CoReports.dc.html",
   "AddPlantDetails.dc.html",
   "AddPlant.dc.html",
@@ -2445,40 +2373,26 @@
   "CompanyAPI.dc.html",
   "CompanyWhatsApp.dc.html",
   "CompanyTB.dc.html",
-  "MAlarms.dc.html",
-  "MAlarmsLoading.dc.html",
-  "MAlarmsNone.dc.html",
   "MYou.dc.html",
   "KioskPin.dc.html",
-  "Alarms.dc.html",
   "AlarmDetail.dc.html",
-  "AlarmsShelved.dc.html",
-  "AlarmsHistory.dc.html",
   "AlarmsCleared.dc.html",
   "AlarmsEscalated.dc.html",
-  "AlarmsFlood.dc.html",
-  "AlarmsNone.dc.html",
-  "TripList.dc.html",
   "Trip.dc.html",
   "TripSampleFailed.dc.html",
   "TripAwaitingRelease.dc.html",
   "TripAwaitingReset.dc.html",
   "TripRestarted.dc.html",
-  "HoldList.dc.html",
   "QualityHold.dc.html",
   "HoldDeviation.dc.html",
   "HoldReadyClose.dc.html",
   "HoldPostFailed.dc.html",
   "HoldClosed.dc.html",
-  "Runs.dc.html",
   "RunStart.dc.html",
   "RunDetail.dc.html",
   "RunEndConfirm.dc.html",
   "RunPostFailed.dc.html",
   "RunNoERPNext.dc.html",
-  "Downtime.dc.html",
-  "DowntimeSaved.dc.html",
-  "DowntimeAllGiven.dc.html",
   "Resources.dc.html",
   "ResourcesDieselLow.dc.html",
   "ResourcesGrid.dc.html",
@@ -2508,14 +2422,7 @@
   "CheckEditPoultry.dc.html",
   "CheckLocked.dc.html",
   "RecordEdit.dc.html",
-  "Devices.dc.html",
-  "DevicesSuggestions.dc.html",
-  "DevicesOffline.dc.html",
-  "DevicesBadTag.dc.html",
-  "DevicesConfigHistory.dc.html",
   "AlarmDefs.dc.html",
-  "Symbols.dc.html",
-  "SymbolsConnection.dc.html",
   "AssetFlow.dc.html",
   "FlowProposing.dc.html",
   "FlowRejected.dc.html",
@@ -2566,11 +2473,9 @@
   "SettingsCloud.dc.html",
   "ConnUplinkDown.dc.html",
   "ConnCodeExpired.dc.html",
-  "MAlarmsPlant.dc.html",
   "MAlarm.dc.html",
   "MTrip.dc.html",
   "MHold.dc.html",
-  "MDowntime.dc.html",
   "MReason.dc.html",
   "MRun.dc.html",
   "MHandover.dc.html",
@@ -2922,7 +2827,7 @@
   "app-live": {
    "kind": "link",
    "x": 0,
-   "y": 15716,
+   "y": 29097,
    "w": 2880,
    "h": 1888,
    "href": "https://claude.ai/artifact/HaWTwnqMa55gxVeabT7S47",
@@ -2953,7 +2858,7 @@
   },
   "app-r2": {
    "x": 0,
-   "y": 4770,
+   "y": 4481,
    "text": "Factory page, Koyo 1",
    "kind": "title1",
    "maxW": 5000,
@@ -2961,7 +2866,7 @@
   },
   "app-r3": {
    "x": 0,
-   "y": 8345,
+   "y": 8056,
    "text": "Factory page, who opens it",
    "kind": "title1",
    "maxW": 5000,
@@ -2969,7 +2874,7 @@
   },
   "app-r4": {
    "x": 0,
-   "y": 10547,
+   "y": 10258,
    "text": "Factory page, other factories",
    "kind": "title1",
    "maxW": 5000,
@@ -2977,15 +2882,95 @@
   },
   "app-r5": {
    "x": 0,
-   "y": 12595,
+   "y": 12306,
    "text": "Factory page, no data yet or late",
+   "kind": "title1",
+   "maxW": 5000,
+   "page": "app"
+  },
+  "app-r6": {
+   "x": 0,
+   "y": 15187,
+   "text": "Alarms",
+   "kind": "title1",
+   "maxW": 5000,
+   "page": "app"
+  },
+  "app-r7": {
+   "x": 0,
+   "y": 16577,
+   "text": "Any list: empty, loading, could not load",
+   "kind": "title1",
+   "maxW": 5000,
+   "page": "app"
+  },
+  "app-r8": {
+   "x": 0,
+   "y": 17897,
+   "text": "Interlock trips",
+   "kind": "title1",
+   "maxW": 5000,
+   "page": "app"
+  },
+  "app-r9": {
+   "x": 0,
+   "y": 19280,
+   "text": "Quality holds",
+   "kind": "title1",
+   "maxW": 5000,
+   "page": "app"
+  },
+  "app-r10": {
+   "x": 0,
+   "y": 20663,
+   "text": "Production",
+   "kind": "title1",
+   "maxW": 5000,
+   "page": "app"
+  },
+  "app-r11": {
+   "x": 0,
+   "y": 22046,
+   "text": "Downtime",
+   "kind": "title1",
+   "maxW": 5000,
+   "page": "app"
+  },
+  "app-r12": {
+   "x": 0,
+   "y": 23429,
+   "text": "Maintenance",
+   "kind": "title1",
+   "maxW": 5000,
+   "page": "app"
+  },
+  "app-r13": {
+   "x": 0,
+   "y": 24749,
+   "text": "Devices and tags",
+   "kind": "title1",
+   "maxW": 5000,
+   "page": "app"
+  },
+  "app-r14": {
+   "x": 0,
+   "y": 26132,
+   "text": "Plant and kiosk setups",
+   "kind": "title1",
+   "maxW": 5000,
+   "page": "app"
+  },
+  "app-r15": {
+   "x": 0,
+   "y": 27474,
+   "text": "Symbol library",
    "kind": "title1",
    "maxW": 5000,
    "page": "app"
   },
   "app-r99": {
    "x": 0,
-   "y": 15476,
+   "y": 28857,
    "text": "The app itself, running",
    "kind": "title1",
    "maxW": 5000,

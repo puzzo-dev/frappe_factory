@@ -4,7 +4,7 @@ The pages of the Frappe Factory portal as a Vue 3 app on the real `frappe-ui` pa
 
 Only the portal at `/factory` is drawn. The workspace comes from Frappe by itself.
 
-**Built so far:** Dashboard, Plants and the plant page. [SCREENS.md](SCREENS.md) says which page and state replaces each of the 231 boards in `../boards/`. Until a page is built, its board is still the design for its content and flow, not for its look.
+**Built so far:** Dashboard, the plant page and every list: plants, alarms, interlock trips, quality holds, production runs, work orders, downtime, maintenance, shift handovers, devices and tags, plant and kiosk setups, positions and symbols. [SCREENS.md](SCREENS.md) says which page and state replaces each of the boards in `../boards/`. Until a page is built, its board is still the design for its content and flow, not for its look.
 
 ```sh
 npm install
@@ -23,6 +23,7 @@ The same split as Frappe CRM's `frontend/src`.
 | --- | --- |
 | `pages/` | One component per route |
 | `components/`, `components/Layouts/` | Shared parts; the shell, sidebar, page header and account menu |
+| `lists/` | One entry a list: its DocType, columns, quick filters, saved views, actions and the page a row opens. `pages/List.vue` draws them all |
 | `components/custom/` | The only parts that are not frappe-ui, listed below |
 | `data/` | **The seam.** Each file has one composable and, at the top, the call that replaces it |
 | `stores/`, `composables/`, `utils/` | The signed-in person; phone or desktop; CSV export |
@@ -40,8 +41,8 @@ DocTypes and methods are the ones in `../../erd.md` and `../../trd.md` unless ma
 | | Active alarms, open trips | Alarm: `status`, `acked_by`. Interlock Trip: `tripped_at`, `restarted_at` |
 | | Work orders, shortages, inspections, production plan | ERPNext: Work Order, Quality Inspection, Production Plan. Leave these cards and the list out when a plant has no ERPNext |
 | | Stopped plant alert | Interlock Trip: `steps` done of all, `tripped_at` |
-| Plants | Cards and list | `plants.list()` from Plant Status: `state`, `good_qty_shift`, `open_alarms_p1` to `p3`, `last_seen`. OEE is **new** on it |
-| | Connections | Factory Configuration (setup) and IoT Device Registry: `device_name`, `firmware`, `last_seen` |
+| Any list | Rows, filters, sort, count | `useList` on the DocType in its `lists/` entry, and `frappe.client.get_count`. The call is written out at the top of `data/lists.js`. A saved view is Frappe's own List View Settings and List Filter |
+| Plants | Cards and list | `plants.list()` from Plant Status: `state`, `good_qty_shift`, `open_alarms_p1` to `p3`, `last_seen`. OEE and the day's plan are **new** on it. What a plant runs on and its edge box are columns, from Factory Configuration and IoT Device Registry |
 | Plant | Pinned tags | `plant.get_snapshot(area)`, Tag: `label`, `unit`, `lo`, `hi`, `lo_lo`, `hi_hi`; the last 60 minutes from `plant.get_series`. Which tags are pinned, and their order, is a **new** record per plant |
 | | Alert at the top | The open Interlock Trip, else the worst Alarm, else `last_seen` |
 | | Layout | Plant Floor Layout with its widgets, and HMI Symbol |
@@ -58,9 +59,10 @@ Rights are checked on the server. Hiding a button for a shift supervisor is only
 
 | Part | Why |
 | --- | --- |
+| `components/custom/SymbolDrawing.vue` | One plant symbol, an SVG kept on its HMI Symbol record |
 | `components/custom/PlantMimic.vue` | The live process drawing. frappe-ui has charts but no process diagram. It is one SVG per layout, coloured only with frappe-ui's tokens. Here the drawings are fixed files; in the app they come from Plant Floor Layout, and state changes set classes on them |
 
-The layout editor and the kiosk keypad will be the other two.
+The layout editor and the kiosk keypad will be the others.
 
 ## Where the patterns come from
 
@@ -68,20 +70,21 @@ The layout editor and the kiosk keypad will be the other two.
 | --- | --- |
 | Shell, sidebar, phone tabs | Frappe CRM: 240 px sidebar, app menu at the top, flat list with small icons, Collapse at the bottom. Built with `DesktopShell`, `Sidebar` and `MobileShell`, as in the Tickets recipes |
 | Dashboard | Frappe CRM's: Refresh in the page header, a filter row under it, five `NumberCard`s a row, then charts two across in `ChartCard` at `h-80` |
-| Plants | A CRM list: quick filters on the left, view on the right. The list is frappe-ui's `List`, as in the Tickets recipe |
+| Any list | The CRM site's list: view menu in the header, quick filters at the start of the row, then Refresh, Filter, Sort, Columns and More, a gray header bar with checkboxes, 40 px rows that open the record, an action bar for picked rows, and a footer with 20, 50, 100, Load More and the count. It is `ListView` from `frappe-ui/experimental`, the component that CRM site uses. frappe-ui calls it parked until `frappe-ui/list` has columns set by data, so it is used in one file only, `pages/List.vue`. A phone gets `frappe-ui/list` rows |
+| Plant cards | Name and status on one line, then output against the plan, which leads, then OEE and alarms in columns that end at the card's edge. The same places on every card; a figure that is not known is a dash |
 | Plant | Content with a 20rem panel on the right, as a CRM record |
 
 ### Where it differs from Frappe CRM on purpose
 
 The user's own CRM site was the reference on 30 Dec 2026.
 
-- **Cards have a thin border, CRM's have a soft shadow, and its list has a gray header bar.** Those are an older frappe-ui. 1.3.0 draws them as they are here, and nothing overrides it.
+- **Cards have a thin border, CRM's have a soft shadow.** That is an older frappe-ui. 1.3.0 draws them as they are here, and nothing overrides it.
 - **OEE, plan attainment and downtime show their change** since the period before, in red or green. It is `NumberCard`'s own `delta`. The other cards are a label and a number, and hovering says what the number counts.
 - **A stopped plant gets an Alert above the cards.** CRM has nothing that urgent.
 - **Pinned tags carry their limit and a small trend**, because a reading means nothing without its limit.
 - **Plants opens as cards**, with List one click away. The user asked for a card per plant.
 - **The plant page has its panel on the right**, like a CRM deal and unlike a contact, because the live drawing needs the room and is read first.
-- **Lists have no page size or Load More yet.** Six plants fit. Alarms, trips and the other long lists get CRM's footer.
+- **Downtime has no timeline or reasons tab.** Reasons are a chart on the dashboard and a column to sort and filter by.
 - **Notifications are not in the sidebar.** The user put them in the app menu; they come with that menu's own round.
 
 frappe-ui's recipes cap a dashboard's width. Every page here fills the space beside the sidebar instead, as the user decided and as CRM does.

@@ -7,6 +7,7 @@ import { parse } from 'vue/compiler-sfc'
 
 const files = fs.readdirSync('src', { recursive: true }).filter((f) => f.endsWith('.vue'))
 const customParts = {
+  'components/custom/SymbolDrawing.vue': 'a symbol of the plant drawings, an SVG kept in its own record',
   'components/custom/PlantMimic.vue': 'the live process drawing: frappe-ui has no process diagram',
 }
 const controls = new Set(['a', 'button', 'input', 'select', 'option', 'textarea', 'table', 'thead', 'tbody', 'tr', 'td', 'th', 'dialog', 'details', 'summary', 'progress', 'meter', 'form', 'label'])
