@@ -31,4 +31,5 @@ Written by `checks/views.mjs` from `src/lists/index.js`, and part of `npm run ch
 | Config versions | Version | Status: Live, Replaced | None | List | In a plant only |  |
 | Plant and kiosk setups | Kiosk Profile | Against the template: Same, Changed, New version | None | List | In a plant and across plants | Not a status: a comparison with the template |
 | Positions | Position | Against the template: Same, Changed | None | List | In a plant and across plants |  |
+| Layouts | Plant Floor Layout | Status: Draft open, Pending approval, Published | None | List | In a plant only | A plant has one layout an area, so there is nothing to sort into columns |
 | Symbol library | HMI Symbol | None | None | List | Everywhere |  |

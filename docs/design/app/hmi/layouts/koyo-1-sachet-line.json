@@ -1,6 +1,7 @@
 {
  "name": "koyo-1-sachet-line",
  "plant": "koyo-1",
+ "area": "Process",
  "title": "Treatment and filling",
  "description": "Borehole to ten fillers, with the quarantine loop",
  "version": 4,

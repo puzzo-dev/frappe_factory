@@ -17,7 +17,7 @@ export function portAt(item, symbol, portId) {
 const level = (side) => side === 'left' || side === 'right'
 // Only level and upright runs: a corner is added where two points don't line up.
 export function pathOf(connection, itemOf, symbolOf) {
-  const end = (e) => itemOf(e.item) && portAt(itemOf(e.item), symbolOf(itemOf(e.item).symbol), e.port)
+  const end = (e) => (e.item ? itemOf(e.item) && symbolOf(itemOf(e.item).symbol) && portAt(itemOf(e.item), symbolOf(itemOf(e.item).symbol), e.port) : { x: e.x, y: e.y, side: null })
   const a = end(connection.from)
   const b = end(connection.to)
   if (!a || !b) return null
@@ -30,7 +30,7 @@ export function pathOf(connection, itemOf, symbolOf) {
   if (!via.length && level(a.side) && level(b.side) && a.y !== b.y) {
     const x = round((a.x + b.x) / 2)
     add({ x, y: a.y }), add({ x, y: b.y })
-  } else if (!via.length && !level(a.side) && !level(b.side) && a.x !== b.x) {
+  } else if (!via.length && a.side && b.side && !level(a.side) && !level(b.side) && a.x !== b.x) {
     const y = round((a.y + b.y) / 2)
     add({ x: a.x, y }), add({ x: b.x, y })
   }
@@ -38,7 +38,7 @@ export function pathOf(connection, itemOf, symbolOf) {
     const q = points.at(-1)
     if (q.x !== p.x && q.y !== p.y) {
       const last = i === via.length
-      const across = i === 0 && points.length === 1 ? level(a.side) : last ? !level(b.side) : points.length > 1 && points.at(-2).x === q.x
+      const across = i === 0 && points.length === 1 ? level(a.side) : last ? b.side && !level(b.side) : points.length > 1 && points.at(-2).x === q.x
       add(across ? { x: p.x, y: q.y } : { x: q.x, y: p.y })
     }
     add(p)
@@ -63,6 +63,7 @@ export function arrows(points, s = 4.5) {
   }).join(' ')
 }
 export function bars(points) {
+  if (points.length < 2) return ''
   const { x, y, u, v } = at([...legs(points)].sort((p, q) => q[2] - p[2])[0])
   return [-3, 3].map((k) => `M${round(x + u * k - v * 7)} ${round(y + v * k + u * 7)} L${round(x + u * k + v * 7)} ${round(y + v * k - u * 7)}`).join(' ')
 }

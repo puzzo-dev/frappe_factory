@@ -1,6 +1,7 @@
 {
  "name": "poultry-farm-houses",
  "plant": "poultry-farm",
+ "area": "Process",
  "title": "Layer houses and egg room",
  "description": "Feed mill, water line, four layer houses and the egg room",
  "version": 1,

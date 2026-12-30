@@ -465,6 +465,31 @@ export const lists = {
     phone: (r) => ({ title: r.title, text: r.after, badge: 'state' }),
   },
 
+  layouts: {
+    doctype: 'Plant Floor Layout',
+    scope: 'plant',
+    title: 'Layouts',
+    noun: ['layout', 'layouts'],
+    icon: 'lucide-layout-dashboard',
+    empty: 'Draw one from the process flow, or start blank.',
+    noKanban: 'A plant has one layout an area, so there is nothing to sort into columns',
+    quick: ['title', 'area', 'state'],
+    sort: [{ key: 'title', direction: 'asc' }],
+    create: { label: 'New layout', form: 'layout' },
+    columns: [
+      { key: 'title', label: 'Layout', type: 'title', width: 2 },
+      { key: 'area', label: 'Area', width: '6.5rem', options: ['Process', 'Utilities'] },
+      { key: 'state', label: 'Status', type: 'badge', theme: { 'Draft open': 'blue', 'Pending approval': 'amber', Published: 'green' }, width: '8.5rem' },
+      { key: 'live', label: 'Live version', width: '6.5rem' },
+      { key: 'draft', label: 'Draft', width: '5rem' },
+      { key: 'items', label: 'Items', type: 'number', align: 'right', width: '4.5rem' },
+      { key: 'by', label: 'Changed by', type: 'user', width: '9rem' },
+      { key: 'at', label: 'Changed', type: 'date', width: '7rem' },
+    ],
+    route: at('Layout', 'layout'),
+    phone: (r) => ({ title: r.title, text: `${r.live}, ${r.by}`, badge: 'state', end: 'at' }),
+  },
+
   symbols: {
     doctype: 'HMI Symbol',
     title: 'Symbol library',

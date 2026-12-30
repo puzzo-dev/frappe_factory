@@ -8,6 +8,7 @@ import { parse } from 'vue/compiler-sfc'
 const files = fs.readdirSync('src', { recursive: true }).filter((f) => f.endsWith('.vue'))
 const customParts = {
   'components/custom/SymbolDrawing.vue': 'one symbol of the HMI library, drawn from its JSON',
+  'components/custom/LayoutCanvas.vue': 'the drawing surface of the layout editor, around PlantDrawing',
   'components/custom/PlantDrawing.vue': 'the one renderer of plant layouts: frappe-ui has no process diagram',
 }
 // Frappe's own packages beside frappe-ui, and one that Frappe CRM uses too.

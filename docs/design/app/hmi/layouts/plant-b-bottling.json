@@ -1,6 +1,7 @@
 {
  "name": "plant-b-bottling",
  "plant": "plant-b",
+ "area": "Process",
  "title": "Treatment and bottling",
  "description": "Raw water to packs of 12",
  "version": 4,

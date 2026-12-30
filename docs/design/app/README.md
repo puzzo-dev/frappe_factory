@@ -130,6 +130,8 @@ The code in `src/hmi` has no Vue in it, so the page, the editor, the kiosk and t
 
 Koyo 1 is drawn from one layout with three sets of values: `koyo-1.running`, `koyo-1.alert` and `koyo-1.tripped`. The check holds that only the parts that should change do.
 
+The layout editor (`pages/LayoutEditor.vue`, `components/LayoutEditor/`, `stores/layoutEditor.js`) edits the layout's JSON and nothing else. Every change goes through one `change` call, which gives undo and redo. The toolbar, palette, panels and dialogs are frappe-ui; `components/custom/LayoutCanvas.vue` adds the grid, dragging and joining ports around the same `PlantDrawing.vue` the plant page uses. A draft can hold a loose end; publishing is refused until it is joined. `src/hmi/diff.js` words what changed, and puts two drafts together when someone else published first.
+
 What the DocTypes in `docs/trd.md` and `docs/erd.md` don't have yet and this needs:
 
 - Plant Floor Layout: the connections, with their kind, ports, route, what they carry and what they follow. A child table (Plant Floor Connection) or a JSON field.

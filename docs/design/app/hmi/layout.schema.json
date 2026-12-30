@@ -5,10 +5,11 @@
  "description": "One layout of one plant. In the app: `Plant Floor Layout` with `Plant Floor Widget` rows for the items. Positions and sizes are in layout units, y down.",
  "type": "object",
  "additionalProperties": false,
- "required": ["name", "plant", "title", "description", "version", "status", "canvas", "items", "connections"],
+ "required": ["name", "plant", "area", "title", "description", "version", "status", "canvas", "items", "connections"],
  "properties": {
   "name": {"type": "string", "pattern": "^[a-z0-9-]+$"},
   "plant": {"type": "string"},
+  "area": {"description": "Process is what the plant page shows, Utilities what Resources shows.", "enum": ["Process", "Utilities"]},
   "title": {"type": "string"},
   "description": {"type": "string"},
   "version": {"type": "integer", "minimum": 1},
@@ -92,10 +93,11 @@
      "items": {
       "type": "object",
       "additionalProperties": false,
-      "oneOf": [{"required": ["tag"]}, {"required": ["text"]}],
+      "oneOf": [{"required": ["tag"]}, {"required": ["text"]}, {"required": ["show_state"]}],
       "properties": {
        "tag": {"$ref": "#/$defs/tag"},
        "text": {"type": "string"},
+       "show_state": {"description": "Shows the state in words.", "const": true},
        "slot": {"description": "`center`, `right` or a slot of the symbol. Without one it stands under the label.", "type": "string"},
        "prefix": {"type": "string"},
        "unit": {"type": "string"},
@@ -108,10 +110,16 @@
   },
   "state": {"description": "`offline`, `stale` and `unmeasured` come from a value's quality, never from a rule.", "enum": ["running", "stopped", "fault", "blocked"]},
   "end": {
-   "type": "object",
-   "additionalProperties": false,
-   "required": ["item", "port"],
-   "properties": {"item": {"$ref": "#/$defs/id"}, "port": {"description": "`HMI Symbol Port.port_id`", "type": "string"}}
+   "description": "A port of an item. In a draft an end can still hang loose at a point; that can't be published.",
+   "oneOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": ["item", "port"],
+     "properties": {"item": {"$ref": "#/$defs/id"}, "port": {"description": "`HMI Symbol Port.port_id`", "type": "string"}}
+    },
+    {"type": "object", "additionalProperties": false, "required": ["x", "y"], "properties": {"x": {"type": "number"}, "y": {"type": "number"}}}
+   ]
   },
   "connection": {
    "description": "Product moves from `from` to `to`. The route holds only the corners between them.",

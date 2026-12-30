@@ -1,4 +1,10 @@
 {
+ "EM-1.KW": {"label": "Grid load", "unit": "kW", "decimals": 0},
+ "GEN-1.KW": {"label": "Generator load", "unit": "kW", "decimals": 0, "hi": 110},
+ "LT-901": {"label": "Diesel day tank", "unit": "%", "decimals": 0, "lo": 30, "lo_lo": 10},
+ "GRID.OK": {"label": "Grid has voltage", "unit": "", "decimals": 0},
+ "ATS-1.GEN": {"label": "Changeover on generator", "unit": "", "decimals": 0},
+ "GEN-1.RUN": {"label": "GEN-1 running", "unit": "", "decimals": 0},
  "LT-101": {"label": "T1 raw level", "unit": "%", "decimals": 0, "lo": 25},
  "LT-201": {"label": "T2 permeate level", "unit": "%", "decimals": 0, "lo": 30},
  "LT-401": {"label": "T4 verification level", "unit": "%", "decimals": 0},

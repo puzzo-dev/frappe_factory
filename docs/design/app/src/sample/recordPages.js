@@ -21,6 +21,8 @@ export const pageStates = {
   Run: { live: 'Running', refused: 'Ended, not posted', alone: 'Without ERPNext' },
   PlantHandover: { live: 'Draft', blocked: 'Can not close yet', submitted: 'Submitted', accepted: 'Accepted' },
   Stop: { live: 'Needs a reason', given: 'Reason given' },
+  Layout: { live: 'Editing', blank: 'New and empty', loose: 'A pipe with a loose end', conflict: 'Someone else published first' },
+  PlantFlow: { live: 'Published', waiting: 'A change to approve', rejected: 'A change was rejected', deadend: 'A path ends nowhere', locked: 'No approval workflow' },
   PlantResources: { live: 'Live', diesel: 'Diesel low', grid: 'On the grid', unmeasured: 'A source not measured' },
 }
 

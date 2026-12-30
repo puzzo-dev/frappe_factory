@@ -1,6 +1,7 @@
 {
  "name": "plant-d-sachet-line",
  "plant": "plant-d",
+ "area": "Process",
  "title": "Treatment and filling",
  "description": "Raw water to six fillers",
  "version": 2,

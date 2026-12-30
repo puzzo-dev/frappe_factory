@@ -23,6 +23,7 @@ const alarms = useAlarms(props.plant)
 const now = computed(() => page.data)
 const layout = computed(() => publishedLayout(props.plant))
 const to = (name, params) => ({ name, params: { plant: props.plant, ...params } })
+const editRoute = computed(() => (layout.value ? to('Layout', { layout: layout.value.name }) : to('PlantLayouts')))
 const crumbs = computed(() => [
   ...(user.value.level === 'management' ? [{ label: 'Plants', route: { name: 'Plants' } }] : []),
   { label: info.value.name, route: to('Plant') },
@@ -82,7 +83,7 @@ const limits = computed(() => now.value.trend.limits.map((l) => ({ ...l, color: 
       {{ now.live }}
     </span>
     <Badge v-if="now" :theme="statusTheme[now.status]" :label="now.status" size="lg" />
-    <Button v-if="user.edits" label="Edit layout" icon-left="lucide-pencil" :route="to('PlantLayouts')" />
+    <Button v-if="user.edits" label="Edit layout" icon-left="lucide-pencil" :route="editRoute" />
     <template #phone>
       <Badge v-if="now" :theme="statusTheme[now.status]" :label="now.status" size="lg" />
       <Dropdown
@@ -90,7 +91,7 @@ const limits = computed(() => now.value.trend.limits.map((l) => ({ ...l, color: 
         align="end"
         :options="[
           { label: 'Edit pinned tags', icon: 'lucide-pin', onClick: () => (editing = true) },
-          { label: 'Edit layout', icon: 'lucide-pencil', onClick: () => router.push(to('PlantLayouts')) },
+          { label: 'Edit layout', icon: 'lucide-pencil', onClick: () => router.push(editRoute) },
         ]"
       >
         <Button variant="ghost" icon="lucide-ellipsis" label="More" />
@@ -150,7 +151,7 @@ const limits = computed(() => now.value.trend.limits.map((l) => ({ ...l, color: 
             icon="lucide-layout-dashboard"
             title="No layout yet"
             text="Draw one from the process flow, or start blank."
-            :action="user.edits ? { label: 'Create layout', variant: 'solid', onClick: () => router.push(to('PlantLayouts')) } : null"
+            :action="user.edits ? { label: 'Create layout', variant: 'solid', onClick: () => router.push(editRoute) } : null"
           />
         </section>
 

@@ -40,6 +40,7 @@ export const format = (value, tag = {}, figure = {}) => {
   return `${figure.prefix ?? ''}${text}${unit === '%' || unit.startsWith('/') ? unit : unit && ` ${unit}`}`
 }
 function figureOf(figure, shown, tags, live) {
+  if (figure.show_state) return { text: shown.label, tone: states[shown.state].tone ?? 'plain' }
   if (figure.text != null) return { text: figure.text, tone: 'plain' }
   if (figure.state_when_stopped && shown.state !== 'running') return { text: shown.label, tone: states[shown.state].tone ?? 'plain' }
   const now = live.tags[figure.tag]
@@ -79,8 +80,9 @@ export function evaluate(layout, { symbols, tags, live }) {
   const itemOf = (id) => layout.items.find((i) => i.id === id)
   const connections = layout.connections.map((c) => {
     const points = pathOf(c, itemOf, symbolOf)
-    const follows = c.state?.follows ?? [c.from.item]
-    const by = following(follows, items)
+    const follows = c.state?.follows ?? [c.from.item].filter(Boolean)
+    // A line with a loose end carries nothing.
+    const by = c.from.item && c.to.item ? following(follows, items) : 'stopped'
     const when = c.state?.when ?? []
     const known = when.every((w) => quality(live, w.tag) === 'Good')
     const flow =

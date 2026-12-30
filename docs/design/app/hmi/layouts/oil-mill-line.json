@@ -1,6 +1,7 @@
 {
  "name": "oil-mill-line",
  "plant": "oil-mill",
+ "area": "Process",
  "title": "Pressing and refining",
  "description": "Soybean seed to bottled oil",
  "version": 1,

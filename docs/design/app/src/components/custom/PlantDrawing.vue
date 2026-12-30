@@ -12,9 +12,11 @@ const props = defineProps({
   symbols: { type: Object, required: true },
   tags: { type: Object, required: true },
   live: { type: Object, required: true },
-  // The layout editor shows ports and what is selected, and hides the key.
+  // The layout editor shows ports and what is selected, and hides the key and the frame.
   ports: Boolean,
   selected: { type: String, default: null },
+  line: { type: String, default: null },
+  alarms: { type: Boolean, default: true },
   bare: Boolean,
   still: Boolean,
 })
@@ -91,6 +93,9 @@ const markerAt = (item) => {
 const portsOf = (item) => symbolOf(item).ports.map((p) => ({ ...p, ...portAt(item, symbolOf(item), p.port_id) }))
 const box = computed(() => props.layout.items.find((i) => i.id === props.selected))
 
+const chosen = computed(() => shown.value.connections.find((c) => c.id === props.line && c.d))
+const loose = computed(() => props.layout.connections.flatMap((c) => [c.from, c.to].filter((e) => !e.item).map((e) => ({ ...e, id: c.id }))))
+
 // The key names only the states this drawing shows now.
 const key = computed(() => {
   const seen = new Set(Object.values(shown.value.items).map((i) => i.state))
@@ -113,7 +118,8 @@ const flowKey = computed(() => ['running', 'off', 'blocked', 'nodata'].filter((f
       >
         <slot name="under" />
         <g stroke-linejoin="round">
-          <path v-for="l in thin" :key="l.id" :d="l.d" :stroke="l.look.edge" stroke-width="1.2" stroke-dasharray="3 2.5" @pointerdown="emit('connection', l.id, $event)" />
+          <path v-for="l in thin" :key="l.id" :d="l.d" :stroke="l.look.edge" stroke-width="1.2" stroke-dasharray="3 2.5" pointer-events="none" />
+          <path v-for="l in thin" :key="`${l.id} hit`" :d="l.d" stroke="transparent" stroke-width="10" pointer-events="stroke" @pointerdown="emit('connection', l.id, $event)" />
           <g v-for="run in runs" :key="run.id">
             <path v-for="l in run.lines" :key="l.id" :d="l.d" stroke="var(--surface-base)" :stroke-width="l.kind.case + 5" stroke-linecap="butt" pointer-events="none" />
             <path
@@ -155,7 +161,7 @@ const flowKey = computed(() => ['running', 'off', 'blocked', 'nodata'].filter((f
             stroke-linejoin="round"
             paint-order="stroke"
           >{{ t.text }}</text>
-          <g v-if="now.alarm" :transform="markerAt(item)">
+          <g v-if="now.alarm && alarms" :transform="markerAt(item)">
             <rect x="-7" y="-7" width="14" height="14" rx="3" :fill="markers[now.alarm]" stroke="var(--surface-base)" stroke-width="1.5" />
             <text y="3.8" text-anchor="middle" fill="var(--surface-base)" font-size="10.5" font-weight="600">{{ now.alarm }}</text>
           </g>
@@ -165,6 +171,10 @@ const flowKey = computed(() => ['running', 'off', 'blocked', 'nodata'].filter((f
           <g v-for="{ item } in items" :key="item.id">
             <circle v-for="p in portsOf(item)" :key="p.port_id" :cx="p.x" :cy="p.y" r="3.2" fill="var(--surface-base)" stroke="var(--ink-blue-6)" stroke-width="1.4" @pointerdown.stop="emit('port', item.id, p.port_id, $event)" />
           </g>
+        </template>
+        <path v-if="chosen" :d="chosen.d" stroke="var(--ink-blue-6)" stroke-width="2" pointer-events="none" />
+        <template v-for="c in loose" :key="c.id">
+          <circle :cx="c.x" :cy="c.y" r="6" fill="var(--surface-red-2)" stroke="var(--ink-red-7)" stroke-width="1.5" pointer-events="none" />
         </template>
         <rect v-if="box" :x="box.x - 3" :y="box.y - 3" :width="box.w + 6" :height="box.h + 6" rx="4" stroke="var(--ink-blue-6)" stroke-width="1.5" pointer-events="none" />
         <slot name="over" :shown="shown" />

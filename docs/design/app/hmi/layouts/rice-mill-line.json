@@ -1,6 +1,7 @@
 {
  "name": "rice-mill-line",
  "plant": "rice-mill",
+ "area": "Process",
  "title": "Milling line",
  "description": "Paddy intake to 50 kg bags",
  "version": 2,

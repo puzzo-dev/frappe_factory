@@ -2,6 +2,8 @@
 // rows are written out; older ones are made from them so that paging, filters
 // and counts have something to work on.
 import { reactive } from 'vue'
+import { today } from './dates'
+import { layoutInfo } from './layouts'
 import { alarms, workOrders } from './records'
 import { plants } from './plants'
 import { layouts, symbols } from '@/data/hmi'
@@ -9,7 +11,6 @@ import { kinds } from '@/hmi/looks'
 
 const site = Object.fromEntries(plants.map((p) => [p.id, p.name]))
 const K = 'koyo-1', O = 'oil-mill', B = 'plant-b', R = 'rice-mill', P = 'poultry-farm', D = 'plant-d'
-const today = (t) => `2026-11-22T${t}:00`
 const nov = (d, t) => `2026-11-${String(d).padStart(2, '0')}T${t}:00`
 const oct = (d, t) => `2026-10-${String(d).padStart(2, '0')}T${t}:00`
 const back = (days, t) => {
@@ -319,6 +320,14 @@ const symbolRows = [
   ...Object.values(symbols).map((s) => ({ name: `${s.symbol_code}-v${s.version}`, title: s.symbol_name, pack: s.pack, owner: s.is_standard ? 'Built in' : 'Your company', version: `v${s.version}`, ports: s.ports.length, reads: s.reads.join(', '), used: usedIn(s.symbol_code) })),
 ]
 
+const layoutRows = Object.values(layouts).map((l) => {
+  const { by, at, draft } = layoutInfo[l.name]
+  return {
+    name: l.name, plant: l.plant, title: l.title, area: l.area, items: l.items.length, connections: l.connections.length, live: `v${l.version}`,
+    draft: draft ? `v${l.version + 1}` : '', state: draft?.pending ? 'Pending approval' : draft ? 'Draft open' : 'Published', by: draft?.by ?? by, at: draft?.at ?? at,
+  }
+})
+
 const urgency = { Tripped: 0, Offline: 1, Alert: 2, Running: 3 }
 const plantRows = plants.map((p) => ({
   ...p, name: p.id, title: p.name, plant: p.id, urgency: urgency[p.status],
@@ -336,5 +345,5 @@ export const sampleLists = reactive({
   interlocks,
   holds: sites(holds).map((h, i) => ({ ...h, closed: h.state === 'Closed' ? plus(h.at, 1500 + ((i * 7) % 11) * 260) : '' })),
   downtime: sites(downtime), production: runs, workOrders: orders, jobCards,
-  maintenance: jobs, handovers, devices, tags, versions, setups, positions, symbols: symbolRows,
+  maintenance: jobs, handovers, devices, tags, versions, setups, positions, symbols: symbolRows, layouts: layoutRows,
 })

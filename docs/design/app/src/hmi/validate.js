@@ -4,7 +4,7 @@ import { kinds, states } from './looks.js'
 
 export function validateLayout(layout, { symbols, tags }) {
   const found = []
-  const add = (level, where, text) => found.push({ level, ...where, text })
+  const add = (level, where, text, many) => found.push({ level, ...where, text, many })
   const ids = new Set()
   const byId = Object.fromEntries(layout.items.map((i) => [i.id, i]))
   const readable = (tag, where, name) => {
@@ -28,8 +28,8 @@ export function validateLayout(layout, { symbols, tags }) {
     for (const id of item.state?.follows ?? []) if (!byId[id]) add('error', where, `${item.id} follows ${id}, which isn't on the layout`)
     if (item.level) readable(item.level.tag, where, item.id)
     for (const f of item.figures ?? []) if (f.tag) readable(f.tag, where, item.id)
-    if (symbol.bindings.some((b) => b.property === 'Level' && b.required) && !item.level) add('warning', where, `${item.id} has no level tag, so it will show empty`)
-    if (symbol.bindings.some((b) => b.property === 'State') && !item.state) add('warning', where, `${item.id} has no state tag, so it will never show as running`)
+    if (symbol.bindings.some((b) => b.property === 'Level' && b.required) && !item.level) add('warning', where, `${item.id} has no level tag, so it will show empty`, 'have no level tag, so they will show empty')
+    if (symbol.bindings.some((b) => b.property === 'State') && !item.state) add('warning', where, `${item.id} has no state tag, so it will never show as running`, 'have no state tag, so they will never show as running')
     const { width, height } = layout.canvas
     if (item.x < 0 || item.y < 0 || item.x + item.w > width || item.y + item.h > height) add('warning', where, `${item.id} is partly off the canvas`)
   }
@@ -43,7 +43,7 @@ export function validateLayout(layout, { symbols, tags }) {
     if (!kinds[c.kind]) add('error', where, `${c.id} is an unknown kind of connection, ${c.kind}`)
     for (const [name, end] of [['starts', c.from], ['ends', c.to]]) {
       const item = byId[end?.item]
-      if (!item) add('error', where, `${kind} ${c.id} ${name} at nothing: join it to a port`)
+      if (!item) add('error', where, `${kind} ${c.id} ${name} at nothing. Join it to a port`)
       else if (symbols[item.symbol] && !symbols[item.symbol].ports.some((p) => p.port_id === end.port)) add('error', where, `${kind} ${c.id} ${name} at a port ${item.id} doesn't have, ${end.port}`)
       if (item) joined.add(item.id)
     }
@@ -54,10 +54,21 @@ export function validateLayout(layout, { symbols, tags }) {
   return found
 }
 
+// More than three of one kind read as one line.
+export function inShort(problems) {
+  const groups = {}
+  for (const p of problems) (groups[p.many ?? p.text] ??= []).push(p)
+  return Object.values(groups).flatMap((g) => {
+    if (g.length < 4) return g
+    const names = g.map((p) => p.item)
+    return [{ ...g[0], text: `${names.slice(0, 3).join(', ')} and ${names.length - 3} more ${g[0].many}` }]
+  })
+}
+
 // The layout and the process flow must tell the same story.
 export function compareWithFlow(layout, flow) {
   const asset = Object.fromEntries(layout.items.map((i) => [i.id, i.asset]))
-  const drawn = new Set(layout.connections.filter((c) => c.kind !== 'signal').map((c) => `${asset[c.from.item]} → ${asset[c.to.item]}`))
+  const drawn = new Set(layout.connections.filter((c) => c.kind !== 'signal' && c.from.item && c.to.item).map((c) => `${asset[c.from.item]} → ${asset[c.to.item]}`))
   const listed = new Set(flow.links.map((l) => `${l.from_asset} → ${l.to_asset}`))
   return [
     ...[...listed].filter((l) => !drawn.has(l)).map((l) => ({ level: 'warning', text: `${l} is in the process flow and not on the layout` })),
@@ -79,4 +90,20 @@ export function validateFlow(flow) {
   }
   for (const at of Object.keys(next)) walk(at, [])
   return found
+}
+
+// Where a path stops without reaching a filler, a store or a drain. A warning,
+// because a plant can be half entered.
+export const deadEnds = (flow, isEnd) => {
+  const from = new Set(flow.links.filter((l) => !l.is_return).map((l) => l.from_asset))
+  return [...new Set(flow.links.filter((l) => !l.is_return).map((l) => l.to_asset))].filter((a) => !from.has(a) && !flow.links.some((l) => l.is_return && l.from_asset === a) && !isEnd(a))
+}
+
+// Every asset after this one, or before it with `up`. Return lines are left out.
+export function along(flow, asset, up = false) {
+  const [a, b] = up ? ['to_asset', 'from_asset'] : ['from_asset', 'to_asset']
+  const seen = new Set()
+  const walk = (at) => flow.links.filter((l) => !l.is_return && l[a] === at && !seen.has(l[b])).forEach((l) => (seen.add(l[b]), walk(l[b])))
+  walk(asset)
+  return [...seen]
 }

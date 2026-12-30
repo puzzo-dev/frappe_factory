@@ -79,6 +79,7 @@ export function drawKind(code, flow = 'running') {
   const kind = kinds[code]
   const look = flows[flow]
   if (kind.thin) return `<path d="M3 24 H45" stroke="${look.edge}" stroke-width="1.5" stroke-dasharray="4 3"/>`
+  if (look.dotted) return `<path d="M4 24 H45" stroke="${look.edge}" stroke-width="3" stroke-dasharray="0.1 7" stroke-linecap="round"/>`
   return [
     `<path d="M3 24 H45" stroke="${look.edge}" stroke-width="${kind.case + 2}"/>`,
     look.bore && `<path d="M3 24 H45" stroke="${look.bore}" stroke-width="${kind.bore + 1.4}"/>`,
