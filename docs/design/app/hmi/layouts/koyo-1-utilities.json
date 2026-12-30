@@ -56,9 +56,9 @@
    "w": 72.0,
    "h": 72.0,
    "label": {"text": "DT-1 diesel", "at": "bottom"},
-   "level": {"tag": "LT-901"},
+   "level": {"tag": "LT-901.LVL"},
    "contents": "diesel",
-   "figures": [{"tag": "LT-901"}]
+   "figures": [{"tag": "LT-901.LVL"}]
   },
   {
    "id": "GEN-1",

@@ -2,11 +2,11 @@
 // rows are written out; older ones are made from them so that paging, filters
 // and counts have something to work on.
 import { reactive } from 'vue'
-import { today } from './dates'
+import { ago, today } from './dates'
 import { layoutInfo } from './layouts'
 import { alarms, workOrders } from './records'
 import { plants } from './plants'
-import { layouts, symbols } from '@/data/hmi'
+import { layouts, symbols, tagsOfPlant, valuesOf } from '@/data/hmi'
 import { kinds } from '@/hmi/looks'
 
 const site = Object.fromEntries(plants.map((p) => [p.id, p.name]))
@@ -229,7 +229,6 @@ const handovers = Array.from({ length: 64 }, (_, i) => {
 })
 
 // Devices and tags, Koyo 1
-const ago = (s) => new Date(Date.UTC(2026, 10, 22, 8, 46) - s * 1000).toISOString().slice(0, 19)
 const devices = rows(['name', 'title', 'what', 'protocol', 'address', 'tags', 'state', 'firmware', 'seen'], [
   ['opsedge-k1', 'OpsEdge K1', 'Reads and keeps every other device', 'Edge agent', '192.168.10.10', 0, 'Online', 'v0.4.2', ago(2)],
   ['plc-1', 'PLC-1', 'Treatment and filling', 'Modbus TCP', '192.168.10.20:502', 48, 'Online', '3.2.1', ago(2)],
@@ -242,6 +241,7 @@ const devices = rows(['name', 'title', 'what', 'protocol', 'address', 'tags', 's
   ['em-1', 'EM-1 energy meter', 'Grid incomer', 'Modbus TCP', '192.168.10.31:502', 6, 'Offline', '4.0', ago(7800)],
 ]).map((r) => ({ ...r, plant: K, site: site[K] }))
 const tag = (name, title, address, unit, poll, deadband, value, quality = 'Good', interlock = '', device = 'PLC-1') => ({ name, title, address, poll, deadband, reading: `${value}${unit && unit !== '%' ? ' ' : ''}${unit}`, quality, interlock, device, write: 'No', plant: K, site: site[K] })
+const live = valuesOf('koyo-1.tripped').tags
 const tags = [
   tag('AT-401.LEAD', 'Lead at SP-1', 'IR 30001, 4 to 20 mA', 'µg/L', '2 s', '0.05', '2.1', 'Good', 'IL-01', 'AT-401 analyser'),
   tag('AT-303.TURB', 'Turbidity', 'HR 40107, F32', 'NTU', '2 s', '0.01', '0.21', 'Good', 'IL-02'),
@@ -266,6 +266,9 @@ const tags = [
   ...Array.from({ length: 10 }, (_, i) => tag(`F${i + 1}.COUNT`, `F${i + 1} good sachets`, `factory/koyo/filler/${i + 1}/good`, '', '1 s', '1', String(3486 - i * 41), 'Good', '', 'Filler PLCs')),
   ...Array.from({ length: 10 }, (_, i) => tag(`F${i + 1}.TJAW`, `F${i + 1} jaw temperature`, `factory/koyo/filler/${i + 1}/tjaw`, '°C', '1 s', '1', i === 8 ? '96' : String(141 + (i % 4)), i === 8 ? 'Bad' : 'Good', '', 'Filler PLCs')),
 ]
+// Every other tag the plant's layouts read, from the same definitions they use.
+const listed = new Set(tags.map((t) => t.name))
+for (const [name, t] of Object.entries(tagsOfPlant(K))) if (!listed.has(name)) tags.push(tag(name, t.label, t.unit ? `HR 402${String(tags.length).padStart(2, '0')}, F32` : `DI 100${tags.length}`, t.unit, t.unit ? '5 s' : '1 s', t.unit ? '0.5' : 'Any change', String(live[name]?.value ?? '')))
 const versions = rows(['name', 'title', 'by', 'state', 'at'], [
   ['v18', 'AT-401 alert limit 4 to 5 µg/L', 'Ngozi E.', 'Live', nov(18, '16:20')],
   ['v17', 'Added EM-1 energy meter with 6 tags', 'Ibrahim K.', 'Replaced', nov(12, '09:41')],
@@ -274,6 +277,8 @@ const versions = rows(['name', 'title', 'by', 'state', 'at'], [
   ['v14', 'Poll time of all levels 2 s to 5 s', 'Ibrahim K.', 'Replaced', oct(15, '10:02')],
 ]).map((r) => ({ ...r, plant: K, site: site[K] }))
 
+// A device counts the tags that are read from it.
+for (const d of devices) d.tags = tags.filter((t) => t.device === d.title || (d.name === 'filler-plcs' && t.device === 'Filler PLCs')).length || (d.state === 'Found' ? d.tags : 0)
 // Plant and kiosk setups
 const setups = rows(['name', 'title', 'plant', 'kind', 'template', 'changes', 'by', 'at'], [
   ['koyo-1-page', 'Koyo 1 page', K, 'Plant page', 'Sachet and bottled water v3', 4, 'Ngozi E.', nov(18, '16:20')],

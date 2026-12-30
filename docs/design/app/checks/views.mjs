@@ -46,6 +46,7 @@ if (!/plant: \{ type: String, required: true \}/.test(boardFile) || !/r\.plant =
 // or a row of buttons that nobody has listed here, fails.
 const buttonsFor = {
   'pages/Dashboard.vue': 'the period, the dashboard’s own filter, on the page and not in its header',
+  'pages/Trends.vue': 'the time the charts show, on the page and not in its header',
   'components/Gantt/GanttView.vue': 'the scale of the time line',
 }
 const pickers = new Set(['Select', 'TabButtons', 'Tabs', 'MultiSelect', 'Combobox', 'Checkbox', 'TextInput'])

@@ -89,7 +89,7 @@
   },
   "CoSetups.dc.html": {
    "x": 9120,
-   "y": 37918,
+   "y": 41617,
    "w": 1440,
    "h": 900,
    "title": "Plant and kiosk setups",
@@ -97,68 +97,62 @@
    "is_interactive": true
   },
   "SetupKoyo.dc.html": {
-   "expand": "fill",
-   "is_interactive": true,
    "x": 0,
-   "y": 2320,
+   "y": 45775,
    "w": 1440,
    "h": 900,
-   "title": "OLD · 3.2 · What Koyo 1 changed",
-   "page": "old"
+   "title": "Setup, water plant",
+   "page": "app",
+   "is_interactive": true
   },
   "SetupPoultry.dc.html": {
-   "expand": "fill",
-   "is_interactive": true,
    "x": 1520,
-   "y": 2320,
+   "y": 45775,
    "w": 1440,
    "h": 900,
-   "title": "OLD · 3.3 · What the poultry farm changed",
-   "page": "old"
+   "title": "Setup, poultry farm",
+   "page": "app",
+   "is_interactive": true
   },
   "SetupCopy.dc.html": {
-   "expand": "fill",
-   "is_interactive": true,
-   "x": 3040,
-   "y": 2320,
+   "x": 4560,
+   "y": 45775,
    "w": 1440,
    "h": 900,
-   "title": "OLD · 3.4 · Copy a setup to other plants",
-   "page": "old"
+   "title": "Setup, copy to other plants",
+   "page": "app",
+   "is_interactive": true
   },
   "SetupReset.dc.html": {
-   "expand": "fill",
-   "is_interactive": true,
-   "x": 4560,
-   "y": 2320,
+   "x": 6080,
+   "y": 45775,
    "w": 1440,
    "h": 900,
-   "title": "OLD · 3.5 · Go back to the template",
-   "page": "old"
+   "title": "Setup, go back to the template",
+   "page": "app",
+   "is_interactive": true
   },
   "SetupUpdate.dc.html": {
-   "expand": "fill",
-   "is_interactive": true,
-   "x": 6080,
-   "y": 2320,
+   "x": 7600,
+   "y": 45775,
    "w": 1440,
    "h": 900,
-   "title": "OLD · 3.6 · A new template version meets a plant’s own changes",
-   "page": "old"
+   "title": "Setup, a new template version",
+   "page": "app",
+   "is_interactive": true
   },
   "PositionCompare.dc.html": {
-   "expand": "fill",
-   "is_interactive": true,
-   "x": -1520,
-   "y": 3480,
+   "x": 7600,
+   "y": 44455,
    "w": 1440,
    "h": 900,
-   "title": "OLD · 4.1 · Quality engineer in water, poultry and oil, side by side",
-   "page": "old"
+   "title": "One position compared across plants",
+   "page": "app",
+   "is_interactive": true
   },
   "CoPositions.dc.html": {
    "x": 10640,
-   "y": 37918,
+   "y": 41617,
    "w": 1440,
    "h": 922,
    "title": "Positions",
@@ -349,7 +343,7 @@
   },
   "CompanyGeneral.dc.html": {
    "x": 0,
-   "y": 44970,
+   "y": 52764,
    "w": 1440,
    "h": 1000,
    "title": "Settings, General",
@@ -358,7 +352,7 @@
   },
   "CompanyUsers.dc.html": {
    "x": 1520,
-   "y": 44970,
+   "y": 52764,
    "w": 1440,
    "h": 1000,
    "title": "Settings, Users",
@@ -367,7 +361,7 @@
   },
   "CompanyRoles.dc.html": {
    "x": 3040,
-   "y": 44970,
+   "y": 52764,
    "w": 1440,
    "h": 1000,
    "title": "Settings, Roles and levels",
@@ -376,7 +370,7 @@
   },
   "CompanyKiosks.dc.html": {
    "x": 4560,
-   "y": 44970,
+   "y": 52764,
    "w": 1440,
    "h": 1000,
    "title": "Settings, Kiosks",
@@ -385,7 +379,7 @@
   },
   "CompanyTemplates.dc.html": {
    "x": 6080,
-   "y": 44970,
+   "y": 52764,
    "w": 1440,
    "h": 1000,
    "title": "Settings, Process templates",
@@ -394,7 +388,7 @@
   },
   "QHTemplate.dc.html": {
    "x": 9120,
-   "y": 44970,
+   "y": 52764,
    "w": 1440,
    "h": 1000,
    "title": "Settings, a hold template",
@@ -403,7 +397,7 @@
   },
   "CompanyERPNext.dc.html": {
    "x": 10640,
-   "y": 44970,
+   "y": 52764,
    "w": 1440,
    "h": 1000,
    "title": "Settings, ERPNext",
@@ -412,7 +406,7 @@
   },
   "CompanyAPI.dc.html": {
    "x": 12160,
-   "y": 44970,
+   "y": 52764,
    "w": 1440,
    "h": 1000,
    "title": "Settings, API and webhooks",
@@ -421,7 +415,7 @@
   },
   "CompanyWhatsApp.dc.html": {
    "x": 13680,
-   "y": 44970,
+   "y": 52764,
    "w": 1440,
    "h": 1000,
    "title": "Settings, WhatsApp",
@@ -430,7 +424,7 @@
   },
   "CompanyTB.dc.html": {
    "x": 15200,
-   "y": 44970,
+   "y": 52764,
    "w": 1440,
    "h": 1000,
    "title": "Settings, ThingsBoard",
@@ -827,58 +821,53 @@
    "is_interactive": true
   },
   "Resources.dc.html": {
-   "x": -1520,
-   "y": 18504,
+   "x": 0,
+   "y": 36535,
    "w": 1440,
-   "h": 900,
-   "title": "OLD · 17.1 · Resources",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
+   "h": 1402,
+   "title": "Resources, on the generator",
+   "page": "app",
+   "is_interactive": true
   },
   "ResourcesDieselLow.dc.html": {
-   "x": 0,
-   "y": 18504,
+   "x": 1520,
+   "y": 36535,
    "w": 1440,
-   "h": 900,
-   "title": "OLD · 17.2 · Resources, diesel under its reorder point",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
+   "h": 1545,
+   "title": "Resources, diesel is low",
+   "page": "app",
+   "is_interactive": true
   },
   "ResourcesGrid.dc.html": {
-   "x": 1520,
-   "y": 18504,
+   "x": 3040,
+   "y": 36535,
    "w": 1440,
-   "h": 900,
-   "title": "OLD · 17.3 · Resources, the grid is back",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
+   "h": 1402,
+   "title": "Resources, on the grid",
+   "page": "app",
+   "is_interactive": true
   },
   "ResourcesNotMeasured.dc.html": {
-   "x": 3040,
-   "y": 18504,
+   "x": 4560,
+   "y": 36535,
    "w": 1440,
-   "h": 900,
-   "title": "OLD · 17.4 · Resources, power source not measured",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
+   "h": 1545,
+   "title": "Resources, the power source isn’t measured",
+   "page": "app",
+   "is_interactive": true
   },
   "Trends.dc.html": {
-   "x": -1520,
-   "y": 19664,
+   "x": 0,
+   "y": 38500,
    "w": 1440,
-   "h": 900,
-   "title": "OLD · 18.1 · Trends",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "old"
+   "h": 1203,
+   "title": "Trends, Koyo 1",
+   "page": "app",
+   "is_interactive": true
   },
   "Handover.dc.html": {
    "x": 0,
-   "y": 36535,
+   "y": 40234,
    "w": 1440,
    "h": 900,
    "title": "Shift handover, draft",
@@ -887,7 +876,7 @@
   },
   "HandoverBlocked.dc.html": {
    "x": 4560,
-   "y": 36535,
+   "y": 40234,
    "w": 1440,
    "h": 900,
    "title": "Shift handover, can not close yet",
@@ -896,7 +885,7 @@
   },
   "HandoverSubmitted.dc.html": {
    "x": 6080,
-   "y": 36535,
+   "y": 40234,
    "w": 1440,
    "h": 900,
    "title": "Shift handover, submitted",
@@ -905,7 +894,7 @@
   },
   "HandoverAccepted.dc.html": {
    "x": 7600,
-   "y": 36535,
+   "y": 40234,
    "w": 1440,
    "h": 900,
    "title": "Shift handover, accepted",
@@ -914,7 +903,7 @@
   },
   "HandoverHistory.dc.html": {
    "x": 9120,
-   "y": 36535,
+   "y": 40234,
    "w": 1440,
    "h": 963,
    "title": "Shift handovers / List",
@@ -923,7 +912,7 @@
   },
   "SettingsPlantPage.dc.html": {
    "x": 1520,
-   "y": 46390,
+   "y": 54184,
    "w": 1440,
    "h": 1000,
    "title": "Plant settings, Plant page, water",
@@ -932,7 +921,7 @@
   },
   "SettingsPlantPagePoultry.dc.html": {
    "x": 3040,
-   "y": 46390,
+   "y": 54184,
    "w": 1440,
    "h": 1000,
    "title": "Plant settings, Plant page, poultry",
@@ -941,7 +930,7 @@
   },
   "SettingsKiosks.dc.html": {
    "x": 15200,
-   "y": 47810,
+   "y": 55604,
    "w": 1440,
    "h": 1000,
    "title": "Plant settings, Kiosks, water",
@@ -950,7 +939,7 @@
   },
   "SettingsKiosksPoultry.dc.html": {
    "x": 16720,
-   "y": 47810,
+   "y": 55604,
    "w": 1440,
    "h": 1000,
    "title": "Plant settings, Kiosks, poultry",
@@ -1009,7 +998,7 @@
   },
   "SettingsPositions.dc.html": {
    "x": 0,
-   "y": 47810,
+   "y": 55604,
    "w": 1440,
    "h": 1000,
    "title": "Plant settings, Positions, water",
@@ -1018,7 +1007,7 @@
   },
   "SettingsPositionsPoultry.dc.html": {
    "x": 1520,
-   "y": 47810,
+   "y": 55604,
    "w": 1440,
    "h": 1000,
    "title": "Plant settings, Positions, poultry",
@@ -1027,7 +1016,7 @@
   },
   "PositionEdit.dc.html": {
    "x": 3040,
-   "y": 47810,
+   "y": 55604,
    "w": 1440,
    "h": 1000,
    "title": "A position, water",
@@ -1036,7 +1025,7 @@
   },
   "PositionEditPoultry.dc.html": {
    "x": 4560,
-   "y": 47810,
+   "y": 55604,
    "w": 1440,
    "h": 1000,
    "title": "A position, poultry",
@@ -1045,7 +1034,7 @@
   },
   "SettingsChecks.dc.html": {
    "x": 6080,
-   "y": 47810,
+   "y": 55604,
    "w": 1440,
    "h": 1000,
    "title": "Plant settings, Checks and records, water",
@@ -1054,7 +1043,7 @@
   },
   "SettingsChecksPoultry.dc.html": {
    "x": 7600,
-   "y": 47810,
+   "y": 55604,
    "w": 1440,
    "h": 1000,
    "title": "Plant settings, Checks and records, poultry",
@@ -1063,7 +1052,7 @@
   },
   "CheckEdit.dc.html": {
    "x": 9120,
-   "y": 47810,
+   "y": 55604,
    "w": 1440,
    "h": 1000,
    "title": "A check, water",
@@ -1072,7 +1061,7 @@
   },
   "CheckEditPoultry.dc.html": {
    "x": 10640,
-   "y": 47810,
+   "y": 55604,
    "w": 1440,
    "h": 1000,
    "title": "A check, poultry",
@@ -1081,7 +1070,7 @@
   },
   "CheckLocked.dc.html": {
    "x": 12160,
-   "y": 47810,
+   "y": 55604,
    "w": 1440,
    "h": 1000,
    "title": "A check tied to an interlock",
@@ -1090,7 +1079,7 @@
   },
   "RecordEdit.dc.html": {
    "x": 13680,
-   "y": 47810,
+   "y": 55604,
    "w": 1440,
    "h": 1000,
    "title": "A record, poultry",
@@ -1099,7 +1088,7 @@
   },
   "Devices.dc.html": {
    "x": 0,
-   "y": 37918,
+   "y": 41617,
    "w": 1440,
    "h": 900,
    "title": "Devices / List",
@@ -1108,7 +1097,7 @@
   },
   "DevicesSuggestions.dc.html": {
    "x": 3040,
-   "y": 37918,
+   "y": 41617,
    "w": 1440,
    "h": 900,
    "title": "Devices / List, filtered to found on the network",
@@ -1117,7 +1106,7 @@
   },
   "DevicesConfigHistory.dc.html": {
    "x": 6080,
-   "y": 37918,
+   "y": 41617,
    "w": 1440,
    "h": 900,
    "title": "Config versions",
@@ -1126,7 +1115,7 @@
   },
   "AlarmDefs.dc.html": {
    "x": 3040,
-   "y": 49230,
+   "y": 57024,
    "w": 1440,
    "h": 1000,
    "title": "Plant settings, Alarm definitions",
@@ -1135,7 +1124,7 @@
   },
   "Symbols.dc.html": {
    "x": 12160,
-   "y": 37918,
+   "y": 41617,
    "w": 1440,
    "h": 963,
    "title": "Symbol library",
@@ -1144,7 +1133,7 @@
   },
   "SymbolsConnection.dc.html": {
    "x": 13680,
-   "y": 37918,
+   "y": 41617,
    "w": 1440,
    "h": 900,
    "title": "Symbol library, filtered to connections",
@@ -1153,7 +1142,7 @@
   },
   "AssetFlow.dc.html": {
    "x": 0,
-   "y": 39301,
+   "y": 47095,
    "w": 1440,
    "h": 2266,
    "title": "Process flow, Koyo 1, with an asset picked",
@@ -1162,7 +1151,7 @@
   },
   "FlowProposing.dc.html": {
    "x": 3040,
-   "y": 39301,
+   "y": 47095,
    "w": 1440,
    "h": 900,
    "title": "Process flow, a supervisor proposes a change",
@@ -1171,7 +1160,7 @@
   },
   "FlowRejected.dc.html": {
    "x": 4560,
-   "y": 39301,
+   "y": 47095,
    "w": 1440,
    "h": 2365,
    "title": "Process flow, a change was rejected",
@@ -1180,7 +1169,7 @@
   },
   "FlowDeadEnd.dc.html": {
    "x": 6080,
-   "y": 39301,
+   "y": 47095,
    "w": 1440,
    "h": 2265,
    "title": "Process flow, a path ends nowhere",
@@ -1189,7 +1178,7 @@
   },
   "FlowReadOnly.dc.html": {
    "x": 7600,
-   "y": 39301,
+   "y": 47095,
    "w": 1440,
    "h": 2365,
    "title": "Process flow, no approval workflow",
@@ -1198,7 +1187,7 @@
   },
   "LayoutEditor.dc.html": {
    "x": 3040,
-   "y": 42130,
+   "y": 49924,
    "w": 1440,
    "h": 1000,
    "title": "Layout editor, a pump and the tag that runs it",
@@ -1207,7 +1196,7 @@
   },
   "LayoutConnection.dc.html": {
    "x": 6080,
-   "y": 42130,
+   "y": 49924,
    "w": 1440,
    "h": 1000,
    "title": "Layout editor, a pipe: running, off, blocked, no data",
@@ -1216,7 +1205,7 @@
   },
   "LayoutConnect.dc.html": {
    "x": 7600,
-   "y": 42130,
+   "y": 49924,
    "w": 1440,
    "h": 1000,
    "title": "Layout editor, joining two ports",
@@ -1225,7 +1214,7 @@
   },
   "LayoutLooseEnd.dc.html": {
    "x": 9120,
-   "y": 42130,
+   "y": 49924,
    "w": 1440,
    "h": 1000,
    "title": "Layout editor, a pipe with a loose end",
@@ -1234,7 +1223,7 @@
   },
   "LayoutEmpty.dc.html": {
    "x": 0,
-   "y": 43550,
+   "y": 51344,
    "w": 1440,
    "h": 1000,
    "title": "Layout editor, new and empty",
@@ -1243,7 +1232,7 @@
   },
   "LayoutFromFlow.dc.html": {
    "x": 1520,
-   "y": 43550,
+   "y": 51344,
    "w": 1440,
    "h": 1000,
    "title": "Layout editor, drawn from the process flow",
@@ -1252,7 +1241,7 @@
   },
   "LayoutPreview.dc.html": {
    "x": 10640,
-   "y": 42130,
+   "y": 49924,
    "w": 1440,
    "h": 1000,
    "title": "Layout editor, preview",
@@ -1261,7 +1250,7 @@
   },
   "LayoutPublishConfirm.dc.html": {
    "x": 12160,
-   "y": 42130,
+   "y": 49924,
    "w": 1440,
    "h": 1000,
    "title": "Layout editor, publish",
@@ -1270,7 +1259,7 @@
   },
   "LayoutConflict.dc.html": {
    "x": 13680,
-   "y": 42130,
+   "y": 49924,
    "w": 1440,
    "h": 1000,
    "title": "Layout editor, someone else published first",
@@ -1279,7 +1268,7 @@
   },
   "LayoutPublished.dc.html": {
    "x": 15200,
-   "y": 42130,
+   "y": 49924,
    "w": 1440,
    "h": 1000,
    "title": "Layout editor, published",
@@ -1288,7 +1277,7 @@
   },
   "LayoutUtilities.dc.html": {
    "x": 3040,
-   "y": 43550,
+   "y": 51344,
    "w": 1440,
    "h": 1000,
    "title": "Layout editor, power and diesel",
@@ -1297,7 +1286,7 @@
   },
   "LayoutPlantB.dc.html": {
    "x": 4560,
-   "y": 43550,
+   "y": 51344,
    "w": 1440,
    "h": 1000,
    "title": "Layout editor, Plant B",
@@ -1306,7 +1295,7 @@
   },
   "LayoutPlantD.dc.html": {
    "x": 6080,
-   "y": 43550,
+   "y": 51344,
    "w": 1440,
    "h": 1000,
    "title": "Layout editor, Plant D",
@@ -1315,7 +1304,7 @@
   },
   "LayoutRice.dc.html": {
    "x": 7600,
-   "y": 43550,
+   "y": 51344,
    "w": 1440,
    "h": 1000,
    "title": "Layout editor, Rice mill, waiting for approval",
@@ -1324,7 +1313,7 @@
   },
   "LayoutOil.dc.html": {
    "x": 9120,
-   "y": 43550,
+   "y": 51344,
    "w": 1440,
    "h": 1000,
    "title": "Layout editor, Oil mill",
@@ -1333,7 +1322,7 @@
   },
   "LayoutPoultry.dc.html": {
    "x": 10640,
-   "y": 43550,
+   "y": 51344,
    "w": 1440,
    "h": 1000,
    "title": "Layout editor, Poultry farm",
@@ -1342,7 +1331,7 @@
   },
   "SettingsGeneral.dc.html": {
    "x": 0,
-   "y": 46390,
+   "y": 54184,
    "w": 1440,
    "h": 1000,
    "title": "Plant settings, General and where it is in ERPNext",
@@ -1351,7 +1340,7 @@
   },
   "SettingsShifts.dc.html": {
    "x": 0,
-   "y": 49230,
+   "y": 57024,
    "w": 1440,
    "h": 1000,
    "title": "Plant settings, Shifts",
@@ -1360,7 +1349,7 @@
   },
   "SettingsReasons.dc.html": {
    "x": 1520,
-   "y": 49230,
+   "y": 57024,
    "w": 1440,
    "h": 1000,
    "title": "Plant settings, Downtime reasons",
@@ -1369,7 +1358,7 @@
   },
   "SettingsRetention.dc.html": {
    "x": 9120,
-   "y": 49230,
+   "y": 57024,
    "w": 1440,
    "h": 1000,
    "title": "Plant settings, Data retention",
@@ -1378,7 +1367,7 @@
   },
   "SettingsNotify.dc.html": {
    "x": 6080,
-   "y": 49230,
+   "y": 57024,
    "w": 1440,
    "h": 1000,
    "title": "Plant settings, Notifications",
@@ -1387,7 +1376,7 @@
   },
   "SettingsWhatsApp.dc.html": {
    "x": 7600,
-   "y": 49230,
+   "y": 57024,
    "w": 1440,
    "h": 1000,
    "title": "Plant settings, WhatsApp",
@@ -1396,7 +1385,7 @@
   },
   "SettingsCommands.dc.html": {
    "x": 10640,
-   "y": 49230,
+   "y": 57024,
    "w": 1440,
    "h": 1000,
    "title": "Plant settings, Commands",
@@ -1405,7 +1394,7 @@
   },
   "SettingsPeople.dc.html": {
    "x": 18240,
-   "y": 47810,
+   "y": 55604,
    "w": 1440,
    "h": 1000,
    "title": "Plant settings, People",
@@ -1414,7 +1403,7 @@
   },
   "SettingsUnits.dc.html": {
    "x": 4560,
-   "y": 46390,
+   "y": 54184,
    "w": 1440,
    "h": 1000,
    "title": "Plant settings, Units, water",
@@ -1423,7 +1412,7 @@
   },
   "SettingsUnitsReadings.dc.html": {
    "x": 6080,
-   "y": 46390,
+   "y": 54184,
    "w": 1440,
    "h": 1000,
    "title": "Plant settings, Reading units, water",
@@ -1432,7 +1421,7 @@
   },
   "SettingsUnitsOil.dc.html": {
    "x": 7600,
-   "y": 46390,
+   "y": 54184,
    "w": 1440,
    "h": 1000,
    "title": "Plant settings, Units, oil mill",
@@ -1441,7 +1430,7 @@
   },
   "SettingsUnitsOilReadings.dc.html": {
    "x": 9120,
-   "y": 46390,
+   "y": 54184,
    "w": 1440,
    "h": 1000,
    "title": "Plant settings, Reading units, oil mill",
@@ -1450,7 +1439,7 @@
   },
   "SettingsUnitsPoultry.dc.html": {
    "x": 10640,
-   "y": 46390,
+   "y": 54184,
    "w": 1440,
    "h": 1000,
    "title": "Plant settings, Units, poultry",
@@ -1459,7 +1448,7 @@
   },
   "SettingsUnitsPoultryReadings.dc.html": {
    "x": 12160,
-   "y": 46390,
+   "y": 54184,
    "w": 1440,
    "h": 1000,
    "title": "Plant settings, Reading units, poultry",
@@ -1468,7 +1457,7 @@
   },
   "SettingsUnitAdd.dc.html": {
    "x": 13680,
-   "y": 46390,
+   "y": 54184,
    "w": 1440,
    "h": 1000,
    "title": "Plant settings, add a unit",
@@ -1477,7 +1466,7 @@
   },
   "SettingsUnitInUse.dc.html": {
    "x": 15200,
-   "y": 46390,
+   "y": 54184,
    "w": 1440,
    "h": 1000,
    "title": "Plant settings, change a unit in use",
@@ -1486,7 +1475,7 @@
   },
   "Settings.dc.html": {
    "x": 0,
-   "y": 50650,
+   "y": 58444,
    "w": 1440,
    "h": 1000,
    "title": "Connector, own box, connected",
@@ -1495,7 +1484,7 @@
   },
   "ConnUnsaved.dc.html": {
    "x": 1520,
-   "y": 50650,
+   "y": 58444,
    "w": 1440,
    "h": 1000,
    "title": "Connector, changes not saved",
@@ -1504,7 +1493,7 @@
   },
   "ConnTestFailed.dc.html": {
    "x": 3040,
-   "y": 50650,
+   "y": 58444,
    "w": 1440,
    "h": 1000,
    "title": "Connector, the test failed",
@@ -1513,7 +1502,7 @@
   },
   "ConnERPDown.dc.html": {
    "x": 4560,
-   "y": 50650,
+   "y": 58444,
    "w": 1440,
    "h": 1000,
    "title": "Connector, no internet",
@@ -1522,7 +1511,7 @@
   },
   "ConnKeyRefused.dc.html": {
    "x": 6080,
-   "y": 50650,
+   "y": 58444,
    "w": 1440,
    "h": 1000,
    "title": "Connector, key refused",
@@ -1531,7 +1520,7 @@
   },
   "SettingsSyncProblem.dc.html": {
    "x": 7600,
-   "y": 50650,
+   "y": 58444,
    "w": 1440,
    "h": 1000,
    "title": "Connector, a record was rejected",
@@ -1540,7 +1529,7 @@
   },
   "ConnNoFactory.dc.html": {
    "x": 9120,
-   "y": 50650,
+   "y": 58444,
    "w": 1440,
    "h": 1000,
    "title": "Connector, no backup outside the plant",
@@ -1549,7 +1538,7 @@
   },
   "ConnBackup.dc.html": {
    "x": 10640,
-   "y": 50650,
+   "y": 58444,
    "w": 1440,
    "h": 1000,
    "title": "Connector, backup to a bucket",
@@ -1558,7 +1547,7 @@
   },
   "ConnBackupFailed.dc.html": {
    "x": 12160,
-   "y": 50650,
+   "y": 58444,
    "w": 1440,
    "h": 1000,
    "title": "Connector, backup failed",
@@ -1567,7 +1556,7 @@
   },
   "SettingsPlantSite.dc.html": {
    "x": 13680,
-   "y": 50650,
+   "y": 58444,
    "w": 1440,
    "h": 1000,
    "title": "Connector, own box with ERPNext, Rice mill",
@@ -1576,7 +1565,7 @@
   },
   "SettingsCloud.dc.html": {
    "x": 15200,
-   "y": 50650,
+   "y": 58444,
    "w": 1440,
    "h": 1000,
    "title": "Connector, on the ERPNext site, Oil mill",
@@ -1585,7 +1574,7 @@
   },
   "ConnUplinkDown.dc.html": {
    "x": 16720,
-   "y": 50650,
+   "y": 58444,
    "w": 1440,
    "h": 1000,
    "title": "Connector, the link is down",
@@ -1594,7 +1583,7 @@
   },
   "ConnCodeExpired.dc.html": {
    "x": 18240,
-   "y": 50650,
+   "y": 58444,
    "w": 1440,
    "h": 1000,
    "title": "Connector, the pairing code ran out",
@@ -1657,7 +1646,7 @@
   },
   "MHandover.dc.html": {
    "x": 12160,
-   "y": 36535,
+   "y": 40234,
    "w": 390,
    "h": 844,
    "title": "Phone: shift handover",
@@ -1665,24 +1654,22 @@
    "is_interactive": true
   },
   "MResources.dc.html": {
-   "expand": "fill",
-   "is_interactive": true,
-   "x": 2710,
-   "y": 31264,
+   "x": 12160,
+   "y": 36535,
    "w": 390,
-   "h": 844,
-   "title": "OLD · 28.10 · Phone: resources",
-   "page": "old"
+   "h": 1417,
+   "title": "Phone: resources",
+   "page": "app",
+   "is_interactive": true
   },
   "MRefill.dc.html": {
-   "expand": "fill",
-   "is_interactive": true,
-   "x": 3180,
-   "y": 31264,
+   "x": 12630,
+   "y": 36535,
    "w": 390,
    "h": 844,
-   "title": "OLD · 28.11 · Phone: log a refill",
-   "page": "old"
+   "title": "Phone: log a refill",
+   "page": "app",
+   "is_interactive": true
   },
   "MYouSupervisor.dc.html": {
    "expand": "fill",
@@ -2147,7 +2134,7 @@
   },
   "Interlocks.dc.html": {
    "x": 7600,
-   "y": 37918,
+   "y": 41617,
    "w": 1440,
    "h": 900,
    "title": "Interlocks",
@@ -2174,7 +2161,7 @@
   },
   "DevicesTags.dc.html": {
    "x": 4560,
-   "y": 37918,
+   "y": 41617,
    "w": 1440,
    "h": 963,
    "title": "Tags",
@@ -2525,7 +2512,7 @@
   },
   "HandoverItems.dc.html": {
    "x": 1520,
-   "y": 36535,
+   "y": 40234,
    "w": 1440,
    "h": 900,
    "title": "Shift handover, items for the next shift",
@@ -2534,7 +2521,7 @@
   },
   "HandoverChecks.dc.html": {
    "x": 3040,
-   "y": 36535,
+   "y": 40234,
    "w": 1440,
    "h": 900,
    "title": "Shift handover, checks",
@@ -2660,7 +2647,7 @@
   },
   "HandoverKanban.dc.html": {
    "x": 10640,
-   "y": 36535,
+   "y": 40234,
    "w": 1440,
    "h": 900,
    "title": "Shift handovers / Kanban",
@@ -2669,7 +2656,7 @@
   },
   "DevicesKanban.dc.html": {
    "x": 1520,
-   "y": 37918,
+   "y": 41617,
    "w": 1440,
    "h": 900,
    "title": "Devices / Kanban",
@@ -2678,7 +2665,7 @@
   },
   "CompanyHolds.dc.html": {
    "x": 7600,
-   "y": 44970,
+   "y": 52764,
    "w": 1440,
    "h": 1000,
    "title": "Settings, Hold templates",
@@ -2687,7 +2674,7 @@
   },
   "AlarmDefEdit.dc.html": {
    "x": 4560,
-   "y": 49230,
+   "y": 57024,
    "w": 1440,
    "h": 1000,
    "title": "An alarm definition",
@@ -2696,7 +2683,7 @@
   },
   "FlowApprove.dc.html": {
    "x": 1520,
-   "y": 39301,
+   "y": 47095,
    "w": 1440,
    "h": 2409,
    "title": "Process flow, a change to approve",
@@ -2705,7 +2692,7 @@
   },
   "FlowAdd.dc.html": {
    "x": 9120,
-   "y": 39301,
+   "y": 47095,
    "w": 1440,
    "h": 900,
    "title": "Process flow, add a link",
@@ -2714,7 +2701,7 @@
   },
   "FlowRice.dc.html": {
    "x": 10640,
-   "y": 39301,
+   "y": 47095,
    "w": 1440,
    "h": 1586,
    "title": "Process flow, Rice mill",
@@ -2723,7 +2710,7 @@
   },
   "FlowPoultry.dc.html": {
    "x": 12160,
-   "y": 39301,
+   "y": 47095,
    "w": 1440,
    "h": 1523,
    "title": "Process flow, Poultry farm",
@@ -2732,7 +2719,7 @@
   },
   "MFlow.dc.html": {
    "x": 13680,
-   "y": 39301,
+   "y": 47095,
    "w": 390,
    "h": 2237,
    "title": "Phone: process flow",
@@ -2741,7 +2728,7 @@
   },
   "Layouts.dc.html": {
    "x": 0,
-   "y": 42130,
+   "y": 49924,
    "w": 1440,
    "h": 900,
    "title": "Layouts of Koyo 1",
@@ -2750,7 +2737,7 @@
   },
   "LayoutNew.dc.html": {
    "x": 1520,
-   "y": 42130,
+   "y": 49924,
    "w": 1440,
    "h": 900,
    "title": "New layout",
@@ -2759,7 +2746,7 @@
   },
   "LayoutLook.dc.html": {
    "x": 4560,
-   "y": 42130,
+   "y": 49924,
    "w": 1440,
    "h": 1000,
    "title": "Layout editor, how an item looks",
@@ -2768,7 +2755,7 @@
   },
   "LayoutJson.dc.html": {
    "x": 16720,
-   "y": 42130,
+   "y": 49924,
    "w": 1440,
    "h": 1000,
    "title": "Layout editor, the layout as JSON",
@@ -2777,7 +2764,7 @@
   },
   "LayoutImport.dc.html": {
    "x": 18240,
-   "y": 42130,
+   "y": 49924,
    "w": 1440,
    "h": 1000,
    "title": "Layout editor, import JSON",
@@ -2786,10 +2773,208 @@
   },
   "MLayout.dc.html": {
    "x": 19760,
-   "y": 42130,
+   "y": 49924,
    "w": 390,
    "h": 844,
    "title": "Phone: a layout",
+   "page": "app",
+   "is_interactive": true
+  },
+  "ResourcesPoultry.dc.html": {
+   "x": 6080,
+   "y": 36535,
+   "w": 1440,
+   "h": 900,
+   "title": "Resources, Poultry farm",
+   "page": "app",
+   "is_interactive": true
+  },
+  "MaterialsRequest.dc.html": {
+   "x": 7600,
+   "y": 36535,
+   "w": 1440,
+   "h": 900,
+   "title": "Resources, request materials",
+   "page": "app",
+   "is_interactive": true
+  },
+  "Resource.dc.html": {
+   "x": 9120,
+   "y": 36535,
+   "w": 1440,
+   "h": 900,
+   "title": "A consumable: antiscalant",
+   "page": "app",
+   "is_interactive": true
+  },
+  "ResourceRefill.dc.html": {
+   "x": 10640,
+   "y": 36535,
+   "w": 1440,
+   "h": 900,
+   "title": "Log a refill",
+   "page": "app",
+   "is_interactive": true
+  },
+  "TrendsDay.dc.html": {
+   "x": 1520,
+   "y": 38500,
+   "w": 1440,
+   "h": 1203,
+   "title": "Trends, RO health over 24 hours",
+   "page": "app",
+   "is_interactive": true
+  },
+  "TrendsPoultry.dc.html": {
+   "x": 3040,
+   "y": 38500,
+   "w": 1440,
+   "h": 1203,
+   "title": "Trends, Poultry farm",
+   "page": "app",
+   "is_interactive": true
+  },
+  "MTrends.dc.html": {
+   "x": 4560,
+   "y": 38500,
+   "w": 390,
+   "h": 1314,
+   "title": "Phone: trends",
+   "page": "app",
+   "is_interactive": true
+  },
+  "Job.dc.html": {
+   "x": 0,
+   "y": 43000,
+   "w": 1440,
+   "h": 900,
+   "title": "Maintenance job, in progress",
+   "page": "app",
+   "is_interactive": true
+  },
+  "JobParts.dc.html": {
+   "x": 1520,
+   "y": 43000,
+   "w": 1440,
+   "h": 900,
+   "title": "Maintenance job, parts from stock",
+   "page": "app",
+   "is_interactive": true
+  },
+  "MJob.dc.html": {
+   "x": 3040,
+   "y": 43000,
+   "w": 390,
+   "h": 844,
+   "title": "Phone: maintenance job",
+   "page": "app",
+   "is_interactive": true
+  },
+  "Device.dc.html": {
+   "x": 3510,
+   "y": 43000,
+   "w": 1440,
+   "h": 900,
+   "title": "Device, online",
+   "page": "app",
+   "is_interactive": true
+  },
+  "DeviceTags.dc.html": {
+   "x": 5030,
+   "y": 43000,
+   "w": 1440,
+   "h": 1035,
+   "title": "Device, its tags",
+   "page": "app",
+   "is_interactive": true
+  },
+  "DeviceOffline.dc.html": {
+   "x": 6550,
+   "y": 43000,
+   "w": 1440,
+   "h": 900,
+   "title": "Device, stopped answering",
+   "page": "app",
+   "is_interactive": true
+  },
+  "DeviceFound.dc.html": {
+   "x": 8070,
+   "y": 43000,
+   "w": 1440,
+   "h": 900,
+   "title": "Device the edge box found",
+   "page": "app",
+   "is_interactive": true
+  },
+  "Tag.dc.html": {
+   "x": 9590,
+   "y": 43000,
+   "w": 1440,
+   "h": 900,
+   "title": "Tag, with its trend and limits",
+   "page": "app",
+   "is_interactive": true
+  },
+  "TagUses.dc.html": {
+   "x": 11110,
+   "y": 43000,
+   "w": 1440,
+   "h": 900,
+   "title": "Tag, what uses it",
+   "page": "app",
+   "is_interactive": true
+  },
+  "Symbol.dc.html": {
+   "x": 0,
+   "y": 44455,
+   "w": 1440,
+   "h": 900,
+   "title": "Symbol, in every state",
+   "page": "app",
+   "is_interactive": true
+  },
+  "SymbolMoves.dc.html": {
+   "x": 1520,
+   "y": 44455,
+   "w": 1440,
+   "h": 900,
+   "title": "Symbol, what moves in it",
+   "page": "app",
+   "is_interactive": true
+  },
+  "SymbolPipe.dc.html": {
+   "x": 3040,
+   "y": 44455,
+   "w": 1440,
+   "h": 900,
+   "title": "Pipe, in every state",
+   "page": "app",
+   "is_interactive": true
+  },
+  "Position.dc.html": {
+   "x": 4560,
+   "y": 44455,
+   "w": 1440,
+   "h": 900,
+   "title": "Position, water plant",
+   "page": "app",
+   "is_interactive": true
+  },
+  "PositionPoultry.dc.html": {
+   "x": 6080,
+   "y": 44455,
+   "w": 1440,
+   "h": 900,
+   "title": "The same position, poultry farm",
+   "page": "app",
+   "is_interactive": true
+  },
+  "SetupKiosks.dc.html": {
+   "x": 3040,
+   "y": 45775,
+   "w": 1440,
+   "h": 900,
+   "title": "Setup, the plant’s kiosks",
    "page": "app",
    "is_interactive": true
   }
@@ -2914,6 +3099,20 @@
   "PlantMaint.dc.html",
   "PlantMaintKanban.dc.html",
   "MMaintKanban.dc.html",
+  "Resources.dc.html",
+  "ResourcesDieselLow.dc.html",
+  "ResourcesGrid.dc.html",
+  "ResourcesNotMeasured.dc.html",
+  "ResourcesPoultry.dc.html",
+  "MaterialsRequest.dc.html",
+  "Resource.dc.html",
+  "ResourceRefill.dc.html",
+  "MResources.dc.html",
+  "MRefill.dc.html",
+  "Trends.dc.html",
+  "TrendsDay.dc.html",
+  "TrendsPoultry.dc.html",
+  "MTrends.dc.html",
   "Handover.dc.html",
   "HandoverItems.dc.html",
   "HandoverChecks.dc.html",
@@ -2933,6 +3132,27 @@
   "CoPositions.dc.html",
   "Symbols.dc.html",
   "SymbolsConnection.dc.html",
+  "Job.dc.html",
+  "JobParts.dc.html",
+  "MJob.dc.html",
+  "Device.dc.html",
+  "DeviceTags.dc.html",
+  "DeviceOffline.dc.html",
+  "DeviceFound.dc.html",
+  "Tag.dc.html",
+  "TagUses.dc.html",
+  "Symbol.dc.html",
+  "SymbolMoves.dc.html",
+  "SymbolPipe.dc.html",
+  "Position.dc.html",
+  "PositionPoultry.dc.html",
+  "PositionCompare.dc.html",
+  "SetupKoyo.dc.html",
+  "SetupPoultry.dc.html",
+  "SetupKiosks.dc.html",
+  "SetupCopy.dc.html",
+  "SetupReset.dc.html",
+  "SetupUpdate.dc.html",
   "AssetFlow.dc.html",
   "FlowApprove.dc.html",
   "FlowProposing.dc.html",
@@ -3026,12 +3246,6 @@
   "LoginKiosk.dc.html",
   "LoginNoPlant.dc.html",
   "DashboardMenu.dc.html",
-  "SetupKoyo.dc.html",
-  "SetupPoultry.dc.html",
-  "SetupCopy.dc.html",
-  "SetupReset.dc.html",
-  "SetupUpdate.dc.html",
-  "PositionCompare.dc.html",
   "CoReports.dc.html",
   "AddPlantDetails.dc.html",
   "AddPlant.dc.html",
@@ -3045,18 +3259,11 @@
   "BlankFinish.dc.html",
   "MYou.dc.html",
   "KioskPin.dc.html",
-  "Resources.dc.html",
-  "ResourcesDieselLow.dc.html",
-  "ResourcesGrid.dc.html",
-  "ResourcesNotMeasured.dc.html",
-  "Trends.dc.html",
   "KioskEdit.dc.html",
   "KioskEditPoultry.dc.html",
   "KioskEditQA.dc.html",
   "KioskEditQAPoultry.dc.html",
   "KioskPreview.dc.html",
-  "MResources.dc.html",
-  "MRefill.dc.html",
   "MYouSupervisor.dc.html",
   "KioskOpen.dc.html",
   "KioskLogin.dc.html",
@@ -3403,7 +3610,7 @@
   "app-live": {
    "kind": "link",
    "x": 0,
-   "y": 52070,
+   "y": 59864,
    "w": 2880,
    "h": 1888,
    "href": "https://claude.ai/artifact/HaWTwnqMa55gxVeabT7S47",
@@ -3571,78 +3778,118 @@
   "app-r19": {
    "x": 0,
    "y": 36295,
-   "text": "Shift handover",
+   "text": "Resources: water, power and consumables",
    "kind": "title1",
    "maxW": 5000,
    "page": "app"
   },
   "app-r20": {
    "x": 0,
-   "y": 37678,
-   "text": "Devices, tags, interlocks, setups, positions, symbols",
+   "y": 38260,
+   "text": "Trends",
    "kind": "title1",
    "maxW": 5000,
    "page": "app"
   },
   "app-r21": {
    "x": 0,
-   "y": 39061,
-   "text": "Process flow",
+   "y": 39994,
+   "text": "Shift handover",
    "kind": "title1",
    "maxW": 5000,
    "page": "app"
   },
   "app-r22": {
    "x": 0,
-   "y": 41890,
-   "text": "Layout editor: items, connections, publishing",
+   "y": 41377,
+   "text": "Devices, tags, interlocks, setups, positions, symbols",
    "kind": "title1",
    "maxW": 5000,
    "page": "app"
   },
   "app-r23": {
    "x": 0,
-   "y": 43310,
-   "text": "Layout editor: from the flow, and the other factories",
+   "y": 42760,
+   "text": "A job, a device and a tag",
    "kind": "title1",
    "maxW": 5000,
    "page": "app"
   },
   "app-r24": {
    "x": 0,
-   "y": 44730,
-   "text": "Company settings",
+   "y": 44215,
+   "text": "A symbol and a position",
    "kind": "title1",
    "maxW": 5000,
    "page": "app"
   },
   "app-r25": {
    "x": 0,
-   "y": 46150,
-   "text": "Plant settings: the plant and its units",
+   "y": 45535,
+   "text": "What a plant changed from its template",
    "kind": "title1",
    "maxW": 5000,
    "page": "app"
   },
   "app-r26": {
    "x": 0,
-   "y": 47570,
-   "text": "Plant settings: people, checks and kiosks",
+   "y": 46855,
+   "text": "Process flow",
    "kind": "title1",
    "maxW": 5000,
    "page": "app"
   },
   "app-r27": {
    "x": 0,
-   "y": 48990,
-   "text": "Plant settings: the floor, alerts and system",
+   "y": 49684,
+   "text": "Layout editor: items, connections, publishing",
    "kind": "title1",
    "maxW": 5000,
    "page": "app"
   },
   "app-r28": {
    "x": 0,
-   "y": 50410,
+   "y": 51104,
+   "text": "Layout editor: from the flow, and the other factories",
+   "kind": "title1",
+   "maxW": 5000,
+   "page": "app"
+  },
+  "app-r29": {
+   "x": 0,
+   "y": 52524,
+   "text": "Company settings",
+   "kind": "title1",
+   "maxW": 5000,
+   "page": "app"
+  },
+  "app-r30": {
+   "x": 0,
+   "y": 53944,
+   "text": "Plant settings: the plant and its units",
+   "kind": "title1",
+   "maxW": 5000,
+   "page": "app"
+  },
+  "app-r31": {
+   "x": 0,
+   "y": 55364,
+   "text": "Plant settings: people, checks and kiosks",
+   "kind": "title1",
+   "maxW": 5000,
+   "page": "app"
+  },
+  "app-r32": {
+   "x": 0,
+   "y": 56784,
+   "text": "Plant settings: the floor, alerts and system",
+   "kind": "title1",
+   "maxW": 5000,
+   "page": "app"
+  },
+  "app-r33": {
+   "x": 0,
+   "y": 58204,
    "text": "Plant settings: the connector and its states",
    "kind": "title1",
    "maxW": 5000,
@@ -3650,7 +3897,7 @@
   },
   "app-r99": {
    "x": 0,
-   "y": 51830,
+   "y": 59624,
    "text": "The app itself, running",
    "kind": "title1",
    "maxW": 5000,

@@ -1,6 +1,6 @@
 # Boards to pages
 
-The 300 boards are 48 real pages with 298 states between them, and 2 boards that get no page. 32 pages are built, covering 226 of the boards. Written by `checks/screens.mjs`, which fails if a board is missing or listed twice.
+The 322 boards are 54 real pages with 320 states between them, and 2 boards that get no page. 42 pages are built, covering 261 of the boards. Written by `checks/screens.mjs`, which fails if a board is missing or listed twice.
 
 Settings open in a dialog over the page, as in Frappe CRM. Alarm definitions, positions, checks and records were pages of their own on the canvas and move into Plant settings. These stay pages because they need the room: Process flow, Layout editor and Kiosk builder (each a drawing area with a panel), Setup (two versions side by side) and New plant (steps).
 
@@ -32,8 +32,10 @@ A list for all plants and the same list for one plant are one page. A phone boar
 | Maintenance | `/maintenance, /plants/:plant/maintenance` | List, Kanban, Gantt | Yes | List (`CoMaint`), One plant, List (`PlantMaint`), One plant, Kanban (`PlantMaintKanban`), Kanban, one plant selected (`CoMaintKanban`), Gantt (`CoMaintGantt`), Phone, Kanban (`MMaintKanban`) |
 | Plant and kiosk setups | `/setups` | List | Yes | Live (`CoSetups`) |
 | Positions | `/positions` | List | Yes | Live (`CoPositions`) |
-| Setup | `/setups/:plant` | Detail and panel | No | Water (`SetupKoyo`), Poultry (`SetupPoultry`), Copy to other plants (`SetupCopy`), Back to the template (`SetupReset`), New template version (`SetupUpdate`) |
-| Compare a position | `/setups/positions/:position` | Detail | No | Three plants side by side (`PositionCompare`) |
+| Setup | `/setups/:setup` | Record | Yes | Water (`SetupKoyo`), Poultry (`SetupPoultry`), Its kiosks (`SetupKiosks`), Copy to other plants (`SetupCopy`), Back to the template (`SetupReset`), New template version (`SetupUpdate`) |
+| Position | `/positions/:position` | Record | Yes | Water (`Position`), Poultry (`PositionPoultry`) |
+| Compare a position | `/positions/compare/:title` | Page | Yes | Every plant that has it, side by side (`PositionCompare`) |
+| Symbol | `/symbols/:symbol` | Record | Yes | Its states (`Symbol`), What moves in it (`SymbolMoves`), A pipe (`SymbolPipe`) |
 | Settings | `/settings, over any page` | SettingsDialog | Yes | General (`CompanyGeneral`), Hold templates (`CompanyHolds`), Users (`CompanyUsers`), Roles and levels (`CompanyRoles`), Kiosks (`CompanyKiosks`), Process templates (`CompanyTemplates`), Quality hold template (`QHTemplate`), ERPNext (`CompanyERPNext`), API and webhooks (`CompanyAPI`), WhatsApp (`CompanyWhatsApp`), ThingsBoard (`CompanyTB`) |
 
 ## All plants and one plant
@@ -58,8 +60,9 @@ A list for all plants and the same list for one plant are one page. A phone boar
 | Start a run | `popup` | FormDialog | Yes | From one of the plant’s work orders (`RunStart`) |
 | Machine stop | `/plants/:plant/downtime/:stop` | Record | Yes | Needs a reason (`StopReason`), Phone, pick a reason (`MReason`) |
 | Production run | `/plants/:plant/production/:run` | Record | Yes | Running (`RunDetail`), Fillers (`RunFillers`), Stops (`RunStops`), Materials (`RunMaterials`), End the run (`RunEndConfirm`), Ended, not posted (`RunPostFailed`), Without ERPNext (`RunNoERPNext`), Phone (`MRun`) |
-| Resources | `/plants/:plant/resources` | Dashboard | No | Live (`Resources`), Diesel low (`ResourcesDieselLow`), On the grid (`ResourcesGrid`), Source not measured (`ResourcesNotMeasured`), Phone (`MResources`), Phone, log a refill (`MRefill`) |
-| Trends | `/plants/:plant/trends` | Dashboard | No | Live (`Trends`) |
+| Resources | `/plants/:plant/resources` | Dashboard | Yes | Poultry farm (`ResourcesPoultry`), Request materials (`MaterialsRequest`), Live (`Resources`), Diesel low (`ResourcesDieselLow`), On the grid (`ResourcesGrid`), Source not measured (`ResourcesNotMeasured`), Phone (`MResources`) |
+| Consumable | `/plants/:plant/resources/:item` | Record | Yes | Stock (`Resource`), Log a refill (`ResourceRefill`), Phone, log a refill (`MRefill`) |
+| Trends | `/plants/:plant/trends` | Dashboard | Yes | Lead and polishing (`Trends`), RO health, 24 hours (`TrendsDay`), Poultry farm (`TrendsPoultry`), Phone (`MTrends`) |
 | Shift handover | `/plants/:plant/handover` | Record | Yes | Draft (`Handover`), Handed over (`HandoverItems`), Checks (`HandoverChecks`), Can not close yet (`HandoverBlocked`), Submitted (`HandoverSubmitted`), Accepted (`HandoverAccepted`), Phone (`MHandover`) |
 | Past handovers | `/plants/:plant/handovers` | List, Kanban | Yes | List (`HandoverHistory`), Kanban (`HandoverKanban`) |
 
@@ -67,6 +70,9 @@ A list for all plants and the same list for one plant are one page. A phone boar
 
 | Page | Route | Kind | Built | States (board) |
 | --- | --- | --- | --- | --- |
+| Maintenance job | `/plants/:plant/jobs/:job` | Record | Yes | In progress (`Job`), Parts (`JobParts`), Phone (`MJob`) |
+| Device | `/plants/:plant/devices/:device` | Record | Yes | Online (`Device`), Its tags (`DeviceTags`), Offline (`DeviceOffline`), Found, not added (`DeviceFound`) |
+| Tag | `/plants/:plant/tags/:tag` | Record | Yes | Its reading (`Tag`), What uses it (`TagUses`) |
 | Devices | `/plants/:plant/devices` | List, Kanban | Yes | Live (`Devices`), Kanban (`DevicesKanban`), Filtered to found on the network (`DevicesSuggestions`) |
 | Tags | `/plants/:plant/tags` | List | Yes | Live (`DevicesTags`) |
 | Config versions | `/plants/:plant/config-versions` | List | Yes | Live (`DevicesConfigHistory`) |

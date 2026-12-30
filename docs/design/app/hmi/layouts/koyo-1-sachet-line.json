@@ -30,9 +30,9 @@
    "w": 100.0,
    "h": 116.0,
    "label": {"text": "T1 raw", "at": "bottom"},
-   "level": {"tag": "LT-101"},
+   "level": {"tag": "LT-101.LVL"},
    "contents": "water",
-   "figures": [{"tag": "LT-101", "slot": "center"}]
+   "figures": [{"tag": "LT-101.LVL", "slot": "center"}]
   },
   {
    "id": "P-101",
@@ -56,7 +56,7 @@
    "w": 72.0,
    "h": 84.0,
    "label": {"text": "Media", "at": "bottom"},
-   "figures": [{"tag": "DP-101", "prefix": "ΔP "}]
+   "figures": [{"tag": "DP-101.DP", "prefix": "ΔP "}]
   },
   {
    "id": "CF-102",
@@ -68,7 +68,7 @@
    "w": 72.0,
    "h": 84.0,
    "label": {"text": "Carbon", "at": "bottom"},
-   "figures": [{"tag": "DP-102", "prefix": "ΔP "}]
+   "figures": [{"tag": "DP-102.DP", "prefix": "ΔP "}]
   },
   {
    "id": "DS-1",
@@ -104,7 +104,7 @@
    "h": 60.0,
    "label": {"text": "HP pump", "at": "bottom"},
    "state": {"rules": [{"state": "running", "when": [{"tag": "P-201.RUN", "op": "=", "value": true}]}], "otherwise": "stopped"},
-   "figures": [{"tag": "PT-201"}]
+   "figures": [{"tag": "PT-201.PRES"}]
   },
   {
    "id": "RO-1",
@@ -117,7 +117,7 @@
    "h": 82.0,
    "label": {"text": "RO", "at": "bottom"},
    "state": {"follows": ["P-201"]},
-   "figures": [{"tag": "FT-201"}]
+   "figures": [{"tag": "FT-201.FLOW"}]
   },
   {
    "id": "RJ-1",
@@ -141,9 +141,9 @@
    "w": 100.0,
    "h": 116.0,
    "label": {"text": "T2 permeate", "at": "bottom"},
-   "level": {"tag": "LT-201"},
+   "level": {"tag": "LT-201.LVL"},
    "contents": "water",
-   "figures": [{"tag": "LT-201", "slot": "center"}]
+   "figures": [{"tag": "LT-201.LVL", "slot": "center"}]
   },
   {
    "id": "P-301",
@@ -215,7 +215,7 @@
    "flip": true,
    "label": {"text": "UV-301", "at": "bottom"},
    "state": {"rules": [{"state": "running", "when": [{"tag": "UV-301.RUN", "op": "=", "value": true}]}], "otherwise": "stopped"},
-   "figures": [{"tag": "UT-301"}]
+   "figures": [{"tag": "UV-301.INT"}]
   },
   {
    "id": "AT-401",
@@ -229,12 +229,12 @@
    "label": {"text": "AT-401 lead", "at": "top"},
    "state": {
     "rules": [
-     {"state": "fault", "when": [{"tag": "AT-401", "op": ">=", "value": 8}], "label": "Tripped"},
-     {"state": "running", "when": [{"tag": "AT-401", "op": "<", "value": 8}], "label": "In limits"}
+     {"state": "fault", "when": [{"tag": "AT-401.LEAD", "op": ">=", "value": 8}], "label": "Tripped"},
+     {"state": "running", "when": [{"tag": "AT-401.LEAD", "op": "<", "value": 8}], "label": "In limits"}
     ],
     "otherwise": "stopped"
    },
-   "figures": [{"tag": "AT-401", "slot": "right"}]
+   "figures": [{"tag": "AT-401.LEAD", "slot": "right"}]
   },
   {
    "id": "XV-301",
@@ -250,7 +250,7 @@
    "state": {
     "rules": [
      {"state": "fault", "when": [{"tag": "IL-01.TRIP", "op": "=", "value": true}], "label": "Tripped"},
-     {"state": "running", "when": [{"tag": "XV-301.OPEN", "op": "=", "value": true}]}
+     {"state": "running", "when": [{"tag": "XV-301.ZSO", "op": "=", "value": true}]}
     ],
     "otherwise": "stopped"
    }
@@ -265,9 +265,9 @@
    "w": 100.0,
    "h": 116.0,
    "label": {"text": "T4 verify", "at": "top"},
-   "level": {"tag": "LT-401"},
+   "level": {"tag": "LT-401.LVL"},
    "contents": "water",
-   "figures": [{"tag": "LT-401", "slot": "center"}]
+   "figures": [{"tag": "LT-401.LVL", "slot": "center"}]
   },
   {
    "id": "P-401",
@@ -293,7 +293,7 @@
    "h": 46.0,
    "rotation": 90,
    "label": {"text": "XV-402", "at": "left"},
-   "state": {"rules": [{"state": "running", "when": [{"tag": "XV-402.OPEN", "op": "=", "value": true}]}], "otherwise": "stopped"}
+   "state": {"rules": [{"state": "running", "when": [{"tag": "XV-402.ZSO", "op": "=", "value": true}]}], "otherwise": "stopped"}
   },
   {
    "id": "T5",
@@ -305,9 +305,9 @@
    "w": 92.0,
    "h": 100.0,
    "label": {"text": "T5 quarantine", "at": "right"},
-   "level": {"tag": "LT-501"},
+   "level": {"tag": "LT-501.LVL"},
    "contents": "quarantine",
-   "figures": [{"tag": "LT-501", "slot": "right"}]
+   "figures": [{"tag": "LT-501.LVL", "slot": "right"}]
   },
   {
    "id": "P-501",
@@ -720,7 +720,7 @@
    "from": {"item": "XV-301", "port": "divert"},
    "to": {"item": "T5", "port": "top"},
    "carries": "Diverted water",
-   "state": {"follows": ["P-301"], "when": [{"tag": "XV-301.DIVERT", "op": "=", "value": true}]}
+   "state": {"follows": ["P-301"], "when": [{"tag": "XV-301.ZSD", "op": "=", "value": true}]}
   },
   {
    "id": "C32",

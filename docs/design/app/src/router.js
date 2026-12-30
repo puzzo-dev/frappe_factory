@@ -24,6 +24,8 @@ const list = (path, name, list, scope) => ({
 
 // A record's page. The panel and the tabs scroll by themselves.
 const record = (path, name, component, title, parent) => ({ path, name, component, props: true, meta: { title, parent, scope: 'plant', scroll: false } })
+// The same for a record that belongs to the company and not to one plant.
+const company = (...args) => ({ ...record(...args), meta: { ...record(...args).meta, scope: undefined } })
 
 const routes = [
   { path: '/', redirect: () => homeFor() },
@@ -57,12 +59,13 @@ const routes = [
   record('/plants/:plant/holds/:hold', 'Hold', () => import('@/pages/records/Hold.vue'), 'Quality hold', 'PlantHolds'),
   record('/plants/:plant/production/:run', 'Run', () => import('@/pages/records/Run.vue'), 'Production run', 'PlantProduction'),
   record('/plants/:plant/downtime/:stop', 'Stop', () => import('@/pages/records/Stop.vue'), 'Machine stop', 'PlantDowntime'),
-  next('/plants/:plant/jobs/:job', 'Job', 'Maintenance job', 'plant'),
-  next('/plants/:plant/devices/:device', 'Device', 'Device', 'plant'),
-  next('/plants/:plant/tags/:tag', 'Tag', 'Tag', 'plant'),
-  next('/setups/:setup', 'Setup', 'Setup'),
-  next('/positions/:position', 'Position', 'Position'),
-  next('/symbols/:symbol', 'Symbol', 'Symbol'),
+  record('/plants/:plant/jobs/:job', 'Job', () => import('@/pages/records/Job.vue'), 'Maintenance job', 'PlantMaintenance'),
+  record('/plants/:plant/devices/:device', 'Device', () => import('@/pages/records/Device.vue'), 'Device', 'PlantDevices'),
+  record('/plants/:plant/tags/:tag', 'Tag', () => import('@/pages/records/Tag.vue'), 'Tag', 'PlantTags'),
+  company('/setups/:setup', 'Setup', () => import('@/pages/records/Setup.vue'), 'Setup', 'Setups'),
+  company('/positions/:position', 'Position', () => import('@/pages/records/Position.vue'), 'Position', 'Positions'),
+  company('/positions/compare/:title', 'PositionCompare', () => import('@/pages/PositionCompare.vue'), 'Compare plants', 'Positions'),
+  company('/symbols/:symbol', 'Symbol', () => import('@/pages/records/Symbol.vue'), 'Symbol', 'Symbols'),
   list('/plants/:plant/holds', 'PlantHolds', 'holds', 'plant'),
   list('/plants/:plant/production', 'PlantProduction', 'production', 'plant'),
   list('/plants/:plant/work-orders', 'PlantWorkOrders', 'workOrders', 'plant'),
@@ -70,8 +73,9 @@ const routes = [
   list('/plants/:plant/job-cards', 'PlantJobCards', 'jobCards', 'plant'),
   list('/plants/:plant/downtime', 'PlantDowntime', 'downtime', 'plant'),
   list('/plants/:plant/maintenance', 'PlantMaintenance', 'maintenance', 'plant'),
-  next('/plants/:plant/resources', 'PlantResources', 'Resources', 'plant'),
-  next('/plants/:plant/trends', 'PlantTrends', 'Trends', 'plant'),
+  record('/plants/:plant/resources', 'PlantResources', () => import('@/pages/Resources.vue'), 'Resources'),
+  record('/plants/:plant/resources/:item', 'Resource', () => import('@/pages/records/Resource.vue'), 'Stock item', 'PlantResources'),
+  record('/plants/:plant/trends', 'PlantTrends', () => import('@/pages/Trends.vue'), 'Trends'),
   record('/plants/:plant/handover', 'PlantHandover', () => import('@/pages/records/Handover.vue'), 'Shift handover'),
   list('/plants/:plant/devices', 'PlantDevices', 'devices', 'plant'),
   list('/plants/:plant/tags', 'PlantTags', 'tags', 'plant'),
