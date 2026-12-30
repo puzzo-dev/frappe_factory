@@ -1,10 +1,11 @@
 <script setup>
-import { Badge, Button, Dropdown, Skeleton, toast } from 'frappe-ui'
+import { Badge, Button, Dropdown, Select, Skeleton, toast } from 'frappe-ui'
 import { ListFooter, ListHeader, ListHeaderItem, ListRow, ListRowItem, ListRows, ListSelectBanner, ListView } from 'frappe-ui/experimental'
 import { List, ListCell, ListRow as FeedRow, ListRows as FeedRows } from 'frappe-ui/list'
-import { computed, ref, watch } from 'vue'
+import { computed, ref, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import EmptyState from '@/components/EmptyState.vue'
+import FormDialog from '@/components/FormDialog.vue'
 import GanttView from '@/components/Gantt/GanttView.vue'
 import KanbanView from '@/components/Kanban/KanbanView.vue'
 import AppHeader from '@/components/Layouts/AppHeader.vue'
@@ -17,8 +18,9 @@ import ViewSwitcher from '@/components/Lists/ViewSwitcher.vue'
 import PlantCards from '@/components/PlantCards.vue'
 import StoppedPlants from '@/components/StoppedPlants.vue'
 import { isPhone } from '@/composables/screen'
+import { listForm } from '@/data/forms'
 import { passes, useListRows } from '@/data/lists'
-import { plantById } from '@/data/plants'
+import { plantById, plantOptions } from '@/data/plants'
 import { lists } from '@/lists'
 import { user } from '@/stores/session'
 import { lastType } from '@/stores/views'
@@ -39,6 +41,7 @@ watch([type, list], () => (lastType[list.value.key] = type.value), { immediate: 
 const openType = (viewType) => router.push({ name: route.name, params: { ...route.params, viewType } })
 
 const fields = computed(() => list.value.columns.filter((c) => !(props.plant && c.type === 'plant')))
+const filterFields = computed(() => fields.value.filter((f) => !(onePlant.value && f.key === 'plant')))
 const sortable = computed(() => fields.value.filter((f) => f.type !== 'symbol'))
 const byKey = (key) => fields.value.find((f) => f.key === key)
 const quickFields = computed(() => list.value.quick.map(byKey).filter(Boolean))
@@ -74,7 +77,18 @@ const applied = computed(() => [
   ...filters.value,
   ...Object.entries(quick.value).filter(([, v]) => v).map(([key, value]) => ({ key, value, op: byKey(key)?.type && byKey(key).type !== 'title' ? 'is' : 'contains' })),
 ])
-const filtered = computed(() => applied.value.length > 0)
+// Across plants a Kanban is one plant's board, and the list's own Plant filter
+// says which. It carries over from the list and back. With no plant chosen the
+// board shows nothing and asks for one; none is picked by default.
+const onePlant = computed(() => type.value === 'kanban' && !props.plant)
+const board = computed(() => props.plant ?? (quick.value.plant || null))
+watch(onePlant, (now) => {
+  if (!now) return
+  const set = filters.value.find((f) => f.key === 'plant' && f.op === 'is')
+  if (set && !quick.value.plant) quick.value = { ...quick.value, plant: set.value }
+  filters.value = filters.value.filter((f) => f.key !== 'plant')
+}, { immediate: true })
+const filtered = computed(() => applied.value.some((f) => !(onePlant.value && f.key === 'plant')))
 const clear = () => {
   quick.value = {}
   filters.value = []
@@ -110,9 +124,11 @@ const crumbs = computed(() => {
 
 const create = computed(() => {
   const c = list.value.create
-  return c && (user.value.edits || c.everyone) && (!c.only || props.plant) ? c : null
+  return c && (user.value.edits || c.everyone) && (!c.only || props.plant || (onePlant.value && board.value)) ? c : null
 })
-const createNow = () => (create.value.route ? router.push(create.value.route(props.plant)) : toast.info('That comes with its own page'))
+const form = shallowRef(null)
+const formOpen = ref(false)
+const createNow = () => (create.value.route ? router.push(create.value.route(props.plant)) : ((form.value = listForm(create.value.form, props.plant ?? (onePlant.value ? board.value : null))), (formOpen.value = true)))
 const download = (only) => {
   const picked = rows.data.filter((r) => !only || only.includes(r.name))
   exportCsv(`${list.value.key}.csv`, [columns.value.map((c) => c.label), ...picked.map((r) => columns.value.map((c) => (c.type === 'plant' ? plantById[r.plant]?.name : r[c.key]) ?? ''))])
@@ -127,8 +143,12 @@ const run = (action, names, clearPicked) => {
   toast.success(`${action.done} ${names.length} ${names.length === 1 ? list.value.noun[0] : list.value.noun[1]}`)
   clearPicked()
 }
+const textOf = (row) => {
+  const { text } = list.value.phone(row)
+  return !props.plant && list.value.quick[0] === 'plant' ? `${plantById[row.plant].name}, ${text}` : text
+}
 const endOf = (row) => {
-  const { end } = list.value.phone(row, props.plant)
+  const { end } = list.value.phone(row)
   return byKey(end)?.type === 'date' ? timeAgo(row[end]) : row[end]
 }
 </script>
@@ -149,14 +169,14 @@ const endOf = (row) => {
     <div class="flex items-start justify-between gap-2 px-3 pb-3 pt-4 sm:px-5">
       <template v-if="isPhone">
         <ViewSwitcher v-if="list.types.length > 1 && list.phone" plain :list-key="list.key" :types="list.types" :type="type" :current="current" @open="openType" @apply="apply" />
-        <QuickFilters v-model="quick" :fields="[fields[0]]" class="flex-1" />
-        <FilterButton v-model="filters" :fields="fields" />
+        <QuickFilters v-model="quick" :fields="[onePlant ? byKey('plant') : fields[0]]" class="flex-1" />
+        <FilterButton v-model="filters" :fields="filterFields" />
       </template>
       <template v-else>
         <QuickFilters v-model="quick" :fields="quickFields" />
         <div class="flex shrink-0 items-center gap-2">
           <Button icon="lucide-refresh-cw" label="Refresh" :loading="rows.loading" @click="rows.reload()" />
-          <FilterButton v-model="filters" :fields="fields" />
+          <FilterButton v-model="filters" :fields="filterFields" />
           <SortButton v-model="sort" :fields="sortable" />
           <ColumnsButton v-if="type === 'list'" v-model="shown" :fields="fields" @reset="shown = defaults()" />
           <Dropdown :options="more" align="end">
@@ -179,6 +199,15 @@ const endOf = (row) => {
       <Skeleton v-for="i in 10" :key="i" class="h-9 rounded-4" />
     </div>
     <EmptyState
+      v-else-if="onePlant && !board"
+      icon="lucide-factory"
+      title="Select a plant to see its board"
+      :text="`A board shows the ${list.noun[1]} of one plant.`"
+      class="flex-1"
+    >
+      <Select :model-value="null" :options="plantOptions" placeholder="Plant" class="mt-2 w-48" aria-label="Plant" @update:model-value="(id) => (quick = { ...quick, plant: id })" />
+    </EmptyState>
+    <EmptyState
       v-else-if="!rows.data.length"
       :icon="filtered ? 'lucide-search-x' : list.icon"
       :title="`No ${list.noun[1]} found`"
@@ -195,6 +224,7 @@ const endOf = (row) => {
       v-else-if="type === 'kanban'"
       :list="list"
       :rows="rows.data"
+      :plant="board"
       :fields="fields"
       :allows="allows"
       :move="canMove"
@@ -209,13 +239,13 @@ const endOf = (row) => {
         <FeedRow :route="openRow(item)" class="py-3">
           <ListCell>
             <div class="min-w-0">
-              <div class="truncate text-base-medium text-ink-gray-8">{{ list.phone(item, plant).title }}</div>
-              <div class="mt-1.5 truncate text-sm text-ink-gray-5">{{ list.phone(item, plant).text }}</div>
+              <div class="truncate text-base-medium text-ink-gray-8">{{ list.phone(item).title }}</div>
+              <div class="mt-1.5 truncate text-sm text-ink-gray-5">{{ textOf(item) }}</div>
             </div>
           </ListCell>
           <ListCell class="flex-col !items-end gap-1.5">
-            <ListValue v-if="list.phone(item, plant).badge" :column="byKey(list.phone(item, plant).badge)" :row="item" />
-            <span v-if="list.phone(item, plant).end" class="text-sm text-ink-gray-5">{{ endOf(item) }}</span>
+            <ListValue v-if="list.phone(item).badge" :column="byKey(list.phone(item).badge)" :row="item" />
+            <span v-if="list.phone(item).end" class="text-sm text-ink-gray-5">{{ endOf(item) }}</span>
           </ListCell>
         </FeedRow>
       </FeedRows>
@@ -276,4 +306,5 @@ const endOf = (row) => {
       @load-more="rows.loadMore()"
     />
   </div>
+  <FormDialog v-model:open="formOpen" :form="form" />
 </template>

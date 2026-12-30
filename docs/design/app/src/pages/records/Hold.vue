@@ -17,9 +17,9 @@ const adding = ref(false)
 const sample = reactive({ lot: 'L1', value: '', method: 'ASV meter' })
 const options = decisions.map((d) => ({ label: d, value: d }))
 const lotColumns = [
-  { key: 'name', label: 'Lot', width: '3rem' },
-  { key: 'what', label: 'Made', width: 1.6 },
-  { key: 'quantity', label: 'Quantity', width: 1.1, phone: true },
+  { key: 'name', label: 'Lot', width: '2rem' },
+  { key: 'what', label: 'Made', width: 2.1 },
+  { key: 'quantity', label: 'Quantity', width: 1.35, phone: true },
   { key: 'where', label: 'Where', width: 1 },
   { key: 'tests', label: 'Tests', width: 1 },
 ]
@@ -27,7 +27,7 @@ const testColumns = [
   { key: 'name', label: 'Sample', width: '4rem' },
   { key: 'taken', label: 'Taken', width: 1 },
   { key: 'method', label: 'Lead by', width: 1 },
-  { key: 'lot', label: 'Lot', width: '3rem' },
+  { key: 'lot', label: 'Lot', width: '2rem' },
   { key: 'value', label: 'Result', width: '6rem', align: 'right', phone: true, blank: 'Waiting' },
   { key: 'result', label: 'Status', type: 'badge', theme: { Pass: 'green', Fail: 'red', 'At the lab': 'amber' }, width: '6rem', phone: true },
 ]
@@ -48,7 +48,7 @@ const undecided = computed(() => record.data?.lots.find((l) => !decisionOf(l)))
     </template>
 
     <template #lots="{ doc }">
-      <RowsTable :columns="lotColumns" :rows="doc.lots" :end="isPhone ? '9rem' : '12rem'" :height="52">
+      <RowsTable :columns="lotColumns" :rows="doc.lots" :end="isPhone ? '9rem' : '10rem'" :height="52">
         <template #end="{ row }">
           <Select v-if="doc.editable" :model-value="decisionOf(row) || null" :options="options" placeholder="Choose" class="w-full" :aria-label="`Decision for ${row.name}`" @update:model-value="(v) => (picked[row.name] = v)" />
           <span v-else class="truncate text-base text-ink-gray-8">{{ row.decision }}</span>

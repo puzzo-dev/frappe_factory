@@ -1,15 +1,17 @@
 <script setup>
-import { Badge, Button, Dropdown, Progress, Select, Skeleton, TabButtons, toast, Tooltip } from 'frappe-ui'
+import { Button, Dropdown, Select, Skeleton, TabButtons, toast, Tooltip } from 'frappe-ui'
 import { BarChart, ChartCard, LineChart, NumberCard } from 'frappe-ui/charts'
-import { List, ListCell, ListHeader, ListHeaderCell, ListRow, ListRows } from 'frappe-ui/list'
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import EmptyState from '@/components/EmptyState.vue'
+import PlantFigures from '@/components/PlantFigures.vue'
+import RowsTable from '@/components/Record/RowsTable.vue'
 import AppHeader from '@/components/Layouts/AppHeader.vue'
 import StoppedPlants from '@/components/StoppedPlants.vue'
 import { isPhone } from '@/composables/screen'
-import { periods, useDashboard, workOrderTheme } from '@/data/dashboard'
-import { plantById, plantOptions, usePlants } from '@/data/plants'
+import { periods, useDashboard } from '@/data/dashboard'
+import { plantOptions, usePlants } from '@/data/plants'
+import { lists } from '@/lists'
 import { exportCsv } from '@/utils/exportCsv'
 
 const router = useRouter()
@@ -21,7 +23,8 @@ const plants = usePlants()
 const dashboard = useDashboard(period, plant)
 const view = computed(() => dashboard.data)
 const percent = (v) => `${v}%`
-const number = new Intl.NumberFormat('en')
+const everyPlant = computed(() => plant.value === 'all')
+const orderColumns = ['item', 'name', 'made', 'planned', 'done', 'state', 'due'].map((key) => ({ ...lists.workOrders.columns.find((c) => c.key === key), phone: key === 'state' }))
 
 const refresh = async () => {
   await dashboard.reload()
@@ -31,7 +34,7 @@ const exportFigures = () =>
   view.value &&
   exportCsv(`dashboard-${period.value}.csv`, [
     ['Figure', 'Value', 'What it counts'],
-    ...view.value.cards.map((c) => [c.title, c.value, c.help]),
+    ...(everyPlant.value ? view.value.plantCards : view.value.cards).map((c) => [c.title, c.value, c.help]),
   ])
 </script>
 
@@ -91,10 +94,12 @@ const exportFigures = () =>
     <StoppedPlants :plant="plant === 'all' ? null : plant" />
 
     <div class="grid grid-cols-2 gap-4 lg:grid-cols-5">
-      <Tooltip v-for="{ help, ...card } in view.cards" :key="card.title" :text="help">
+      <Tooltip v-for="{ help, ...card } in everyPlant ? view.plantCards : view.cards" :key="card.title" :text="help">
         <NumberCard v-bind="card" />
       </Tooltip>
     </div>
+
+    <PlantFigures v-if="everyPlant" :rows="view.byPlant" />
 
     <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
       <ChartCard class="h-80">
@@ -118,17 +123,28 @@ const exportFigures = () =>
       </ChartCard>
       <ChartCard class="h-80">
         <BarChart
+          v-if="everyPlant"
+          title="Downtime by plant"
+          :subtitle="`Minutes lost ${view.words}`"
+          :data="view.lostByPlant"
+          x="plant"
+          y="minutes"
+          horizontal
+          :series-config="{ minutes: { label: 'Minutes lost', showDataLabels: true } }"
+          @select="({ row }) => row?.id && router.push({ name: 'PlantDowntime', params: { plant: row.id } })"
+        />
+        <BarChart
+          v-else
           title="Downtime by reason"
-          :subtitle="`Minutes ${view.words}`"
+          :subtitle="`Minutes lost ${view.words}`"
           :data="view.lostByReason"
           x="reason"
           y="minutes"
           horizontal
           :series-config="{ minutes: { label: 'Minutes lost', showDataLabels: true } }"
-         
         >
           <template #actions>
-            <Button variant="ghost" label="View downtime" :route="{ name: 'Downtime' }" />
+            <Button variant="ghost" label="View downtime" :route="{ name: 'PlantDowntime', params: { plant } }" />
           </template>
         </BarChart>
       </ChartCard>
@@ -150,55 +166,15 @@ const exportFigures = () =>
     <section class="pt-2">
       <div class="flex h-7 items-center justify-between">
         <h2 class="text-lg-semibold text-ink-gray-8">Open work orders</h2>
-        <Button variant="ghost" label="View all" :route="{ name: 'Production' }" />
+        <Button v-if="everyPlant" variant="ghost" label="View all" :route="{ name: 'WorkOrders' }" />
       </div>
-      <List
-        class="-mx-3 mt-2 list-row-px-3"
-        :columns="{
-          base: ['minmax(0,1fr)', 'auto'],
-          sm: ['minmax(0,1.6fr)', '7rem', 'minmax(0,1.2fr)', '6rem', '8rem'],
-        }"
-        :row-height="60"
-      >
-        <ListHeader v-if="!isPhone">
-          <ListHeaderCell>Work order</ListHeaderCell>
-          <ListHeaderCell>Plant</ListHeaderCell>
-          <ListHeaderCell>Done</ListHeaderCell>
-          <ListHeaderCell>Due</ListHeaderCell>
-          <ListHeaderCell>Status</ListHeaderCell>
-        </ListHeader>
-        <ListRows v-slot="{ item }" :items="view.workOrders" row-key="id">
-          <ListRow :route="{ name: 'PlantProduction', params: { plant: item.plant } }">
-            <ListCell>
-              <div class="min-w-0">
-                <div class="truncate text-base text-ink-gray-8">{{ item.item }}</div>
-                <div class="mt-1.5 truncate text-sm text-ink-gray-5">
-                  {{ item.id }}<span class="sm:hidden"> · {{ plantById[item.plant].name }}</span>
-                </div>
-              </div>
-            </ListCell>
-            <ListCell class="max-sm:hidden">
-              <span class="truncate text-base text-ink-gray-7">{{ plantById[item.plant].name }}</span>
-            </ListCell>
-            <ListCell class="max-sm:hidden">
-              <div class="w-full min-w-0 pe-4">
-                <div class="mb-2 truncate text-sm tabular-nums text-ink-gray-7">
-                  {{ number.format(item.done) }} of {{ number.format(item.planned) }} {{ item.unit }}
-                </div>
-                <Progress :value="Math.round((item.done / item.planned) * 100)" size="md" />
-              </div>
-            </ListCell>
-            <ListCell class="max-sm:hidden">
-              <span class="text-base" :class="item.status === 'Overdue' ? 'text-ink-red-6' : 'text-ink-gray-7'">
-                {{ item.due }}
-              </span>
-            </ListCell>
-            <ListCell>
-              <Badge :theme="workOrderTheme[item.status]" :label="item.status" />
-            </ListCell>
-          </ListRow>
-        </ListRows>
-      </List>
+      <div v-for="g in view.orders" :key="g.plant" class="mt-5">
+        <div class="mb-1 flex h-7 items-center justify-between">
+          <h3 class="text-base-medium text-ink-gray-8">{{ g.name }} <span class="text-ink-gray-5">{{ g.rows.length }}</span></h3>
+          <Button variant="ghost" label="Open list" :route="{ name: 'PlantWorkOrders', params: { plant: g.plant } }" />
+        </div>
+        <RowsTable :columns="orderColumns" :rows="g.rows" :route="(r) => ({ name: 'WorkOrder', params: { plant: g.plant, order: r.name } })" />
+      </div>
     </section>
   </div>
 </template>

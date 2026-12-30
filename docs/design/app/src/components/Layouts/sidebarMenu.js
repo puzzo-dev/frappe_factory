@@ -33,12 +33,19 @@ export const plantNav = (plant, edits) => {
         { label: 'Alarms', icon: 'lucide-bell', route: to('PlantAlarms'), count: 'alarms' },
         { label: 'Interlock trips', icon: 'lucide-octagon-alert', route: to('PlantTrips'), count: 'trips' },
         { label: 'Quality holds', icon: 'lucide-shield', route: to('PlantHolds'), count: 'holds' },
-        { label: 'Production', icon: 'lucide-play', route: to('PlantProduction') },
-        { label: 'Work orders', icon: 'lucide-clipboard-list', route: to('PlantWorkOrders') },
-        { label: 'Downtime', icon: 'lucide-clock', route: to('PlantDowntime'), count: 'downtime' },
         { label: 'Resources', icon: 'lucide-droplet', route: to('PlantResources') },
         { label: 'Trends', icon: 'lucide-chart-line', route: to('PlantTrends') },
         { label: 'Shift handover', icon: 'lucide-handshake', route: to('PlantHandover') },
+      ],
+    },
+    {
+      label: 'Manufacturing',
+      items: [
+        { label: 'Production', icon: 'lucide-play', route: to('PlantProduction') },
+        { label: 'Work orders', icon: 'lucide-clipboard-list', route: to('PlantWorkOrders') },
+        { label: 'Job cards', icon: 'lucide-id-card', route: to('PlantJobCards') },
+        { label: 'Downtime', icon: 'lucide-clock', route: to('PlantDowntime'), count: 'downtime' },
+        { label: 'Maintenance', icon: 'lucide-wrench', route: to('PlantMaintenance') },
       ],
     },
     ...(edits

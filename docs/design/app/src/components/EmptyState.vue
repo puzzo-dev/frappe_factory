@@ -12,6 +12,7 @@ defineProps({ icon: String, title: String, text: String, action: Object })
     </div>
     <p class="text-base text-ink-gray-7">{{ title }}</p>
     <p v-if="text" class="text-p-sm text-ink-gray-5">{{ text }}</p>
+    <slot />
     <Button v-if="action" v-bind="action" class="mt-2" />
   </div>
 </template>

@@ -4,7 +4,7 @@ The pages of the Frappe Factory portal as a Vue 3 app on the real `frappe-ui` pa
 
 Only the portal at `/factory` is drawn. The workspace comes from Frappe by itself.
 
-**Built so far:** Dashboard, the plant page, every list with its views, and the record pages of an alarm, an interlock trip, a quality hold, a production run, a machine stop and a shift handover. [SCREENS.md](SCREENS.md) says which page and state replaces each of the boards in `../boards/`. Until a page is built, its board is still the design for its content and flow, not for its look.
+**Built so far:** Dashboard, the plant page, every list with its views, the record pages of an alarm, an interlock trip, a quality hold, a production run, a work order, a machine stop and a shift handover, and the settings of the company and of a plant. [SCREENS.md](SCREENS.md) says which page and state replaces each of the boards in `../boards/`. Until a page is built, its board is still the design for its content and flow, not for its look.
 
 ```sh
 npm install
@@ -40,11 +40,37 @@ A rule from the user, for every page, phone and kiosk included. The header reads
 - Anything that filters (active, shelved, needs a reason, one plant) is a quick filter or a row in Filter. A list may open with a filter set, such as alarms that are not closed. It shows in Filter and can be cleared. A link can bring a filter: `/downtime?state=Needs a reason`.
 - Another DocType is another list, with its own menu entry or route: runs and work orders, trips and interlocks, devices and tags.
 - The view is in the path, as in CRM: `/production/view/kanban`. Filters and sort stay the same across the views.
+- **One board, one plant.** The user, 30 Dec 2026: a Kanban works like the Task board of a project in ERPNext, and never shows another plant's work. Across plants the list's own Plant filter says which plant. It is the same filter as in the list, so it carries over and back. With no plant chosen the board shows nothing and asks for one; none is picked by default. Inside a plant the board opens straight away and there is no Plant filter. No drop moves a record to another plant.
+- Across plants a Gantt has one group a plant.
 - A card may only be dropped where nothing else is needed. Ending a run, releasing a hold or closing a trip needs its own page, so the card goes back and says so. The rule is `move` in each list's `kanban`.
 
 [VIEWS.md](VIEWS.md) has the table of every list, its statuses, its start and end, and its views. `npm run check` writes it and fails on a filter in a page header, a view without the fields for it, or a list with several statuses and no Kanban or reason.
 
 **Packages for this:** `frappe-gantt` 1.4.2, Frappe's own. Its `timeline` entry is the one behind Desk's Gantt view, and it already uses Frappe's design tokens. `vuedraggable`, as in Frappe CRM's Kanban.
+
+## A plant in ERPNext
+
+Read in ERPNext version 15's source on 30 Dec 2026. ERPNext has no Plant field on a Work Order, so this is how a record finds its plant:
+
+| Here | In ERPNext | How it belongs to the plant |
+| --- | --- | --- |
+| Plant Area | Plant Floor: `floor_name`, `company`, `warehouse` | Plant settings, General, In ERPNext: company, plant floor and four warehouses |
+| Plant Asset | Workstation: `plant_floor`, `workstation_type`, `status` | Its `plant_floor` |
+| Work orders | Work Order: `production_item`, `bom_no`, `qty`, `produced_qty`, `planned_start_date`, `planned_end_date`, `status`, `source_warehouse`, `wip_warehouse`, `fg_warehouse`, `scrap_warehouse`, `company` | `fg_warehouse` is the plant's finished goods warehouse. List and count with that filter |
+| Job cards | Job Card: `work_order`, `operation`, `workstation`, `for_quantity`, `total_completed_qty`, `expected_start_date`, `expected_end_date`, `status` | Its workstation's `plant_floor` |
+| Production Run | Ours. One Work Order, one workstation, one shift | The plant it was started in. Its counts and times go to the Job Card, its good quantity to a Stock Entry of type Manufacture |
+
+- Statuses are ERPNext's own words. Work Order: Draft, Submitted, Not Started, In Process, Completed, Stopped, Closed, Cancelled. Job Card: Open, Work In Progress, Partially Transferred, Material Transferred, On Hold, Submitted, Completed, Cancelled. A Kanban starts with the rare ones hidden; Add column brings them back.
+- Nobody drags a work order or a job card. ERPNext sets both from job cards, time logs and stock entries.
+- A run or a work order started from a plant has that plant's warehouses filled in.
+- Several plants may share a finished goods warehouse in ERPNext. Then a Work Order can't tell them apart, so Plant settings has to refuse a warehouse that another plant already uses. **To build.**
+- Without ERPNext a plant has runs and no work orders or job cards.
+
+The Dashboard shows output, OEE, alarms, trips, holds, downtime, maintenance and work orders a row a plant, and each figure opens that plant's own list. Its five cards count plants, never records added up across plants.
+
+## Settings
+
+Settings open in frappe-ui's `SettingsDialog` over the page, as in CRM. The company's settings and a plant's are the same window (`components/Settings/`) with other panels. `/settings?tab=users` and `/plants/koyo-1/settings?tab=units` open it over the page you are on. A panel is data: sections of rows, a table or a choice. `components/FormDialog.vue` is the one form dialog, for a settings row and for the New button of every list. On a phone Settings are not offered.
 
 ## What each page needs
 
@@ -66,6 +92,8 @@ DocTypes and methods are the ones in `../../erd.md` and `../../trd.md` unless ma
 | | Active alarms, Acknowledge | Alarm with its Alarm Definition; `alarms.acknowledge(alarm, comment)` |
 | | Power, time left | Resource Meter: `low_level`, `capacity`; Resource Reading. Time left is worked out on the server |
 | Sidebar | Counts | **New**: one call for open alarms, trips, holds and stops with no reason |
+| Settings | Company | Frappe Factory Settings, User and Role, Process Template, Quality Hold Template, ERPNext Settings, Webhook, WhatsApp |
+| | Plant | Plant Area with the ERPNext links above, Factory Position, Floor Check, Kiosk Profile, Shift Type, Downtime Reason, Alarm Definition, Factory Notification, ERPNext Connector. `units` and `reading_units` per plant are **new** |
 | Session | Level and rights | The user's roles, and their User Permission on Plant Area |
 
 Rights are checked on the server. Hiding a button for a shift supervisor is only so they don't press something that would be refused.

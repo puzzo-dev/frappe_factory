@@ -10,6 +10,8 @@ import KanbanCard from './KanbanCard.vue'
 const props = defineProps({
   list: { type: Object, required: true },
   rows: { type: Array, required: true },
+  // A board is one plant's, as ERPNext's Task board is one project's.
+  plant: { type: String, required: true },
   // the list's fields that may show here (a plant's own list has no Plant)
   fields: { type: Array, required: true },
   // whether a column's status passes the filters that are set
@@ -29,14 +31,14 @@ const cardFields = computed(() => kanban.value.fields.map((key) => props.fields.
 const order = ref([])
 const hidden = ref([])
 const limits = ref({})
-watch(() => props.list, () => ((order.value = Object.keys(field.value.theme)), (hidden.value = []), (limits.value = {})), { immediate: true })
+watch(() => props.list, () => ((order.value = Object.keys(field.value.theme)), (hidden.value = [...(kanban.value.hidden ?? [])]), (limits.value = {})), { immediate: true })
 
 const dots = { gray: 'text-ink-gray-5', blue: 'text-ink-blue-6', green: 'text-ink-green-6', amber: 'text-ink-amber-6', red: 'text-ink-red-6', violet: 'text-ink-violet-6' }
 const columns = computed(() =>
   order.value
     .filter((name) => !hidden.value.includes(name) && props.allows(field.value.key, name))
     .map((name) => {
-      const all = props.rows.filter((r) => r[field.value.key] === name)
+      const all = props.rows.filter((r) => r.plant === props.plant && r[field.value.key] === name)
       return { name, dot: dots[field.value.theme[name]], count: all.length, rows: all.slice(0, limits.value[name] ?? PAGE) }
     }),
 )

@@ -2,7 +2,9 @@
 // Every total on the page is worked out from these, so the cards, the charts
 // and the plant filter always agree.
 import { plants, plantById } from './plants'
-import { alarms, trips, workOrders } from './records'
+import { alarms, trips } from './records'
+import { sampleLists } from './lists'
+import { now } from '../data/clock'
 
 export const periods = [
   { value: 'today', label: 'Today', before: 'vs yesterday', words: 'today' },
@@ -58,14 +60,15 @@ const lostBefore = {
   week: { 'koyo-1': 391, 'oil-mill': 142, 'plant-b': 71, 'rice-mill': 84, 'poultry-farm': 42 },
   month: { 'koyo-1': 2010, 'oil-mill': 790, 'plant-b': 331, 'rice-mill': 402, 'poultry-farm': 222 },
 }
-// ERPNext counts, one row a plant.
+// ERPNext counts, one row a plant: Work Orders completed in each period, items
+// short, inspections and rejects, and the week's Production Plan.
 const erp = {
-  'koyo-1': { open: 4, due: 1, done: [1, 9, 38], short: ['Antiscalant'], inspected: [4, 1], plan: 71 },
-  'oil-mill': { open: 3, due: 1, done: [1, 7, 29], short: ['Bleaching earth'], inspected: [2, 0], plan: 73 },
-  'plant-b': { open: 3, due: 1, done: [2, 11, 44], short: [], inspected: [2, 0], plan: 88 },
-  'rice-mill': { open: 2, due: 0, done: [1, 6, 26], short: [], inspected: [1, 0], plan: 91 },
-  'poultry-farm': { open: 1, due: 0, done: [1, 7, 30], short: [], inspected: [2, 0], plan: 76 },
-  'plant-d': { open: 1, due: 0, done: [0, 3, 21], short: [], inspected: [0, 0], plan: null },
+  'koyo-1': { done: [1, 9, 38], short: ['Antiscalant'], inspected: [4, 1], plan: 71 },
+  'oil-mill': { done: [1, 7, 29], short: ['Bleaching earth'], inspected: [2, 0], plan: 73 },
+  'plant-b': { done: [2, 11, 44], short: [], inspected: [2, 0], plan: 88 },
+  'rice-mill': { done: [1, 6, 26], short: [], inspected: [1, 0], plan: 91 },
+  'poultry-farm': { done: [1, 7, 30], short: [], inspected: [2, 0], plan: 76 },
+  'plant-d': { done: [0, 3, 21], short: [], inspected: [0, 0], plan: null },
 }
 const daily = {
   'rice-mill': [92, 95, 94, 97, 93, 96, 98, 95, 94, 97, 96, 95, 97, 96],
@@ -75,6 +78,7 @@ const daily = {
   'poultry-farm': [74, 76, 73, 77, 75, 78, 76, 74, 77, 79, 76, 78, 74, 75],
 }
 
+const openOrder = (w) => ['Not Started', 'In Process', 'Stopped'].includes(w.state)
 const reporting = Object.keys(hours)
 const pick = (plant) => (plant ? reporting.filter((id) => id === plant) : reporting)
 const mean = (table, ids, i) =>
@@ -108,10 +112,37 @@ export function dashboard(period, plant) {
   const shortAt = all.filter((id) => erp[id].short.length).map((id) => plantById[id].name)
   const inspected = sum(rows.map((r) => r.inspected[0]))
   const rejected = sum(rows.map((r) => r.inspected[1]))
-  const due = sum(rows.map((r) => r.due))
+  const orders = sampleLists.workOrders.filter((w) => all.includes(w.plant) && openOrder(w)).sort((a, b) => a.due.localeCompare(b.due))
+  const due = orders.filter((w) => w.due === '2026-11-22').length
   const planned = all.filter((id) => erp[id].plan !== null && hours[id])
 
+  // One row a plant: what needs somebody there, and what it makes. Nothing here
+  // is added up across plants.
+  const byPlant = all.map((id) => {
+    const p = plantById[id]
+    const here = sampleLists.plants.find((r) => r.name === id)
+    return {
+      id, name: p.name, status: p.status, made: p.made, planned: p.planned, unit: p.unit,
+      done: p.made == null ? null : Math.min(100, Math.round((p.made / p.planned) * 100)),
+      oee: oee[period][id]?.[0] ?? null,
+      alarms: here.alarms, trips: here.trips, holds: here.holds,
+      down: hours[id] ? sum(Object.values(lost[period]).map((by) => by[id] ?? 0)) : null,
+      jobs: sampleLists.maintenance.filter((j) => j.plant === id && j.state !== 'Done').length,
+      orders: orders.filter((w) => w.plant === id).length,
+    }
+  })
+  const many = (n, help) => ({ value: n, suffix: ` of ${plants.length}`, help })
+
   return {
+    byPlant,
+    // For every plant: how many plants, never a sum of their records.
+    plantCards: [
+      { title: 'Plants running', ...many(plants.filter((p) => p.status === 'Running').length, 'Running with no alarm above P3') },
+      { title: 'Stopped by a trip', ...many(new Set(open.map((t) => t.plant)).size, 'Plants with a line that a safety interlock has stopped') },
+      { title: 'Alarms waiting', ...many(new Set(active.filter((a) => !a.by).map((a) => a.plant)).size, 'Plants where nobody has acknowledged an alarm yet') },
+      { title: 'Behind plan', ...many(ids.filter((id) => attainment[period][id][0] < 90).length, 'Plants under 90% of their plan') },
+      { title: 'Not reporting', ...many(plants.filter((p) => p.status === 'Offline').length, 'Plants whose edge box is offline') },
+    ],
     cards: [
       { title: 'OEE', ...percent(oee), target: 80, help: 'Availability × performance × quality, weighted by planned hours' },
       { title: 'Plan attainment', ...percent(attainment), help: 'Good output against plan' },
@@ -120,7 +151,7 @@ export function dashboard(period, plant) {
         : { title: 'Unplanned downtime', value: null, help: 'Time lost to stops that were not planned' },
       { title: 'Active alarms', value: active.length, help: `Alarms that have not cleared. ${active.filter((a) => !a.by).length} not acknowledged` },
       { title: 'Open interlock trips', value: open.length, help: open.length ? `Lines a safety interlock has stopped. ${plantById[open[0].plant].name}, ${open[0].stopped} min` : 'Lines a safety interlock has stopped' },
-      { title: 'Open work orders', value: sum(rows.map((r) => r.open)), help: `Submitted Work Orders that are not complete. ${due} due today` },
+      { title: 'Open work orders', value: orders.length, help: `Submitted Work Orders that are not complete. ${due} due today` },
       { title: 'Completed work orders', value: sum(rows.map((r) => r.done[at])), help: `Work Orders completed ${words}` },
       { title: 'Material shortages', value: short.length, help: short.length ? `Items short for open Work Orders. ${plant ? list.format(short) : `At ${list.format(shortAt)}`}` : 'Items short for open Work Orders' },
       { title: 'Quality inspections', value: inspected, help: `Quality Inspections submitted today. ${rejected} rejected` },
@@ -128,12 +159,13 @@ export function dashboard(period, plant) {
     ],
     oeeByPlant: reporting.map((id) => ({ plant: plantById[id].name, id, oee: oee[period][id][0] })).sort((a, b) => b.oee - a.oee),
     lostByReason: byReason.slice(0, 6),
+    lostByPlant: byPlant.filter((r) => r.down).map((r) => ({ plant: r.name, id: r.id, minutes: r.down })).sort((a, b) => b.minutes - a.minutes),
     attainment: Array.from({ length: 14 }, (_, i) => ({
       day: `2026-11-${String(9 + i).padStart(2, '0')}`,
       ...Object.fromEntries(ids.map((id) => [plantById[id].name, daily[id][i]])),
     })),
     attainmentSeries: ids.map((id) => plantById[id].name),
-    workOrders: workOrders.filter((w) => all.includes(w.plant)),
+    orders: all.map((id) => ({ plant: id, name: plantById[id].name, rows: orders.filter((w) => w.plant === id).map((w) => ({ ...w, late: w.due < now().toISOString().slice(0, 10) })) })).filter((g) => g.rows.length),
     words,
   }
 }

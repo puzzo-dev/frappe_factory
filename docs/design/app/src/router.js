@@ -1,5 +1,6 @@
 import { createMemoryHistory, createRouter, createWebHistory } from 'vue-router'
 import { homeFor } from '@/stores/session'
+import { openSettings } from '@/stores/settings'
 
 // `next` marks a route whose page is still only on the design canvas.
 const next = (path, name, title, scope) => ({
@@ -11,7 +12,7 @@ const next = (path, name, title, scope) => ({
 })
 
 // Every list is the same page; `list` names its entry in `lists/`. The view
-// type is in the path, as in CRM: /production/view/kanban.
+// type is in the path, as in CRM: /plants/koyo-1/production/view/kanban.
 const list = (path, name, list, scope) => ({
   path: `${path}/view/:viewType?`,
   alias: path,
@@ -47,7 +48,7 @@ const routes = [
   list('/positions', 'Positions', 'positions'),
   list('/interlocks', 'Interlocks', 'interlocks'),
   list('/symbols', 'Symbols', 'symbols'),
-  next('/settings', 'Settings', 'Settings'),
+  { path: '/settings', name: 'Settings', component: { render: () => null } },
   list('/plants/:plant/alarms', 'PlantAlarms', 'alarms', 'plant'),
   list('/plants/:plant/trips', 'PlantTrips', 'trips', 'plant'),
   record('/plants/:plant/trips/:trip', 'Trip', () => import('@/pages/records/Trip.vue'), 'Interlock trip', 'PlantTrips'),
@@ -65,7 +66,10 @@ const routes = [
   list('/plants/:plant/holds', 'PlantHolds', 'holds', 'plant'),
   list('/plants/:plant/production', 'PlantProduction', 'production', 'plant'),
   list('/plants/:plant/work-orders', 'PlantWorkOrders', 'workOrders', 'plant'),
+  record('/plants/:plant/work-orders/:order', 'WorkOrder', () => import('@/pages/records/WorkOrder.vue'), 'Work order', 'PlantWorkOrders'),
+  list('/plants/:plant/job-cards', 'PlantJobCards', 'jobCards', 'plant'),
   list('/plants/:plant/downtime', 'PlantDowntime', 'downtime', 'plant'),
+  list('/plants/:plant/maintenance', 'PlantMaintenance', 'maintenance', 'plant'),
   next('/plants/:plant/resources', 'PlantResources', 'Resources', 'plant'),
   next('/plants/:plant/trends', 'PlantTrends', 'Trends', 'plant'),
   record('/plants/:plant/handover', 'PlantHandover', () => import('@/pages/records/Handover.vue'), 'Shift handover'),
@@ -76,7 +80,8 @@ const routes = [
   next('/plants/:plant/flow', 'PlantFlow', 'Process flow', 'plant'),
   next('/plants/:plant/layouts', 'PlantLayouts', 'Layouts', 'plant'),
   list('/plants/:plant/symbols', 'PlantSymbols', 'symbols', 'plant'),
-  next('/plants/:plant/settings', 'PlantSettings', 'Plant settings', 'plant'),
+  { path: '/plants/:plant/settings', name: 'PlantSettings', component: { render: () => null } },
+  next('/plants/:plant/kiosks/:kiosk', 'KioskBuilder', 'Kiosk builder', 'plant'),
 ]
 
 const artifact = import.meta.env.MODE === 'artifact'
@@ -86,6 +91,15 @@ export const router = createRouter({
   // keeps its route in memory.
   history: artifact ? createMemoryHistory() : createWebHistory('/factory'),
   routes,
+})
+
+// Settings are a window, not a page: its link opens it over the page you are
+// on, or over the plant or the Dashboard when you come from outside.
+router.beforeEach((to, from) => {
+  if (to.name !== 'Settings' && to.name !== 'PlantSettings') return
+  openSettings({ plant: to.params.plant ?? null, tab: to.query.tab, state: to.query.state })
+  if (from.matched.length) return false
+  return to.params.plant ? { name: 'Plant', params: { plant: to.params.plant } } : { name: 'Dashboard' }
 })
 
 if (artifact) {

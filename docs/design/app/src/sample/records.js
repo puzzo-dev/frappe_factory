@@ -32,10 +32,10 @@ export const stopsWithoutReason = [
 
 const W = (id, item, plant, done, planned, unit, due, status) => ({ id, item, plant, done, planned, unit, due, status })
 export const workOrders = [
-  W('WO-0412', 'Pure water, 50 cl sachet', 'koyo-1', 1743, 7200, 'bags', 'Today', 'Stopped by trip'),
-  W('WO-0118', 'Refined soybean oil, 1 L', 'oil-mill', 6.1, 8.4, 't', 'Today', 'In process'),
-  W('WO-0790', 'Bottled water, 75 cl', 'plant-b', 14200, 18000, 'bottles', 'Today', 'In process'),
-  W('WO-0233', 'Parboiled long grain, 50 kg', 'rice-mill', 432, 600, 'bags', 'Tomorrow', 'In process'),
-  W('WO-0051', 'Table eggs, tray of 30', 'poultry-farm', 329, 440, 'trays', 'Today', 'In process'),
-  W('WO-0309', 'Pure water, 50 cl sachet', 'plant-d', 8820, 10000, 'bags', 'Yesterday', 'Overdue'),
+  W('WO-0412', 'Pure water, 50 cl sachet', 'koyo-1', 1743, 7200, 'bags', 'Today', 'In Process'),
+  W('WO-0118', 'Refined soybean oil, 1 L', 'oil-mill', 6.1, 8.4, 't', 'Today', 'In Process'),
+  W('WO-0790', 'Bottled water, 75 cl', 'plant-b', 14200, 18000, 'bottles', 'Today', 'In Process'),
+  W('WO-0233', 'Parboiled long grain, 50 kg', 'rice-mill', 432, 600, 'bags', 'Tomorrow', 'In Process'),
+  W('WO-0051', 'Table eggs, tray of 30', 'poultry-farm', 329, 440, 'trays', 'Today', 'In Process'),
+  W('WO-0309', 'Pure water, 50 cl sachet', 'plant-d', 8820, 10000, 'bags', 'Yesterday', 'In Process'),
 ]

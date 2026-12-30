@@ -66,7 +66,7 @@ const inRange = (t) => t.end.slice(0, 10) >= range.value.from && t.start.slice(0
 const escape = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 
 const closed = ref([])
-const groupKey = computed(() => gantt.value.group(props.plant))
+const groupKey = computed(() => (props.plant ? gantt.value.group : 'plant'))
 const groupName = (key) => (groupKey.value === 'plant' ? plantById[key].name : key)
 const lines = (tasks) => {
   const groups = new Map()
@@ -84,6 +84,15 @@ const lines = (tasks) => {
     })
 }
 
+// A name goes after its bar. Where the plan ends later than the bar, it goes
+// after the plan, or the two would be drawn over each other.
+class PlanTimeline extends Timeline {
+  label_x(task, bar) {
+    const end = task.change?.was?.end
+    return Math.max(super.label_x(task, bar), end ? this.x_of(end) + 8 : 0)
+  }
+}
+
 const host = ref(null)
 let timeline
 let tasks = []
@@ -95,7 +104,7 @@ const make = () => {
   range.value = startRange()
   tasks = props.rows.map(toTask).filter(inRange)
   timeline?.destroy()
-  timeline = new Timeline({
+  timeline = new PlanTimeline({
     parent: host.value,
     tasks,
     zoom: zoom.value,

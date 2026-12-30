@@ -129,8 +129,13 @@ const downtime = [
 
 // Production
 const products = { [K]: ['Pure water, 50 cl sachet', 'bags', 7200], [D]: ['Pure water, 50 cl sachet', 'bags', 6000], [B]: ['Bottled water, 75 cl', 'bottles', 18000], [O]: ['Refined soybean oil, 1 L', 't', 8.4], [R]: ['Parboiled long grain, 50 kg', 'bags', 300], [P]: ['Table eggs, tray of 30', 'trays', 440] }
-const lines = { [K]: ['Sachet line'], [D]: ['Sachet line'], [B]: ['Filler line 1', 'Filler line 2'], [O]: ['Refinery'], [R]: ['Mill line'], [P]: ['Egg room'] }
+// Where a plant is in ERPNext: its Plant Floor and the warehouses its orders use.
+export const inERPNext = Object.fromEntries(plants.map((p) => [p.id, { company: p.id === P ? 'Koyo Farms Ltd' : 'Koyo Industries Ltd', floor: p.name, source: `${p.name} Stores - KI`, wip: `${p.name} WIP - KI`, finished: `${p.name} Finished Goods - KI`, scrap: `${p.name} Scrap - KI` }]))
+export const lines = { [K]: ['Sachet line'], [D]: ['Sachet line'], [B]: ['Filler line 1', 'Filler line 2'], [O]: ['Refinery'], [R]: ['Mill line'], [P]: ['Egg room'] }
 const run = (name, plant, shift, at, good, planned, rejects, oee, state) => ({ name, item: products[plant][0], unit: products[plant][1], plant, site: site[plant], shift, at, good, planned, done: Math.min(100, Math.round((good / planned) * 100)), rejects, oee, state, line: lines[plant][Number(name.slice(-1)) % lines[plant].length] })
+// A plant makes one order a day; the oldest runs share the oldest order.
+const newest = { [K]: 412, [B]: 790, [R]: 233, [O]: 118, [P]: 51, [D]: 309 }
+const orderOf = (plant, day) => `WO-0${String(newest[plant] - Math.min(5, Math.round((Date.parse('2026-11-22') - Date.parse(day)) / 86400000))).padStart(3, '0')}`
 const runs = [
   run('RUN-0412', K, 'Morning', today('06:00'), 1743, 2490, 1.4, 70, 'Stopped by trip'),
   run('RUN-0790', B, 'Morning', today('06:00'), 14200, 18000, 0.8, 82, 'Running'),
@@ -154,22 +159,23 @@ const runs = [
   // A run is planned for its whole shift. It starts and ends when the line does.
   const planned_start = `${r.at.slice(0, 11)}${{ Morning: '06', Afternoon: '14', Night: '22' }[r.shift]}:00:00`
   const at = i < 5 ? r.at : plus(planned_start, (i * 11) % 34)
-  return { ...r, at, planned_start, planned_end: plus(planned_start, 480), ended: i < 5 ? '' : plus(planned_start, 480 - ((i * 17) % 46) + ((i * 7) % 28)) }
+  const order = i < 5 ? { [K]: 'WO-0412', [B]: 'WO-0790', [O]: 'WO-0118', [R]: 'WO-0233', [P]: 'WO-0051' }[r.plant] : orderOf(r.plant, r.at.slice(0, 10))
+  return { ...r, at, order, planned_start, planned_end: plus(planned_start, 480), ended: i < 5 ? '' : plus(planned_start, 480 - ((i * 17) % 46) + ((i * 7) % 28)) }
 })
 const orderDates = { Today: '2026-11-22', Tomorrow: '2026-11-23', Yesterday: '2026-11-21' }
 const itemCodes = { 'WO-0412': 'PW-50CL', 'WO-0118': 'RSO-1L', 'WO-0790': 'BW-75CL', 'WO-0233': 'PLG-50', 'WO-0051': 'EGG-T30', 'WO-0309': 'PW-50CL' }
 const daysBefore = (day, n) => new Date(Date.parse(day) - n * 86400000).toISOString().slice(0, 10)
-const wo = (name, item, code, plant, made, planned, unit, due, state, days = 0) => ({ name, item, code, plant, site: site[plant], made, planned, unit, done: Math.min(100, Math.round((made / planned) * 100)), start: daysBefore(due, days), due, state })
+const wo = (name, item, code, plant, made, planned, unit, due, state, days = 0) => ({ name, item, code, plant, site: site[plant], made, planned, unit, done: Math.min(100, Math.round((made / planned) * 100)), start: daysBefore(due, days), due, state, warehouse: inERPNext[plant].finished })
 const orders = [
   ...workOrders.map((w) => wo(w.id, w.item, itemCodes[w.id], w.plant, w.done, w.planned, w.unit, orderDates[w.due], w.status, { 'WO-0233': 2, 'WO-0309': 2, 'WO-0790': 1 }[w.id])),
-  wo('WO-0413', 'Pure water, 50 cl sachet', 'PW-50CL', K, 0, 7200, 'bags', '2026-11-22', 'Not started'),
-  wo('WO-0052', 'Layer mash, bulk', 'FEED-LM', P, 1.2, 2, 't', '2026-11-22', 'In process'),
-  wo('WO-0414', 'Pure water, 50 cl sachet', 'PW-50CL', K, 0, 7200, 'bags', '2026-11-23', 'Not started'),
-  wo('WO-0791', 'Bottled water, 75 cl', 'BW-75CL', B, 0, 18000, 'bottles', '2026-11-23', 'Not started'),
-  wo('WO-0119', 'Refined soybean oil, 5 L', 'RSO-5L', O, 0, 6, 't', '2026-11-25', 'Not started', 1),
-  wo('WO-0234', 'Parboiled long grain, 25 kg', 'PLG-25', R, 0, 800, 'bags', '2026-11-26', 'Not started', 2),
-  wo('WO-0310', 'Pure water, 50 cl sachet', 'PW-50CL', D, 0, 10000, 'bags', '2026-11-27', 'Not started', 2),
-  wo('WO-0053', 'Table eggs, tray of 30', 'EGG-T30', P, 0, 440, 'trays', '2026-11-23', 'Not started'),
+  wo('WO-0413', 'Pure water, 50 cl sachet', 'PW-50CL', K, 0, 7200, 'bags', '2026-11-22', 'Not Started'),
+  wo('WO-0052', 'Layer mash, bulk', 'FEED-LM', P, 1.2, 2, 't', '2026-11-22', 'In Process'),
+  wo('WO-0414', 'Pure water, 50 cl sachet', 'PW-50CL', K, 0, 7200, 'bags', '2026-11-23', 'Not Started'),
+  wo('WO-0791', 'Bottled water, 75 cl', 'BW-75CL', B, 0, 18000, 'bottles', '2026-11-23', 'Not Started'),
+  wo('WO-0119', 'Refined soybean oil, 5 L', 'RSO-5L', O, 0, 6, 't', '2026-11-25', 'Not Started', 1),
+  wo('WO-0234', 'Parboiled long grain, 25 kg', 'PLG-25', R, 0, 800, 'bags', '2026-11-26', 'Not Started', 2),
+  wo('WO-0310', 'Pure water, 50 cl sachet', 'PW-50CL', D, 0, 10000, 'bags', '2026-11-27', 'Not Started', 2),
+  wo('WO-0053', 'Table eggs, tray of 30', 'EGG-T30', P, 0, 440, 'trays', '2026-11-23', 'Not Started'),
   ...Array.from({ length: 24 }, (_, i) => {
     const plant = [K, B, R, O, P][i % 5]
     const [item, unit, planned] = products[plant]
@@ -177,6 +183,17 @@ const orders = [
     return wo({ [K]: 'WO-0', [B]: 'WO-0', [R]: 'WO-0', [O]: 'WO-0', [P]: 'WO-00' }[plant] + ({ [K]: 411, [B]: 789, [R]: 232, [O]: 117, [P]: 50 }[plant] - Math.floor(i / 5)), item, { [K]: 'PW-50CL', [B]: 'BW-75CL', [R]: 'PLG-50', [O]: 'RSO-1L', [P]: 'EGG-T30' }[plant], plant, planned, planned, unit, back(1 + Math.floor(i / 5) * (days + 1), '00:00').slice(0, 10), 'Completed', days)
   }),
 ]
+
+// Job cards: one an operation, on a workstation of the plant.
+const operations = { [K]: [['Filling and sealing', 'Sachet line'], ['Bagging', 'Packing table']], [D]: [['Filling and sealing', 'Sachet line'], ['Bagging', 'Packing table']], [B]: [['Filling and capping', 'Filler line 1'], ['Labelling', 'Labeller']], [O]: [['Refining', 'Refinery'], ['Bottling', 'Bottle filler']], [R]: [['Milling', 'Mill line'], ['Bagging', 'Bagging scale']], [P]: [['Grading', 'Egg room'], ['Traying', 'Egg room']] }
+const jobCards = orders.flatMap((o) =>
+  (o.code === 'FEED-LM' ? [['Mixing', 'Feed mixer']] : operations[o.plant]).map(([operation, workstation], i) => {
+    const start = `${o.start}T${i ? '07' : '06'}:00:00`
+    const end = o.start === o.due ? `${o.due}T${i ? '22' : '21'}:00:00` : `${o.due}T20:00:00`
+    const made = o.state === 'Completed' ? o.planned : i ? Math.floor(o.made * (o.unit === 't' ? 9.6 : 0.96)) / (o.unit === 't' ? 10 : 1) : o.made
+    return { name: `JC-${o.name.slice(3)}${i ? '-2' : ''}`, order: o.name, item: o.item, plant: o.plant, site: o.site, operation, workstation, made, planned: o.planned, unit: o.unit, done: Math.min(100, Math.round((made / o.planned) * 100)), state: { 'In Process': o.name === 'WO-0412' ? 'On Hold' : 'Work In Progress', Completed: 'Completed' }[o.state] ?? 'Open', start, end, ended: o.state === 'Completed' ? plus(end, -40) : '' }
+  }),
+)
 
 // Maintenance
 const job = (name, title, machine, plant, kind, assigned, due, state) => ({ name, title, machine, plant, site: site[plant], kind, assigned, start: daysBefore(due, { Preventive: 1, Planned: 1, Condition: 0, Breakdown: 0 }[kind]), due, state })
@@ -303,6 +320,9 @@ const urgency = { Tripped: 0, Offline: 1, Alert: 2, Running: 3 }
 const plantRows = plants.map((p) => ({
   ...p, name: p.id, title: p.name, plant: p.id, urgency: urgency[p.status],
   alarms: p.status === 'Offline' ? null : active.filter((a) => a.plant === p.id).length,
+  trips: trips.filter((t) => t.plant === p.id && !['Closed', 'Restarted'].includes(t.state)).length,
+  holds: holds.filter((h) => h.plant === p.id && h.state !== 'Closed').length,
+  stops: p.status === 'Offline' ? null : downtime.filter((d) => d.plant === p.id && d.at >= today('00:00')).length,
   link: p.status === 'Offline' ? 'Offline' : 'Live',
 }))
 
@@ -312,6 +332,6 @@ export const sampleLists = reactive({
   trips: sites(trips).map((t) => ({ ...t, restarted: t.state === 'Closed' ? plus(t.at, t.stopped) : '' })),
   interlocks,
   holds: sites(holds).map((h, i) => ({ ...h, closed: h.state === 'Closed' ? plus(h.at, 1500 + ((i * 7) % 11) * 260) : '' })),
-  downtime: sites(downtime), production: runs, workOrders: orders,
+  downtime: sites(downtime), production: runs, workOrders: orders, jobCards,
   maintenance: jobs, handovers, devices, tags, versions, setups, positions, symbols: symbolRows,
 })
