@@ -1,5 +1,6 @@
 # Screen design sources
 
+- `app/`: **the pages in real frappe-ui components**, as a Vue app with sample data. Start here to build a page. [Its README](app/README.md) has the layout, the data each page needs and the custom parts; [SCREENS.md](app/SCREENS.md) says which boards become which page. The boards below are drawn by hand: use them for content and flow, not for the look.
 - `boards/`: the 231 finished boards (`*.dc.html`) and `canvas.json`, the same files as [Frappe Factory screens](https://claude.ai/artifact/8NiCgasgTHvjFr3z7civXz). 189 are desktop, 23 kiosk and 19 phone. The canvas is grouped by level and starts with `LevelMap`, the map of who opens where.
 - `screens/`: a picture of every board. `../images/screens/` holds the ones [screens.md](../screens.md) shows.
 - `review/`: the frappe-ui standards with a result for each, in [standards.md](review/standards.md), and the scripts that check them.
