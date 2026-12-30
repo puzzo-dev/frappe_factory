@@ -69,6 +69,23 @@ The role is the same at every plant. The job title is a position, which each pla
 
 On the phone, management has Home, Plants, Alarms and You; the plant level has Plant, Alarms, Handover and You. In the boards, Tweaks → Signed in as shows a screen as another person.
 
+## Page width
+
+**Decided by the user, 30 Dec 2026:** every portal page covers the full width of the content area beside the sidebar. No page is narrow, and the width does not change from one page to the next. Only Frappe's own Workspace has that.
+
+| | Width |
+| --- | --- |
+| Sidebar | 14rem, or 48 px collapsed |
+| Page | All the rest, with 20 px on each side. No `max-width` and no centred column, on any screen size |
+| Side panel of a record or editor | 20rem on every page, against the right edge |
+
+- **Use the space, don't stretch it.** Forms go to three columns (two beside a panel), a chart sits beside its table, and a list of facts goes to two or three columns.
+- **Lists always fill.** Give text columns `minmax(0, 1fr)` and numbers, dates and badges a fixed width.
+- **One line of help text can be short.** The page and its blocks are what fill, not every sentence.
+- **These stay smaller, because they are not pages:** dialogs and the settings popups, menus, toasts, and the log in boxes. Kiosks and phones fill their own screen.
+
+In Vue, one page layout component owns the header, the 20 px gutter and the optional side panel, and no page sets its own width. So leave out `max-w-*`, `container` and `mx-auto` on page wrappers, frappe-ui's own examples included. `review/width.mjs` fails on any page that breaks this.
+
 ## Built to fit the operation
 
 Every plant starts from its Process Template and can differ from it. Nothing is coded per industry.

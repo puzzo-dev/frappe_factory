@@ -100,10 +100,10 @@ def feed(*ev):
         o += f'<div class="ev"><span class="ic"{st}>{ic(i)}</span><span>{t} <span class="w">· {w}</span></span></div>'
     return f'<div class="tline">{o}</div>'
 def kv(*rows): return '<div class="divy kvs">' + ''.join(f'<div><span>{a}</span><span class="tab">{b}</span></div>' for a, b in rows) + '</div>'
-def record(title, active, crumbs, status, actions, body, panel, tabs='', width=770, **kw):
-    """Detail and meta panel: content column, then a 20rem panel with a left border."""
+def record(title, active, crumbs, status, actions, body, panel, tabs='', **kw):
+    """Detail and meta panel: content fills the page up to a 20rem panel with a left border. No width cap: every page fills its content area."""
     head = header(f'<div class="ht">{crumb(*crumbs)}{status}</div>', actions)
-    return page(title, shell(active, head, f'<div class="rec"><div class="rc">{tabs}<div class="body" style="max-width:{width + 40}px;margin:0 auto;width:100%">{body}</div></div>{panel}</div>', **kw), KM)
+    return page(title, shell(active, head, f'<div class="rec"><div class="rc">{tabs}<div class="body">{body}</div></div>{panel}</div>', **kw), KM)
 def tabs(group, *names, on=0):
     o = ''.join(f'<span class="t{" on" if i == on else ""}" data-v="{E_(n[0] if isinstance(n, tuple) else n)}">{n[0] + f" <span class=n>{n[1]}</span>" if isinstance(n, tuple) else n}</span>' for i, n in enumerate(names))
     return f'<div class="tabs" role="tablist" data-g="{group}">{o}</div>'
@@ -132,7 +132,7 @@ UICSS = """
 .panel{overflow-y:auto}.pb_{padding:12px 16px 40px;display:flex;flex-direction:column;gap:20px}.ps_{display:flex;flex-direction:column;gap:8px}.prow{min-height:30px;grid-template-columns:6.75rem minmax(0,1fr)}
 .kvs>div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:13px}.kvs>div>span:first-child{color:var(--ink-gray-7)}.kvs>div>span:last-child{color:var(--ink-gray-8);text-align:right}
 .dialog>.dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px 0}.dh h2{margin:0;font-size:18px;font-weight:600;color:var(--ink-gray-8)}.db{padding:16px 24px 0;display:flex;flex-direction:column;gap:16px;overflow:auto}.dm{margin:0;font-size:14px;line-height:1.5;color:var(--ink-gray-7)}.df{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:24px 24px 24px}
-.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.dash{max-width:60rem;margin:0 auto;width:100%;gap:32px!important}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.body.dash{gap:32px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
 .live{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-gray-6);margin-right:4px}.bulk{display:none}.sk{display:block;height:12px;border-radius:6px;background:var(--surface-gray-2);animation:ffpulse 1.6s ease-in-out infinite}@keyframes ffpulse{50%{opacity:.5}}
 .pg{display:flex;flex-direction:column;gap:6px;min-width:0}.pg>.tab{display:flex;justify-content:space-between;gap:8px;color:var(--ink-gray-8)}.in.amber{background:var(--surface-amber-2);border-color:var(--surface-amber-2);color:var(--ink-amber-8);width:100%;max-width:280px}.in.amber .i{color:var(--ink-amber-8)}
 .lanes{display:flex;flex-direction:column;gap:6px}.lane{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:8px;height:24px;font-size:13px;color:var(--ink-gray-7)}.lanes.wide .lane{grid-template-columns:96px minmax(0,1fr)}.lane .tk{position:relative;height:16px;border-radius:4px;overflow:hidden}.lane .tk>i{position:absolute;top:0;bottom:0}.lane.ax .tk{overflow:visible}.lane.ax .tk>span{position:absolute;font-size:12px;color:var(--ink-gray-6);font-variant-numeric:tabular-nums}.lg{display:flex;gap:16px;font-size:13px;color:var(--ink-gray-6)}.lg>span{display:inline-flex;align-items:center;gap:6px}.lg i{width:10px;height:10px;border-radius:3px}

@@ -266,7 +266,7 @@ def stepper(cur, done):
     return '<div style="display:flex;align-items:center;gap:12px">' + '<span style="flex:0 0 32px;height:1px;background:var(--outline-gray-2)"></span>'.join(out) + '</div>'
 
 def addplant(name, cur, done, title, sub_, content, back='Back', nxt='Continue', nxt_href='#', desc=''):
-    i = AP.index('<div class="body" style="max-width:1040px'); j = AP.index('>', i) + 1; e = balanced(AP, i)
+    i = AP.index('<div class="body wiz'); j = AP.index('>', i) + 1; e = balanced(AP, i)
     foot = f'<div style="display:flex;justify-content:space-between;padding-top:16px;border-top:1px solid var(--outline-gray-1)"><button type="button" class="btn">{back}</button>{a_btn(nxt, nxt_href, "solid")}</div>'
     body = f'{stepper(cur, done)}<div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font-size:20px;font-weight:600;color:var(--ink-gray-9)">{title}</h2><p class="ps">{sub_}</p></div>{content}{foot}'
     save(name, AP[:j] + body + AP[e - 6:], 'New plant · ' + title, 'Add plant', desc)
@@ -274,7 +274,7 @@ def addplant(name, cur, done, title, sub_, content, back='Back', nxt='Continue',
 f2 = lambda l, v, req=False: f'<label class="fl"><span class="lab">{l}{" <span style=color:var(--ink-red-7)>*</span>" if req else ""}</span><span class="in out"><span class="grow">{v}</span></span></label>'
 s2 = lambda l, v: f2(l, v).replace('</span></span></label>', '</span>' + ic('chev-d', 'i s35') + '</span></label>')
 addplant('AddPlantDetails.dc.html', 1, [], 'Name the plant', 'One plant is one factory. Everything else in this wizard can be changed later in Plant settings.',
-  '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:760px">' + f2('Plant name', 'Abuja rice mill', True) + f2('Code', 'RM2', True) + f2('Address', 'Plot 7, Idu Industrial Area, Abuja') + s2('Time zone', 'Africa/Lagos · UTC+01:00') + s2('ERPNext warehouse', 'Abuja · Stores') + s2('Factory Manager', 'Ngozi E.') + '</div>',
+  '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">' + f2('Plant name', 'Abuja rice mill', True) + f2('Code', 'RM2', True) + f2('Address', 'Plot 7, Idu Industrial Area, Abuja') + s2('Time zone', 'Africa/Lagos · UTC+01:00') + s2('ERPNext warehouse', 'Abuja · Stores') + s2('Factory Manager', 'Ngozi E.') + '</div>',
   'Cancel', 'Continue', 'AddPlant.dc.html', 'Step 1: the plant\'s name, code, place and warehouse.')
 
 def where_card(t, d, on=False, rec=False):
@@ -300,10 +300,12 @@ lay = f"""<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr))
 <div class="card" style="display:flex;flex-direction:column;gap:8px"><h3 class="h3">Start blank</h3><p class="ps">Draw it later from the Process Flow, or by hand.</p></div></div>"""
 addplant('AddPlantLayout.dc.html', 4, [1, 2, 3], 'Pick a starting layout', 'The plant screen shows this layout with live values. You can edit it any time.', lay, 'Back', 'Create plant', 'AddPlantDone.dc.html', 'Step 4: the first layout, from the template, another plant or blank.')
 
-done = f"""<div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:40px 0;text-align:center"><span style="width:48px;height:48px;border-radius:24px;background:var(--surface-green-2);color:var(--ink-green-7);display:grid;place-items:center">{ic("check")}</span>
-<h2 class="h2" style="font-size:20px">Abuja rice mill is set up</h2><p class="ps" style="font-size:14px;max-width:460px">16 machines, 61 tags, 18 alarm definitions and 22 downtime reasons from the rice milling template. It shows as Never connected until its box pairs. Pairing also links it to this ERPNext site; to use another one, change it in Plant settings → Connector.</p>
-<span style="display:flex;gap:8px">{a_btn("Open the plant", "PlantConnecting.dc.html", "solid")}{a_btn("Invite people", "SettingsPeople.dc.html")}</span></div>"""
-i = AP.index('<div class="body" style="max-width:1040px'); j = AP.index('>', i) + 1; e = balanced(AP, i)
+nx = lambda t, d, h, l: f'<div style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0"><span class="c" style="display:flex;flex-direction:column;gap:3px"><div class="t1">{t}</div><div class="m" style="white-space:normal;line-height:1.45">{d}</div></span>{a_btn(l, h)}</div>'
+mk = lambda a, b: f'<div style="display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;align-items:center;min-height:44px;font-size:14px"><span style="color:var(--ink-gray-6)">{a}</span><span style="color:var(--ink-gray-8)">{b}</span></div>'
+done = f"""<div style="display:flex;justify-content:space-between;align-items:center;gap:24px"><div style="display:flex;align-items:center;gap:14px"><span style="width:40px;height:40px;flex:0 0 40px;border-radius:20px;background:var(--surface-green-2);color:var(--ink-green-7);display:grid;place-items:center">{ic("check")}</span><div style="display:flex;flex-direction:column;gap:4px"><h2 class="h2" style="font-size:20px">Abuja rice mill is set up</h2><p class="ps">It shows as Never connected until its box pairs.</p></div></div>{a_btn("Open the plant", "PlantConnecting.dc.html", "solid")}</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start"><section style="display:flex;flex-direction:column;gap:4px"><h3 class="h3">From the rice milling template</h3><div class="divy">{mk("Machines", "16, on the starter layout")}{mk("Tags", "61, waiting for the box")}{mk("Alarm definitions", "18, with cause and action")}{mk("Downtime reasons", "22")}{mk("Positions", "5, with their checks and kiosks")}</div></section>
+<section style="display:flex;flex-direction:column;gap:4px"><h3 class="h3">What to do next</h3><div class="divy">{nx("Pair the box", "This also links it to this ERPNext site. To use another one, change it in Plant settings, Connector.", "AddPlantEdge.dc.html", "Show the code")}{nx("Invite people", "Give each person a position and a kiosk.", "SettingsPeople.dc.html", "Invite people")}{nx("Match the layout to the floor", "Move the machines to where they stand.", "LayoutRice.dc.html", "Edit layout")}</div></section></div>"""
+i = AP.index('<div class="body wiz'); j = AP.index('>', i) + 1; e = balanced(AP, i)
 save('AddPlantDone.dc.html', AP[:j] + stepper(5, [1, 2, 3, 4]) + done + AP[e - 6:], 'New plant · done', 'Add plant', 'Finished: what was created and what happens next.')
 
 # ======================================================================= Plant settings · Connector
@@ -392,11 +394,12 @@ save('EdgeClockUnsynced.dc.html', h, 'Edge box · clock not synced', 'Edge box',
 
 EP = load('EdgePair.dc.html')
 k = EP.find('<div class="body"'); j = EP.index('>', k) + 1; e = balanced(EP, k)
-unp = f"""<div style="max-width:560px;margin:24px auto 0;display:flex;flex-direction:column;gap:16px"><div style="display:flex;flex-direction:column;gap:16px">
-<h2 class="h2" style="font-size:18px">Set up this box for a plant</h2><p class="ps" style="font-size:14px">Get a code from Frappe Factory → Plants → Add plant, then type it here. The box installs that plant&#39;s Frappe Factory with its template, and runs it from then on without needing the internet.</p>
+nr = lambda a, b, c: f'<div class="prow" style="grid-template-columns:130px minmax(0,1fr) auto;min-height:44px"><span>{a}</span><span>{b}</span><span style="justify-self:end">{bd(c, "green" if c in ("Up", "Reached") else "gray")}</span></div>'
+unp = f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start"><section style="display:flex;flex-direction:column;gap:16px">
+<h2 class="h2">Set up this box for a plant</h2><p class="ps" style="font-size:14px;line-height:1.5">Get a code from Frappe Factory → Plants → Add plant, then type it here. The box installs that plant&#39;s Frappe Factory with its template, and runs it from then on without needing the internet.</p>
 <label class="fl"><span class="lab">Pairing code</span><span class="in focus" style="height:40px;font-size:16px"><span class="grow tab">RM2-</span></span></label>
-<button type="button" class="btn solid" style="height:36px;justify-content:center">Pair</button>
-<span class="qs">Network is up: eth0 192.168.20.14 by DHCP, internet reachable. The internet is needed for this step only.</span></div></div>"""
+<div><button type="button" class="btn solid">Pair</button></div></section>
+<section style="display:flex;flex-direction:column;gap:8px"><h2 class="h2">Network</h2><div class="divy">{nr("Plant LAN", "eth0 · 192.168.20.14 by DHCP", "Up")}{nr("PLC network", "eth1 · no cable", "Down")}{nr("Internet", "Needed for this step only", "Reached")}</div></section></div>"""
 h = EP[:j] + unp + EP[e - 6:]
 h = sub(h, '<span class="dot g"></span> ERPNext connected', '<span class="dot o"></span> Not paired')
 h = sub(sub(sub(h, '>OpsEdge K1</span>', '>OpsEdge</span>'), '>Koyo 1 · edge box</span>', '>New box</span>'), '>K1</span>', '>OE</span>')

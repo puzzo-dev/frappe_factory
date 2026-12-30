@@ -164,7 +164,7 @@ def builder(key):
 <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="qs">{d["tpl"]}</span><span class="qs">{"Not live yet" if new_ else f'{d["changes"]} change{"s" if d["changes"] > 1 else ""} here'}</span></div>
 {tablet(d["ini"], d["name"], prev)}
 <span class="qs" style="line-height:1.5">These 12 kinds of block fit any factory. What makes them yours is the name, the checks, and the settings. Only a new kind, such as a camera view, needs a developer.</span></div>
-<aside class="panel" style="flex-basis:19rem;width:19rem"><div style="padding:16px;display:flex;flex-direction:column;gap:20px">{right}
+<aside class="panel" ><div style="padding:16px;display:flex;flex-direction:column;gap:20px">{right}
 <section style="display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--outline-gray-1)"><h3 class="h3">Positions on this kiosk</h3>{ppl}<div>{btn("Add position", "plus", "ghost")}</div><span class="qs" style="line-height:1.5">A block never gives a right. That comes from the person’s Frappe role.</span></section>
 </div></aside></div>"""
     if new_: sh = shell('AddPlant.dc.html', head, body, scope='company')
@@ -183,11 +183,11 @@ def preview():
     st = lambda b: f'<div class="kblk" style="grid-column:span {b[2]};cursor:default">{bhead(b[0], b[1])}{b[3]}</div>'
     ul = lambda xs, i: ''.join(f'<div style="display:flex;gap:8px;padding:5px 0;font-size:13px;line-height:1.45;color:var(--ink-gray-7)"><span style="color:var(--ink-gray-6);display:flex;margin-top:2px">{ic(i, "i s35")}</span>{x}</div>' for x in xs)
     def pane(n, who_, role, bs, sees, hid):
-        return f"""<div style="display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start">{tablet('PF', 'Houses T-01 · ' + n, ''.join(st(b) for b in bs))}
+        return f"""<div style="display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:start">{tablet('PF', 'Houses T-01 · ' + n, ''.join(st(b) for b in bs))}
 <div style="display:flex;flex-direction:column;gap:20px"><section><h2 class="h3">{n}</h2><p class="qs" style="margin:4px 0 0;line-height:1.5">{who_}</p></section>
 <section><h3 class="h3">Different here</h3>{ul(sees, 'eye')}</section><section><h3 class="h3">Not shown</h3>{ul(hid, 'x')}</section>
 <section><h3 class="h3">Rights</h3><p class="qs" style="margin:4px 0 0;line-height:1.5">From the Frappe role {role}. The tablet only shows what this role may do.</p></section></div></div>"""
-    body = f"""<div class="body" style="max-width:1080px;margin:0 auto;width:100%;gap:20px"><div style="display:flex;justify-content:space-between;align-items:center;gap:16px"><p class="ps" style="font-size:14px;line-height:1.5;max-width:620px">One tablet, three positions. Each person sees their own work after their PIN, and nobody has to pick from a long list.</p>{tabbtn(*[v[0] for v in V], group='pas')}</div>
+    body = f"""<div class="body" style="gap:20px"><div style="display:flex;justify-content:space-between;align-items:center;gap:16px"><p class="ps" style="font-size:14px;line-height:1.5">One tablet, three positions. Each person sees only their own work after their PIN.</p>{tabbtn(*[v[0] for v in V], group='pas')}</div>
 {views('pas', *[(v[0], pane(*v)) for v in V])}
 {alert('gray', 'users', 'Someone with two positions', 'Uche N. is a house attendant and the quality engineer, so the tablet asks which one after the PIN.', go('See that screen', 'KioskTwoPositions.dc.html'))}</div>"""
     head = header(crumb(('Plants', 'Plants.dc.html'), ('Poultry farm', 'PoultryFarm.dc.html'), ('Kiosks', 'SettingsKiosksPoultry.dc.html'), ('Houses T-01', 'KioskEditPoultry.dc.html'), ('Preview', None)), go('Back to editing', 'KioskEditPoultry.dc.html'))

@@ -115,7 +115,7 @@ grid_body = f'''{phead('Grid', 'Utility supply through ATS-1', bd('Off', 'gray')
 grid_foot = pfoot(f'<a class="btn" href="Downtime.dc.html">{ic("clock")}Power dips in downtime</a>')
 panes += pane('gen', (gen_body, gen_foot)) + pane('grid', (grid_body, grid_foot))
 
-panel = f'<aside class="panel" aria-label="Details" style="flex-basis:22rem;width:22rem">{sdef("rsel","anti")}{panes}</aside>'
+panel = f'<aside class="panel" aria-label="Details">{sdef("rsel","anti")}{panes}</aside>'
 css = '.lr.on{background:var(--surface-gray-2)}.rtile.on{background:var(--surface-gray-2)}.rtile:hover{background:var(--surface-gray-1)}'
 body = f'<div class="rec" style="display:flex;flex:1;min-height:0"><div class="body" style="overflow:auto;flex:1;min-width:0;gap:32px">{tanks}{energy}{table}</div>{panel}</div>'
 write('Resources.dc.html', page('Resources', shell('Resources.dc.html', head, body), {"$preview": {"width": 1440, "height": 900}}, helmet_extra=css))

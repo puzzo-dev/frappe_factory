@@ -127,7 +127,7 @@ def editor(fname, cats, canvas_svg, sel_icon, sel_tag, sel_type, asset, binds, l
     <sc-if value="{{{{is_lt__lay}}}}" hint-placeholder-val="{{{{ false }}}}">{layers_panel(sel_tag, sel_type)}</sc-if></div>'''
 
     # ---------- inspector ----------
-    inspector = f'''<aside class="panel" style="background:var(--surface-base);flex-basis:18rem;width:18rem">
+    inspector = f'''<aside class="panel" style="background:var(--surface-base)">
     <div style="padding:14px 16px;display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--outline-gray-1)"><span style="width:36px;height:36px;border-radius:8px;border:1px solid var(--outline-gray-1);display:grid;place-items:center">{S.box(sel_icon, 28)}</span><span style="display:flex;flex-direction:column;gap:2px;flex:1;min-width:0"><span style="font-weight:600;color:var(--ink-gray-9)">{sel_tag}</span><span class="qs">{sel_type}</span></span>{btn(icon="more",kind="ghost",attrs="More")}</div>
     <div class="tabs" role="tablist" style="padding:0 16px">{sdef("it","bind")}{stab("it","bind","Bindings")}{stab("it","look","Look")}{stab("it","pos","Position")}</div>
     <sc-if value="{{{{is_it__bind}}}}" hint-placeholder-val="{{{{ true }}}}"><div style="flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:16px">

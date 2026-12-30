@@ -42,7 +42,7 @@ ports = [('in', 'Paddy in', 'top · 24, 4'), ('out', 'Brown rice and husk out', 
 pl = ''.join(f'<div style="display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:32px;font-size:13px"><span class="tab" style="color:var(--ink-gray-8)">{a}</span><span style="color:var(--ink-gray-7)">{b}</span><span class="qs tab">{c}</span></div>' for a,b,c in ports)
 states = [('running', 'bool', 'Fills the body, turns both rollers'), ('current', 'number · A', 'Shown under the label'), ('roll_gap', 'number · mm', 'Shown on hover'), ('fault', 'bool', 'Red outline')]
 sl = ''.join(f'<div style="display:flex;flex-direction:column;gap:2px;padding:8px 0"><span style="display:flex;justify-content:space-between;font-size:13px"><span class="tab" style="color:var(--ink-gray-8);font-weight:500">{a}</span><span class="qs">{b}</span></span><span class="qs">{c}</span></div>' for a,b,c in states)
-panel = f'''<aside class="panel" style="flex-basis:24rem;width:24rem"><div style="padding:16px;display:flex;flex-direction:column;gap:20px;overflow:auto">
+panel = f'''<aside class="panel"><div style="padding:16px;display:flex;flex-direction:column;gap:20px;overflow:auto">
 <div style="display:flex;justify-content:space-between;align-items:flex-start"><div style="display:flex;flex-direction:column;gap:4px"><h2 class="h2">Husker</h2><span class="qs">HMI-SYM-0112 · Rice milling pack · Built-in</span></div>{btn(icon="more",kind="ghost",attrs="More")}</div>
 <div style="border-radius:12px;background:var(--surface-gray-1);display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px">
 {big('Running')}
@@ -63,7 +63,7 @@ write('Symbols.dc.html', page('Symbol library', shell('Symbols.dc.html', head, f
 
 # ---- a connection selected
 mean = ''.join(f'<div style="display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0">{C.sample("pipe", st, 76, 20)}<span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:500;color:var(--ink-gray-8)">{t}</span><span class="qs" style="line-height:1.4">{d}</span></span></div>' for st, t, d in C.STATES)
-cpanel = f'''<aside class="panel" style="flex-basis:24rem;width:24rem"><div style="padding:16px;display:flex;flex-direction:column;gap:20px;overflow:auto">
+cpanel = f'''<aside class="panel"><div style="padding:16px;display:flex;flex-direction:column;gap:20px;overflow:auto">
 <div style="display:flex;justify-content:space-between;align-items:flex-start"><div style="display:flex;flex-direction:column;gap:4px"><h2 class="h2">Pipe</h2><span class="qs">Connection · Built-in, in every plant</span></div></div>
 <div style="display:flex;flex-direction:column;gap:6px"><h3 class="h3">Its four states</h3><div class="divy">{mean}</div><span class="qs" style="line-height:1.5">Each state has its own shape as well as its colour, so it reads in black and white. When a device asks for less motion, the flow marks stay still and the arrows remain.</span></div>
 <div style="display:flex;flex-direction:column;gap:6px"><h3 class="h3">Where the state comes from</h3><div class="divy">

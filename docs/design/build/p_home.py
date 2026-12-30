@@ -14,7 +14,7 @@ why = [('Motor overload', 65), ('Quality hold', 32), ('Seal temperature', 14), (
 lost = rows3([(n, hb(m / 65 * 100), f'{m} min') for n, m in why], '128px')
 def lines(): return D_['lines']().replace('viewBox="0 0 430 190"', 'viewBox="0 0 430 190"')
 src = open('s_dashboard.py').read()
-big = src.replace('W, H, L, B, T = 430, 190, 40, 24, 12', 'W, H, L, B, T = 960, 220, 40, 24, 12')
+big = src.replace('W, H, L, B, T = 430, 190, 40, 24, 12', 'W, H, L, B, T = 1176, 220, 40, 24, 12')
 ns = {'__name__': 'x', 'write': lambda *a: None}; exec(compile(big[:big.index('par = [')], 'dash', 'exec'), ns)
 wos = [('Pure water · 50 cl sachet', 'WO-0412', 'Koyo 1', '1,743', '7,200 bags', 24, 'Today', ('Stopped by trip', 'red'), 'RunDetail.dc.html'),
        ('Refined soybean oil · 1 L', 'WO-0118', 'Oil mill', '6.1', '8.4 t', 73, 'Today', ('In process', 'blue'), 'CoProduction.dc.html'),
@@ -27,12 +27,12 @@ import inspect
 head = header('<div class="crumb"><span class="cur">Dashboard</span></div>', f'{fsel("Plant", PLANT_OPTS)}{tabbtn("Today", "This week", "This month", group="period")}{btn("Export", "download")}')
 fac = strip(('OEE', per('74%', '77%', '79%'), 'Target 80%', '', 'CoProduction.dc.html'), ('Plan attainment', per('81%', '88%', '91%'), per('Good output so far', 'Monday to now', '1 Nov to now'), '', 'CoProduction.dc.html'), ('Unplanned downtime', per('2 h 36 min', '14 h 20 min', '58 h 05 min'), per('12 stops, 4 need a reason', '71 stops, 4 need a reason', '296 stops, 4 need a reason'), '', 'CoDowntime.dc.html'), ('Open alarms', '11', '5 not acknowledged, now', '', 'CoAlarms.dc.html'), ('Interlock trips', per('1', '1', '7'), per('Koyo 1, 32 min', 'Koyo 1, 32 min', '1 still open'), 'var(--ink-red-7)', 'CoTrips.dc.html'))
 man = strip(('Work orders open', '14', '3 due today, 1 overdue', '', 'CoProduction.dc.html'), ('Completed today', '6', 'Stock posted', '', 'CoProduction.dc.html'), ('Material shortages', '2', 'Antiscalant, bleaching earth', 'var(--ink-amber-8)', 'Resources.dc.html'), ('Quality inspections', '11', '1 rejected', '', 'CoHolds.dc.html'), ('Production plan', '78%', 'PP-2026-047, this week', '', 'CoProduction.dc.html'))
-body = f'''<div class="body"><div class="body dash" style="padding:16px 0 40px;overflow:visible">
+body = f'''<div class="body dash">
 {sect("Factory", fac, sub="live from the plants")}
 <div class="two">{sect("OEE by plant", oee, go("Plants", "Plants.dc.html", None, "ghost"))}{sect("Lost time by reason", lost, go("View all", "CoDowntime.dc.html", None, "ghost"))}</div>
 {sect("Plan attainment", ns["lines"](), sub="good output against plan, last 14 days")}
 {sect("Manufacturing", man, sub="from ERPNext")}
-{sect("Open work orders", wt, go("View all", "CoProduction.dc.html", None, "ghost"))}</div></div>'''
+{sect("Open work orders", wt, go("View all", "CoProduction.dc.html", None, "ghost"))}</div>'''
 for n, m in (('Dashboard', False), ('DashboardMenu', True)):
     write(n + '.dc.html', page('Dashboard', shell('Dashboard.dc.html', head, body, scope='company', menu_open=m), KM))
 # ---- plants home

@@ -17,7 +17,7 @@ def act(label, do, kind='', icon=None, dis=False):
 # ================================================================= Alarm
 def alarm(name, st='un'):
     trend = [3.1, 3.0, 3.2, 3.4, 3.3, 3.6, 3.9, 4.2, 4.6, 5.2, 5.8, 6.1, 6.0, 6.1]
-    ch = spark(trend, 760, 120, 'var(--ink-gray-8)', 0, 9, lines=((5, 'var(--ink-amber-7)'), (8, 'var(--ink-red-7)')))
+    ch = spark(trend, 856, 120, 'var(--ink-gray-8)', 0, 9, lines=((5, 'var(--ink-amber-7)'), (8, 'var(--ink-red-7)')))
     chart = f'<div class="chartbox">{ch}</div><div class="lg"><span><i class="da" style="color:var(--ink-amber-7)"></i>Alert 5</span><span><i class="da" style="color:var(--ink-red-7)"></i>Trip 8</span><span style="margin-left:auto">07:36 to 08:46</span></div>'
     head = f'<div class="rt"><div class="rtl">{prio(2)}<h1>T4 failed verification</h1></div><p class="p">The grab sample from the verification tank read 6.1 µg/L of lead, over the 5 µg/L alert limit. This batch can’t go to the fillers.</p></div>'
     do = '<dl class="todo"><dt>Likely cause</dt><dd>Water that passed SP-1 before the trip reached T4.</dd><dt>If ignored</dt><dd>Contaminated water reaches the sachets.</dd><dt>Action</dt><dd>Keep XV-402 open to T5 and don’t release T4. Take a second sample after T4 is drained and rinsed.</dd></dl>'
@@ -99,7 +99,7 @@ def hold(name, st='now'):
     ev = {'closed': [('check', '<b>Grace O.</b> closed the hold', '10:05')], 'post': [('alert-c', 'ERPNext refused Material Issue for L2', '10:05', 'red')], 'dev': [('users', '<b>Grace O.</b> proposed a deviation on L1', '09:40')], 'ready': [('check', '<b>Grace O.</b> decided L1, L2 and L3', '09:58')]}.get(st, []) + ev
     pnl = meta([('State', f'<span data-x="hst">{bd(bl, bt)}</span>' if st == 'dev' else bd(bl, bt)), ('Opened by', link('TRIP-0007', 'Trip.dc.html')), ('Opened', '22 Nov · 08:14'), ('Inspector', 'Grace O.'), ('Approver', 'Ngozi E. or management' if st == 'dev' else 'Ngozi E.'), ('Template', link('QHT-003', 'QHTemplate.dc.html'))],
                ('In ERPNext', kv(('Batch PW-50CL-221126-M', 'On hold' if st != 'closed' else 'Released'), ('Quality Inspections', '3 in process' if ed else '4 done'), ('Non Conformance NC-0019', 'Open' if st != 'closed' else 'Closed'))), ('Activity', f'<div data-feed="act">{feed(*ev)}</div>' if st == 'dev' else feed(*ev)))
-    write(name, record('QH-0031', 'QualityHold.dc.html', K_(('Quality holds', 'HoldList.dc.html'), ('QH-0031', None)), '', REPORT + MORE('hold') + acts, body, pnl, width=840))
+    write(name, record('QH-0031', 'QualityHold.dc.html', K_(('Quality holds', 'HoldList.dc.html'), ('QH-0031', None)), '', REPORT + MORE('hold') + acts, body, pnl))
 hold('QualityHold.dc.html'); hold('HoldReadyClose.dc.html', 'ready'); hold('HoldDeviation.dc.html', 'dev'); hold('HoldPostFailed.dc.html', 'post'); hold('HoldClosed.dc.html', 'closed')
 
 # ================================================================= Production run
@@ -109,7 +109,7 @@ fillers, rejects, hourly = _n2['fillers'], _n2['rejects'], _n2['hourly']
 def run(name, st='stopped', open_=''):
     erp = st != 'noerp'
     oee = ''.join(f'<div class="meter" style="grid-template-columns:104px minmax(0,1fr) 56px;min-height:44px"><span style="color:var(--ink-gray-8)">{l}</span><span style="display:flex;flex-direction:column;gap:6px"><span class="bar"><i style="width:{p}%"></i></span><span class="qs">{n}</span></span><span class="tab r" style="font-weight:500;color:var(--ink-gray-8)">{p}%</span></div>' for l, p, n in (('Availability', 75, 'Ran 2 h 04 min of 2 h 46 min'), ('Performance', 95, '35,360 sachets against 37,200 at rated speed'), ('Quality', 98.6, '500 of 35,360 sachets rejected')))
-    ov = strip(('Good output', '1,743 <small>bags</small>', '70% of 2,490 planned'), ('OEE', '70%', 'Target 80%'), ('Rejects', '1.4%', '500 sachets'), ('Run time', '2 h 04 min', 'of 2 h 46 min')) + sect('Good bags per hour', f'<div class="chartbox" style="max-width:460px" style="max-width:460px">{hourly()}</div>') + sect('OEE', f'<div class="divy">{oee}</div>')
+    ov = strip(('Good output', '1,743 <small>bags</small>', '70% of 2,490 planned'), ('OEE', '70%', 'Target 80%'), ('Rejects', '1.4%', '500 sachets'), ('Run time', '2 h 04 min', 'of 2 h 46 min')) + f'<div class="two">{sect("Good bags per hour", f"<div class=chartbox>{hourly()}</div>")}{sect("OEE", f"<div class=divy>{oee}</div>")}</div>'
     fr = []
     for i, (n, g, s) in enumerate(fillers):
         if g is None: fr.append(dict(cells=[one(n), num('—'), num('—'), num('—'), num('—'), num('—'), f'<span>{bd("In repair", "violet")}</span>'], n=n)); continue
@@ -124,7 +124,7 @@ def run(name, st='stopped', open_=''):
                ('Crew', '<div class="divy">' + ''.join(f'<div class="cw">{person(INI[n], n)}<span class="qs">{r}</span></div>' for n, r in (('Musa A.', 'Supervisor'), ('Kemi E.', 'F1 to F5'), ('Sani I.', 'F6 to F10'), ('Grace O.', 'Quality'))) + '</div>'))
     prim = act('Retry posting', 'retryrun', 'solid') if st == 'post' else act('End run', 'endrun', 'solid')
     o = f'<i data-open="{open_}" hidden></i>' if open_ else ''
-    write(name, record('RUN-0412', 'Runs.dc.html', K_(('Production runs', 'Runs.dc.html'), ('RUN-0412', None)), '', (go('Work order', 'CompanyERPNext.dc.html', 'ext', 'ghost') if erp else '') + MORE('run') + prim, body + o, pnl, tabs('rtab', 'Overview', ('Fillers', 10), ('Stops', 3), 'Materials'), width=900))
+    write(name, record('RUN-0412', 'Runs.dc.html', K_(('Production runs', 'Runs.dc.html'), ('RUN-0412', None)), '', (go('Work order', 'CompanyERPNext.dc.html', 'ext', 'ghost') if erp else '') + MORE('run') + prim, body + o, pnl, tabs('rtab', 'Overview', ('Fillers', 10), ('Stops', 3), 'Materials')))
 KOY_STOPS = [s for s in D.STOPS if s[3] == 'Koyo 1' and s[0] >= '06:00']
 run('RunDetail.dc.html'); run('RunPostFailed.dc.html', 'post'); run('RunNoERPNext.dc.html', 'noerp'); run('RunEndConfirm.dc.html', open_='endrun')
 
@@ -148,5 +148,5 @@ def handover(name, st='draft'):
                ('Crew', '<div class="divy">' + ''.join(f'<div class="cw">{person(INI[n], n)}<span class="qs tab"{" style=color:var(--ink-red-7)" if t == "Absent" else ""}>{t}</span></div>' for n, t in (('Kemi E.', '06:02'), ('Sani I.', '05:58'), ('Grace O.', '06:00'), ('Ibrahim K.', '06:10'), ('Ade O.', '06:01'), ('Funmi T.', '07:30'), ('Yusuf B.', 'Absent'))) + '</div>'),
                ('Last handover', f'<p class="ps">Ibrahim K. to Musa A., 06:04. F9 jaw heater was failing and was swapped at 05:32.</p>'))
     acts = go('All handovers', 'HandoverHistory.dc.html', 'history', 'ghost') + ('' if ro else ('<span class="qs">Saved 08:44</span>' if st == 'draft' else '') + act('Submit handover', 'submit', 'solid'))
-    write(name, record('Shift handover', 'Handover.dc.html', K_(('Shift handover', 'HandoverHistory.dc.html'), ('Morning to afternoon', None)), '', acts, body, pnl, width=800))
+    write(name, record('Shift handover', 'Handover.dc.html', K_(('Shift handover', 'HandoverHistory.dc.html'), ('Morning to afternoon', None)), '', acts, body, pnl))
 handover('Handover.dc.html'); handover('HandoverSubmitted.dc.html', 'sub'); handover('HandoverAccepted.dc.html', 'acc'); handover('HandoverBlocked.dc.html', 'block')

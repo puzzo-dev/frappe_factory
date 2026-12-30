@@ -50,16 +50,14 @@ gets = [('Symbol pack', 'Rice milling, 8 symbols, plus the 20 general ones'),
         ('Kiosks', 'Mill floor, quality bench, maintenance'),
         ('KPIs', 'Head rice yield, broken %, milling recovery, kWh per tonne'),
         ('Starter layout', 'A milling line you rearrange to match your floor')]
-gl = ''.join(f'<div style="display:grid;grid-template-columns:124px minmax(0,1fr);gap:8px;padding:8px 0;font-size:13px;line-height:1.45"><span style="color:var(--ink-gray-6)">{a}</span><span style="color:var(--ink-gray-8)">{b}</span></div>' for a, b in gets)
+gl = ''.join(f'<div style="display:grid;grid-template-columns:124px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--outline-gray-1);font-size:13px;line-height:1.45"><span style="color:var(--ink-gray-6)">{a}</span><span style="color:var(--ink-gray-8)">{b}</span></div>' for a, b in gets)
 
-body = f'''<div class="body" style="max-width:1040px;margin:0 auto;width:100%;gap:24px">
+body = f'''<div class="body wiz">
 {steps()}
 <div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font-size:20px;font-weight:600;color:var(--ink-gray-9)">What does Abuja rice mill make?</h2><p class="ps">The template fills in machines, tags, alarms, positions, checks and kiosks for that industry. You can change all of it later.</p></div>
-<div style="display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start">
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">{tc}<div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start;justify-content:center;padding:14px"><span style="font-size:14px;font-weight:600;color:var(--ink-gray-9)">Not on the list?</span><span class="qs" style="line-height:1.45">A bakery, a paint factory, anything else. Name the jobs people do and what they check, and the kiosks are made from that.</span>{go("Set up a new type of factory", "BlankPositions.dc.html")}</div></div>
-<section class="card" style="display:flex;flex-direction:column;gap:6px"><h3 class="h3">Rice milling sets up</h3><div class="divy">{gl}</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">{tc}<div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start;justify-content:center;padding:14px"><span style="font-size:14px;font-weight:600;color:var(--ink-gray-9)">Not on the list?</span><span class="qs" style="line-height:1.45">A bakery, a paint factory, anything else. Name the jobs people do and what they check, and the kiosks are made from that.</span>{go("Set up a new type of factory", "BlankPositions.dc.html")}</div></div>
+<section class="card" style="display:flex;flex-direction:column;gap:6px"><h3 class="h3">Rice milling sets up</h3><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px">{gl}</div>
 <p class="qs" style="margin:6px 0 0">Templates are records (Process Template). I-Varse ships these five; a company can save any plant as its own template.</p></section>
-</div>
 <div style="display:flex;justify-content:space-between;padding-top:16px;border-top:1px solid var(--outline-gray-1)">{btn("Back","arrow-l")}<button type="button" class="btn solid">Continue</button></div>
 </div>'''
 
