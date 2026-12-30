@@ -1,0 +1,69 @@
+{
+ "symbol_code": "paddy-separator",
+ "version": 1,
+ "symbol_name": "Paddy separator",
+ "category": "Filter",
+ "pack": "Rice milling",
+ "asset_types": [
+  "Filter"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<g class=\"ff-shake\"><rect class=\"ff-body ff-edge\" x=\"6\" y=\"14\" width=\"36\" height=\"20\" rx=\"2\" stroke-width=\"1.5\" transform=\"rotate(-8 24 24)\"/><path class=\"ff-part-line\" d=\"M10 20 h28 M10 25 h28 M10 30 h28\" transform=\"rotate(-8 24 24)\"/></g><path class=\"ff-edge\" d=\"M10 38 v6 M24 38 v6 M38 34 v10\" stroke-width=\"1.5\"/>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 6,
+   "y": 24,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 42,
+   "y": 24,
+   "direction": "Out"
+  },
+  {
+   "port_id": "bottom",
+   "x": 24,
+   "y": 44,
+   "direction": "Out"
+  },
+  {
+   "port_id": "return",
+   "x": 38,
+   "y": 44,
+   "direction": "Out"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "State",
+   "element": "ff-body",
+   "effect": "Fill by state",
+   "required": false
+  },
+  {
+   "property": "Flow",
+   "element": "ff-shake",
+   "effect": "Animate",
+   "required": false
+  },
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "running",
+  "fault"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

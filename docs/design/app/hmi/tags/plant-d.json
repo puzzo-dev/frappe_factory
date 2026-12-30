@@ -1,0 +1,22 @@
+{
+ "P-101.RUN": {"label": "P-101 running", "unit": "", "decimals": 0},
+ "UV-301.RUN": {"label": "UV-301 running", "unit": "", "decimals": 0},
+ "F1.RUN": {"label": "F1 running", "unit": "", "decimals": 0},
+ "F1.SPEED": {"label": "F1 speed", "unit": "/min", "decimals": 0},
+ "F2.RUN": {"label": "F2 running", "unit": "", "decimals": 0},
+ "F2.SPEED": {"label": "F2 speed", "unit": "/min", "decimals": 0},
+ "F3.RUN": {"label": "F3 running", "unit": "", "decimals": 0},
+ "F3.SPEED": {"label": "F3 speed", "unit": "/min", "decimals": 0},
+ "F4.RUN": {"label": "F4 running", "unit": "", "decimals": 0},
+ "F4.SPEED": {"label": "F4 speed", "unit": "/min", "decimals": 0},
+ "F5.RUN": {"label": "F5 running", "unit": "", "decimals": 0},
+ "F5.SPEED": {"label": "F5 speed", "unit": "/min", "decimals": 0},
+ "F6.RUN": {"label": "F6 running", "unit": "", "decimals": 0},
+ "F6.SPEED": {"label": "F6 speed", "unit": "/min", "decimals": 0},
+ "LT-1": {"label": "T1 raw level", "unit": "%", "decimals": 0, "lo": 25},
+ "LT-2": {"label": "T2 permeate level", "unit": "%", "decimals": 0, "lo": 30},
+ "DP-1": {"label": "Media filter pressure drop", "unit": "bar", "decimals": 1, "hi": 1.2},
+ "FT-201": {"label": "Permeate flow", "unit": "m³/h", "decimals": 1},
+ "UT-1": {"label": "UV intensity", "unit": "%", "decimals": 0, "lo_lo": 70},
+ "AT-401": {"label": "Lead", "unit": "µg/L", "decimals": 1, "hi": 5, "hi_hi": 8, "is_interlock": true}
+}

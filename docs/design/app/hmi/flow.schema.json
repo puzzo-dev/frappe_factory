@@ -1,0 +1,32 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "process-flow",
+ "title": "Process Flow",
+ "description": "Which asset feeds which, with no positions. A layout can be generated from it and checked against it.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["name", "plant", "version", "workflow_state", "links"],
+ "properties": {
+  "name": {"type": "string"},
+  "plant": {"type": "string"},
+  "version": {"type": "integer", "minimum": 1},
+  "workflow_state": {"enum": ["Draft", "Pending approval", "Rejected", "Published", "Replaced"]},
+  "links": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["from_asset", "to_asset", "medium"],
+    "properties": {
+     "from_asset": {"type": "string"},
+     "to_asset": {"type": "string"},
+     "medium": {"enum": ["product", "water", "air", "feed"]},
+     "is_return": {"type": "boolean"},
+     "from_port": {"type": "string"},
+     "to_port": {"type": "string"},
+     "instrument": {"type": "string"}
+    }
+   }
+  }
+ }
+}

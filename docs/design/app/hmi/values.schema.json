@@ -1,0 +1,24 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "tag-values",
+ "title": "Tag values at one moment",
+ "description": "What the socket has delivered so far. `alarms` gives the highest active priority per layout item.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["plant", "name", "at", "tags", "alarms"],
+ "properties": {
+  "plant": {"type": "string"},
+  "name": {"type": "string"},
+  "at": {"type": "string"},
+  "tags": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["value", "quality", "at"],
+    "properties": {"value": {"type": ["number", "boolean", "string", "null"]}, "quality": {"enum": ["Good", "Stale", "Offline"]}, "at": {"type": "string"}}
+   }
+  },
+  "alarms": {"type": "object", "additionalProperties": {"enum": [1, 2, 3]}}
+ }
+}

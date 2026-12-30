@@ -1,0 +1,69 @@
+{
+ "symbol_code": "pre-cleaner",
+ "version": 1,
+ "symbol_name": "Pre-cleaner",
+ "category": "Filter",
+ "pack": "Rice milling",
+ "asset_types": [
+  "Filter"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<g class=\"ff-shake\"><path class=\"ff-body ff-edge\" d=\"M6 14 L42 22 L42 30 L6 22 Z\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path class=\"ff-part-line\" d=\"M10 19 l28 6\" stroke-dasharray=\"2 2\"/></g><path class=\"ff-edge\" d=\"M10 24 v16 M38 32 v8\" stroke-width=\"1.5\"/><path class=\"ff-shell ff-edge\" d=\"M18 6 h12 l-3 6 h-6 z\" stroke-width=\"1.3\"/>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 6,
+   "y": 18,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 42,
+   "y": 26,
+   "direction": "Out"
+  },
+  {
+   "port_id": "top",
+   "x": 24,
+   "y": 6,
+   "direction": "In"
+  },
+  {
+   "port_id": "bottom",
+   "x": 38,
+   "y": 40,
+   "direction": "Out"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "State",
+   "element": "ff-body",
+   "effect": "Fill by state",
+   "required": false
+  },
+  {
+   "property": "Flow",
+   "element": "ff-shake",
+   "effect": "Animate",
+   "required": false
+  },
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "running",
+  "fault"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

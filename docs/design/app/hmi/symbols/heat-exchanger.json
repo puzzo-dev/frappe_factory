@@ -1,0 +1,56 @@
+{
+ "symbol_code": "heat-exchanger",
+ "version": 1,
+ "symbol_name": "Heat exchanger",
+ "category": "Other",
+ "pack": "Edible oil",
+ "asset_types": [
+  "Other"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<circle class=\"ff-shell ff-edge\" cx=\"24\" cy=\"24\" r=\"14\" stroke-width=\"1.5\"/><path class=\"ff-edge\" d=\"M10 24 l6 -6 l6 12 l6 -12 l6 12 l4 -6\" fill=\"none\" stroke-width=\"1.5\"/>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 10,
+   "y": 24,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 38,
+   "y": 24,
+   "direction": "Out"
+  },
+  {
+   "port_id": "top",
+   "x": 24,
+   "y": 10,
+   "direction": "In"
+  },
+  {
+   "port_id": "bottom",
+   "x": 24,
+   "y": 38,
+   "direction": "Out"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "temperature"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

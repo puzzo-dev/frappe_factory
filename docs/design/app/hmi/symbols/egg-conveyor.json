@@ -1,0 +1,57 @@
+{
+ "symbol_code": "egg-conveyor",
+ "version": 1,
+ "symbol_name": "Egg conveyor",
+ "category": "Conveyor",
+ "pack": "Poultry farm",
+ "asset_types": [
+  "Conveyor"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<rect class=\"ff-shell ff-edge\" x=\"4\" y=\"24\" width=\"40\" height=\"8\" rx=\"4\" stroke-width=\"1.5\"/><ellipse class=\"ff-shell ff-edge\" cx=\"10\" cy=\"20\" rx=\"3\" ry=\"4\"/><ellipse class=\"ff-shell ff-edge\" cx=\"19\" cy=\"20\" rx=\"3\" ry=\"4\"/><ellipse class=\"ff-shell ff-edge\" cx=\"28\" cy=\"20\" rx=\"3\" ry=\"4\"/><ellipse class=\"ff-shell ff-edge\" cx=\"37\" cy=\"20\" rx=\"3\" ry=\"4\"/><circle class=\"ff-body\" cx=\"9\" cy=\"28\" r=\"2\"/><circle class=\"ff-body\" cx=\"39\" cy=\"28\" r=\"2\"/><path class=\"ff-flow ff-faint-line\" d=\"M12 28 h24\" stroke-dasharray=\"3 3\"/>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 4,
+   "y": 28,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 44,
+   "y": 28,
+   "direction": "Out"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "State",
+   "element": "ff-body",
+   "effect": "Fill by state",
+   "required": false
+  },
+  {
+   "property": "Flow",
+   "element": "ff-flow",
+   "effect": "Animate",
+   "required": false
+  },
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "running",
+  "count"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

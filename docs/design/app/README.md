@@ -102,10 +102,41 @@ Rights are checked on the server. Hiding a button for a shift supervisor is only
 
 | Part | Why |
 | --- | --- |
-| `components/custom/SymbolDrawing.vue` | One plant symbol, an SVG kept on its HMI Symbol record |
-| `components/custom/PlantMimic.vue` | The live process drawing. frappe-ui has charts but no process diagram. It is one SVG per layout, coloured only with frappe-ui's tokens. Here the drawings are fixed files; in the app they come from Plant Floor Layout, and state changes set classes on them |
+| `components/custom/SymbolDrawing.vue` | One symbol of the library, drawn from its JSON |
+| `components/custom/PlantDrawing.vue` | The one renderer of plant layouts. frappe-ui has charts but no process diagram. See "Plant drawings" |
 
 The layout editor and the kiosk keypad will be the others.
+
+## Plant drawings
+
+A plant drawing is data, not a picture. `PlantDrawing.vue` takes three things and draws them; no plant has an SVG of its own, and `checks/hmi.mjs` fails if one appears.
+
+| What | Where here | In the app |
+| --- | --- | --- |
+| Layout: items, connections, tag bindings, state rules | `hmi/layouts/*.json`, `layout.schema.json` | Plant Floor Layout, its Plant Floor Widget rows for the items |
+| Symbol library: drawing, ports, parts that react | `hmi/symbols/*.json`, `symbol.schema.json` | HMI Symbol with HMI Symbol Port and HMI Symbol Binding |
+| Kinds of connection: pipe, chute, belt, duct, power, signal | `hmi/connections.json` | the same file, shipped with the app |
+| Tags: label, unit, decimals, limits | `hmi/tags/<plant>.json` | Tag |
+| Values of this moment, with their quality, and active alarms | `hmi/samples/<plant>.<state>.json`, `values.schema.json` | the live socket |
+| Process flow: which asset feeds which | `hmi/flows/<plant>.json`, `flow.schema.json` | Process Flow with Process Flow Link |
+
+The code in `src/hmi` has no Vue in it, so the page, the editor, the kiosk and the checks share it:
+
+- `engine.js` reads a layout with the values and says what each item and line shows. Rules are read in order and the first that holds gives the state: running, stopped, fault or blocked. Offline, old value and not measured come from a value's quality, never from a rule. A part with no signal of its own follows others.
+- `looks.js` is the one table of what a state changes. Symbols carry `ff-*` classes and no colours.
+- `geometry.js` finds ports after size, flip and rotation, and routes a line between two of them.
+- `validate.js` lists what the editor refuses to publish: loose ends, ports and symbols that don't exist, tags the plant doesn't have. It also compares a layout with the process flow.
+- `generate.js` makes a draft layout from the flow.
+
+Koyo 1 is drawn from one layout with three sets of values: `koyo-1.running`, `koyo-1.alert` and `koyo-1.tripped`. The check holds that only the parts that should change do.
+
+What the DocTypes in `docs/trd.md` and `docs/erd.md` don't have yet and this needs:
+
+- Plant Floor Layout: the connections, with their kind, ports, route, what they carry and what they follow. A child table (Plant Floor Connection) or a JSON field.
+- Plant Floor Widget: `rotation`, `flip`, the label's place, state rules, figures and level range.
+- HMI Symbol: named places for figures (`slots`) and other words for a state (`states`), such as Open for a valve.
+- HMI Symbol: the moving parts are found by class instead of id, because one symbol stands on a page many times.
+- Tag value quality in the socket message, so that an old value never looks live.
 
 ## Where the patterns come from
 

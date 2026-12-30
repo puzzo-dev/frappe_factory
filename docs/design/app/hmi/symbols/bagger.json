@@ -1,0 +1,64 @@
+{
+ "symbol_code": "bagger",
+ "version": 1,
+ "symbol_name": "Bagger",
+ "category": "Filler",
+ "pack": "General",
+ "asset_types": [
+  "Filler"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<path class=\"ff-shell ff-edge\" d=\"M14 4 h20 l-6 10 h-8 z\" stroke-width=\"1.5\"/><rect class=\"ff-body ff-edge\" x=\"12\" y=\"14\" width=\"24\" height=\"14\" rx=\"2\" stroke-width=\"1.5\"/><path class=\"ff-shell ff-edge\" d=\"M17 30 h14 l2 14 h-18 z\" stroke-width=\"1.5\"/>",
+ "ports": [
+  {
+   "port_id": "top",
+   "x": 24,
+   "y": 4,
+   "direction": "In"
+  },
+  {
+   "port_id": "in",
+   "x": 12,
+   "y": 21,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 36,
+   "y": 21,
+   "direction": "Out"
+  },
+  {
+   "port_id": "bottom",
+   "x": 24,
+   "y": 44,
+   "direction": "Out"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "State",
+   "element": "ff-body",
+   "effect": "Fill by state",
+   "required": false
+  },
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "running",
+  "fault",
+  "count"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

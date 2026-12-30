@@ -1,0 +1,63 @@
+{
+ "symbol_code": "hammer-mill",
+ "version": 1,
+ "symbol_name": "Hammer mill",
+ "category": "Other",
+ "pack": "Poultry farm",
+ "asset_types": [
+  "Other"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<path class=\"ff-shell ff-edge\" d=\"M14 4 h20 l-4 8 h-12 z\" stroke-width=\"1.5\"/><circle class=\"ff-shell ff-edge\" cx=\"24\" cy=\"26\" r=\"13\" stroke-width=\"1.5\"/><g class=\"ff-spin\"><path class=\"ff-body-line\" d=\"M24 26 L24 15 M24 26 L33 31 M24 26 L15 31\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><path class=\"ff-edge\" d=\"M20 39 v6 h8 v-6\" fill=\"none\" stroke-width=\"1.5\"/>",
+ "ports": [
+  {
+   "port_id": "top",
+   "x": 24,
+   "y": 4,
+   "direction": "In"
+  },
+  {
+   "port_id": "in",
+   "x": 11,
+   "y": 26,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 37,
+   "y": 26,
+   "direction": "Out"
+  },
+  {
+   "port_id": "bottom",
+   "x": 24,
+   "y": 45,
+   "direction": "Out"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "Rotation",
+   "element": "ff-spin",
+   "effect": "Animate",
+   "required": false
+  },
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "running",
+  "fault"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

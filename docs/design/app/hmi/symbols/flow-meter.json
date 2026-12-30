@@ -1,0 +1,50 @@
+{
+ "symbol_code": "flow-meter",
+ "version": 1,
+ "symbol_name": "Flow meter",
+ "category": "Meter",
+ "pack": "General",
+ "asset_types": [
+  "Meter"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<rect class=\"ff-shell ff-edge\" x=\"10\" y=\"16\" width=\"28\" height=\"16\" rx=\"3\" stroke-width=\"1.5\"/><path class=\"ff-edge\" d=\"M4 24 h6 M38 24 h6\" stroke-width=\"1.5\"/><text class=\"ff-text\" x=\"24\" y=\"28\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"600\">FT</text>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 4,
+   "y": 24,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 44,
+   "y": 24,
+   "direction": "Out"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "Value",
+   "element": "ff-value",
+   "effect": "Text",
+   "required": false
+  },
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "flow"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

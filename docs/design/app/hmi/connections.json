@@ -1,0 +1,8 @@
+{
+ "pipe": {"label": "Pipe", "case": 5, "bore": 2.6, "carries": "Water, oil, steam, slurry"},
+ "chute": {"label": "Chute", "case": 7, "bore": 4.6, "carries": "Grain, seed, feed, husk"},
+ "belt": {"label": "Belt", "case": 8, "bore": 5.6, "carries": "Bags, bottles, trays, eggs"},
+ "duct": {"label": "Air duct", "case": 10, "bore": 7.6, "carries": "Air, dust, husk"},
+ "power": {"label": "Power line", "case": 5, "bore": 2.6, "carries": "Grid, generator, boards"},
+ "signal": {"label": "Signal or dosing line", "thin": true, "carries": "An instrument on a line, a dosing point"}
+}

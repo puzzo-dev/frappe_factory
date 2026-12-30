@@ -1,0 +1,28 @@
+{
+ "name": "rice-mill-line-flow",
+ "plant": "rice-mill",
+ "version": 2,
+ "workflow_state": "Published",
+ "links": [
+  {"from_asset": "PIT", "to_asset": "E-1", "medium": "product", "from_port": "out", "to_port": "in"},
+  {"from_asset": "E-1", "to_asset": "PC-1", "medium": "product", "from_port": "out", "to_port": "in"},
+  {"from_asset": "PC-1", "to_asset": "D-1", "medium": "product", "from_port": "out", "to_port": "in"},
+  {"from_asset": "D-1", "to_asset": "S-1", "medium": "product", "from_port": "out", "to_port": "in"},
+  {"from_asset": "S-1", "to_asset": "S-2", "medium": "product", "from_port": "out", "to_port": "in"},
+  {"from_asset": "S-2", "to_asset": "E-2", "medium": "product", "from_port": "out", "to_port": "in"},
+  {"from_asset": "E-2", "to_asset": "DS-1", "medium": "product", "from_port": "out", "to_port": "in"},
+  {"from_asset": "DS-1", "to_asset": "H-1", "medium": "product", "from_port": "out", "to_port": "in"},
+  {"from_asset": "H-1", "to_asset": "AS-1", "medium": "product", "from_port": "bottom", "to_port": "top"},
+  {"from_asset": "AS-1", "to_asset": "PS-1", "medium": "product", "from_port": "left", "to_port": "in"},
+  {"from_asset": "PS-1", "to_asset": "W-1", "medium": "product", "from_port": "out", "to_port": "in"},
+  {"from_asset": "W-1", "to_asset": "W-2", "medium": "product", "from_port": "out", "to_port": "in"},
+  {"from_asset": "W-2", "to_asset": "GR-1", "medium": "product", "from_port": "out", "to_port": "in"},
+  {"from_asset": "GR-1", "to_asset": "CS-1", "medium": "product", "from_port": "out", "to_port": "in"},
+  {"from_asset": "CS-1", "to_asset": "B-1", "medium": "product", "from_port": "out", "to_port": "in"},
+  {"from_asset": "B-1", "to_asset": "ST-1", "medium": "product", "from_port": "out", "to_port": "out"},
+  {"from_asset": "AS-1", "to_asset": "BO-1", "medium": "product", "from_port": "out", "to_port": "in"},
+  {"from_asset": "W-2", "to_asset": "BB-1", "medium": "product", "from_port": "bottom", "to_port": "in"},
+  {"from_asset": "W-1", "to_asset": "BB-1", "medium": "product", "from_port": "bottom", "to_port": "out"},
+  {"from_asset": "PS-1", "to_asset": "H-1", "medium": "product", "from_port": "return", "to_port": "top", "is_return": true}
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "symbol_code": "borehole",
+ "version": 1,
+ "symbol_name": "Borehole pump",
+ "category": "Pump",
+ "pack": "Water and beverage",
+ "asset_types": [
+  "Pump"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<circle class=\"ff-body ff-edge\" cx=\"24\" cy=\"18\" r=\"13\" stroke-width=\"1.5\"/><g class=\"ff-spin\"><path class=\"ff-part-line\" d=\"M16 18 h16 M24 10 v16\" stroke-width=\"2\" stroke-linecap=\"round\"/></g><path class=\"ff-edge\" d=\"M20 31 v13 M28 31 v13\" stroke-width=\"1.5\"/>",
+ "ports": [
+  {
+   "port_id": "out",
+   "x": 37,
+   "y": 18,
+   "direction": "Out"
+  },
+  {
+   "port_id": "top",
+   "x": 24,
+   "y": 5,
+   "direction": "Out"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "State",
+   "element": "ff-body",
+   "effect": "Fill by state",
+   "required": false
+  },
+  {
+   "property": "Rotation",
+   "element": "ff-spin",
+   "effect": "Animate",
+   "required": false
+  },
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "running",
+  "fault"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

@@ -1,0 +1,97 @@
+{
+ "symbol_code": "layer-house",
+ "version": 1,
+ "symbol_name": "Layer house",
+ "category": "Other",
+ "pack": "Poultry farm",
+ "asset_types": [
+  "House"
+ ],
+ "width": 190,
+ "height": 116,
+ "svg": "<rect class=\"ff-shell ff-edge\" x=\"1\" y=\"1\" width=\"188\" height=\"114\" rx=\"6\" stroke-width=\"1.5\"/>",
+ "ports": [
+  {
+   "port_id": "feed",
+   "x": 95,
+   "y": 1,
+   "direction": "In"
+  },
+  {
+   "port_id": "water",
+   "x": 120,
+   "y": 1,
+   "direction": "In"
+  },
+  {
+   "port_id": "eggs",
+   "x": 95,
+   "y": 115,
+   "direction": "Out"
+  },
+  {
+   "port_id": "left",
+   "x": 1,
+   "y": 58,
+   "direction": "Both"
+  },
+  {
+   "port_id": "right",
+   "x": 189,
+   "y": 58,
+   "direction": "Both"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    186,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "temperature",
+  "humidity",
+  "ammonia",
+  "birds"
+ ],
+ "status": "Published",
+ "is_standard": 1,
+ "slots": [
+  {
+   "slot": "title",
+   "x": 10,
+   "y": 19,
+   "anchor": "start"
+  },
+  {
+   "slot": "top-right",
+   "x": 180,
+   "y": 19,
+   "anchor": "end"
+  },
+  {
+   "slot": "line-1",
+   "x": 10,
+   "y": 94,
+   "anchor": "start"
+  },
+  {
+   "slot": "line-2",
+   "x": 10,
+   "y": 108,
+   "anchor": "start"
+  },
+  {
+   "slot": "bottom-right",
+   "x": 180,
+   "y": 108,
+   "anchor": "end"
+  }
+ ]
+}

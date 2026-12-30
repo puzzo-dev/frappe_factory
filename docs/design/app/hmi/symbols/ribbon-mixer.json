@@ -1,0 +1,64 @@
+{
+ "symbol_code": "ribbon-mixer",
+ "version": 1,
+ "symbol_name": "Ribbon mixer",
+ "category": "Other",
+ "pack": "Poultry farm",
+ "asset_types": [
+  "Other"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<path class=\"ff-shell ff-edge\" d=\"M6 16 h36 v14 a8 8 0 0 1 -8 8 h-20 a8 8 0 0 1 -8 -8 z\" stroke-width=\"1.5\"/><path class=\"ff-edge\" d=\"M10 26 c4 -6 8 6 12 0 s8 6 12 0 s6 4 6 0\" fill=\"none\" stroke-width=\"1.5\"/><path class=\"ff-edge\" d=\"M4 26 h4 M40 26 h4\" stroke-width=\"1.5\"/><rect class=\"ff-body ff-edge\" x=\"18\" y=\"8\" width=\"12\" height=\"8\"/>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 6,
+   "y": 24,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 42,
+   "y": 24,
+   "direction": "Out"
+  },
+  {
+   "port_id": "top",
+   "x": 24,
+   "y": 8,
+   "direction": "In"
+  },
+  {
+   "port_id": "bottom",
+   "x": 24,
+   "y": 38,
+   "direction": "Out"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "State",
+   "element": "ff-body",
+   "effect": "Fill by state",
+   "required": false
+  },
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "running",
+  "batch",
+  "fault"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

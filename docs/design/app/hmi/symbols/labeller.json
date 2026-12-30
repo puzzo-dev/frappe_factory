@@ -1,0 +1,52 @@
+{
+ "symbol_code": "labeller",
+ "version": 1,
+ "symbol_name": "Labeller",
+ "category": "Filler",
+ "pack": "Water and beverage",
+ "asset_types": [
+  "Filler"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<rect class=\"ff-body ff-edge\" x=\"8\" y=\"10\" width=\"32\" height=\"28\" rx=\"3\" stroke-width=\"1.5\"/><path class=\"ff-part-line\" d=\"M14 18 h20 M14 24 h20 M14 30 h12\" stroke-width=\"2\"/>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 8,
+   "y": 24,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 40,
+   "y": 24,
+   "direction": "Out"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "State",
+   "element": "ff-body",
+   "effect": "Fill by state",
+   "required": false
+  },
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "running",
+  "fault",
+  "count"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

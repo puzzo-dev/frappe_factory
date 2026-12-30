@@ -1,0 +1,54 @@
+{
+ "symbol_code": "junction",
+ "version": 1,
+ "symbol_name": "Junction",
+ "category": "Pipe fitting",
+ "pack": "General",
+ "asset_types": [
+  "Other"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<circle class=\"ff-ink\" cx=\"24\" cy=\"24\" r=\"20\"/>",
+ "ports": [
+  {
+   "port_id": "left",
+   "x": 0,
+   "y": 24,
+   "direction": "Both"
+  },
+  {
+   "port_id": "right",
+   "x": 48,
+   "y": 24,
+   "direction": "Both"
+  },
+  {
+   "port_id": "top",
+   "x": 24,
+   "y": 0,
+   "direction": "Both"
+  },
+  {
+   "port_id": "bottom",
+   "x": 24,
+   "y": 48,
+   "direction": "Both"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [],
+ "status": "Published",
+ "is_standard": 1
+}

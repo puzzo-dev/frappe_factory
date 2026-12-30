@@ -1,0 +1,49 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "hmi-symbol",
+ "title": "HMI Symbol",
+ "description": "One drawing of the library, with its ports (`HMI Symbol Port`) and what can move in it (`HMI Symbol Binding`). The record is named {symbol_code}-v{version}.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["symbol_code", "version", "symbol_name", "category", "pack", "asset_types", "width", "height", "svg", "ports", "bindings", "reads", "status", "is_standard"],
+ "properties": {
+  "symbol_code": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+  "version": {"type": "integer", "minimum": 1},
+  "symbol_name": {"type": "string"},
+  "category": {"enum": ["Pump", "Tank", "Valve", "Filter", "Membrane", "Dosing", "UV", "Analyser", "Filler", "Conveyor", "Motor", "Generator", "Meter", "Pipe fitting", "Other"]},
+  "pack": {"enum": ["General", "Water and beverage", "Rice milling", "Edible oil", "Poultry farm"]},
+  "asset_types": {"type": "array", "items": {"type": "string"}},
+  "width": {"type": "number"},
+  "height": {"type": "number"},
+  "svg": {"description": "The inside of the drawing. Parts that change carry ff-* classes and no colours of their own.", "type": "string"},
+  "ports": {
+   "type": "array",
+   "items": {"type": "object", "additionalProperties": false, "required": ["port_id", "x", "y", "direction"], "properties": {"port_id": {"type": "string"}, "x": {"type": "number"}, "y": {"type": "number"}, "direction": {"enum": ["In", "Out", "Both"]}}}
+  },
+  "bindings": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["property", "element", "effect", "required"],
+    "properties": {
+     "property": {"enum": ["State", "Level", "Value", "Alarm", "Flow", "Rotation"]},
+     "element": {"type": "string", "pattern": "^ff-"},
+     "effect": {"enum": ["Fill by state", "Clip by level", "Text", "Show/hide", "Animate"]},
+     "required": {"type": "boolean"},
+     "box": {"description": "Where the level fills: x, y, width, height.", "type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+     "at": {"description": "Where the marker stands.", "type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}
+    }
+   }
+  },
+  "slots": {
+   "description": "Places for figures inside the symbol.",
+   "type": "array",
+   "items": {"type": "object", "additionalProperties": false, "required": ["slot", "x", "y", "anchor"], "properties": {"slot": {"type": "string"}, "x": {"type": "number"}, "y": {"type": "number"}, "anchor": {"enum": ["start", "middle", "end"]}}}
+  },
+  "states": {"description": "Other words for a state, such as Open for a valve.", "type": "object", "additionalProperties": {"type": "string"}},
+  "reads": {"description": "The signals it can show.", "type": "array", "items": {"type": "string"}},
+  "status": {"enum": ["Draft", "Published", "Deprecated"]},
+  "is_standard": {"enum": [0, 1]}
+ }
+}

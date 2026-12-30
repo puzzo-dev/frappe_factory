@@ -1,0 +1,70 @@
+{
+ "symbol_code": "husker",
+ "version": 1,
+ "symbol_name": "Husker",
+ "category": "Other",
+ "pack": "Rice milling",
+ "asset_types": [
+  "Other"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<rect class=\"ff-shell ff-edge\" x=\"8\" y=\"12\" width=\"32\" height=\"26\" rx=\"3\" stroke-width=\"1.5\"/><g class=\"ff-spin\"><circle class=\"ff-body ff-edge\" cx=\"19\" cy=\"25\" r=\"7\"/><path class=\"ff-part-line\" d=\"M19 19 v12\"/></g><g class=\"ff-spin\"><circle class=\"ff-body ff-edge\" cx=\"29\" cy=\"25\" r=\"7\"/><path class=\"ff-part-line\" d=\"M23 25 h12\"/></g><path class=\"ff-shell ff-edge\" d=\"M20 4 h8 v8 h-8 z\" stroke-width=\"1.3\"/><path class=\"ff-edge\" d=\"M24 38 v6\" stroke-width=\"1.5\"/>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 8,
+   "y": 24,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 40,
+   "y": 24,
+   "direction": "Out"
+  },
+  {
+   "port_id": "top",
+   "x": 24,
+   "y": 4,
+   "direction": "In"
+  },
+  {
+   "port_id": "bottom",
+   "x": 24,
+   "y": 44,
+   "direction": "Out"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "State",
+   "element": "ff-body",
+   "effect": "Fill by state",
+   "required": false
+  },
+  {
+   "property": "Rotation",
+   "element": "ff-spin",
+   "effect": "Animate",
+   "required": false
+  },
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "running",
+  "current",
+  "fault"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

@@ -1,0 +1,21 @@
+{
+ "name": "plant-d-sachet-line-flow",
+ "plant": "plant-d",
+ "version": 2,
+ "workflow_state": "Published",
+ "links": [
+  {"from_asset": "T1", "to_asset": "P-101", "medium": "water", "from_port": "right", "to_port": "in"},
+  {"from_asset": "P-101", "to_asset": "MMF-101", "medium": "water", "from_port": "out", "to_port": "in"},
+  {"from_asset": "MMF-101", "to_asset": "CF-201", "medium": "water", "from_port": "out", "to_port": "in"},
+  {"from_asset": "CF-201", "to_asset": "RO-1", "medium": "water", "from_port": "out", "to_port": "in"},
+  {"from_asset": "RO-1", "to_asset": "AT-401", "medium": "water", "from_port": "out", "to_port": "left"},
+  {"from_asset": "AT-401", "to_asset": "UV-301", "medium": "water", "from_port": "right", "to_port": "in"},
+  {"from_asset": "UV-301", "to_asset": "T2", "medium": "water", "from_port": "out", "to_port": "left"},
+  {"from_asset": "T2", "to_asset": "F1", "medium": "water", "from_port": "right", "to_port": "top"},
+  {"from_asset": "T2", "to_asset": "F2", "medium": "water", "from_port": "right", "to_port": "top"},
+  {"from_asset": "T2", "to_asset": "F3", "medium": "water", "from_port": "right", "to_port": "top"},
+  {"from_asset": "T2", "to_asset": "F4", "medium": "water", "from_port": "right", "to_port": "top"},
+  {"from_asset": "T2", "to_asset": "F5", "medium": "water", "from_port": "right", "to_port": "top"},
+  {"from_asset": "T2", "to_asset": "F6", "medium": "water", "from_port": "right", "to_port": "top"}
+ ]
+}

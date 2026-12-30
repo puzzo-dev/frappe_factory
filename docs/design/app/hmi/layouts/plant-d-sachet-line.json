@@ -1,0 +1,310 @@
+{
+ "name": "plant-d-sachet-line",
+ "plant": "plant-d",
+ "title": "Treatment and filling",
+ "description": "Raw water to six fillers",
+ "version": 2,
+ "status": "Published",
+ "canvas": {"width": 900, "height": 370, "grid": 10},
+ "items": [
+  {
+   "id": "T1",
+   "asset": "T1",
+   "symbol": "tank-vertical",
+   "symbol_version": 1,
+   "x": 20.0,
+   "y": 34.0,
+   "w": 60.0,
+   "h": 60.0,
+   "label": {"text": "T1 raw", "at": "bottom"},
+   "level": {"tag": "LT-1"},
+   "contents": "water",
+   "figures": [{"tag": "LT-1"}]
+  },
+  {
+   "id": "P-101",
+   "asset": "P-101",
+   "symbol": "pump-centrifugal",
+   "symbol_version": 1,
+   "x": 120.0,
+   "y": 34.0,
+   "w": 60.0,
+   "h": 60.0,
+   "label": {"text": "P-101", "at": "bottom"},
+   "state": {"rules": [{"state": "running", "when": [{"tag": "P-101.RUN", "op": "=", "value": true}]}], "otherwise": "stopped"}
+  },
+  {
+   "id": "MMF-101",
+   "asset": "MMF-101",
+   "symbol": "filter-media",
+   "symbol_version": 1,
+   "x": 210.0,
+   "y": 34.0,
+   "w": 60.0,
+   "h": 60.0,
+   "label": {"text": "MMF-101", "at": "bottom"},
+   "figures": [{"tag": "DP-1"}]
+  },
+  {
+   "id": "CF-201",
+   "asset": "CF-201",
+   "symbol": "filter-cartridge",
+   "symbol_version": 1,
+   "x": 300.0,
+   "y": 34.0,
+   "w": 60.0,
+   "h": 60.0,
+   "label": {"text": "CF-201", "at": "bottom"}
+  },
+  {
+   "id": "UV-301",
+   "asset": "UV-301",
+   "symbol": "uv-unit",
+   "symbol_version": 1,
+   "x": 660.0,
+   "y": 34.0,
+   "w": 60.0,
+   "h": 60.0,
+   "label": {"text": "UV-301", "at": "bottom"},
+   "state": {"rules": [{"state": "running", "when": [{"tag": "UV-301.RUN", "op": "=", "value": true}]}], "otherwise": "stopped"},
+   "figures": [{"tag": "UT-1"}]
+  },
+  {
+   "id": "T2",
+   "asset": "T2",
+   "symbol": "tank-vertical",
+   "symbol_version": 1,
+   "x": 780.0,
+   "y": 34.0,
+   "w": 60.0,
+   "h": 60.0,
+   "label": {"text": "T2 permeate", "at": "bottom"},
+   "level": {"tag": "LT-2"},
+   "contents": "water",
+   "figures": [{"tag": "LT-2"}]
+  },
+  {
+   "id": "RO-1",
+   "asset": "RO-1",
+   "symbol": "ro-array",
+   "symbol_version": 1,
+   "x": 390.0,
+   "y": 34.0,
+   "w": 120.0,
+   "h": 60.0,
+   "label": {"text": "RO-1", "at": "bottom"},
+   "state": {"follows": ["P-101"]},
+   "figures": [{"tag": "FT-201"}]
+  },
+  {
+   "id": "AT-401",
+   "asset": "AT-401",
+   "symbol": "analyser",
+   "symbol_version": 1,
+   "x": 563.0,
+   "y": 37.0,
+   "w": 54.0,
+   "h": 54.0,
+   "label": {"text": "AT-401 lead", "at": "bottom", "dy": 3.0},
+   "state": {
+    "rules": [
+     {"state": "fault", "when": [{"tag": "AT-401", "op": ">=", "value": 8}], "label": "Tripped"},
+     {"state": "running", "when": [{"tag": "AT-401", "op": "<", "value": 8}], "label": "In limits"}
+    ],
+    "otherwise": "stopped"
+   },
+   "figures": [{"tag": "AT-401"}]
+  },
+  {
+   "id": "F1",
+   "asset": "F1",
+   "symbol": "sachet-filler",
+   "symbol_version": 1,
+   "x": 70.0,
+   "y": 260.0,
+   "w": 60.0,
+   "h": 60.0,
+   "label": {"text": "F1", "at": "bottom"},
+   "state": {"rules": [{"state": "running", "when": [{"tag": "F1.RUN", "op": "=", "value": true}]}], "otherwise": "stopped"},
+   "figures": [{"tag": "F1.SPEED", "state_when_stopped": true}]
+  },
+  {
+   "id": "F2",
+   "asset": "F2",
+   "symbol": "sachet-filler",
+   "symbol_version": 1,
+   "x": 200.0,
+   "y": 260.0,
+   "w": 60.0,
+   "h": 60.0,
+   "label": {"text": "F2", "at": "bottom"},
+   "state": {"rules": [{"state": "running", "when": [{"tag": "F2.RUN", "op": "=", "value": true}]}], "otherwise": "stopped"},
+   "figures": [{"tag": "F2.SPEED", "state_when_stopped": true}]
+  },
+  {
+   "id": "F3",
+   "asset": "F3",
+   "symbol": "sachet-filler",
+   "symbol_version": 1,
+   "x": 330.0,
+   "y": 260.0,
+   "w": 60.0,
+   "h": 60.0,
+   "label": {"text": "F3", "at": "bottom"},
+   "state": {"rules": [{"state": "running", "when": [{"tag": "F3.RUN", "op": "=", "value": true}]}], "otherwise": "stopped"},
+   "figures": [{"tag": "F3.SPEED", "state_when_stopped": true}]
+  },
+  {
+   "id": "F4",
+   "asset": "F4",
+   "symbol": "sachet-filler",
+   "symbol_version": 1,
+   "x": 460.0,
+   "y": 260.0,
+   "w": 60.0,
+   "h": 60.0,
+   "label": {"text": "F4", "at": "bottom"},
+   "state": {"rules": [{"state": "running", "when": [{"tag": "F4.RUN", "op": "=", "value": true}]}], "otherwise": "stopped"},
+   "figures": [{"tag": "F4.SPEED", "state_when_stopped": true}]
+  },
+  {
+   "id": "F5",
+   "asset": "F5",
+   "symbol": "sachet-filler",
+   "symbol_version": 1,
+   "x": 590.0,
+   "y": 260.0,
+   "w": 60.0,
+   "h": 60.0,
+   "label": {"text": "F5", "at": "bottom"},
+   "state": {"rules": [{"state": "running", "when": [{"tag": "F5.RUN", "op": "=", "value": true}]}], "otherwise": "stopped"},
+   "figures": [{"tag": "F5.SPEED", "state_when_stopped": true}]
+  },
+  {
+   "id": "F6",
+   "asset": "F6",
+   "symbol": "sachet-filler",
+   "symbol_version": 1,
+   "x": 720.0,
+   "y": 260.0,
+   "w": 60.0,
+   "h": 60.0,
+   "label": {"text": "F6", "at": "bottom"},
+   "state": {"rules": [{"state": "running", "when": [{"tag": "F6.RUN", "op": "=", "value": true}]}], "otherwise": "stopped"},
+   "figures": [{"tag": "F6.SPEED", "state_when_stopped": true}]
+  }
+ ],
+ "connections": [
+  {
+   "id": "C01",
+   "kind": "pipe",
+   "from": {"item": "T1", "port": "right"},
+   "to": {"item": "P-101", "port": "in"},
+   "carries": "Water",
+   "state": {"follows": ["P-101"]}
+  },
+  {
+   "id": "C02",
+   "kind": "pipe",
+   "from": {"item": "P-101", "port": "out"},
+   "to": {"item": "MMF-101", "port": "in"},
+   "carries": "Water",
+   "state": {"follows": ["P-101"]}
+  },
+  {
+   "id": "C03",
+   "kind": "pipe",
+   "from": {"item": "MMF-101", "port": "out"},
+   "to": {"item": "CF-201", "port": "in"},
+   "carries": "Water",
+   "state": {"follows": ["P-101"]}
+  },
+  {
+   "id": "C04",
+   "kind": "pipe",
+   "from": {"item": "CF-201", "port": "out"},
+   "to": {"item": "RO-1", "port": "in"},
+   "carries": "Water",
+   "state": {"follows": ["P-101"]}
+  },
+  {
+   "id": "C05",
+   "kind": "pipe",
+   "from": {"item": "RO-1", "port": "out"},
+   "to": {"item": "AT-401", "port": "left"},
+   "carries": "Water",
+   "state": {"follows": ["P-101"]}
+  },
+  {
+   "id": "C06",
+   "kind": "pipe",
+   "from": {"item": "AT-401", "port": "right"},
+   "to": {"item": "UV-301", "port": "in"},
+   "carries": "Water",
+   "state": {"follows": ["P-101"]}
+  },
+  {
+   "id": "C07",
+   "kind": "pipe",
+   "from": {"item": "UV-301", "port": "out"},
+   "to": {"item": "T2", "port": "left"},
+   "carries": "Water",
+   "state": {"follows": ["P-101"]}
+  },
+  {
+   "id": "C08",
+   "kind": "pipe",
+   "from": {"item": "T2", "port": "right"},
+   "to": {"item": "F1", "port": "top"},
+   "route": [[870, 64], [870, 200], [100, 200]],
+   "carries": "Treated water",
+   "state": {"follows": ["F1"]}
+  },
+  {
+   "id": "C09",
+   "kind": "pipe",
+   "from": {"item": "T2", "port": "right"},
+   "to": {"item": "F2", "port": "top"},
+   "route": [[870, 64], [870, 200], [230, 200]],
+   "carries": "Treated water",
+   "state": {"follows": ["F2"]}
+  },
+  {
+   "id": "C10",
+   "kind": "pipe",
+   "from": {"item": "T2", "port": "right"},
+   "to": {"item": "F3", "port": "top"},
+   "route": [[870, 64], [870, 200], [360, 200]],
+   "carries": "Treated water",
+   "state": {"follows": ["F3"]}
+  },
+  {
+   "id": "C11",
+   "kind": "pipe",
+   "from": {"item": "T2", "port": "right"},
+   "to": {"item": "F4", "port": "top"},
+   "route": [[870, 64], [870, 200], [490, 200]],
+   "carries": "Treated water",
+   "state": {"follows": ["F4"]}
+  },
+  {
+   "id": "C12",
+   "kind": "pipe",
+   "from": {"item": "T2", "port": "right"},
+   "to": {"item": "F5", "port": "top"},
+   "route": [[870, 64], [870, 200], [620, 200]],
+   "carries": "Treated water",
+   "state": {"follows": ["F5"]}
+  },
+  {
+   "id": "C13",
+   "kind": "pipe",
+   "from": {"item": "T2", "port": "right"},
+   "to": {"item": "F6", "port": "top"},
+   "route": [[870, 64], [870, 200], [750, 200]],
+   "carries": "Treated water",
+   "state": {"follows": ["F6"]}
+  }
+ ],
+ "texts": []
+}

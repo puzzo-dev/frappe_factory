@@ -1,0 +1,58 @@
+{
+ "symbol_code": "egg-grader",
+ "version": 1,
+ "symbol_name": "Egg grader",
+ "category": "Other",
+ "pack": "Poultry farm",
+ "asset_types": [
+  "Other"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<rect class=\"ff-body ff-edge\" x=\"4\" y=\"10\" width=\"40\" height=\"22\" rx=\"2\" stroke-width=\"1.5\"/><ellipse class=\"ff-shell ff-edge\" cx=\"12\" cy=\"21\" rx=\"2.5\" ry=\"3.5\"/><ellipse class=\"ff-shell ff-edge\" cx=\"20\" cy=\"21\" rx=\"2.5\" ry=\"3.5\"/><ellipse class=\"ff-shell ff-edge\" cx=\"28\" cy=\"21\" rx=\"2.5\" ry=\"3.5\"/><ellipse class=\"ff-shell ff-edge\" cx=\"36\" cy=\"21\" rx=\"2.5\" ry=\"3.5\"/><path class=\"ff-edge\" d=\"M10 32 v8 M24 32 v8 M38 32 v8\" stroke-width=\"1.5\"/><path class=\"ff-edge\" d=\"M6 42 h36\" stroke-width=\"1.5\"/>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 4,
+   "y": 21,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 44,
+   "y": 21,
+   "direction": "Out"
+  },
+  {
+   "port_id": "bottom",
+   "x": 24,
+   "y": 42,
+   "direction": "Out"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "State",
+   "element": "ff-body",
+   "effect": "Fill by state",
+   "required": false
+  },
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "running",
+  "count",
+  "fault"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

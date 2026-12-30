@@ -1,0 +1,45 @@
+{
+ "symbol_code": "brooder",
+ "version": 1,
+ "symbol_name": "Brooder",
+ "category": "Other",
+ "pack": "Poultry farm",
+ "asset_types": [
+  "Other"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<path class=\"ff-body ff-edge\" d=\"M10 14 h28 l-6 12 h-16 z\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path class=\"ff-edge\" d=\"M24 4 v10\" stroke-width=\"1.5\"/><path class=\"ff-edge\" d=\"M16 32 q2 4 0 8 M24 32 q2 4 0 8 M32 32 q2 4 0 8\" fill=\"none\"/>",
+ "ports": [
+  {
+   "port_id": "top",
+   "x": 24,
+   "y": 4,
+   "direction": "In"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "State",
+   "element": "ff-body",
+   "effect": "Fill by state",
+   "required": false
+  },
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "running",
+  "temperature"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

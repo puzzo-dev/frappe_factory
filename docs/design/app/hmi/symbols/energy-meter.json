@@ -1,0 +1,45 @@
+{
+ "symbol_code": "energy-meter",
+ "version": 1,
+ "symbol_name": "Energy meter",
+ "category": "Meter",
+ "pack": "General",
+ "asset_types": [
+  "Meter"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<circle class=\"ff-shell ff-edge\" cx=\"24\" cy=\"24\" r=\"14\" stroke-width=\"1.5\"/><text class=\"ff-text\" x=\"24\" y=\"28\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"600\">kWh</text>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 10,
+   "y": 24,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 38,
+   "y": 24,
+   "direction": "Out"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "power",
+  "energy"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

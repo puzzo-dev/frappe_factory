@@ -1,0 +1,54 @@
+{
+ "symbol_code": "store",
+ "version": 1,
+ "symbol_name": "Store or drain",
+ "category": "Other",
+ "pack": "General",
+ "asset_types": [
+  "Other"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<rect class=\"ff-shell ff-edge\" x=\"8\" y=\"14\" width=\"32\" height=\"20\" rx=\"3\" stroke-width=\"1.5\" stroke-dasharray=\"3 2\"/>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 8,
+   "y": 24,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 40,
+   "y": 24,
+   "direction": "Out"
+  },
+  {
+   "port_id": "top",
+   "x": 24,
+   "y": 14,
+   "direction": "In"
+  },
+  {
+   "port_id": "bottom",
+   "x": 24,
+   "y": 34,
+   "direction": "Both"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [],
+ "status": "Published",
+ "is_standard": 1
+}

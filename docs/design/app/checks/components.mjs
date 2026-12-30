@@ -7,8 +7,8 @@ import { parse } from 'vue/compiler-sfc'
 
 const files = fs.readdirSync('src', { recursive: true }).filter((f) => f.endsWith('.vue'))
 const customParts = {
-  'components/custom/SymbolDrawing.vue': 'a symbol of the plant drawings, an SVG kept in its own record',
-  'components/custom/PlantMimic.vue': 'the live process drawing: frappe-ui has no process diagram',
+  'components/custom/SymbolDrawing.vue': 'one symbol of the HMI library, drawn from its JSON',
+  'components/custom/PlantDrawing.vue': 'the one renderer of plant layouts: frappe-ui has no process diagram',
 }
 // Frappe's own packages beside frappe-ui, and one that Frappe CRM uses too.
 const alsoUsed = { vuedraggable: 'the Kanban’s drag and drop, as in Frappe CRM', 'frappe-gantt/timeline': 'the Gantt view, Frappe’s own package, the one behind Desk’s Gantt' }

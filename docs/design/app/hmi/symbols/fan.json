@@ -1,0 +1,58 @@
+{
+ "symbol_code": "fan",
+ "version": 1,
+ "symbol_name": "Fan",
+ "category": "Motor",
+ "pack": "General",
+ "asset_types": [
+  "Fan"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<circle class=\"ff-body ff-edge\" cx=\"24\" cy=\"24\" r=\"14\" stroke-width=\"1.5\"/><g class=\"ff-spin\"><path class=\"ff-part\" d=\"M24 24 l0 -10 a6 6 0 0 1 6 6 z M24 24 l10 0 a6 6 0 0 1 -6 6 z M24 24 l0 10 a6 6 0 0 1 -6 -6 z M24 24 l-10 0 a6 6 0 0 1 6 -6 z\"/></g>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 10,
+   "y": 24,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 38,
+   "y": 24,
+   "direction": "Out"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "State",
+   "element": "ff-body",
+   "effect": "Fill by state",
+   "required": false
+  },
+  {
+   "property": "Rotation",
+   "element": "ff-spin",
+   "effect": "Animate",
+   "required": false
+  },
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "running",
+  "speed",
+  "fault"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

@@ -1,0 +1,22 @@
+{
+ "name": "plant-b-bottling-flow",
+ "plant": "plant-b",
+ "version": 4,
+ "workflow_state": "Published",
+ "links": [
+  {"from_asset": "T1", "to_asset": "P-101", "medium": "water", "from_port": "right", "to_port": "in"},
+  {"from_asset": "P-101", "to_asset": "MMF-101", "medium": "water", "from_port": "out", "to_port": "in"},
+  {"from_asset": "MMF-101", "to_asset": "CF-201", "medium": "water", "from_port": "out", "to_port": "in"},
+  {"from_asset": "CF-201", "to_asset": "P-201", "medium": "water", "from_port": "out", "to_port": "in"},
+  {"from_asset": "P-201", "to_asset": "RO-1", "medium": "water", "from_port": "out", "to_port": "in"},
+  {"from_asset": "RO-1", "to_asset": "T2", "medium": "water", "from_port": "out", "to_port": "left"},
+  {"from_asset": "T2", "to_asset": "UV-301", "medium": "water", "from_port": "right", "to_port": "in"},
+  {"from_asset": "UV-301", "to_asset": "P-301", "medium": "water", "from_port": "out", "to_port": "in"},
+  {"from_asset": "P-301", "to_asset": "BF-1", "medium": "water", "from_port": "out", "to_port": "top"},
+  {"from_asset": "RO-1", "to_asset": "DR-1", "medium": "water", "from_port": "bottom", "to_port": "in"},
+  {"from_asset": "BF-1", "to_asset": "CV-1", "medium": "product", "from_port": "out", "to_port": "in"},
+  {"from_asset": "CV-1", "to_asset": "LB-1", "medium": "product", "from_port": "out", "to_port": "in"},
+  {"from_asset": "LB-1", "to_asset": "SW-1", "medium": "product", "from_port": "out", "to_port": "in"},
+  {"from_asset": "SW-1", "to_asset": "ST-1", "medium": "product", "from_port": "out", "to_port": "out"}
+ ]
+}

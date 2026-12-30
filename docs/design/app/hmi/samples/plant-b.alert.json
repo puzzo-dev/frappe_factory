@@ -1,0 +1,26 @@
+{
+ "plant": "plant-b",
+ "name": "Salt rejection low",
+ "at": "2026-11-22T08:46:00",
+ "tags": {
+  "P-101.RUN": {"value": true, "quality": "Good", "at": "2026-11-22T08:46:00"},
+  "P-201.RUN": {"value": true, "quality": "Good", "at": "2026-11-22T08:46:00"},
+  "UV-301.RUN": {"value": true, "quality": "Good", "at": "2026-11-22T08:46:00"},
+  "P-301.RUN": {"value": true, "quality": "Good", "at": "2026-11-22T08:46:00"},
+  "BF-1.RUN": {"value": true, "quality": "Good", "at": "2026-11-22T08:46:00"},
+  "CV-1.RUN": {"value": true, "quality": "Good", "at": "2026-11-22T08:46:00"},
+  "LB-1.RUN": {"value": true, "quality": "Good", "at": "2026-11-22T08:46:00"},
+  "SW-1.RUN": {"value": true, "quality": "Good", "at": "2026-11-22T08:46:00"},
+  "LT-1": {"value": 71, "quality": "Good", "at": "2026-11-22T08:46:00"},
+  "LT-2": {"value": 58, "quality": "Good", "at": "2026-11-22T08:46:00"},
+  "FT-1": {"value": 6.2, "quality": "Good", "at": "2026-11-22T08:46:00"},
+  "DP-1": {"value": 0.4, "quality": "Good", "at": "2026-11-22T08:46:00"},
+  "PT-1": {"value": 13.1, "quality": "Good", "at": "2026-11-22T08:46:00"},
+  "RO-1.REJ": {"value": 96.1, "quality": "Good", "at": "2026-11-22T08:46:00"},
+  "UT-1": {"value": 94, "quality": "Good", "at": "2026-11-22T08:46:00"},
+  "FT-3": {"value": 3.0, "quality": "Good", "at": "2026-11-22T08:46:00"},
+  "BF-1.RATE": {"value": 2950, "quality": "Good", "at": "2026-11-22T08:46:00"},
+  "LB-1.GOOD": {"value": 99.6, "quality": "Good", "at": "2026-11-22T08:46:00"}
+ },
+ "alarms": {"RO-1": 3}
+}

@@ -1,0 +1,64 @@
+{
+ "symbol_code": "machine-generic",
+ "version": 1,
+ "symbol_name": "Generic machine",
+ "category": "Other",
+ "pack": "General",
+ "asset_types": [
+  "Other"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<rect class=\"ff-body ff-edge\" x=\"4\" y=\"8\" width=\"40\" height=\"32\" rx=\"3\" stroke-width=\"1.5\"/>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 4,
+   "y": 24,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 44,
+   "y": 24,
+   "direction": "Out"
+  },
+  {
+   "port_id": "top",
+   "x": 24,
+   "y": 8,
+   "direction": "In"
+  },
+  {
+   "port_id": "bottom",
+   "x": 24,
+   "y": 40,
+   "direction": "Out"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "State",
+   "element": "ff-body",
+   "effect": "Fill by state",
+   "required": false
+  },
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "running",
+  "fault",
+  "up to 3 values"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

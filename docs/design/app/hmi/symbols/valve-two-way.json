@@ -1,0 +1,55 @@
+{
+ "symbol_code": "valve-two-way",
+ "version": 1,
+ "symbol_name": "Two-way valve",
+ "category": "Valve",
+ "pack": "General",
+ "asset_types": [
+  "Valve"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<path class=\"ff-body ff-edge\" d=\"M8 16 L24 24 L8 32 Z M40 16 L24 24 L40 32 Z\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path class=\"ff-edge\" d=\"M24 24 V12 M18 12 h12\" stroke-width=\"1.5\"/>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 8,
+   "y": 24,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 40,
+   "y": 24,
+   "direction": "Out"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "State",
+   "element": "ff-body",
+   "effect": "Fill by state",
+   "required": false
+  },
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "open",
+  "fault"
+ ],
+ "status": "Published",
+ "is_standard": 1,
+ "states": {
+  "running": "Open",
+  "stopped": "Closed"
+ }
+}

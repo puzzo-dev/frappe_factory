@@ -29,7 +29,6 @@ const koyoLimits = [
 const koyoBase = {
   area: 'Treatment and filling',
   live: 'Live',
-  symbols: 'Treatment and filling: borehole, media and carbon filters, RO, dosing, UV, verification tank and ten fillers',
   power: [['Grid', 'Off since 07:40'], ['Generator', 'Running, 78 of 120 kW'], ['Diesel', '28%, 41 h left']],
   timeLeft: [['Raw water T1', '14 h', 58], ['Treated water T2', '3.1 h', 70], ['Diesel', '41 h', 28, true], ['Dosing chemicals', '22 h', 62], ['Sachet film', '1.5 days', 50]],
   more: [
@@ -53,7 +52,7 @@ export const samplePages = {
         label: 'Stopped by a trip',
         ...koyoBase,
         status: 'Tripped',
-        mimic: 'koyo-1.trip',
+        values: 'koyo-1.tripped',
         note: { theme: 'red', title: 'Filling stopped by the lead interlock at 08:14', description: 'AT-401 reached 9.4 µg/L against a trip limit of 8. Incoming water is diverted to T5.', action: 'Open trip', route: 'Trip', params: { trip: 'TRIP-0007' } },
         pins: koyo(9.4, 'trip', leadTrip.slice(0, 15)),
         shift: koyoShift(true),
@@ -65,7 +64,7 @@ export const samplePages = {
         ...koyoBase,
         counts: { alarms: 3, trips: 0, holds: 0 },
         status: 'Alert',
-        mimic: 'koyo-1.alert',
+        values: 'koyo-1.alert',
         note: { theme: 'amber', title: 'AT-401 lead is over its alert limit', description: '5.6 µg/L against 5. Production continues. Take a grab sample within 15 min.', action: 'Open alarm', route: 'PlantAlarms' },
         pins: koyo(5.6, 'alert', leadAlert),
         shift: koyoShift(false),
@@ -78,7 +77,7 @@ export const samplePages = {
         ...koyoBase,
         counts: { alarms: 2, trips: 0, holds: 0 },
         status: 'Running',
-        mimic: 'koyo-1.run',
+        values: 'koyo-1.running',
         pins: koyo(1.4, '', leadRun),
         shift: koyoShift(false),
         trend: { title: 'AT-401 lead', subtitle: 'µg/L, last hour', unit: 'µg/L', data: hour(leadRun), limits: koyoLimits },
@@ -94,8 +93,7 @@ export const samplePages = {
         area: 'Pressing and refining',
         live: 'Live',
         status: 'Alert',
-        mimic: 'oil-mill',
-        symbols: 'Pressing and refining: seed silo, cooker, three expellers, filter press, neutralizer, bleacher, deodorizer and bottling',
+        values: 'oil-mill.alert',
         note: { theme: 'amber', title: 'Expeller EX-3 tripped on motor overload at 07:41', description: 'EX-1 and EX-2 carry the line at 67% of the seed rate.', action: 'Open alarm', route: 'PlantAlarms' },
         pins: [
           P('Seed feed', 2.7, 't/h', 'Plan 4.1', 'alert', [4.1, 4.0, 4.1, 4.1, 4.0, 4.1, 3.4, 2.8, 2.7, 2.7, 2.6, 2.7, 2.7]),
@@ -124,8 +122,7 @@ export const samplePages = {
         area: 'Treatment and bottling',
         live: 'Live',
         status: 'Alert',
-        mimic: 'plant-b',
-        symbols: 'Treatment and bottling: filters, RO, UV, bottle filler, labeller and shrink wrapper',
+        values: 'plant-b.alert',
         note: { theme: 'amber', title: 'RO-1 salt rejection is 96.1%, under the 97% alert', description: 'Permeate is still in spec, so bottling continues. The membrane clean MNT-0080 is 2 days overdue.', action: 'Open alarm', route: 'PlantAlarms' },
         pins: [
           P('Bottles today', 14200, '', '1,183 packs of 12', '', null),
@@ -154,8 +151,7 @@ export const samplePages = {
         area: 'Milling line',
         live: 'Live',
         status: 'Running',
-        mimic: 'rice-mill',
-        symbols: 'Milling line: intake, pre-cleaner, dryer, silos, destoner, husker, separator, whiteners, grader, color sorter and bagger',
+        values: 'rice-mill.running',
         pins: [
           P('Paddy intake', 6.2, 't/h', 'Plan 6.0', '', wave(31, 6.2, 0.2, 1)),
           P('Head rice yield', 64.5, '%', 'Band 62 to 68', '', wave(31, 64.5, 0.6, 2)),
@@ -183,8 +179,7 @@ export const samplePages = {
         area: 'Layer houses and egg room',
         live: 'Live',
         status: 'Alert',
-        mimic: 'poultry-farm',
-        symbols: 'Layer houses and egg room: feed mill, water line, houses H1 to H4, egg grader, packer and cold room',
+        values: 'poultry-farm.alert',
         note: { theme: 'amber', title: 'House H3 is at 31.8 °C with all 6 fans and the cooling pad on', description: 'Heat stress cuts the lay rate. Check the pad pump and the drinker flow.', action: 'Open alarm', route: 'PlantAlarms' },
         pins: [
           P('Eggs today', 9870, '', '329 trays of 30', '', null),
@@ -213,8 +208,7 @@ export const samplePages = {
         area: 'Treatment and filling',
         live: 'Last data 05:34',
         status: 'Offline',
-        mimic: 'plant-d',
-        symbols: 'Treatment and filling, drawn with the last values from 05:34',
+        values: 'plant-d.offline',
         note: { theme: 'gray', icon: 'lucide-wifi-off', title: 'No data for 3 h 12 min', description: 'Last heard at 05:34 over Starlink, and the 4G backup shows no signal. The plant keeps running on its own box and sends the gap when the link returns.', action: 'Open devices', route: 'PlantDevices' },
         pins: [
           P('AT-401 Lead', 1.4, 'µg/L', 'At 05:34', 'old'),
@@ -244,8 +238,7 @@ samplePages['plant-d'].states.connecting = {
   label: 'Waiting for first data',
   live: 'Waiting for first data',
   status: 'Connecting',
-  mimic: 'plant-d.connecting',
-  symbols: 'Treatment and filling, with no values yet',
+  values: 'plant-d.connecting',
   note: { theme: 'blue', title: 'Waiting for the first data from OpsEdge D1', description: 'Paired 2 min ago. If nothing arrives in 5 minutes, check the box on Devices and tags.', action: 'Open devices', route: 'PlantDevices' },
   pins: koyoD.pins.map((p) => ({ ...p, value: null, limit: '', state: 'none' })),
   timeLeft: koyoD.timeLeft.map(([n]) => [n, '—', 0]),
@@ -255,9 +248,10 @@ samplePages['oil-mill'].states.delayed = {
   ...oil,
   label: 'Values arriving late',
   live: 'Delayed 1 min 40 s',
+  values: 'oil-mill.late',
   note: { theme: 'amber', title: 'Values are 1 min 40 s old', description: 'The edge box is connected but slow, with 1,200 messages waiting. Alarms raised on the box still fire on time.', action: 'Open devices', route: 'PlantDevices' },
 }
-samplePages['rice-mill'].states.nolayout = { ...samplePages['rice-mill'].states.run, label: 'No layout yet', mimic: null }
+samplePages['rice-mill'].states.nolayout = { ...samplePages['rice-mill'].states.run, label: 'No layout yet', values: null }
 
 // The plant's own state, or the one picked under Preview in the account menu.
 export const sampleState = (plant) => {

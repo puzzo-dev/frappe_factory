@@ -1,0 +1,70 @@
+{
+ "symbol_code": "bucket-elevator",
+ "version": 1,
+ "symbol_name": "Bucket elevator",
+ "category": "Conveyor",
+ "pack": "General",
+ "asset_types": [
+  "Conveyor"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<rect class=\"ff-shell ff-edge\" x=\"18\" y=\"2\" width=\"12\" height=\"44\" rx=\"2\" stroke-width=\"1.5\"/><path class=\"ff-flow ff-faint-line\" d=\"M21 6 v36 M27 6 v36\" stroke-dasharray=\"3 3\"/><path class=\"ff-edge\" d=\"M30 6 h10 l-4 6\" fill=\"none\" stroke-width=\"1.5\"/><path class=\"ff-edge\" d=\"M8 40 h10\" stroke-width=\"1.5\"/><circle class=\"ff-body ff-edge\" cx=\"24\" cy=\"6\" r=\"3\"/>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 18,
+   "y": 24,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 30,
+   "y": 24,
+   "direction": "Out"
+  },
+  {
+   "port_id": "top",
+   "x": 38,
+   "y": 9,
+   "direction": "Out"
+  },
+  {
+   "port_id": "bottom",
+   "x": 10,
+   "y": 40,
+   "direction": "In"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "State",
+   "element": "ff-body",
+   "effect": "Fill by state",
+   "required": false
+  },
+  {
+   "property": "Flow",
+   "element": "ff-flow",
+   "effect": "Animate",
+   "required": false
+  },
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "running",
+  "fault",
+  "speed"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

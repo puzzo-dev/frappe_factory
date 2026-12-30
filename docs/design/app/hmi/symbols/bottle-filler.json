@@ -1,0 +1,58 @@
+{
+ "symbol_code": "bottle-filler",
+ "version": 1,
+ "symbol_name": "Bottle filler",
+ "category": "Filler",
+ "pack": "Edible oil",
+ "asset_types": [
+  "Filler"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<rect class=\"ff-body ff-edge\" x=\"4\" y=\"4\" width=\"40\" height=\"14\" rx=\"2\" stroke-width=\"1.5\"/><path class=\"ff-edge\" d=\"M12 18 v4 M24 18 v4 M36 18 v4\" stroke-width=\"1.5\"/><path class=\"ff-shell ff-edge\" d=\"M8 44 v-12 l2 -4 v-4 h4 v4 l2 4 v12 z\"/><path class=\"ff-shell ff-edge\" d=\"M20 44 v-12 l2 -4 v-4 h4 v4 l2 4 v12 z\"/><path class=\"ff-shell ff-edge\" d=\"M32 44 v-12 l2 -4 v-4 h4 v4 l2 4 v12 z\"/>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 4,
+   "y": 24,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 44,
+   "y": 24,
+   "direction": "Out"
+  },
+  {
+   "port_id": "top",
+   "x": 24,
+   "y": 4,
+   "direction": "In"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "State",
+   "element": "ff-body",
+   "effect": "Fill by state",
+   "required": false
+  },
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "running",
+  "count",
+  "fault"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

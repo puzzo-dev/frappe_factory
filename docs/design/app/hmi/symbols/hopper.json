@@ -1,0 +1,56 @@
+{
+ "symbol_code": "hopper",
+ "version": 1,
+ "symbol_name": "Intake pit",
+ "category": "Tank",
+ "pack": "General",
+ "asset_types": [
+  "Bin"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<path class=\"ff-shell ff-edge\" d=\"M6 10 h36 l-10 22 h-16 z\" stroke-width=\"1.5\"/>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 6,
+   "y": 14,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 37,
+   "y": 21,
+   "direction": "Out"
+  },
+  {
+   "port_id": "bottom",
+   "x": 24,
+   "y": 32,
+   "direction": "Out"
+  },
+  {
+   "port_id": "top",
+   "x": 24,
+   "y": 10,
+   "direction": "In"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "flow"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

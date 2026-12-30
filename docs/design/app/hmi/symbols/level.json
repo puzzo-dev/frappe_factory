@@ -1,0 +1,70 @@
+{
+ "symbol_code": "level",
+ "version": 1,
+ "symbol_name": "Level",
+ "category": "Meter",
+ "pack": "General",
+ "asset_types": [
+  "Meter"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<circle class=\"ff-shell ff-edge\" cx=\"24\" cy=\"24\" r=\"15\" stroke-width=\"1.5\"/><path class=\"ff-edge\" d=\"M9 24 h30\"/><text class=\"ff-text\" x=\"24\" y=\"21\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"600\">LT</text>",
+ "ports": [
+  {
+   "port_id": "bottom",
+   "x": 24,
+   "y": 39,
+   "direction": "Both"
+  },
+  {
+   "port_id": "top",
+   "x": 24,
+   "y": 9,
+   "direction": "Both"
+  },
+  {
+   "port_id": "left",
+   "x": 9,
+   "y": 24,
+   "direction": "Both"
+  },
+  {
+   "port_id": "right",
+   "x": 39,
+   "y": 24,
+   "direction": "Both"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "Value",
+   "element": "ff-value",
+   "effect": "Text",
+   "required": false
+  },
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "level"
+ ],
+ "status": "Published",
+ "is_standard": 1,
+ "slots": [
+  {
+   "slot": "inside",
+   "x": 24,
+   "y": 34,
+   "anchor": "middle"
+  }
+ ]
+}

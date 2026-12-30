@@ -1,18 +1,20 @@
 <script setup>
-// CUSTOM: a symbol is an SVG the plant uploaded or that came with a pack, drawn
-// with frappe-ui's tokens. The server cleans an upload before it is stored.
-defineProps({ svg: { type: String, required: true } })
+import { computed, useId } from 'vue'
+import { drawKind, drawSymbol } from '@/hmi/looks'
+
+// CUSTOM: one symbol of the library (`HMI Symbol`) in one state, drawn with the
+// same code as the plant drawings, or a short run of a kind of connection.
+// The server cleans an upload before storing it.
+const props = defineProps({
+  symbol: { type: Object, default: null },
+  kind: { type: String, default: null },
+  state: { type: String, default: 'running' },
+  level: { type: Number, default: 0.6 },
+})
+const uid = useId()
+const svg = computed(() => props.kind ? drawKind(props.kind, props.state) : drawSymbol(props.symbol, { state: props.state, level: props.level, id: uid, still: true }))
 </script>
 
 <template>
-  <svg class="symbol" viewBox="0 0 48 48" aria-hidden="true" v-html="svg" />
+  <svg :viewBox="symbol ? `0 0 ${symbol.width} ${symbol.height}` : '0 0 48 48'" fill="none" aria-hidden="true" v-html="svg" />
 </template>
-
-<style scoped>
-.symbol :deep(.cn path) { fill: none; stroke-linejoin: round; }
-.symbol :deep(.cn .cs) { stroke: var(--ink-gray-6); stroke-width: 5; }
-.symbol :deep(.cn .ci) { stroke: var(--surface-gray-4); stroke-width: 2.6; }
-.symbol :deep(.cn .cf) { stroke: var(--ink-gray-8); stroke-width: 1.6; stroke-dasharray: 4 9; }
-.symbol :deep(.cn .ca) { stroke: none; fill: var(--ink-gray-8); }
-.symbol :deep(.cn .cx) { display: none; }
-</style>

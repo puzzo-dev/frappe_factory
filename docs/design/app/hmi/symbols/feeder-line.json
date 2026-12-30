@@ -1,0 +1,51 @@
+{
+ "symbol_code": "feeder-line",
+ "version": 1,
+ "symbol_name": "Feeder line",
+ "category": "Conveyor",
+ "pack": "Poultry farm",
+ "asset_types": [
+  "Conveyor"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<path class=\"ff-edge\" d=\"M4 18 H44\" stroke-width=\"1.5\"/><path class=\"ff-shell ff-edge\" d=\"M6 30 q4 8 8 0\"/><path class=\"ff-shell ff-edge\" d=\"M16 30 q4 8 8 0\"/><path class=\"ff-shell ff-edge\" d=\"M26 30 q4 8 8 0\"/><path class=\"ff-shell ff-edge\" d=\"M36 30 q4 8 8 0\"/><path class=\"ff-faint-line\" d=\"M10 18 v12 M20 18 v12 M30 18 v12 M40 18 v12\"/><path class=\"ff-flow ff-faint-line\" d=\"M6 16 h36\" stroke-dasharray=\"3 3\"/>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 4,
+   "y": 18,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 44,
+   "y": 18,
+   "direction": "Out"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "Flow",
+   "element": "ff-flow",
+   "effect": "Animate",
+   "required": false
+  },
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "running",
+  "fault"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

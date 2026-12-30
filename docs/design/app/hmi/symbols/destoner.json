@@ -1,0 +1,69 @@
+{
+ "symbol_code": "destoner",
+ "version": 1,
+ "symbol_name": "Destoner",
+ "category": "Filter",
+ "pack": "Rice milling",
+ "asset_types": [
+  "Filter"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<g class=\"ff-shake\"><path class=\"ff-body ff-edge\" d=\"M6 30 L42 16 L42 22 L6 36 Z\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></g><path class=\"ff-edge\" d=\"M12 36 v8 M36 24 v20\" stroke-width=\"1.5\"/><circle class=\"ff-faint\" cx=\"40\" cy=\"12\" r=\"2.5\"/><circle class=\"ff-faint\" cx=\"35\" cy=\"10\" r=\"2\"/>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 6,
+   "y": 33,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 42,
+   "y": 19,
+   "direction": "Out"
+  },
+  {
+   "port_id": "bottom",
+   "x": 36,
+   "y": 44,
+   "direction": "Out"
+  },
+  {
+   "port_id": "top",
+   "x": 24,
+   "y": 16,
+   "direction": "In"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "State",
+   "element": "ff-body",
+   "effect": "Fill by state",
+   "required": false
+  },
+  {
+   "property": "Flow",
+   "element": "ff-shake",
+   "effect": "Animate",
+   "required": false
+  },
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "running",
+  "fault"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

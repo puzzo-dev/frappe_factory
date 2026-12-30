@@ -1,0 +1,68 @@
+{
+ "symbol_code": "tank-horizontal",
+ "version": 1,
+ "symbol_name": "Horizontal tank",
+ "category": "Tank",
+ "pack": "General",
+ "asset_types": [
+  "Tank"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<rect class=\"ff-shell\" x=\"4\" y=\"14\" width=\"40\" height=\"20\" rx=\"10\"/><clipPath id=\"UID-c\"><rect x=\"4\" y=\"14\" width=\"40\" height=\"20\" rx=\"10\"/></clipPath><g clip-path=\"url(#UID-c)\"><rect class=\"ff-level\" x=\"4\" y=\"14\" width=\"40\" height=\"20\"/></g><rect class=\"ff-edge\" x=\"4\" y=\"14\" width=\"40\" height=\"20\" rx=\"10\" fill=\"none\" stroke-width=\"1.5\"/>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 4,
+   "y": 24,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 44,
+   "y": 24,
+   "direction": "Out"
+  },
+  {
+   "port_id": "top",
+   "x": 24,
+   "y": 14,
+   "direction": "In"
+  },
+  {
+   "port_id": "bottom",
+   "x": 24,
+   "y": 34,
+   "direction": "Out"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "Level",
+   "element": "ff-level",
+   "effect": "Clip by level",
+   "required": true,
+   "box": [
+    4,
+    14,
+    40,
+    20
+   ]
+  },
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "level"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

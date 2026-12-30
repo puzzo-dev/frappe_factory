@@ -1,0 +1,58 @@
+{
+ "symbol_code": "sachet-filler",
+ "version": 1,
+ "symbol_name": "Sachet filler",
+ "category": "Filler",
+ "pack": "Water and beverage",
+ "asset_types": [
+  "Filler"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<path class=\"ff-shell ff-edge\" d=\"M15 4 h18 l-4 7 h-10 z\" stroke-width=\"1.3\"/><rect class=\"ff-body ff-edge\" x=\"11\" y=\"11\" width=\"26\" height=\"33\" rx=\"3\" stroke-width=\"1.5\"/><g class=\"ff-spin\"><circle class=\"ff-part-line\" cx=\"24\" cy=\"20\" r=\"5\" fill=\"none\" stroke-width=\"1.5\" stroke-dasharray=\"5 3\"/></g><path class=\"ff-part-line\" d=\"M19 31 h4 M25 31 h4\" stroke-width=\"2\"/><rect class=\"ff-part\" x=\"21\" y=\"35\" width=\"6\" height=\"6\" rx=\"1\"/>",
+ "ports": [
+  {
+   "port_id": "top",
+   "x": 24,
+   "y": 4,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 24,
+   "y": 44,
+   "direction": "Out"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "State",
+   "element": "ff-body",
+   "effect": "Fill by state",
+   "required": false
+  },
+  {
+   "property": "Rotation",
+   "element": "ff-spin",
+   "effect": "Animate",
+   "required": false
+  },
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "running",
+  "count",
+  "fault"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

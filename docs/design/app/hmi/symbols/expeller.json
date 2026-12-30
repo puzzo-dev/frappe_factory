@@ -1,0 +1,76 @@
+{
+ "symbol_code": "expeller",
+ "version": 1,
+ "symbol_name": "Expeller",
+ "category": "Other",
+ "pack": "Edible oil",
+ "asset_types": [
+  "Other"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<path class=\"ff-shell ff-edge\" d=\"M6 6 h12 l-3 8 h-6 z\" stroke-width=\"1.3\"/><rect class=\"ff-body ff-edge\" x=\"4\" y=\"14\" width=\"40\" height=\"14\" rx=\"3\" stroke-width=\"1.5\"/><path class=\"ff-flow ff-part-line\" d=\"M8 14 l3 14 l3 -14 l3 14 l3 -14 l3 14 l3 -14 l3 14 l3 -14 l3 14 l3 -14\" fill=\"none\"/><path class=\"ff-edge\" d=\"M20 28 v8 M14 40 h12\" stroke-width=\"1.5\"/><path class=\"ff-edge\" d=\"M44 21 h-0\"/><path class=\"ff-edge\" d=\"M40 28 l4 8\" stroke-width=\"1.5\"/>",
+ "ports": [
+  {
+   "port_id": "top",
+   "x": 12,
+   "y": 6,
+   "direction": "In"
+  },
+  {
+   "port_id": "in",
+   "x": 4,
+   "y": 21,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 44,
+   "y": 21,
+   "direction": "Out"
+  },
+  {
+   "port_id": "oil",
+   "x": 20,
+   "y": 40,
+   "direction": "Out"
+  },
+  {
+   "port_id": "cake",
+   "x": 43,
+   "y": 34,
+   "direction": "Out"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "State",
+   "element": "ff-body",
+   "effect": "Fill by state",
+   "required": false
+  },
+  {
+   "property": "Flow",
+   "element": "ff-flow",
+   "effect": "Animate",
+   "required": false
+  },
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "running",
+  "current",
+  "fault"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

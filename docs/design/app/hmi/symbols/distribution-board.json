@@ -1,0 +1,38 @@
+{
+ "symbol_code": "distribution-board",
+ "version": 1,
+ "symbol_name": "Distribution board",
+ "category": "Other",
+ "pack": "General",
+ "asset_types": [
+  "Other"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<rect class=\"ff-shell ff-edge\" x=\"10\" y=\"6\" width=\"28\" height=\"36\" rx=\"2\" stroke-width=\"1.5\"/><path class=\"ff-faint-line\" d=\"M15 14 H33 M15 20 H33 M15 26 H33 M15 32 H33\" stroke-width=\"1.5\"/>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 24,
+   "y": 6,
+   "direction": "In"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "power"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

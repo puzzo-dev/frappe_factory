@@ -1,0 +1,57 @@
+{
+ "symbol_code": "filter-press",
+ "version": 1,
+ "symbol_name": "Filter press",
+ "category": "Filter",
+ "pack": "Edible oil",
+ "asset_types": [
+  "Filter"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<rect class=\"ff-ink\" x=\"4\" y=\"10\" width=\"4\" height=\"26\"/><rect class=\"ff-ink\" x=\"40\" y=\"10\" width=\"4\" height=\"26\"/><rect class=\"ff-body ff-edge\" x=\"10\" y=\"12\" width=\"4\" height=\"22\" rx=\"1\"/><rect class=\"ff-body ff-edge\" x=\"15\" y=\"12\" width=\"4\" height=\"22\" rx=\"1\"/><rect class=\"ff-body ff-edge\" x=\"20\" y=\"12\" width=\"4\" height=\"22\" rx=\"1\"/><rect class=\"ff-body ff-edge\" x=\"25\" y=\"12\" width=\"4\" height=\"22\" rx=\"1\"/><rect class=\"ff-body ff-edge\" x=\"30\" y=\"12\" width=\"4\" height=\"22\" rx=\"1\"/><rect class=\"ff-body ff-edge\" x=\"35\" y=\"12\" width=\"4\" height=\"22\" rx=\"1\"/><path class=\"ff-edge\" d=\"M4 38 h40\" stroke-width=\"1.5\"/><path class=\"ff-edge\" d=\"M24 34 v10\" stroke-width=\"1.5\"/>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 4,
+   "y": 24,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 44,
+   "y": 24,
+   "direction": "Out"
+  },
+  {
+   "port_id": "bottom",
+   "x": 24,
+   "y": 44,
+   "direction": "Out"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "State",
+   "element": "ff-body",
+   "effect": "Fill by state",
+   "required": false
+  },
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "running",
+  "fault"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

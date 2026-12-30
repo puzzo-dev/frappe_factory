@@ -1,0 +1,322 @@
+{
+ "name": "plant-b-bottling",
+ "plant": "plant-b",
+ "title": "Treatment and bottling",
+ "description": "Raw water to packs of 12",
+ "version": 4,
+ "status": "Published",
+ "canvas": {"width": 900, "height": 350, "grid": 10},
+ "items": [
+  {
+   "id": "T1",
+   "asset": "T1",
+   "symbol": "tank-vertical",
+   "symbol_version": 1,
+   "x": 20.0,
+   "y": 34.0,
+   "w": 60.0,
+   "h": 60.0,
+   "label": {"text": "T1 raw", "at": "bottom"},
+   "level": {"tag": "LT-1"},
+   "contents": "water",
+   "figures": [{"tag": "LT-1"}]
+  },
+  {
+   "id": "P-101",
+   "asset": "P-101",
+   "symbol": "pump-centrifugal",
+   "symbol_version": 1,
+   "x": 110.0,
+   "y": 34.0,
+   "w": 60.0,
+   "h": 60.0,
+   "label": {"text": "P-101", "at": "bottom"},
+   "state": {"rules": [{"state": "running", "when": [{"tag": "P-101.RUN", "op": "=", "value": true}]}], "otherwise": "stopped"},
+   "figures": [{"tag": "FT-1"}]
+  },
+  {
+   "id": "MMF-101",
+   "asset": "MMF-101",
+   "symbol": "filter-media",
+   "symbol_version": 1,
+   "x": 200.0,
+   "y": 34.0,
+   "w": 60.0,
+   "h": 60.0,
+   "label": {"text": "MMF-101", "at": "bottom"},
+   "figures": [{"tag": "DP-1", "prefix": "ΔP "}]
+  },
+  {
+   "id": "CF-201",
+   "asset": "CF-201",
+   "symbol": "filter-cartridge",
+   "symbol_version": 1,
+   "x": 280.0,
+   "y": 34.0,
+   "w": 60.0,
+   "h": 60.0,
+   "label": {"text": "CF-201", "at": "bottom"},
+   "figures": [{"text": "5 µm"}]
+  },
+  {
+   "id": "P-201",
+   "asset": "P-201",
+   "symbol": "pump-centrifugal",
+   "symbol_version": 1,
+   "x": 365.0,
+   "y": 34.0,
+   "w": 60.0,
+   "h": 60.0,
+   "label": {"text": "HP pump", "at": "bottom"},
+   "state": {"rules": [{"state": "running", "when": [{"tag": "P-201.RUN", "op": "=", "value": true}]}], "otherwise": "stopped"},
+   "figures": [{"tag": "PT-1"}]
+  },
+  {
+   "id": "T2",
+   "asset": "T2",
+   "symbol": "tank-vertical",
+   "symbol_version": 1,
+   "x": 610.0,
+   "y": 34.0,
+   "w": 60.0,
+   "h": 60.0,
+   "label": {"text": "T2 permeate", "at": "bottom"},
+   "level": {"tag": "LT-2"},
+   "contents": "water",
+   "figures": [{"tag": "LT-2"}]
+  },
+  {
+   "id": "UV-301",
+   "asset": "UV-301",
+   "symbol": "uv-unit",
+   "symbol_version": 1,
+   "x": 705.0,
+   "y": 34.0,
+   "w": 60.0,
+   "h": 60.0,
+   "label": {"text": "UV-301", "at": "bottom"},
+   "state": {"rules": [{"state": "running", "when": [{"tag": "UV-301.RUN", "op": "=", "value": true}]}], "otherwise": "stopped"},
+   "figures": [{"tag": "UT-1"}]
+  },
+  {
+   "id": "P-301",
+   "asset": "P-301",
+   "symbol": "pump-centrifugal",
+   "symbol_version": 1,
+   "x": 800.0,
+   "y": 34.0,
+   "w": 60.0,
+   "h": 60.0,
+   "label": {"text": "P-301", "at": "bottom"},
+   "state": {"rules": [{"state": "running", "when": [{"tag": "P-301.RUN", "op": "=", "value": true}]}], "otherwise": "stopped"},
+   "figures": [{"tag": "FT-3"}]
+  },
+  {
+   "id": "RO-1",
+   "asset": "RO-1",
+   "symbol": "ro-array",
+   "symbol_version": 1,
+   "x": 455.0,
+   "y": 34.0,
+   "w": 120.0,
+   "h": 60.0,
+   "label": {"text": "RO-1", "at": "bottom"},
+   "state": {"follows": ["P-201"]},
+   "figures": [{"tag": "RO-1.REJ"}]
+  },
+  {
+   "id": "BF-1",
+   "asset": "BF-1",
+   "symbol": "bottle-filler",
+   "symbol_version": 1,
+   "x": 770.0,
+   "y": 240.0,
+   "w": 60.0,
+   "h": 60.0,
+   "flip": true,
+   "label": {"text": "Rinse, fill, cap", "at": "bottom", "dy": 3.9},
+   "state": {"rules": [{"state": "running", "when": [{"tag": "BF-1.RUN", "op": "=", "value": true}]}], "otherwise": "stopped"},
+   "figures": [{"tag": "BF-1.RATE"}]
+  },
+  {
+   "id": "CV-1",
+   "asset": "CV-1",
+   "symbol": "conveyor-belt",
+   "symbol_version": 1,
+   "x": 660.0,
+   "y": 238.8,
+   "w": 60.0,
+   "h": 60.0,
+   "flip": true,
+   "label": {"text": "Conveyor", "at": "bottom", "dy": 5.1},
+   "state": {"rules": [{"state": "running", "when": [{"tag": "CV-1.RUN", "op": "=", "value": true}]}], "otherwise": "stopped"}
+  },
+  {
+   "id": "LB-1",
+   "asset": "LB-1",
+   "symbol": "labeller",
+   "symbol_version": 1,
+   "x": 550.0,
+   "y": 240.1,
+   "w": 60.0,
+   "h": 60.0,
+   "flip": true,
+   "label": {"text": "Labeller", "at": "bottom", "dy": 3.8},
+   "state": {"rules": [{"state": "running", "when": [{"tag": "LB-1.RUN", "op": "=", "value": true}]}], "otherwise": "stopped"},
+   "figures": [{"tag": "LB-1.GOOD"}]
+  },
+  {
+   "id": "SW-1",
+   "asset": "SW-1",
+   "symbol": "bagger",
+   "symbol_version": 1,
+   "x": 440.0,
+   "y": 243.9,
+   "w": 60.0,
+   "h": 60.0,
+   "flip": true,
+   "label": {"text": "Shrink wrapper", "at": "bottom"},
+   "state": {"rules": [{"state": "running", "when": [{"tag": "SW-1.RUN", "op": "=", "value": true}]}], "otherwise": "stopped"},
+   "figures": [{"text": "Packs of 12"}]
+  },
+  {
+   "id": "ST-1",
+   "asset": "ST-1",
+   "symbol": "store",
+   "symbol_version": 1,
+   "x": 310.0,
+   "y": 240.1,
+   "w": 60.0,
+   "h": 60.0,
+   "label": {"text": "Pack store", "at": "bottom", "dy": 3.8}
+  },
+  {
+   "id": "DR-1",
+   "asset": "DR-1",
+   "symbol": "store",
+   "symbol_version": 1,
+   "x": 664.0,
+   "y": 124.0,
+   "w": 52.0,
+   "h": 52.0,
+   "label": {"text": "Drain", "at": "right"}
+  }
+ ],
+ "connections": [
+  {
+   "id": "C01",
+   "kind": "pipe",
+   "from": {"item": "T1", "port": "right"},
+   "to": {"item": "P-101", "port": "in"},
+   "carries": "Water",
+   "state": {"follows": ["P-101"]}
+  },
+  {
+   "id": "C02",
+   "kind": "pipe",
+   "from": {"item": "P-101", "port": "out"},
+   "to": {"item": "MMF-101", "port": "in"},
+   "carries": "Water",
+   "state": {"follows": ["P-101"]}
+  },
+  {
+   "id": "C03",
+   "kind": "pipe",
+   "from": {"item": "MMF-101", "port": "out"},
+   "to": {"item": "CF-201", "port": "in"},
+   "carries": "Water",
+   "state": {"follows": ["P-101"]}
+  },
+  {
+   "id": "C04",
+   "kind": "pipe",
+   "from": {"item": "CF-201", "port": "out"},
+   "to": {"item": "P-201", "port": "in"},
+   "carries": "Water",
+   "state": {"follows": ["P-201"]}
+  },
+  {
+   "id": "C05",
+   "kind": "pipe",
+   "from": {"item": "P-201", "port": "out"},
+   "to": {"item": "RO-1", "port": "in"},
+   "carries": "Water",
+   "state": {"follows": ["P-201"]}
+  },
+  {
+   "id": "C06",
+   "kind": "pipe",
+   "from": {"item": "RO-1", "port": "out"},
+   "to": {"item": "T2", "port": "left"},
+   "carries": "Water",
+   "state": {"follows": ["P-201"]}
+  },
+  {
+   "id": "C07",
+   "kind": "pipe",
+   "from": {"item": "T2", "port": "right"},
+   "to": {"item": "UV-301", "port": "in"},
+   "carries": "Water",
+   "state": {"follows": ["P-301"]}
+  },
+  {
+   "id": "C08",
+   "kind": "pipe",
+   "from": {"item": "UV-301", "port": "out"},
+   "to": {"item": "P-301", "port": "in"},
+   "carries": "Water",
+   "state": {"follows": ["P-301"]}
+  },
+  {
+   "id": "C09",
+   "kind": "pipe",
+   "from": {"item": "P-301", "port": "out"},
+   "to": {"item": "BF-1", "port": "top"},
+   "route": [[880, 64], [880, 216], [800, 216]],
+   "carries": "Treated water",
+   "state": {"follows": ["P-301", "BF-1"]}
+  },
+  {
+   "id": "C10",
+   "kind": "pipe",
+   "from": {"item": "RO-1", "port": "bottom"},
+   "to": {"item": "DR-1", "port": "in"},
+   "route": [[560, 150]],
+   "carries": "Concentrate",
+   "state": {"follows": ["P-201"]}
+  },
+  {
+   "id": "C11",
+   "kind": "belt",
+   "from": {"item": "BF-1", "port": "out"},
+   "to": {"item": "CV-1", "port": "in"},
+   "carries": "Bottles",
+   "state": {"follows": ["BF-1"]}
+  },
+  {
+   "id": "C12",
+   "kind": "belt",
+   "from": {"item": "CV-1", "port": "out"},
+   "to": {"item": "LB-1", "port": "in"},
+   "carries": "Bottles",
+   "state": {"follows": ["CV-1"]}
+  },
+  {
+   "id": "C13",
+   "kind": "belt",
+   "from": {"item": "LB-1", "port": "out"},
+   "to": {"item": "SW-1", "port": "in"},
+   "carries": "Bottles",
+   "state": {"follows": ["LB-1"]}
+  },
+  {
+   "id": "C14",
+   "kind": "belt",
+   "from": {"item": "SW-1", "port": "out"},
+   "to": {"item": "ST-1", "port": "out"},
+   "carries": "Bottles",
+   "state": {"follows": ["SW-1"]}
+  }
+ ],
+ "texts": []
+}

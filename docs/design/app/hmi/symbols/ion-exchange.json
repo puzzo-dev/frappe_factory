@@ -1,0 +1,57 @@
+{
+ "symbol_code": "ion-exchange",
+ "version": 1,
+ "symbol_name": "Ion exchange",
+ "category": "Filter",
+ "pack": "Water and beverage",
+ "asset_types": [
+  "Filter"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<rect class=\"ff-shell ff-edge\" x=\"15\" y=\"4\" width=\"18\" height=\"40\" rx=\"9\" stroke-width=\"1.5\"/><g class=\"ff-faint\"><circle cx=\"21\" cy=\"18\" r=\"1.4\"/><circle cx=\"27\" cy=\"22\" r=\"1.4\"/><circle cx=\"21\" cy=\"26\" r=\"1.4\"/><circle cx=\"27\" cy=\"30\" r=\"1.4\"/><circle cx=\"21\" cy=\"34\" r=\"1.4\"/></g>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 15,
+   "y": 24,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 33,
+   "y": 24,
+   "direction": "Out"
+  },
+  {
+   "port_id": "top",
+   "x": 24,
+   "y": 4,
+   "direction": "In"
+  },
+  {
+   "port_id": "bottom",
+   "x": 24,
+   "y": 44,
+   "direction": "Out"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "running",
+  "used"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

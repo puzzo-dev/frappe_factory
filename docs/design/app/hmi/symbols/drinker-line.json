@@ -1,0 +1,44 @@
+{
+ "symbol_code": "drinker-line",
+ "version": 1,
+ "symbol_name": "Drinker line",
+ "category": "Other",
+ "pack": "Poultry farm",
+ "asset_types": [
+  "Other"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<path class=\"ff-edge\" d=\"M4 22 H44\" stroke-width=\"2\"/><rect class=\"ff-shell ff-edge\" x=\"2\" y=\"14\" width=\"8\" height=\"10\" rx=\"1\"/><path class=\"ff-level ff-edge\" d=\"M10 24 v5 M10 33 q-2 3 0 5 q2 -2 0 -5\"/><path class=\"ff-level ff-edge\" d=\"M20 24 v5 M20 33 q-2 3 0 5 q2 -2 0 -5\"/><path class=\"ff-level ff-edge\" d=\"M30 24 v5 M30 33 q-2 3 0 5 q2 -2 0 -5\"/><path class=\"ff-level ff-edge\" d=\"M40 24 v5 M40 33 q-2 3 0 5 q2 -2 0 -5\"/>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 4,
+   "y": 22,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 44,
+   "y": 22,
+   "direction": "Out"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "flow"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

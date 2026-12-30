@@ -1,0 +1,70 @@
+{
+ "symbol_code": "pump-centrifugal",
+ "version": 1,
+ "symbol_name": "Centrifugal pump",
+ "category": "Pump",
+ "pack": "General",
+ "asset_types": [
+  "Pump"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<circle class=\"ff-body ff-edge\" cx=\"24\" cy=\"24\" r=\"13\" stroke-width=\"1.5\"/><g class=\"ff-spin\"><path class=\"ff-part-line\" d=\"M16 24 h16 M24 16 v16\" stroke-width=\"2\" stroke-linecap=\"round\"/></g><path class=\"ff-edge\" d=\"M14 41 h20 M18 36 l-3 5 M30 36 l3 5\" stroke-width=\"1.5\"/>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 11,
+   "y": 24,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 37,
+   "y": 24,
+   "direction": "Out"
+  },
+  {
+   "port_id": "top",
+   "x": 24,
+   "y": 11,
+   "direction": "Out"
+  },
+  {
+   "port_id": "bottom",
+   "x": 24,
+   "y": 37,
+   "direction": "In"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "State",
+   "element": "ff-body",
+   "effect": "Fill by state",
+   "required": false
+  },
+  {
+   "property": "Rotation",
+   "element": "ff-spin",
+   "effect": "Animate",
+   "required": false
+  },
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "running",
+  "speed",
+  "fault"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

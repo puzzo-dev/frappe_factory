@@ -1,0 +1,52 @@
+{
+ "symbol_code": "egg-packer",
+ "version": 1,
+ "symbol_name": "Egg packer",
+ "category": "Filler",
+ "pack": "Poultry farm",
+ "asset_types": [
+  "Filler"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<rect class=\"ff-shell ff-edge\" x=\"5\" y=\"14\" width=\"38\" height=\"20\" rx=\"2\" stroke-width=\"1.5\"/><circle class=\"ff-shell ff-edge\" cx=\"11.0\" cy=\"20\" r=\"2.4\"/><circle class=\"ff-shell ff-edge\" cx=\"17.5\" cy=\"20\" r=\"2.4\"/><circle class=\"ff-shell ff-edge\" cx=\"24.0\" cy=\"20\" r=\"2.4\"/><circle class=\"ff-shell ff-edge\" cx=\"30.5\" cy=\"20\" r=\"2.4\"/><circle class=\"ff-shell ff-edge\" cx=\"37.0\" cy=\"20\" r=\"2.4\"/><circle class=\"ff-shell ff-edge\" cx=\"11.0\" cy=\"27\" r=\"2.4\"/><circle class=\"ff-shell ff-edge\" cx=\"17.5\" cy=\"27\" r=\"2.4\"/><circle class=\"ff-body ff-edge\" cx=\"24.0\" cy=\"27\" r=\"2.4\"/><circle class=\"ff-body ff-edge\" cx=\"30.5\" cy=\"27\" r=\"2.4\"/><circle class=\"ff-body ff-edge\" cx=\"37.0\" cy=\"27\" r=\"2.4\"/><circle class=\"ff-body ff-edge\" cx=\"11.0\" cy=\"34\" r=\"2.4\"/><circle class=\"ff-body ff-edge\" cx=\"17.5\" cy=\"34\" r=\"2.4\"/><circle class=\"ff-body ff-edge\" cx=\"24.0\" cy=\"34\" r=\"2.4\"/><circle class=\"ff-body ff-edge\" cx=\"30.5\" cy=\"34\" r=\"2.4\"/><circle class=\"ff-body ff-edge\" cx=\"37.0\" cy=\"34\" r=\"2.4\"/><path class=\"ff-edge\" d=\"M5 38 h38\" stroke-width=\"1.5\"/>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 5,
+   "y": 24,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 43,
+   "y": 24,
+   "direction": "Out"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "State",
+   "element": "ff-body",
+   "effect": "Fill by state",
+   "required": false
+  },
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "running",
+  "count",
+  "fault"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

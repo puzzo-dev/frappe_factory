@@ -1,0 +1,58 @@
+{
+ "symbol_code": "dryer",
+ "version": 1,
+ "symbol_name": "Dryer",
+ "category": "Other",
+ "pack": "Rice milling",
+ "asset_types": [
+  "Other"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<rect class=\"ff-shell ff-edge\" x=\"12\" y=\"4\" width=\"24\" height=\"40\" rx=\"3\" stroke-width=\"1.5\"/><path class=\"ff-faint-line\" d=\"M12 14 h24 M12 24 h24 M12 34 h24\"/><path class=\"ff-edge\" d=\"M4 30 h8 M36 18 h8\" stroke-width=\"1.5\"/><path class=\"ff-lamp-line\" d=\"M6 27 l3 3 l-3 3\" fill=\"none\" stroke-width=\"1.5\"/>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 12,
+   "y": 24,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 36,
+   "y": 24,
+   "direction": "Out"
+  },
+  {
+   "port_id": "top",
+   "x": 24,
+   "y": 4,
+   "direction": "In"
+  },
+  {
+   "port_id": "bottom",
+   "x": 24,
+   "y": 44,
+   "direction": "Out"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "running",
+  "moisture",
+  "fault"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

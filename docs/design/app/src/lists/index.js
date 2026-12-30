@@ -476,7 +476,7 @@ export const lists = {
     create: { label: 'New symbol', form: 'symbol' },
     columns: [
       { key: 'title', label: 'Symbol', type: 'symbol', width: 1.4 },
-      { key: 'name', label: 'Code', width: '9rem' },
+      { key: 'name', label: 'Code', width: '10rem' },
       { key: 'pack', label: 'Pack', width: 1.2, options: ['Connections', 'General', 'Water and beverage', 'Edible oil', 'Poultry farm', 'Rice milling'] },
       { key: 'ports', label: 'Ports', type: 'number', align: 'right', width: '4rem' },
       { key: 'reads', label: 'States it reads', width: 1.6 },

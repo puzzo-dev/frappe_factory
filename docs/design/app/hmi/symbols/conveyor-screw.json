@@ -1,0 +1,46 @@
+{
+ "symbol_code": "conveyor-screw",
+ "version": 1,
+ "symbol_name": "Screw conveyor",
+ "category": "Conveyor",
+ "pack": "General",
+ "asset_types": [
+  "Conveyor"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<rect class=\"ff-shell ff-edge\" x=\"4\" y=\"18\" width=\"40\" height=\"12\" rx=\"2\" stroke-width=\"1.5\"/><path class=\"ff-edge\" d=\"M8 18 l4 12 l4 -12 l4 12 l4 -12 l4 12 l4 -12 l4 12 l4 -12\" fill=\"none\"/>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 4,
+   "y": 24,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 44,
+   "y": 24,
+   "direction": "Out"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "running",
+  "fault",
+  "speed"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

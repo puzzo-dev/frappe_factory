@@ -1,0 +1,27 @@
+{
+ "name": "poultry-farm-houses-flow",
+ "plant": "poultry-farm",
+ "version": 1,
+ "workflow_state": "Published",
+ "links": [
+  {"from_asset": "MS-1", "to_asset": "E-1", "medium": "feed", "from_port": "out", "to_port": "in"},
+  {"from_asset": "E-1", "to_asset": "HM-1", "medium": "feed", "from_port": "out", "to_port": "in"},
+  {"from_asset": "HM-1", "to_asset": "MX-1", "medium": "feed", "from_port": "out", "to_port": "in"},
+  {"from_asset": "MX-1", "to_asset": "FB-1", "medium": "feed", "from_port": "out", "to_port": "in"},
+  {"from_asset": "FB-1", "to_asset": "H1", "medium": "feed", "from_port": "out", "to_port": "feed"},
+  {"from_asset": "P-1", "to_asset": "H1", "medium": "water", "from_port": "out", "to_port": "water"},
+  {"from_asset": "H1", "to_asset": "EG-1", "medium": "product", "from_port": "eggs", "to_port": "in"},
+  {"from_asset": "FB-1", "to_asset": "H2", "medium": "feed", "from_port": "out", "to_port": "feed"},
+  {"from_asset": "P-1", "to_asset": "H2", "medium": "water", "from_port": "out", "to_port": "water"},
+  {"from_asset": "H2", "to_asset": "EG-1", "medium": "product", "from_port": "eggs", "to_port": "in"},
+  {"from_asset": "FB-1", "to_asset": "H3", "medium": "feed", "from_port": "out", "to_port": "feed"},
+  {"from_asset": "P-1", "to_asset": "H3", "medium": "water", "from_port": "out", "to_port": "water"},
+  {"from_asset": "H3", "to_asset": "EG-1", "medium": "product", "from_port": "eggs", "to_port": "in"},
+  {"from_asset": "FB-1", "to_asset": "H4", "medium": "feed", "from_port": "out", "to_port": "feed"},
+  {"from_asset": "P-1", "to_asset": "H4", "medium": "water", "from_port": "out", "to_port": "water"},
+  {"from_asset": "WT-1", "to_asset": "MD-1", "medium": "water", "from_port": "right", "to_port": "in"},
+  {"from_asset": "MD-1", "to_asset": "P-1", "medium": "water", "from_port": "out", "to_port": "in"},
+  {"from_asset": "EG-1", "to_asset": "PK-1", "medium": "product", "from_port": "out", "to_port": "in"},
+  {"from_asset": "PK-1", "to_asset": "CR-1", "medium": "product", "from_port": "out", "to_port": "in"}
+ ]
+}

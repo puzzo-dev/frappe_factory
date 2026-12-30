@@ -1,0 +1,63 @@
+{
+ "symbol_code": "grader",
+ "version": 1,
+ "symbol_name": "Grader",
+ "category": "Other",
+ "pack": "Rice milling",
+ "asset_types": [
+  "Other"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<g class=\"ff-shake\"><rect class=\"ff-body ff-edge\" x=\"6\" y=\"10\" width=\"36\" height=\"24\" rx=\"2\" stroke-width=\"1.5\"/><path class=\"ff-part-line\" d=\"M6 18 h36 M6 26 h36\" stroke-dasharray=\"3 2\"/></g><path class=\"ff-edge\" d=\"M12 34 v10 M24 34 v10 M36 34 v10\" stroke-width=\"1.5\"/>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 6,
+   "y": 22,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 42,
+   "y": 22,
+   "direction": "Out"
+  },
+  {
+   "port_id": "bottom",
+   "x": 24,
+   "y": 44,
+   "direction": "Out"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "State",
+   "element": "ff-body",
+   "effect": "Fill by state",
+   "required": false
+  },
+  {
+   "property": "Flow",
+   "element": "ff-shake",
+   "effect": "Animate",
+   "required": false
+  },
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "running",
+  "fault"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

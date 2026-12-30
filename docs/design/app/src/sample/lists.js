@@ -4,7 +4,8 @@
 import { reactive } from 'vue'
 import { alarms, workOrders } from './records'
 import { plants } from './plants'
-import { symbols } from './symbols'
+import { layouts, symbols } from '@/data/hmi'
+import { kinds } from '@/hmi/looks'
 
 const site = Object.fromEntries(plants.map((p) => [p.id, p.name]))
 const K = 'koyo-1', O = 'oil-mill', B = 'plant-b', R = 'rice-mill', P = 'poultry-farm', D = 'plant-d'
@@ -311,10 +312,12 @@ const positions = rows(['title', 'plant', 'after', 'role', 'checks', 'records', 
   ['Shift supervisor', R, 'The shift and handover', 'Floor Supervisor', 0, 2, 'Same'],
 ]).map((r) => ({ ...r, name: `${r.plant}-${r.title.toLowerCase().replaceAll(' ', '-')}` }))
 
-const symbolRows = symbols.map(([name, title, pack], i) => ({
-  name, title, pack, owner: 'Built in', version: 'v1', ports: pack === 'Connections' ? 0 : 1 + (i % 3), used: [1, 2, 0, 3, 1, 1][i % 6],
-  reads: pack === 'Connections' ? 'running, blocked' : ['running, fault', 'running, current, fault', 'level', 'running, speed, fault'][i % 4],
-}))
+// Straight from the library and the layouts, so the list can't tell another story.
+const usedIn = (code) => Object.values(layouts).filter((l) => l.items.some((i) => i.symbol === code)).length
+const symbolRows = [
+  ...Object.entries(kinds).map(([code, k]) => ({ name: code, kind: code, title: k.label, pack: 'Connections', owner: 'Built in', version: '', ports: null, reads: 'What it follows', used: Object.values(layouts).filter((l) => l.connections.some((c) => c.kind === code)).length })),
+  ...Object.values(symbols).map((s) => ({ name: `${s.symbol_code}-v${s.version}`, title: s.symbol_name, pack: s.pack, owner: s.is_standard ? 'Built in' : 'Your company', version: `v${s.version}`, ports: s.ports.length, reads: s.reads.join(', '), used: usedIn(s.symbol_code) })),
+]
 
 const urgency = { Tripped: 0, Offline: 1, Alert: 2, Running: 3 }
 const plantRows = plants.map((p) => ({

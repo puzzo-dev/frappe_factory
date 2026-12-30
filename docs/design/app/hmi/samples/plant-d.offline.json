@@ -1,0 +1,28 @@
+{
+ "plant": "plant-d",
+ "name": "Offline since 05:34",
+ "at": "2026-11-22T08:46:00",
+ "tags": {
+  "P-101.RUN": {"value": true, "quality": "Offline", "at": "2026-11-22T05:34:00"},
+  "UV-301.RUN": {"value": true, "quality": "Offline", "at": "2026-11-22T05:34:00"},
+  "F1.RUN": {"value": true, "quality": "Offline", "at": "2026-11-22T05:34:00"},
+  "F2.RUN": {"value": true, "quality": "Offline", "at": "2026-11-22T05:34:00"},
+  "F3.RUN": {"value": true, "quality": "Offline", "at": "2026-11-22T05:34:00"},
+  "F4.RUN": {"value": true, "quality": "Offline", "at": "2026-11-22T05:34:00"},
+  "F5.RUN": {"value": true, "quality": "Offline", "at": "2026-11-22T05:34:00"},
+  "F6.RUN": {"value": true, "quality": "Offline", "at": "2026-11-22T05:34:00"},
+  "F1.SPEED": {"value": 32, "quality": "Offline", "at": "2026-11-22T05:34:00"},
+  "F2.SPEED": {"value": 32, "quality": "Offline", "at": "2026-11-22T05:34:00"},
+  "F3.SPEED": {"value": 32, "quality": "Offline", "at": "2026-11-22T05:34:00"},
+  "F4.SPEED": {"value": 32, "quality": "Offline", "at": "2026-11-22T05:34:00"},
+  "F5.SPEED": {"value": 32, "quality": "Offline", "at": "2026-11-22T05:34:00"},
+  "F6.SPEED": {"value": 32, "quality": "Offline", "at": "2026-11-22T05:34:00"},
+  "LT-1": {"value": 62, "quality": "Offline", "at": "2026-11-22T05:34:00"},
+  "LT-2": {"value": 48, "quality": "Offline", "at": "2026-11-22T05:34:00"},
+  "DP-1": {"value": 0.5, "quality": "Offline", "at": "2026-11-22T05:34:00"},
+  "FT-201": {"value": 3.4, "quality": "Offline", "at": "2026-11-22T05:34:00"},
+  "UT-1": {"value": 95, "quality": "Offline", "at": "2026-11-22T05:34:00"},
+  "AT-401": {"value": 1.4, "quality": "Offline", "at": "2026-11-22T05:34:00"}
+ },
+ "alarms": {}
+}

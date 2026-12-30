@@ -1,0 +1,27 @@
+{
+ "name": "oil-mill-line-flow",
+ "plant": "oil-mill",
+ "version": 1,
+ "workflow_state": "Published",
+ "links": [
+  {"from_asset": "SS-1", "to_asset": "E-1", "medium": "product", "from_port": "out", "to_port": "in"},
+  {"from_asset": "E-1", "to_asset": "CL-1", "medium": "product", "from_port": "out", "to_port": "in"},
+  {"from_asset": "CL-1", "to_asset": "CK-1", "medium": "product", "from_port": "out", "to_port": "in"},
+  {"from_asset": "CK-1", "to_asset": "EX-1", "medium": "product", "from_port": "out", "to_port": "top"},
+  {"from_asset": "EX-1", "to_asset": "T-C", "medium": "product", "from_port": "oil", "to_port": "top"},
+  {"from_asset": "EX-1", "to_asset": "SC-1", "medium": "product", "from_port": "cake", "to_port": "in"},
+  {"from_asset": "CK-1", "to_asset": "EX-2", "medium": "product", "from_port": "out", "to_port": "top"},
+  {"from_asset": "EX-2", "to_asset": "T-C", "medium": "product", "from_port": "oil", "to_port": "top"},
+  {"from_asset": "EX-2", "to_asset": "SC-1", "medium": "product", "from_port": "cake", "to_port": "in"},
+  {"from_asset": "CK-1", "to_asset": "EX-3", "medium": "product", "from_port": "out", "to_port": "top"},
+  {"from_asset": "EX-3", "to_asset": "T-C", "medium": "product", "from_port": "oil", "to_port": "top"},
+  {"from_asset": "EX-3", "to_asset": "SC-1", "medium": "product", "from_port": "cake", "to_port": "in"},
+  {"from_asset": "T-C", "to_asset": "FP-1", "medium": "product", "from_port": "right", "to_port": "in"},
+  {"from_asset": "FP-1", "to_asset": "NT-1", "medium": "product", "from_port": "out", "to_port": "in"},
+  {"from_asset": "NT-1", "to_asset": "BL-1", "medium": "product", "from_port": "out", "to_port": "in"},
+  {"from_asset": "BL-1", "to_asset": "HX-1", "medium": "product", "from_port": "out", "to_port": "in"},
+  {"from_asset": "HX-1", "to_asset": "DO-1", "medium": "product", "from_port": "out", "to_port": "in"},
+  {"from_asset": "DO-1", "to_asset": "T-R", "medium": "product", "from_port": "out", "to_port": "left"},
+  {"from_asset": "T-R", "to_asset": "BF-1", "medium": "product", "from_port": "right", "to_port": "in"}
+ ]
+}

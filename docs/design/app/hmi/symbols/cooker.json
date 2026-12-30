@@ -1,0 +1,70 @@
+{
+ "symbol_code": "cooker",
+ "version": 1,
+ "symbol_name": "Cooker",
+ "category": "Other",
+ "pack": "Edible oil",
+ "asset_types": [
+  "Other"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<rect class=\"ff-body ff-edge\" x=\"10\" y=\"10\" width=\"28\" height=\"30\" rx=\"4\" stroke-width=\"1.5\"/><path class=\"ff-edge\" d=\"M24 4 v28\" stroke-width=\"1.5\"/><g class=\"ff-spin\"><path class=\"ff-part-line\" d=\"M16 30 h16\" stroke-width=\"2\"/></g><path class=\"ff-part-line\" d=\"M14 18 h20 M14 22 h20\" stroke-dasharray=\"2 2\"/><path class=\"ff-edge\" d=\"M38 34 h6\" stroke-width=\"1.5\"/>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 10,
+   "y": 24,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 38,
+   "y": 24,
+   "direction": "Out"
+  },
+  {
+   "port_id": "top",
+   "x": 24,
+   "y": 4,
+   "direction": "In"
+  },
+  {
+   "port_id": "bottom",
+   "x": 24,
+   "y": 40,
+   "direction": "Out"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "State",
+   "element": "ff-body",
+   "effect": "Fill by state",
+   "required": false
+  },
+  {
+   "property": "Rotation",
+   "element": "ff-spin",
+   "effect": "Animate",
+   "required": false
+  },
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "running",
+  "temperature",
+  "fault"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}

@@ -7,9 +7,10 @@ import { useRouter } from 'vue-router'
 import EmptyState from '@/components/EmptyState.vue'
 import AppHeader from '@/components/Layouts/AppHeader.vue'
 import PinnedTagsDialog from '@/components/PinnedTagsDialog.vue'
-import PlantMimic from '@/components/custom/PlantMimic.vue'
+import PlantDrawing from '@/components/custom/PlantDrawing.vue'
 import { isPhone } from '@/composables/screen'
 import { priorityTheme, useAlarms } from '@/data/alarms'
+import { publishedLayout, symbols, tagsOfPlant, valuesOf } from '@/data/hmi'
 import { usePlantPage } from '@/data/plantPage'
 import { plantById, statusTheme } from '@/data/plants'
 import { user } from '@/stores/session'
@@ -20,6 +21,7 @@ const info = computed(() => plantById[props.plant])
 const page = usePlantPage(props.plant)
 const alarms = useAlarms(props.plant)
 const now = computed(() => page.data)
+const layout = computed(() => publishedLayout(props.plant))
 const to = (name, params) => ({ name, params: { plant: props.plant, ...params } })
 const crumbs = computed(() => [
   ...(user.value.level === 'management' ? [{ label: 'Plants', route: { name: 'Plants' } }] : []),
@@ -142,7 +144,7 @@ const limits = computed(() => now.value.trend.limits.map((l) => ({ ...l, color: 
 
         <section>
           <h2 class="flex h-7 items-center text-lg-semibold text-ink-gray-8">Layout</h2>
-          <PlantMimic v-if="now.mimic" class="mt-3" :name="now.mimic" :label="now.symbols" />
+          <PlantDrawing v-if="layout && now.values" class="mt-3" :layout="layout" :symbols="symbols" :tags="tagsOfPlant(plant)" :live="valuesOf(now.values)" />
           <EmptyState
             v-else
             icon="lucide-layout-dashboard"
@@ -169,7 +171,6 @@ const limits = computed(() => now.value.trend.limits.map((l) => ({ ...l, color: 
                 :y-axis="{ min: now.trend.min, max: now.trend.max }"
                 :series-config="{ value: { label: now.trend.title } }"
                 :reference-lines="limits"
-               
               >
                 <template #actions><Button variant="ghost" label="View trends" :route="to('PlantTrends')" /></template>
               </AreaChart>

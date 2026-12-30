@@ -1,0 +1,45 @@
+{
+ "symbol_code": "uv-unit",
+ "version": 1,
+ "symbol_name": "UV unit",
+ "category": "UV",
+ "pack": "Water and beverage",
+ "asset_types": [
+  "Filter"
+ ],
+ "width": 48,
+ "height": 48,
+ "svg": "<rect class=\"ff-shell ff-edge\" x=\"4\" y=\"16\" width=\"40\" height=\"16\" rx=\"8\" stroke-width=\"1.5\"/><path class=\"ff-lamp-line\" d=\"M10 24 h28\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>",
+ "ports": [
+  {
+   "port_id": "in",
+   "x": 4,
+   "y": 24,
+   "direction": "In"
+  },
+  {
+   "port_id": "out",
+   "x": 44,
+   "y": 24,
+   "direction": "Out"
+  }
+ ],
+ "bindings": [
+  {
+   "property": "Alarm",
+   "element": "ff-alarm",
+   "effect": "Show/hide",
+   "required": false,
+   "at": [
+    44,
+    4
+   ]
+  }
+ ],
+ "reads": [
+  "running",
+  "intensity"
+ ],
+ "status": "Published",
+ "is_standard": 1
+}
