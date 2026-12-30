@@ -180,7 +180,7 @@ const figures = (p) => [
         }"
         :row-height="44"
       >
-        <ListHeader class="max-sm:hidden">
+        <ListHeader v-if="!isPhone">
           <ListHeaderCell>Plant</ListHeaderCell>
           <ListHeaderCell>Setup</ListHeaderCell>
           <ListHeaderCell>Edge box</ListHeaderCell>

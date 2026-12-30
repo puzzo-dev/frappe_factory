@@ -11,8 +11,8 @@ const groups = {
     ['Account menu', 'menu', 'Dropdown, or a BottomSheet on a phone', 0, { DashboardMenu: 'Menu and app switcher', MYou: 'Phone', MYouSupervisor: 'Phone, supervisor', KioskPin: 'Change your kiosk PIN' }],
   ],
   Management: [
-    ['Dashboard', '/dashboard', 'Dashboard', 1, { Dashboard: 'Live', MHome: 'Phone' }],
-    ['Plants', '/plants', 'List or cards', 1, { Plants: 'Live', MPlants: 'Phone' }],
+    ['Dashboard', '/dashboard', 'Dashboard', 1, { Dashboard: 'Live', DashboardLoading: 'Loading', DashboardFailed: 'Could not load', DashboardEmpty: 'No plants yet', MHome: 'Phone' }],
+    ['Plants', '/plants', 'List or cards', 1, { Plants: 'Cards', PlantsList: 'List', MPlants: 'Phone' }],
     ['New plant', '/plants/new', 'Steps', 0, { AddPlant: 'Industry', AddPlantDetails: 'Details', AddPlantEdge: 'Where it runs', AddPlantLayout: 'Layout', AddPlantDone: 'Done', BlankPositions: 'Blank type: positions', BlankChecks: 'Blank type: checks', BlankKiosks: 'Blank type: kiosks', BlankFinish: 'Blank type: done' }],
     ['Production', '/production', 'List', 0, { CoProduction: 'Live' }],
     ['Maintenance', '/maintenance', 'List', 0, { CoMaint: 'Live' }],
@@ -32,7 +32,7 @@ const groups = {
     ['Symbol library', '/symbols, /plants/:plant/symbols', 'List', 0, { Symbols: 'Equipment', SymbolsConnection: 'Connections' }],
   ],
   'One plant': [
-    ['Plant', '/plants/:plant', 'Detail and panel', 1, { Main: 'Tripped, running, over an alert', MainManager: 'Opened from management', MainSupervisor: 'Shift supervisor', PlantConnecting: 'Waiting for its first message', PlantDelayed: 'Data delayed', PlantD: 'Offline', PlantNoLayout: 'No layout yet', PinnedTags: 'Edit pinned tags', PlantB: 'Bottled water', RiceMill: 'Rice mill', OilMill: 'Oil mill', PoultryFarm: 'Poultry farm', MPlant: 'Phone', MPlantOffline: 'Phone, offline' }],
+    ['Plant', '/plants/:plant', 'Detail and panel', 1, { Main: 'Stopped by a trip', MainAlert: 'Over an alert limit', MainRun: 'Running', PlantLoading: 'Loading', MainHead: 'Opened by the plant head', MainSupervisor: 'Opened by a shift supervisor', PlantConnecting: 'Waiting for its first message', PlantDelayed: 'Data delayed', PlantD: 'Offline', PlantNoLayout: 'No layout yet', PinnedTags: 'Edit pinned tags', PlantB: 'Bottled water', RiceMill: 'Rice mill', OilMill: 'Oil mill', PoultryFarm: 'Poultry farm', MPlant: 'Phone', MPlantOffline: 'Phone, offline' }],
     ['Production runs', '/plants/:plant/runs', 'List', 0, { Runs: 'Live', RunStart: 'Start a run', RunNoERPNext: 'Without ERPNext' }],
     ['Production run', '/plants/:plant/runs/:run', 'Detail and panel', 0, { RunDetail: 'Running', RunEndConfirm: 'End the run', RunPostFailed: 'Ended, not posted', MRun: 'Phone' }],
     ['Resources', '/plants/:plant/resources', 'Dashboard', 0, { Resources: 'Live', ResourcesDieselLow: 'Diesel low', ResourcesGrid: 'On the grid', ResourcesNotMeasured: 'Source not measured', MResources: 'Phone', MRefill: 'Phone, log a refill' }],

@@ -158,7 +158,7 @@ const exportFigures = () =>
         }"
         :row-height="60"
       >
-        <ListHeader class="max-sm:hidden">
+        <ListHeader v-if="!isPhone">
           <ListHeaderCell>Work order</ListHeaderCell>
           <ListHeaderCell>Plant</ListHeaderCell>
           <ListHeaderCell>Done</ListHeaderCell>

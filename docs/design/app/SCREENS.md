@@ -1,6 +1,6 @@
 # Boards to pages
 
-The 231 boards are 39 real pages with 229 states between them, and 2 boards that get no page. 3 pages are built, covering 18 of the boards. Written by `checks/screens.mjs`, which fails if a board is missing or listed twice.
+The 238 boards are 39 real pages with 236 states between them, and 2 boards that get no page. 3 pages are built, covering 25 of the boards. Written by `checks/screens.mjs`, which fails if a board is missing or listed twice.
 
 Settings open in a dialog over the page, as in Frappe CRM. Alarm definitions, positions, checks and records were pages of their own on the canvas and move into Plant settings. These stay pages because they need the room: Devices and tags (a live table with a panel), Process flow, Layout editor and Kiosk builder (each a drawing area with a panel), Setup (two versions side by side) and New plant (steps).
 
@@ -22,8 +22,8 @@ A list for all plants and the same list for one plant are one page. A phone boar
 
 | Page | Route | Kind | Built | States (board) |
 | --- | --- | --- | --- | --- |
-| Dashboard | `/dashboard` | Dashboard | Yes | Live (`Dashboard`), Phone (`MHome`) |
-| Plants | `/plants` | List or cards | Yes | Live (`Plants`), Phone (`MPlants`) |
+| Dashboard | `/dashboard` | Dashboard | Yes | Live (`Dashboard`), Loading (`DashboardLoading`), Could not load (`DashboardFailed`), No plants yet (`DashboardEmpty`), Phone (`MHome`) |
+| Plants | `/plants` | List or cards | Yes | Cards (`Plants`), List (`PlantsList`), Phone (`MPlants`) |
 | New plant | `/plants/new` | Steps | No | Industry (`AddPlant`), Details (`AddPlantDetails`), Where it runs (`AddPlantEdge`), Layout (`AddPlantLayout`), Done (`AddPlantDone`), Blank type: positions (`BlankPositions`), Blank type: checks (`BlankChecks`), Blank type: kiosks (`BlankKiosks`), Blank type: done (`BlankFinish`) |
 | Production | `/production` | List | No | Live (`CoProduction`) |
 | Maintenance | `/maintenance` | List | No | Live (`CoMaint`) |
@@ -49,7 +49,7 @@ A list for all plants and the same list for one plant are one page. A phone boar
 
 | Page | Route | Kind | Built | States (board) |
 | --- | --- | --- | --- | --- |
-| Plant | `/plants/:plant` | Detail and panel | Yes | Tripped, running, over an alert (`Main`), Opened from management (`MainManager`), Shift supervisor (`MainSupervisor`), Waiting for its first message (`PlantConnecting`), Data delayed (`PlantDelayed`), Offline (`PlantD`), No layout yet (`PlantNoLayout`), Edit pinned tags (`PinnedTags`), Bottled water (`PlantB`), Rice mill (`RiceMill`), Oil mill (`OilMill`), Poultry farm (`PoultryFarm`), Phone (`MPlant`), Phone, offline (`MPlantOffline`) |
+| Plant | `/plants/:plant` | Detail and panel | Yes | Stopped by a trip (`Main`), Over an alert limit (`MainAlert`), Running (`MainRun`), Loading (`PlantLoading`), Opened by the plant head (`MainHead`), Opened by a shift supervisor (`MainSupervisor`), Waiting for its first message (`PlantConnecting`), Data delayed (`PlantDelayed`), Offline (`PlantD`), No layout yet (`PlantNoLayout`), Edit pinned tags (`PinnedTags`), Bottled water (`PlantB`), Rice mill (`RiceMill`), Oil mill (`OilMill`), Poultry farm (`PoultryFarm`), Phone (`MPlant`), Phone, offline (`MPlantOffline`) |
 | Production runs | `/plants/:plant/runs` | List | No | Live (`Runs`), Start a run (`RunStart`), Without ERPNext (`RunNoERPNext`) |
 | Production run | `/plants/:plant/runs/:run` | Detail and panel | No | Running (`RunDetail`), End the run (`RunEndConfirm`), Ended, not posted (`RunPostFailed`), Phone (`MRun`) |
 | Resources | `/plants/:plant/resources` | Dashboard | No | Live (`Resources`), Diesel low (`ResourcesDieselLow`), On the grid (`ResourcesGrid`), Source not measured (`ResourcesNotMeasured`), Phone (`MResources`), Phone, log a refill (`MRefill`) |

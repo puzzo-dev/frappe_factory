@@ -8,7 +8,16 @@
  "launch": {
   "view": "canvas"
  },
- "pages": [],
+ "pages": [
+  {
+   "id": "app",
+   "name": "Frappe UI"
+  },
+  {
+   "id": "old",
+   "name": "Old drawings, not rebuilt yet"
+  }
+ ],
  "boards": {
   "LevelMap.dc.html": {
    "expand": "fill",
@@ -17,7 +26,8 @@
    "y": 0,
    "w": 1440,
    "h": 900,
-   "title": "1.1 · Map of the three levels"
+   "title": "OLD · 1.1 · Map of the three levels",
+   "page": "old"
   },
   "Login.dc.html": {
    "expand": "fill",
@@ -26,7 +36,8 @@
    "y": 0,
    "w": 1440,
    "h": 900,
-   "title": "1.2 · Log in, then open on your own level"
+   "title": "OLD · 1.2 · Log in, then open on your own level",
+   "page": "old"
   },
   "LoginKiosk.dc.html": {
    "expand": "fill",
@@ -35,7 +46,8 @@
    "y": 0,
    "w": 1440,
    "h": 900,
-   "title": "1.3 · A kiosk user logs in from a browser"
+   "title": "OLD · 1.3 · A kiosk user logs in from a browser",
+   "page": "old"
   },
   "LoginNoPlant.dc.html": {
    "expand": "fill",
@@ -44,15 +56,16 @@
    "y": 0,
    "w": 1440,
    "h": 900,
-   "title": "1.4 · A plant head with no plant yet"
+   "title": "OLD · 1.4 · A plant head with no plant yet",
+   "page": "old"
   },
   "Dashboard.dc.html": {
-   "x": -1520,
-   "y": 1160,
+   "x": 0,
+   "y": 240,
    "w": 1440,
-   "h": 900,
-   "title": "2.1 · Dashboard",
-   "expand": "fill",
+   "h": 1600,
+   "title": "Dashboard",
+   "page": "app",
    "is_interactive": true
   },
   "DashboardMenu.dc.html": {
@@ -60,27 +73,19 @@
    "y": 1160,
    "w": 1440,
    "h": 900,
-   "title": "2.2 · Management’s app menu and app switcher",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Plants.dc.html": {
-   "x": 1520,
-   "y": 1160,
-   "w": 1440,
-   "h": 900,
-   "title": "2.3 · Plants",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "MainManager.dc.html": {
+   "title": "OLD · 2.2 · Management’s app menu and app switcher",
    "expand": "fill",
    "is_interactive": true,
-   "x": 3040,
-   "y": 1160,
+   "page": "old"
+  },
+  "Plants.dc.html": {
+   "x": 0,
+   "y": 2955,
    "w": 1440,
-   "h": 900,
-   "title": "2.4 · A plant opened from management"
+   "h": 937,
+   "title": "Plants",
+   "page": "app",
+   "is_interactive": true
   },
   "CoSetups.dc.html": {
    "expand": "fill",
@@ -89,7 +94,8 @@
    "y": 2320,
    "w": 1440,
    "h": 900,
-   "title": "3.1 · Plant and kiosk setups"
+   "title": "OLD · 3.1 · Plant and kiosk setups",
+   "page": "old"
   },
   "SetupKoyo.dc.html": {
    "expand": "fill",
@@ -98,7 +104,8 @@
    "y": 2320,
    "w": 1440,
    "h": 900,
-   "title": "3.2 · What Koyo 1 changed"
+   "title": "OLD · 3.2 · What Koyo 1 changed",
+   "page": "old"
   },
   "SetupPoultry.dc.html": {
    "expand": "fill",
@@ -107,7 +114,8 @@
    "y": 2320,
    "w": 1440,
    "h": 900,
-   "title": "3.3 · What the poultry farm changed"
+   "title": "OLD · 3.3 · What the poultry farm changed",
+   "page": "old"
   },
   "SetupCopy.dc.html": {
    "expand": "fill",
@@ -116,7 +124,8 @@
    "y": 2320,
    "w": 1440,
    "h": 900,
-   "title": "3.4 · Copy a setup to other plants"
+   "title": "OLD · 3.4 · Copy a setup to other plants",
+   "page": "old"
   },
   "SetupReset.dc.html": {
    "expand": "fill",
@@ -125,7 +134,8 @@
    "y": 2320,
    "w": 1440,
    "h": 900,
-   "title": "3.5 · Go back to the template"
+   "title": "OLD · 3.5 · Go back to the template",
+   "page": "old"
   },
   "SetupUpdate.dc.html": {
    "expand": "fill",
@@ -134,7 +144,8 @@
    "y": 2320,
    "w": 1440,
    "h": 900,
-   "title": "3.6 · A new template version meets a plant’s own changes"
+   "title": "OLD · 3.6 · A new template version meets a plant’s own changes",
+   "page": "old"
   },
   "PositionCompare.dc.html": {
    "expand": "fill",
@@ -143,7 +154,8 @@
    "y": 3480,
    "w": 1440,
    "h": 900,
-   "title": "4.1 · Quality engineer in water, poultry and oil, side by side"
+   "title": "OLD · 4.1 · Quality engineer in water, poultry and oil, side by side",
+   "page": "old"
   },
   "CoPositions.dc.html": {
    "expand": "fill",
@@ -152,151 +164,168 @@
    "y": 3480,
    "w": 1440,
    "h": 900,
-   "title": "4.2 · Positions at every plant"
+   "title": "OLD · 4.2 · Positions at every plant",
+   "page": "old"
   },
   "CoAlarms.dc.html": {
    "x": -1520,
    "y": 4640,
    "w": 1440,
    "h": 900,
-   "title": "5.1 · Alarms, all plants",
+   "title": "OLD · 5.1 · Alarms, all plants",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "ListLoading.dc.html": {
    "x": 0,
    "y": 4640,
    "w": 1440,
    "h": 900,
-   "title": "5.2 · List, loading",
+   "title": "OLD · 5.2 · List, loading",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "ListEmpty.dc.html": {
    "x": 1520,
    "y": 4640,
    "w": 1440,
    "h": 900,
-   "title": "5.3 · List, empty",
+   "title": "OLD · 5.3 · List, empty",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "ListNoResults.dc.html": {
    "x": 3040,
    "y": 4640,
    "w": 1440,
    "h": 900,
-   "title": "5.4 · List, no results",
+   "title": "OLD · 5.4 · List, no results",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "ListFailed.dc.html": {
    "x": 4560,
    "y": 4640,
    "w": 1440,
    "h": 900,
-   "title": "5.5 · List, failed to load",
+   "title": "OLD · 5.5 · List, failed to load",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "CoTrips.dc.html": {
    "x": 6080,
    "y": 4640,
    "w": 1440,
    "h": 900,
-   "title": "5.6 · Interlock trips, all plants",
+   "title": "OLD · 5.6 · Interlock trips, all plants",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "CoProduction.dc.html": {
    "x": 7600,
    "y": 4640,
    "w": 1440,
    "h": 900,
-   "title": "5.7 · Production, all plants, needs ERPNext",
+   "title": "OLD · 5.7 · Production, all plants, needs ERPNext",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "CoDowntime.dc.html": {
    "x": 9120,
    "y": 4640,
    "w": 1440,
    "h": 900,
-   "title": "5.8 · Downtime, all plants",
+   "title": "OLD · 5.8 · Downtime, all plants",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "CoHolds.dc.html": {
    "x": 10640,
    "y": 4640,
    "w": 1440,
    "h": 900,
-   "title": "5.9 · Quality holds, all plants",
+   "title": "OLD · 5.9 · Quality holds, all plants",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "CoMaint.dc.html": {
    "x": 12160,
    "y": 4640,
    "w": 1440,
    "h": 900,
-   "title": "5.10 · Maintenance, all plants",
+   "title": "OLD · 5.10 · Maintenance, all plants",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "CoReports.dc.html": {
    "x": 13680,
    "y": 4640,
    "w": 1440,
    "h": 900,
-   "title": "5.11 · Reports",
+   "title": "OLD · 5.11 · Reports",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "AddPlantDetails.dc.html": {
    "x": -1520,
    "y": 5800,
    "w": 1440,
    "h": 900,
-   "title": "6.1 · New plant, step 1: details",
+   "title": "OLD · 6.1 · New plant, step 1: details",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "AddPlant.dc.html": {
    "x": 0,
    "y": 5800,
    "w": 1440,
    "h": 900,
-   "title": "6.2 · New plant, step 2: industry",
+   "title": "OLD · 6.2 · New plant, step 2: industry",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "AddPlantEdge.dc.html": {
    "x": 1520,
    "y": 5800,
    "w": 1440,
    "h": 900,
-   "title": "6.3 · New plant, step 3: where it runs",
+   "title": "OLD · 6.3 · New plant, step 3: where it runs",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "AddPlantLayout.dc.html": {
    "x": 3040,
    "y": 5800,
    "w": 1440,
    "h": 900,
-   "title": "6.4 · New plant, step 4: layout",
+   "title": "OLD · 6.4 · New plant, step 4: layout",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "AddPlantDone.dc.html": {
    "x": 4560,
    "y": 5800,
    "w": 1440,
    "h": 900,
-   "title": "6.5 · New plant, done",
+   "title": "OLD · 6.5 · New plant, done",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "BlankPositions.dc.html": {
    "expand": "fill",
@@ -305,7 +334,8 @@
    "y": 6960,
    "w": 1440,
    "h": 900,
-   "title": "7.1 · Lagos bakery: who works there"
+   "title": "OLD · 7.1 · Lagos bakery: who works there",
+   "page": "old"
   },
   "BlankChecks.dc.html": {
    "expand": "fill",
@@ -314,7 +344,8 @@
    "y": 6960,
    "w": 1440,
    "h": 900,
-   "title": "7.2 · Lagos bakery: what they check and write down"
+   "title": "OLD · 7.2 · Lagos bakery: what they check and write down",
+   "page": "old"
   },
   "BlankKiosks.dc.html": {
    "expand": "fill",
@@ -323,7 +354,8 @@
    "y": 6960,
    "w": 1440,
    "h": 900,
-   "title": "7.3 · Lagos bakery: four kiosks made from that"
+   "title": "OLD · 7.3 · Lagos bakery: four kiosks made from that",
+   "page": "old"
   },
   "KioskEditBlank.dc.html": {
    "expand": "fill",
@@ -332,7 +364,8 @@
    "y": 6960,
    "w": 1440,
    "h": 900,
-   "title": "7.4 · Lagos bakery: change one of its kiosks"
+   "title": "OLD · 7.4 · Lagos bakery: change one of its kiosks",
+   "page": "old"
   },
   "BlankFinish.dc.html": {
    "expand": "fill",
@@ -341,25 +374,28 @@
    "y": 6960,
    "w": 1440,
    "h": 900,
-   "title": "7.5 · Lagos bakery: done, kept as a template"
+   "title": "OLD · 7.5 · Lagos bakery: done, kept as a template",
+   "page": "old"
   },
   "CompanyGeneral.dc.html": {
    "x": -1520,
    "y": 8120,
    "w": 1440,
    "h": 900,
-   "title": "8.1 · App settings, General",
+   "title": "OLD · 8.1 · App settings, General",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "CompanyUsers.dc.html": {
    "x": 0,
    "y": 8120,
    "w": 1440,
    "h": 900,
-   "title": "8.2 · App settings, Users and roles",
+   "title": "OLD · 8.2 · App settings, Users and roles",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "CompanyRoles.dc.html": {
    "expand": "fill",
@@ -368,88 +404,96 @@
    "y": 8120,
    "w": 1440,
    "h": 900,
-   "title": "8.3 · App settings, Roles and levels"
+   "title": "OLD · 8.3 · App settings, Roles and levels",
+   "page": "old"
   },
   "CompanyKiosks.dc.html": {
    "x": 3040,
    "y": 8120,
    "w": 1440,
    "h": 900,
-   "title": "8.4 · App settings, Kiosks at every plant",
+   "title": "OLD · 8.4 · App settings, Kiosks at every plant",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "CompanyTemplates.dc.html": {
    "x": 4560,
    "y": 8120,
    "w": 1440,
    "h": 900,
-   "title": "8.5 · App settings, Process templates",
+   "title": "OLD · 8.5 · App settings, Process templates",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "QHTemplate.dc.html": {
    "x": 6080,
    "y": 8120,
    "w": 1440,
    "h": 900,
-   "title": "8.6 · Quality hold template",
+   "title": "OLD · 8.6 · Quality hold template",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "CompanyERPNext.dc.html": {
    "x": 7600,
    "y": 8120,
    "w": 1440,
    "h": 900,
-   "title": "8.7 · App settings, ERPNext",
+   "title": "OLD · 8.7 · App settings, ERPNext",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "CompanyAPI.dc.html": {
    "x": 9120,
    "y": 8120,
    "w": 1440,
    "h": 900,
-   "title": "8.8 · App settings, API and webhooks",
+   "title": "OLD · 8.8 · App settings, API and webhooks",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "CompanyWhatsApp.dc.html": {
    "x": 10640,
    "y": 8120,
    "w": 1440,
    "h": 900,
-   "title": "8.9 · App settings, WhatsApp",
+   "title": "OLD · 8.9 · App settings, WhatsApp",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "CompanyTB.dc.html": {
    "x": 12160,
    "y": 8120,
    "w": 1440,
    "h": 900,
-   "title": "8.10 · App settings, ThingsBoard",
+   "title": "OLD · 8.10 · App settings, ThingsBoard",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "MHome.dc.html": {
-   "expand": "fill",
-   "is_interactive": true,
-   "x": -1520,
-   "y": 9280,
+   "x": 6080,
+   "y": 240,
    "w": 390,
-   "h": 844,
-   "title": "9.1 · Phone: management home"
+   "h": 2295,
+   "title": "Phone: dashboard",
+   "page": "app",
+   "is_interactive": true
   },
   "MPlants.dc.html": {
-   "expand": "fill",
-   "is_interactive": true,
-   "x": -1050,
-   "y": 9280,
+   "x": 3040,
+   "y": 2955,
    "w": 390,
-   "h": 844,
-   "title": "9.2 · Phone: plants"
+   "h": 1635,
+   "title": "Phone: plants",
+   "page": "app",
+   "is_interactive": true
   },
   "MAlarms.dc.html": {
    "expand": "fill",
@@ -458,7 +502,8 @@
    "y": 9280,
    "w": 390,
    "h": 844,
-   "title": "9.3 · Phone: alarms, all plants"
+   "title": "OLD · 9.3 · Phone: alarms, all plants",
+   "page": "old"
   },
   "MAlarmsLoading.dc.html": {
    "expand": "fill",
@@ -467,7 +512,8 @@
    "y": 9280,
    "w": 390,
    "h": 844,
-   "title": "9.4 · Phone: alarms, loading"
+   "title": "OLD · 9.4 · Phone: alarms, loading",
+   "page": "old"
   },
   "MAlarmsNone.dc.html": {
    "expand": "fill",
@@ -476,16 +522,17 @@
    "y": 9280,
    "w": 390,
    "h": 844,
-   "title": "9.5 · Phone: alarms, none active"
+   "title": "OLD · 9.5 · Phone: alarms, none active",
+   "page": "old"
   },
   "MPlantOffline.dc.html": {
-   "expand": "fill",
-   "is_interactive": true,
-   "x": 830,
-   "y": 9280,
+   "x": 6080,
+   "y": 12835,
    "w": 390,
-   "h": 844,
-   "title": "9.6 · Phone: a plant that is offline"
+   "h": 2461,
+   "title": "Phone: Plant D, offline",
+   "page": "app",
+   "is_interactive": true
   },
   "MYou.dc.html": {
    "expand": "fill",
@@ -494,114 +541,116 @@
    "y": 9280,
    "w": 390,
    "h": 844,
-   "title": "9.7 · Phone: you, alarms and theme"
+   "title": "OLD · 9.7 · Phone: you, alarms and theme",
+   "page": "old"
   },
   "Main.dc.html": {
-   "x": -1520,
-   "y": 10384,
+   "x": 0,
+   "y": 5010,
    "w": 1440,
-   "h": 900,
-   "title": "10.1 · Koyo 1, plant head (Tweaks: scenario and who is signed in)",
-   "expand": "fill",
+   "h": 1782,
+   "title": "Koyo 1, stopped by a trip",
+   "page": "app",
    "is_interactive": true
   },
   "MainSupervisor.dc.html": {
-   "expand": "fill",
-   "is_interactive": true,
-   "x": 0,
-   "y": 10384,
+   "x": 1520,
+   "y": 8585,
    "w": 1440,
-   "h": 900,
-   "title": "10.2 · Koyo 1, shift supervisor, fewer rights"
+   "h": 1782,
+   "title": "Koyo 1, shift supervisor, fewer rights",
+   "page": "app",
+   "is_interactive": true
   },
   "KioskPin.dc.html": {
    "x": 1520,
    "y": 10384,
    "w": 1440,
    "h": 900,
-   "title": "10.3 · Shift supervisor, change your kiosk PIN",
+   "title": "OLD · 10.3 · Shift supervisor, change your kiosk PIN",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "PlantConnecting.dc.html": {
-   "x": 3040,
-   "y": 10384,
+   "x": 1520,
+   "y": 12835,
    "w": 1440,
-   "h": 900,
-   "title": "10.4 · Plant, waiting for its first message",
-   "expand": "fill",
+   "h": 1536,
+   "title": "Plant D, waiting for first data",
+   "page": "app",
    "is_interactive": true
   },
   "PlantDelayed.dc.html": {
-   "x": 4560,
-   "y": 10384,
+   "x": 3040,
+   "y": 12835,
    "w": 1440,
-   "h": 900,
-   "title": "10.5 · Plant, data delayed",
-   "expand": "fill",
+   "h": 1628,
+   "title": "Oil mill, values arriving late",
+   "page": "app",
    "is_interactive": true
   },
   "PlantD.dc.html": {
-   "x": 6080,
-   "y": 10384,
+   "x": 0,
+   "y": 12835,
    "w": 1440,
-   "h": 900,
-   "title": "10.6 · Plant D, offline",
-   "expand": "fill",
+   "h": 1557,
+   "title": "Plant D, offline",
+   "page": "app",
    "is_interactive": true
   },
   "PlantNoLayout.dc.html": {
-   "x": 7600,
-   "y": 10384,
+   "x": 4560,
+   "y": 12835,
    "w": 1440,
-   "h": 900,
-   "title": "10.7 · Plant, no layout yet",
-   "expand": "fill",
+   "h": 1311,
+   "title": "Rice mill, no layout yet",
+   "page": "app",
    "is_interactive": true
   },
   "PinnedTags.dc.html": {
-   "x": 9120,
-   "y": 10384,
+   "x": 6080,
+   "y": 5010,
    "w": 1440,
-   "h": 900,
-   "title": "10.8 · Edit pinned tags",
-   "expand": "fill",
+   "h": 1000,
+   "title": "Edit pinned tags",
+   "page": "app",
    "is_interactive": true
   },
   "PlantB.dc.html": {
-   "x": -1520,
-   "y": 11544,
+   "x": 1520,
+   "y": 10787,
    "w": 1440,
-   "h": 900,
-   "title": "11.1 · Plant B, bottled water",
-   "expand": "fill",
+   "h": 1628,
+   "title": "Plant B, bottled water",
+   "page": "app",
    "is_interactive": true
   },
   "RiceMill.dc.html": {
-   "x": 0,
-   "y": 11544,
+   "x": 3040,
+   "y": 10787,
    "w": 1440,
-   "h": 900,
-   "title": "11.2 · Rice mill",
-   "expand": "fill",
+   "h": 1484,
+   "title": "Rice mill",
+   "page": "app",
    "is_interactive": true
   },
   "OilMill.dc.html": {
-   "x": 1520,
-   "y": 11544,
+   "x": 0,
+   "y": 10787,
    "w": 1440,
-   "h": 900,
-   "title": "11.3 · Oil mill",
-   "expand": "fill",
+   "h": 1628,
+   "title": "Oil mill",
+   "page": "app",
    "is_interactive": true
   },
   "PoultryFarm.dc.html": {
-   "x": 3040,
-   "y": 11544,
+   "x": 4560,
+   "y": 10787,
    "w": 1440,
-   "h": 900,
-   "title": "11.4 · Poultry farm",
-   "expand": "fill",
+   "h": 1619,
+   "title": "Poultry farm",
+   "page": "app",
    "is_interactive": true
   },
   "Alarms.dc.html": {
@@ -609,9 +658,10 @@
    "y": 12704,
    "w": 1440,
    "h": 900,
-   "title": "12.1 · Alarms, Koyo 1",
+   "title": "OLD · 12.1 · Alarms, Koyo 1",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "AlarmDetail.dc.html": {
    "expand": "fill",
@@ -620,340 +670,378 @@
    "y": 12704,
    "w": 1440,
    "h": 900,
-   "title": "12.2 · Alarm record"
+   "title": "OLD · 12.2 · Alarm record",
+   "page": "old"
   },
   "AlarmsShelved.dc.html": {
    "x": 1520,
    "y": 12704,
    "w": 1440,
    "h": 900,
-   "title": "12.3 · Alarms, shelved",
+   "title": "OLD · 12.3 · Alarms, shelved",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "AlarmsHistory.dc.html": {
    "x": 3040,
    "y": 12704,
    "w": 1440,
    "h": 900,
-   "title": "12.4 · Alarms, history",
+   "title": "OLD · 12.4 · Alarms, history",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "AlarmsCleared.dc.html": {
    "x": 4560,
    "y": 12704,
    "w": 1440,
    "h": 900,
-   "title": "12.5 · Alarm cleared but not acknowledged",
+   "title": "OLD · 12.5 · Alarm cleared but not acknowledged",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "AlarmsEscalated.dc.html": {
    "x": 6080,
    "y": 12704,
    "w": 1440,
    "h": 900,
-   "title": "12.6 · Alarm escalated past its response time",
+   "title": "OLD · 12.6 · Alarm escalated past its response time",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "AlarmsFlood.dc.html": {
    "x": 7600,
    "y": 12704,
    "w": 1440,
    "h": 900,
-   "title": "12.7 · Alarm flood held under one trip",
+   "title": "OLD · 12.7 · Alarm flood held under one trip",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "AlarmsNone.dc.html": {
    "x": 9120,
    "y": 12704,
    "w": 1440,
    "h": 900,
-   "title": "12.8 · Alarms, none active",
+   "title": "OLD · 12.8 · Alarms, none active",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "TripList.dc.html": {
    "x": -1520,
    "y": 13864,
    "w": 1440,
    "h": 900,
-   "title": "13.1 · Interlock trips, Koyo 1",
+   "title": "OLD · 13.1 · Interlock trips, Koyo 1",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "Trip.dc.html": {
    "x": 0,
    "y": 13864,
    "w": 1440,
    "h": 900,
-   "title": "13.2 · Trip, sampling",
+   "title": "OLD · 13.2 · Trip, sampling",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "TripSampleFailed.dc.html": {
    "x": 1520,
    "y": 13864,
    "w": 1440,
    "h": 900,
-   "title": "13.3 · Trip, a sample failed",
+   "title": "OLD · 13.3 · Trip, a sample failed",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "TripAwaitingRelease.dc.html": {
    "x": 3040,
    "y": 13864,
    "w": 1440,
    "h": 900,
-   "title": "13.4 · Trip, waiting for QA release",
+   "title": "OLD · 13.4 · Trip, waiting for QA release",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "TripAwaitingReset.dc.html": {
    "x": 4560,
    "y": 13864,
    "w": 1440,
    "h": 900,
-   "title": "13.5 · Trip, waiting for the key reset",
+   "title": "OLD · 13.5 · Trip, waiting for the key reset",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "TripRestarted.dc.html": {
    "x": 6080,
    "y": 13864,
    "w": 1440,
    "h": 900,
-   "title": "13.6 · Trip, restarted",
+   "title": "OLD · 13.6 · Trip, restarted",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "HoldList.dc.html": {
    "x": -1520,
    "y": 15024,
    "w": 1440,
    "h": 900,
-   "title": "14.1 · Quality holds, Koyo 1",
+   "title": "OLD · 14.1 · Quality holds, Koyo 1",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "QualityHold.dc.html": {
    "x": 0,
    "y": 15024,
    "w": 1440,
    "h": 900,
-   "title": "14.2 · Quality hold, deciding lots",
+   "title": "OLD · 14.2 · Quality hold, deciding lots",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "HoldDeviation.dc.html": {
    "x": 1520,
    "y": 15024,
    "w": 1440,
    "h": 900,
-   "title": "14.3 · Hold, deviation needs a second person",
+   "title": "OLD · 14.3 · Hold, deviation needs a second person",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "HoldReadyClose.dc.html": {
    "x": 3040,
    "y": 15024,
    "w": 1440,
    "h": 900,
-   "title": "14.4 · Hold, ready to close",
+   "title": "OLD · 14.4 · Hold, ready to close",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "HoldPostFailed.dc.html": {
    "x": 4560,
    "y": 15024,
    "w": 1440,
    "h": 900,
-   "title": "14.5 · Hold, ERPNext refused the stock move",
+   "title": "OLD · 14.5 · Hold, ERPNext refused the stock move",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "HoldClosed.dc.html": {
    "x": 6080,
    "y": 15024,
    "w": 1440,
    "h": 900,
-   "title": "14.6 · Hold, closed",
+   "title": "OLD · 14.6 · Hold, closed",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "Runs.dc.html": {
    "x": -1520,
    "y": 16184,
    "w": 1440,
    "h": 900,
-   "title": "15.1 · Production runs, Koyo 1",
+   "title": "OLD · 15.1 · Production runs, Koyo 1",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "RunStart.dc.html": {
    "x": 0,
    "y": 16184,
    "w": 1440,
    "h": 900,
-   "title": "15.2 · Start a run",
+   "title": "OLD · 15.2 · Start a run",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "RunDetail.dc.html": {
    "x": 1520,
    "y": 16184,
    "w": 1440,
    "h": 900,
-   "title": "15.3 · Run record",
+   "title": "OLD · 15.3 · Run record",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "RunEndConfirm.dc.html": {
    "x": 3040,
    "y": 16184,
    "w": 1440,
    "h": 900,
-   "title": "15.4 · End a run",
+   "title": "OLD · 15.4 · End a run",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "RunPostFailed.dc.html": {
    "x": 4560,
    "y": 16184,
    "w": 1440,
    "h": 900,
-   "title": "15.5 · Run ended, not posted",
+   "title": "OLD · 15.5 · Run ended, not posted",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "RunNoERPNext.dc.html": {
    "x": 6080,
    "y": 16184,
    "w": 1440,
    "h": 900,
-   "title": "15.6 · Run without ERPNext",
+   "title": "OLD · 15.6 · Run without ERPNext",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "Downtime.dc.html": {
    "x": -1520,
    "y": 17344,
    "w": 1440,
    "h": 900,
-   "title": "16.1 · Downtime, Koyo 1",
+   "title": "OLD · 16.1 · Downtime, Koyo 1",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "DowntimeSaved.dc.html": {
    "x": 0,
    "y": 17344,
    "w": 1440,
    "h": 900,
-   "title": "16.2 · Downtime, reason saved",
+   "title": "OLD · 16.2 · Downtime, reason saved",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "DowntimeAllGiven.dc.html": {
    "x": 1520,
    "y": 17344,
    "w": 1440,
    "h": 900,
-   "title": "16.3 · Downtime, every stop has a reason",
+   "title": "OLD · 16.3 · Downtime, every stop has a reason",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "Resources.dc.html": {
    "x": -1520,
    "y": 18504,
    "w": 1440,
    "h": 900,
-   "title": "17.1 · Resources",
+   "title": "OLD · 17.1 · Resources",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "ResourcesDieselLow.dc.html": {
    "x": 0,
    "y": 18504,
    "w": 1440,
    "h": 900,
-   "title": "17.2 · Resources, diesel under its reorder point",
+   "title": "OLD · 17.2 · Resources, diesel under its reorder point",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "ResourcesGrid.dc.html": {
    "x": 1520,
    "y": 18504,
    "w": 1440,
    "h": 900,
-   "title": "17.3 · Resources, the grid is back",
+   "title": "OLD · 17.3 · Resources, the grid is back",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "ResourcesNotMeasured.dc.html": {
    "x": 3040,
    "y": 18504,
    "w": 1440,
    "h": 900,
-   "title": "17.4 · Resources, power source not measured",
+   "title": "OLD · 17.4 · Resources, power source not measured",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "Trends.dc.html": {
    "x": -1520,
    "y": 19664,
    "w": 1440,
    "h": 900,
-   "title": "18.1 · Trends",
+   "title": "OLD · 18.1 · Trends",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "Handover.dc.html": {
    "x": 0,
    "y": 19664,
    "w": 1440,
    "h": 900,
-   "title": "18.2 · Shift handover, draft",
+   "title": "OLD · 18.2 · Shift handover, draft",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "HandoverBlocked.dc.html": {
    "x": 1520,
    "y": 19664,
    "w": 1440,
    "h": 900,
-   "title": "18.3 · Handover, shift can’t close yet",
+   "title": "OLD · 18.3 · Handover, shift can’t close yet",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "HandoverSubmitted.dc.html": {
    "x": 3040,
    "y": 19664,
    "w": 1440,
    "h": 900,
-   "title": "18.4 · Handover, submitted",
+   "title": "OLD · 18.4 · Handover, submitted",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "HandoverAccepted.dc.html": {
    "x": 4560,
    "y": 19664,
    "w": 1440,
    "h": 900,
-   "title": "18.5 · Handover, accepted",
+   "title": "OLD · 18.5 · Handover, accepted",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "HandoverHistory.dc.html": {
    "x": 6080,
    "y": 19664,
    "w": 1440,
    "h": 900,
-   "title": "18.6 · Past handovers",
+   "title": "OLD · 18.6 · Past handovers",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "SettingsPlantPage.dc.html": {
    "expand": "fill",
@@ -962,7 +1050,8 @@
    "y": 20824,
    "w": 1440,
    "h": 900,
-   "title": "19.1 · Plant page, Koyo 1"
+   "title": "OLD · 19.1 · Plant page, Koyo 1",
+   "page": "old"
   },
   "SettingsPlantPagePoultry.dc.html": {
    "expand": "fill",
@@ -971,7 +1060,8 @@
    "y": 20824,
    "w": 1440,
    "h": 900,
-   "title": "19.2 · Plant page, poultry farm"
+   "title": "OLD · 19.2 · Plant page, poultry farm",
+   "page": "old"
   },
   "SettingsKiosks.dc.html": {
    "expand": "fill",
@@ -980,7 +1070,8 @@
    "y": 20824,
    "w": 1440,
    "h": 900,
-   "title": "19.3 · Kiosks at Koyo 1"
+   "title": "OLD · 19.3 · Kiosks at Koyo 1",
+   "page": "old"
   },
   "SettingsKiosksPoultry.dc.html": {
    "expand": "fill",
@@ -989,7 +1080,8 @@
    "y": 20824,
    "w": 1440,
    "h": 900,
-   "title": "19.4 · Kiosks at the poultry farm"
+   "title": "OLD · 19.4 · Kiosks at the poultry farm",
+   "page": "old"
   },
   "KioskEdit.dc.html": {
    "expand": "fill",
@@ -998,7 +1090,8 @@
    "y": 20824,
    "w": 1440,
    "h": 900,
-   "title": "19.5 · Build a kiosk: filling hall"
+   "title": "OLD · 19.5 · Build a kiosk: filling hall",
+   "page": "old"
   },
   "KioskEditPoultry.dc.html": {
    "expand": "fill",
@@ -1007,7 +1100,8 @@
    "y": 20824,
    "w": 1440,
    "h": 900,
-   "title": "19.6 · Build a kiosk: poultry houses"
+   "title": "OLD · 19.6 · Build a kiosk: poultry houses",
+   "page": "old"
   },
   "KioskEditQA.dc.html": {
    "expand": "fill",
@@ -1016,7 +1110,8 @@
    "y": 20824,
    "w": 1440,
    "h": 900,
-   "title": "19.7 · Build a kiosk: quality lab, water"
+   "title": "OLD · 19.7 · Build a kiosk: quality lab, water",
+   "page": "old"
   },
   "KioskEditQAPoultry.dc.html": {
    "expand": "fill",
@@ -1025,7 +1120,8 @@
    "y": 20824,
    "w": 1440,
    "h": 900,
-   "title": "19.8 · Build a kiosk: flock and egg lab, poultry"
+   "title": "OLD · 19.8 · Build a kiosk: flock and egg lab, poultry",
+   "page": "old"
   },
   "KioskPreview.dc.html": {
    "expand": "fill",
@@ -1034,7 +1130,8 @@
    "y": 20824,
    "w": 1440,
    "h": 900,
-   "title": "19.9 · Preview one kiosk by position"
+   "title": "OLD · 19.9 · Preview one kiosk by position",
+   "page": "old"
   },
   "SettingsPositions.dc.html": {
    "expand": "fill",
@@ -1043,7 +1140,8 @@
    "y": 21984,
    "w": 1440,
    "h": 900,
-   "title": "20.1 · Positions at Koyo 1"
+   "title": "OLD · 20.1 · Positions at Koyo 1",
+   "page": "old"
   },
   "SettingsPositionsPoultry.dc.html": {
    "expand": "fill",
@@ -1052,7 +1150,8 @@
    "y": 21984,
    "w": 1440,
    "h": 900,
-   "title": "20.2 · Positions at the poultry farm"
+   "title": "OLD · 20.2 · Positions at the poultry farm",
+   "page": "old"
   },
   "PositionEdit.dc.html": {
    "expand": "fill",
@@ -1061,7 +1160,8 @@
    "y": 21984,
    "w": 1440,
    "h": 900,
-   "title": "20.3 · Quality engineer at a water plant"
+   "title": "OLD · 20.3 · Quality engineer at a water plant",
+   "page": "old"
   },
   "PositionEditPoultry.dc.html": {
    "expand": "fill",
@@ -1070,7 +1170,8 @@
    "y": 21984,
    "w": 1440,
    "h": 900,
-   "title": "20.4 · Quality engineer at a poultry farm"
+   "title": "OLD · 20.4 · Quality engineer at a poultry farm",
+   "page": "old"
   },
   "SettingsChecks.dc.html": {
    "expand": "fill",
@@ -1079,7 +1180,8 @@
    "y": 21984,
    "w": 1440,
    "h": 900,
-   "title": "20.5 · Checks and records at Koyo 1"
+   "title": "OLD · 20.5 · Checks and records at Koyo 1",
+   "page": "old"
   },
   "SettingsChecksPoultry.dc.html": {
    "expand": "fill",
@@ -1088,7 +1190,8 @@
    "y": 21984,
    "w": 1440,
    "h": 900,
-   "title": "20.6 · Checks and records at the poultry farm"
+   "title": "OLD · 20.6 · Checks and records at the poultry farm",
+   "page": "old"
   },
   "CheckEdit.dc.html": {
    "expand": "fill",
@@ -1097,7 +1200,8 @@
    "y": 21984,
    "w": 1440,
    "h": 900,
-   "title": "20.7 · Build a check: fill volume, limits from ERPNext"
+   "title": "OLD · 20.7 · Build a check: fill volume, limits from ERPNext",
+   "page": "old"
   },
   "CheckEditPoultry.dc.html": {
    "expand": "fill",
@@ -1106,7 +1210,8 @@
    "y": 21984,
    "w": 1440,
    "h": 900,
-   "title": "20.8 · Build a check: egg quality"
+   "title": "OLD · 20.8 · Build a check: egg quality",
+   "page": "old"
   },
   "CheckLocked.dc.html": {
    "expand": "fill",
@@ -1115,7 +1220,8 @@
    "y": 21984,
    "w": 1440,
    "h": 900,
-   "title": "20.9 · A check tied to an interlock, limits can’t be loosened"
+   "title": "OLD · 20.9 · A check tied to an interlock, limits can’t be loosened",
+   "page": "old"
   },
   "RecordEdit.dc.html": {
    "expand": "fill",
@@ -1124,70 +1230,78 @@
    "y": 21984,
    "w": 1440,
    "h": 900,
-   "title": "20.10 · Build a record: dead birds"
+   "title": "OLD · 20.10 · Build a record: dead birds",
+   "page": "old"
   },
   "Devices.dc.html": {
    "x": -1520,
    "y": 23144,
    "w": 1440,
    "h": 900,
-   "title": "21.1 · Devices and tags",
+   "title": "OLD · 21.1 · Devices and tags",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "DevicesSuggestions.dc.html": {
    "x": 0,
    "y": 23144,
    "w": 1440,
    "h": 900,
-   "title": "21.2 · Devices, new ones found",
+   "title": "OLD · 21.2 · Devices, new ones found",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "DevicesOffline.dc.html": {
    "x": 1520,
    "y": 23144,
    "w": 1440,
    "h": 900,
-   "title": "21.3 · Device, offline",
+   "title": "OLD · 21.3 · Device, offline",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "DevicesBadTag.dc.html": {
    "x": 3040,
    "y": 23144,
    "w": 1440,
    "h": 900,
-   "title": "21.4 · Tag, out of range",
+   "title": "OLD · 21.4 · Tag, out of range",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "DevicesConfigHistory.dc.html": {
    "x": 4560,
    "y": 23144,
    "w": 1440,
    "h": 900,
-   "title": "21.5 · Devices, config versions",
+   "title": "OLD · 21.5 · Devices, config versions",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "AlarmDefs.dc.html": {
    "x": 6080,
    "y": 23144,
    "w": 1440,
    "h": 900,
-   "title": "21.6 · Alarm definitions",
+   "title": "OLD · 21.6 · Alarm definitions",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "Symbols.dc.html": {
    "x": 7600,
    "y": 23144,
    "w": 1440,
    "h": 900,
-   "title": "21.7 · Symbol library",
+   "title": "OLD · 21.7 · Symbol library",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "SymbolsConnection.dc.html": {
    "expand": "fill",
@@ -1196,61 +1310,68 @@
    "y": 23144,
    "w": 1440,
    "h": 900,
-   "title": "21.8 · Symbol library, a pipe and its four states"
+   "title": "OLD · 21.8 · Symbol library, a pipe and its four states",
+   "page": "old"
   },
   "AssetFlow.dc.html": {
    "x": -1520,
    "y": 24304,
    "w": 1440,
    "h": 900,
-   "title": "22.1 · Process flow",
+   "title": "OLD · 22.1 · Process flow",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "FlowProposing.dc.html": {
    "x": 0,
    "y": 24304,
    "w": 1440,
    "h": 900,
-   "title": "22.2 · Process flow, propose a change",
+   "title": "OLD · 22.2 · Process flow, propose a change",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "FlowRejected.dc.html": {
    "x": 1520,
    "y": 24304,
    "w": 1440,
    "h": 900,
-   "title": "22.3 · Process flow, proposal rejected",
+   "title": "OLD · 22.3 · Process flow, proposal rejected",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "FlowDeadEnd.dc.html": {
    "x": 3040,
    "y": 24304,
    "w": 1440,
    "h": 900,
-   "title": "22.4 · Process flow, a path ends nowhere",
+   "title": "OLD · 22.4 · Process flow, a path ends nowhere",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "FlowReadOnly.dc.html": {
    "x": 4560,
    "y": 24304,
    "w": 1440,
    "h": 900,
-   "title": "22.5 · Process flow, read only",
+   "title": "OLD · 22.5 · Process flow, read only",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "LayoutEditor.dc.html": {
    "x": -1520,
    "y": 25464,
    "w": 1440,
    "h": 900,
-   "title": "23.1 · Layout editor, Koyo 1",
+   "title": "OLD · 23.1 · Layout editor, Koyo 1",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "LayoutConnection.dc.html": {
    "expand": "fill",
@@ -1259,7 +1380,8 @@
    "y": 25464,
    "w": 1440,
    "h": 900,
-   "title": "23.2 · Layout editor, a pipe selected"
+   "title": "OLD · 23.2 · Layout editor, a pipe selected",
+   "page": "old"
   },
   "LayoutConnect.dc.html": {
    "expand": "fill",
@@ -1268,7 +1390,8 @@
    "y": 25464,
    "w": 1440,
    "h": 900,
-   "title": "23.3 · Layout editor, drawing a pipe"
+   "title": "OLD · 23.3 · Layout editor, drawing a pipe",
+   "page": "old"
   },
   "LayoutLooseEnd.dc.html": {
    "expand": "fill",
@@ -1277,187 +1400,208 @@
    "y": 25464,
    "w": 1440,
    "h": 900,
-   "title": "23.4 · Layout editor, a pipe with a loose end"
+   "title": "OLD · 23.4 · Layout editor, a pipe with a loose end",
+   "page": "old"
   },
   "LayoutEmpty.dc.html": {
    "x": 4560,
    "y": 25464,
    "w": 1440,
    "h": 900,
-   "title": "23.5 · Layout, empty",
+   "title": "OLD · 23.5 · Layout, empty",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "LayoutFromFlow.dc.html": {
    "x": 6080,
    "y": 25464,
    "w": 1440,
    "h": 900,
-   "title": "23.6 · Layout, drawn from the process flow",
+   "title": "OLD · 23.6 · Layout, drawn from the process flow",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "LayoutPreview.dc.html": {
    "x": 7600,
    "y": 25464,
    "w": 1440,
    "h": 900,
-   "title": "23.7 · Layout, preview",
+   "title": "OLD · 23.7 · Layout, preview",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "LayoutPublishConfirm.dc.html": {
    "x": 9120,
    "y": 25464,
    "w": 1440,
    "h": 900,
-   "title": "23.8 · Layout, publish",
+   "title": "OLD · 23.8 · Layout, publish",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "LayoutConflict.dc.html": {
    "x": 10640,
    "y": 25464,
    "w": 1440,
    "h": 900,
-   "title": "23.9 · Layout, someone else published first",
+   "title": "OLD · 23.9 · Layout, someone else published first",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "LayoutPublished.dc.html": {
    "x": 12160,
    "y": 25464,
    "w": 1440,
    "h": 900,
-   "title": "23.10 · Layout, published",
+   "title": "OLD · 23.10 · Layout, published",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "LayoutUtilities.dc.html": {
    "x": 13680,
    "y": 25464,
    "w": 1440,
    "h": 900,
-   "title": "23.11 · Layout editor, Koyo 1 power",
+   "title": "OLD · 23.11 · Layout editor, Koyo 1 power",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "LayoutPlantB.dc.html": {
    "x": -1520,
    "y": 26624,
    "w": 1440,
    "h": 900,
-   "title": "24.1 · Layout editor, Plant B",
+   "title": "OLD · 24.1 · Layout editor, Plant B",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "LayoutPlantD.dc.html": {
    "x": 0,
    "y": 26624,
    "w": 1440,
    "h": 900,
-   "title": "24.2 · Layout editor, Plant D",
+   "title": "OLD · 24.2 · Layout editor, Plant D",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "LayoutRice.dc.html": {
    "x": 1520,
    "y": 26624,
    "w": 1440,
    "h": 900,
-   "title": "24.3 · Layout editor, rice mill",
+   "title": "OLD · 24.3 · Layout editor, rice mill",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "LayoutOil.dc.html": {
    "x": 3040,
    "y": 26624,
    "w": 1440,
    "h": 900,
-   "title": "24.4 · Layout editor, oil mill",
+   "title": "OLD · 24.4 · Layout editor, oil mill",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "LayoutPoultry.dc.html": {
    "x": 4560,
    "y": 26624,
    "w": 1440,
    "h": 900,
-   "title": "24.5 · Layout editor, poultry farm",
+   "title": "OLD · 24.5 · Layout editor, poultry farm",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "SettingsGeneral.dc.html": {
    "x": -1520,
    "y": 27784,
    "w": 1440,
    "h": 900,
-   "title": "25.1 · Plant settings, General",
+   "title": "OLD · 25.1 · Plant settings, General",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "SettingsShifts.dc.html": {
    "x": 0,
    "y": 27784,
    "w": 1440,
    "h": 900,
-   "title": "25.2 · Plant settings, Shifts",
+   "title": "OLD · 25.2 · Plant settings, Shifts",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "SettingsReasons.dc.html": {
    "x": 1520,
    "y": 27784,
    "w": 1440,
    "h": 900,
-   "title": "25.3 · Plant settings, Downtime reasons",
+   "title": "OLD · 25.3 · Plant settings, Downtime reasons",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "SettingsRetention.dc.html": {
    "x": 3040,
    "y": 27784,
    "w": 1440,
    "h": 900,
-   "title": "25.4 · Plant settings, Data retention",
+   "title": "OLD · 25.4 · Plant settings, Data retention",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "SettingsNotify.dc.html": {
    "x": 4560,
    "y": 27784,
    "w": 1440,
    "h": 900,
-   "title": "25.5 · Plant settings, Notifications",
+   "title": "OLD · 25.5 · Plant settings, Notifications",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "SettingsWhatsApp.dc.html": {
    "x": 6080,
    "y": 27784,
    "w": 1440,
    "h": 900,
-   "title": "25.6 · Plant settings, WhatsApp",
+   "title": "OLD · 25.6 · Plant settings, WhatsApp",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "SettingsCommands.dc.html": {
    "x": 7600,
    "y": 27784,
    "w": 1440,
    "h": 900,
-   "title": "25.7 · Plant settings, Commands",
+   "title": "OLD · 25.7 · Plant settings, Commands",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "SettingsPeople.dc.html": {
    "x": 9120,
    "y": 27784,
    "w": 1440,
    "h": 900,
-   "title": "25.8 · Plant settings, People and roles",
+   "title": "OLD · 25.8 · Plant settings, People and roles",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "SettingsUnits.dc.html": {
    "expand": "fill",
@@ -1466,7 +1610,8 @@
    "y": 28944,
    "w": 1440,
    "h": 900,
-   "title": "26.1 · Units, production, Koyo 1"
+   "title": "OLD · 26.1 · Units, production, Koyo 1",
+   "page": "old"
   },
   "SettingsUnitsReadings.dc.html": {
    "expand": "fill",
@@ -1475,7 +1620,8 @@
    "y": 28944,
    "w": 1440,
    "h": 900,
-   "title": "26.2 · Units, readings, Koyo 1"
+   "title": "OLD · 26.2 · Units, readings, Koyo 1",
+   "page": "old"
   },
   "SettingsUnitsOil.dc.html": {
    "expand": "fill",
@@ -1484,7 +1630,8 @@
    "y": 28944,
    "w": 1440,
    "h": 900,
-   "title": "26.3 · Units, production, oil mill"
+   "title": "OLD · 26.3 · Units, production, oil mill",
+   "page": "old"
   },
   "SettingsUnitsOilReadings.dc.html": {
    "expand": "fill",
@@ -1493,7 +1640,8 @@
    "y": 28944,
    "w": 1440,
    "h": 900,
-   "title": "26.4 · Units, readings, oil mill"
+   "title": "OLD · 26.4 · Units, readings, oil mill",
+   "page": "old"
   },
   "SettingsUnitsPoultry.dc.html": {
    "expand": "fill",
@@ -1502,7 +1650,8 @@
    "y": 28944,
    "w": 1440,
    "h": 900,
-   "title": "26.5 · Units, production, poultry farm"
+   "title": "OLD · 26.5 · Units, production, poultry farm",
+   "page": "old"
   },
   "SettingsUnitsPoultryReadings.dc.html": {
    "expand": "fill",
@@ -1511,7 +1660,8 @@
    "y": 28944,
    "w": 1440,
    "h": 900,
-   "title": "26.6 · Units, readings, poultry farm"
+   "title": "OLD · 26.6 · Units, readings, poultry farm",
+   "page": "old"
   },
   "SettingsUnitAdd.dc.html": {
    "expand": "fill",
@@ -1520,7 +1670,8 @@
    "y": 28944,
    "w": 1440,
    "h": 900,
-   "title": "26.7 · Add a unit"
+   "title": "OLD · 26.7 · Add a unit",
+   "page": "old"
   },
   "SettingsUnitInUse.dc.html": {
    "expand": "fill",
@@ -1529,34 +1680,38 @@
    "y": 28944,
    "w": 1440,
    "h": 900,
-   "title": "26.8 · A unit in use can’t be removed"
+   "title": "OLD · 26.8 · A unit in use can’t be removed",
+   "page": "old"
   },
   "Settings.dc.html": {
    "x": -1520,
    "y": 30104,
    "w": 1440,
    "h": 900,
-   "title": "27.1 · Connector, on the plant’s own box (recommended)",
+   "title": "OLD · 27.1 · Connector, on the plant’s own box (recommended)",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "ConnUnsaved.dc.html": {
    "x": 0,
    "y": 30104,
    "w": 1440,
    "h": 900,
-   "title": "27.2 · Connector, unsaved change",
+   "title": "OLD · 27.2 · Connector, unsaved change",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "ConnTestFailed.dc.html": {
    "x": 1520,
    "y": 30104,
    "w": 1440,
    "h": 900,
-   "title": "27.3 · Connector, ERPNext did not answer the test",
+   "title": "OLD · 27.3 · Connector, ERPNext did not answer the test",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "ConnERPDown.dc.html": {
    "expand": "fill",
@@ -1565,7 +1720,8 @@
    "y": 30104,
    "w": 1440,
    "h": 900,
-   "title": "27.4 · Connector, no internet, records wait"
+   "title": "OLD · 27.4 · Connector, no internet, records wait",
+   "page": "old"
   },
   "ConnKeyRefused.dc.html": {
    "expand": "fill",
@@ -1574,16 +1730,18 @@
    "y": 30104,
    "w": 1440,
    "h": 900,
-   "title": "27.5 · Connector, ERPNext refused the key"
+   "title": "OLD · 27.5 · Connector, ERPNext refused the key",
+   "page": "old"
   },
   "SettingsSyncProblem.dc.html": {
    "x": 6080,
    "y": 30104,
    "w": 1440,
    "h": 900,
-   "title": "27.6 · Connector, ERPNext rejected a record",
+   "title": "OLD · 27.6 · Connector, ERPNext rejected a record",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "ConnNoFactory.dc.html": {
    "expand": "fill",
@@ -1592,7 +1750,8 @@
    "y": 30104,
    "w": 1440,
    "h": 900,
-   "title": "27.7 · Connector, no Frappe Factory on the ERPNext site, no backup yet"
+   "title": "OLD · 27.7 · Connector, no Frappe Factory on the ERPNext site, no backup yet",
+   "page": "old"
   },
   "ConnBackup.dc.html": {
    "expand": "fill",
@@ -1601,7 +1760,8 @@
    "y": 30104,
    "w": 1440,
    "h": 900,
-   "title": "27.8 · Connector, box backed up to S3 storage (scroll to Backup of this box)"
+   "title": "OLD · 27.8 · Connector, box backed up to S3 storage (scroll to Backup of this box)",
+   "page": "old"
   },
   "ConnBackupFailed.dc.html": {
    "expand": "fill",
@@ -1610,16 +1770,18 @@
    "y": 30104,
    "w": 1440,
    "h": 900,
-   "title": "27.9 · Connector, backup to S3 storage failed"
+   "title": "OLD · 27.9 · Connector, backup to S3 storage failed",
+   "page": "old"
   },
   "SettingsPlantSite.dc.html": {
    "x": 12160,
    "y": 30104,
    "w": 1440,
    "h": 900,
-   "title": "27.10 · Connector, on the plant’s own box with ERPNext",
+   "title": "OLD · 27.10 · Connector, on the plant’s own box with ERPNext",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "SettingsCloud.dc.html": {
    "expand": "fill",
@@ -1628,34 +1790,37 @@
    "y": 30104,
    "w": 1440,
    "h": 900,
-   "title": "27.11 · Connector, on the ERPNext site with an edge box"
+   "title": "OLD · 27.11 · Connector, on the ERPNext site with an edge box",
+   "page": "old"
   },
   "ConnUplinkDown.dc.html": {
    "x": 15200,
    "y": 30104,
    "w": 1440,
    "h": 900,
-   "title": "27.12 · Connector, on the ERPNext site, uplink down",
+   "title": "OLD · 27.12 · Connector, on the ERPNext site, uplink down",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "ConnCodeExpired.dc.html": {
    "x": 16720,
    "y": 30104,
    "w": 1440,
    "h": 900,
-   "title": "27.13 · Connector, on the ERPNext site, pairing code expired",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "MPlant.dc.html": {
+   "title": "OLD · 27.13 · Connector, on the ERPNext site, pairing code expired",
    "expand": "fill",
    "is_interactive": true,
-   "x": -1520,
-   "y": 31264,
+   "page": "old"
+  },
+  "MPlant.dc.html": {
+   "x": 7600,
+   "y": 5010,
    "w": 390,
-   "h": 844,
-   "title": "28.1 · Phone: the plant head opens here"
+   "h": 3155,
+   "title": "Phone: Koyo 1",
+   "page": "app",
+   "is_interactive": true
   },
   "MAlarmsPlant.dc.html": {
    "expand": "fill",
@@ -1664,7 +1829,8 @@
    "y": 31264,
    "w": 390,
    "h": 844,
-   "title": "28.2 · Phone: alarms, this plant only"
+   "title": "OLD · 28.2 · Phone: alarms, this plant only",
+   "page": "old"
   },
   "MAlarm.dc.html": {
    "expand": "fill",
@@ -1673,7 +1839,8 @@
    "y": 31264,
    "w": 390,
    "h": 844,
-   "title": "28.3 · Phone: alarm"
+   "title": "OLD · 28.3 · Phone: alarm",
+   "page": "old"
   },
   "MTrip.dc.html": {
    "expand": "fill",
@@ -1682,7 +1849,8 @@
    "y": 31264,
    "w": 390,
    "h": 844,
-   "title": "28.4 · Phone: interlock trip recovery"
+   "title": "OLD · 28.4 · Phone: interlock trip recovery",
+   "page": "old"
   },
   "MHold.dc.html": {
    "expand": "fill",
@@ -1691,7 +1859,8 @@
    "y": 31264,
    "w": 390,
    "h": 844,
-   "title": "28.5 · Phone: quality hold"
+   "title": "OLD · 28.5 · Phone: quality hold",
+   "page": "old"
   },
   "MDowntime.dc.html": {
    "expand": "fill",
@@ -1700,7 +1869,8 @@
    "y": 31264,
    "w": 390,
    "h": 844,
-   "title": "28.6 · Phone: downtime"
+   "title": "OLD · 28.6 · Phone: downtime",
+   "page": "old"
   },
   "MReason.dc.html": {
    "expand": "fill",
@@ -1709,7 +1879,8 @@
    "y": 31264,
    "w": 390,
    "h": 844,
-   "title": "28.7 · Phone: pick a stop reason"
+   "title": "OLD · 28.7 · Phone: pick a stop reason",
+   "page": "old"
   },
   "MRun.dc.html": {
    "expand": "fill",
@@ -1718,7 +1889,8 @@
    "y": 31264,
    "w": 390,
    "h": 844,
-   "title": "28.8 · Phone: production run"
+   "title": "OLD · 28.8 · Phone: production run",
+   "page": "old"
   },
   "MHandover.dc.html": {
    "expand": "fill",
@@ -1727,7 +1899,8 @@
    "y": 31264,
    "w": 390,
    "h": 844,
-   "title": "28.9 · Phone: shift handover"
+   "title": "OLD · 28.9 · Phone: shift handover",
+   "page": "old"
   },
   "MResources.dc.html": {
    "expand": "fill",
@@ -1736,7 +1909,8 @@
    "y": 31264,
    "w": 390,
    "h": 844,
-   "title": "28.10 · Phone: resources"
+   "title": "OLD · 28.10 · Phone: resources",
+   "page": "old"
   },
   "MRefill.dc.html": {
    "expand": "fill",
@@ -1745,7 +1919,8 @@
    "y": 31264,
    "w": 390,
    "h": 844,
-   "title": "28.11 · Phone: log a refill"
+   "title": "OLD · 28.11 · Phone: log a refill",
+   "page": "old"
   },
   "MYouSupervisor.dc.html": {
    "expand": "fill",
@@ -1754,142 +1929,158 @@
    "y": 31264,
    "w": 390,
    "h": 844,
-   "title": "28.12 · Phone: you, shift supervisor"
+   "title": "OLD · 28.12 · Phone: you, shift supervisor",
+   "page": "old"
   },
   "KioskOpen.dc.html": {
    "x": -1520,
    "y": 32368,
    "w": 1180,
    "h": 820,
-   "title": "29.1 · Kiosk, open a session",
+   "title": "OLD · 29.1 · Kiosk, open a session",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "KioskLogin.dc.html": {
    "x": -260,
    "y": 32368,
    "w": 1180,
    "h": 820,
-   "title": "29.2 · Kiosk, name and PIN",
+   "title": "OLD · 29.2 · Kiosk, name and PIN",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "KioskFirstSignIn.dc.html": {
    "x": 1000,
    "y": 32368,
    "w": 1180,
    "h": 820,
-   "title": "29.3 · Kiosk, first sign-in",
+   "title": "OLD · 29.3 · Kiosk, first sign-in",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "KioskLocked.dc.html": {
    "x": 2260,
    "y": 32368,
    "w": 1180,
    "h": 820,
-   "title": "29.4 · Kiosk, locked after five wrong PINs",
+   "title": "OLD · 29.4 · Kiosk, locked after five wrong PINs",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "KioskIdle.dc.html": {
    "x": 3520,
    "y": 32368,
    "w": 1180,
    "h": 820,
-   "title": "29.5 · Kiosk, idle warning",
+   "title": "OLD · 29.5 · Kiosk, idle warning",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "KioskOffline.dc.html": {
    "x": 4780,
    "y": 32368,
    "w": 1180,
    "h": 820,
-   "title": "29.6 · Kiosk, no internet at the plant",
+   "title": "OLD · 29.6 · Kiosk, no internet at the plant",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "KioskClosing.dc.html": {
    "x": 6040,
    "y": 32368,
    "w": 1180,
    "h": 820,
-   "title": "29.7 · Kiosk, close the session",
+   "title": "OLD · 29.7 · Kiosk, close the session",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "KioskLine.dc.html": {
    "x": -1520,
    "y": 33448,
    "w": 1180,
    "h": 820,
-   "title": "30.1 · Kiosk, line view",
+   "title": "OLD · 30.1 · Kiosk, line view",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "KioskRejects.dc.html": {
    "x": -260,
    "y": 33448,
    "w": 1180,
    "h": 820,
-   "title": "30.2 · Kiosk, log rejects",
+   "title": "OLD · 30.2 · Kiosk, log rejects",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "KioskSaveRetry.dc.html": {
    "x": 1000,
    "y": 33448,
    "w": 1180,
    "h": 820,
-   "title": "30.3 · Kiosk, save failed and retrying",
+   "title": "OLD · 30.3 · Kiosk, save failed and retrying",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "KioskMaint.dc.html": {
    "x": 2260,
    "y": 33448,
    "w": 1180,
    "h": 820,
-   "title": "30.4 · Kiosk, maintenance view",
+   "title": "OLD · 30.4 · Kiosk, maintenance view",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "KioskFault.dc.html": {
    "x": 3520,
    "y": 33448,
    "w": 1180,
    "h": 820,
-   "title": "30.5 · Kiosk, report a fault",
+   "title": "OLD · 30.5 · Kiosk, report a fault",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "KioskSpare.dc.html": {
    "x": 4780,
    "y": 33448,
    "w": 1180,
    "h": 820,
-   "title": "30.6 · Kiosk, request a spare part",
+   "title": "OLD · 30.6 · Kiosk, request a spare part",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "KioskQA.dc.html": {
    "x": 6040,
    "y": 33448,
    "w": 1180,
    "h": 820,
-   "title": "30.7 · Kiosk, quality view",
+   "title": "OLD · 30.7 · Kiosk, quality view",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "KioskSample.dc.html": {
    "x": 7300,
    "y": 33448,
    "w": 1180,
    "h": 820,
-   "title": "30.8 · Kiosk, record a sample",
+   "title": "OLD · 30.8 · Kiosk, record a sample",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "KioskRelease.dc.html": {
    "expand": "fill",
@@ -1898,16 +2089,18 @@
    "y": 33448,
    "w": 1180,
    "h": 820,
-   "title": "30.9 · Kiosk, release the line after both samples"
+   "title": "OLD · 30.9 · Kiosk, release the line after both samples",
+   "page": "old"
   },
   "KioskDecide.dc.html": {
    "x": 9820,
    "y": 33448,
    "w": 1180,
    "h": 820,
-   "title": "30.10 · Kiosk, decide a held lot",
+   "title": "OLD · 30.10 · Kiosk, decide a held lot",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "KioskTwoPositions.dc.html": {
    "expand": "fill",
@@ -1916,7 +2109,8 @@
    "y": 34528,
    "w": 1180,
    "h": 820,
-   "title": "31.1 · Kiosk, choose a position after the PIN"
+   "title": "OLD · 31.1 · Kiosk, choose a position after the PIN",
+   "page": "old"
   },
   "KioskQAPoultry.dc.html": {
    "expand": "fill",
@@ -1925,7 +2119,8 @@
    "y": 34528,
    "w": 1180,
    "h": 820,
-   "title": "31.2 · Kiosk, quality engineer, poultry farm"
+   "title": "OLD · 31.2 · Kiosk, quality engineer, poultry farm",
+   "page": "old"
   },
   "KioskEggCheck.dc.html": {
    "expand": "fill",
@@ -1934,7 +2129,8 @@
    "y": 34528,
    "w": 1180,
    "h": 820,
-   "title": "31.3 · Kiosk, check 10 eggs"
+   "title": "OLD · 31.3 · Kiosk, check 10 eggs",
+   "page": "old"
   },
   "KioskEggFailed.dc.html": {
    "expand": "fill",
@@ -1943,7 +2139,8 @@
    "y": 34528,
    "w": 1180,
    "h": 820,
-   "title": "31.4 · Kiosk, the egg check failed"
+   "title": "OLD · 31.4 · Kiosk, the egg check failed",
+   "page": "old"
   },
   "KioskEngineer.dc.html": {
    "expand": "fill",
@@ -1952,7 +2149,8 @@
    "y": 35608,
    "w": 1180,
    "h": 820,
-   "title": "32.1 · Kiosk, plant engineers, oil mill"
+   "title": "OLD · 32.1 · Kiosk, plant engineers, oil mill",
+   "page": "old"
   },
   "KioskPoultry.dc.html": {
    "expand": "fill",
@@ -1961,144 +2159,253 @@
    "y": 35608,
    "w": 1180,
    "h": 820,
-   "title": "32.2 · Kiosk, houses, poultry farm"
+   "title": "OLD · 32.2 · Kiosk, houses, poultry farm",
+   "page": "old"
   },
   "EdgeLogin.dc.html": {
    "x": -1520,
    "y": 36688,
    "w": 1440,
    "h": 900,
-   "title": "33.1 · Edge box, log in",
+   "title": "OLD · 33.1 · Edge box, log in",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "EdgeLocked.dc.html": {
    "x": 0,
    "y": 36688,
    "w": 1440,
    "h": 900,
-   "title": "33.2 · Edge box, login locked",
+   "title": "OLD · 33.2 · Edge box, login locked",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "EdgeUnpaired.dc.html": {
    "x": 1520,
    "y": 36688,
    "w": 1440,
    "h": 900,
-   "title": "33.3 · Edge box, first boot",
+   "title": "OLD · 33.3 · Edge box, first boot",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "EdgePair.dc.html": {
    "x": 3040,
    "y": 36688,
    "w": 1440,
    "h": 900,
-   "title": "33.4 · Edge box, pairing and network",
+   "title": "OLD · 33.4 · Edge box, pairing and network",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "EdgeStatus.dc.html": {
    "x": 4560,
    "y": 36688,
    "w": 1440,
    "h": 900,
-   "title": "33.5 · Edge box, status",
+   "title": "OLD · 33.5 · Edge box, status",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "EdgeUplinkDown.dc.html": {
    "x": 6080,
    "y": 36688,
    "w": 1440,
    "h": 900,
-   "title": "33.6 · Edge box, no link to ERPNext",
+   "title": "OLD · 33.6 · Edge box, no link to ERPNext",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "EdgeClockUnsynced.dc.html": {
    "x": 7600,
    "y": 36688,
    "w": 1440,
    "h": 900,
-   "title": "33.7 · Edge box, clock not synced",
+   "title": "OLD · 33.7 · Edge box, clock not synced",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "EdgeDevices.dc.html": {
    "x": -1520,
    "y": 37848,
    "w": 1440,
    "h": 900,
-   "title": "34.1 · Edge box, devices",
+   "title": "OLD · 34.1 · Edge box, devices",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "EdgeDeviceOffline.dc.html": {
    "x": 0,
    "y": 37848,
    "w": 1440,
    "h": 900,
-   "title": "34.2 · Edge box, device offline",
+   "title": "OLD · 34.2 · Edge box, device offline",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "EdgeTags.dc.html": {
    "x": 1520,
    "y": 37848,
    "w": 1440,
    "h": 900,
-   "title": "34.3 · Edge box, live tags",
+   "title": "OLD · 34.3 · Edge box, live tags",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "EdgeScan.dc.html": {
    "x": 3040,
    "y": 37848,
    "w": 1440,
    "h": 900,
-   "title": "34.4 · Edge box, scan",
+   "title": "OLD · 34.4 · Edge box, scan",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "EdgeScanEmpty.dc.html": {
    "x": 4560,
    "y": 37848,
    "w": 1440,
    "h": 900,
-   "title": "34.5 · Edge box, scan found nothing",
+   "title": "OLD · 34.5 · Edge box, scan found nothing",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "EdgeLogs.dc.html": {
    "x": 6080,
    "y": 37848,
    "w": 1440,
    "h": 900,
-   "title": "34.6 · Edge box, logs and update",
+   "title": "OLD · 34.6 · Edge box, logs and update",
    "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "old"
   },
   "EdgeUpdating.dc.html": {
    "x": 7600,
    "y": 37848,
    "w": 1440,
    "h": 900,
-   "title": "34.7 · Edge box, update installing",
+   "title": "OLD · 34.7 · Edge box, update installing",
    "expand": "fill",
+   "is_interactive": true,
+   "page": "old"
+  },
+  "DashboardLoading.dc.html": {
+   "x": 1520,
+   "y": 240,
+   "w": 1440,
+   "h": 988,
+   "title": "Dashboard, loading",
+   "page": "app",
+   "is_interactive": true
+  },
+  "DashboardFailed.dc.html": {
+   "x": 3040,
+   "y": 240,
+   "w": 1440,
+   "h": 900,
+   "title": "Dashboard, could not load",
+   "page": "app",
+   "is_interactive": true
+  },
+  "DashboardEmpty.dc.html": {
+   "x": 4560,
+   "y": 240,
+   "w": 1440,
+   "h": 900,
+   "title": "Dashboard, no plants yet",
+   "page": "app",
+   "is_interactive": true
+  },
+  "PlantsList.dc.html": {
+   "x": 1520,
+   "y": 2955,
+   "w": 1440,
+   "h": 1043,
+   "title": "Plants, as a list",
+   "page": "app",
+   "is_interactive": true
+  },
+  "MainAlert.dc.html": {
+   "x": 1520,
+   "y": 5010,
+   "w": 1440,
+   "h": 1782,
+   "title": "Koyo 1, over an alert limit",
+   "page": "app",
+   "is_interactive": true
+  },
+  "MainRun.dc.html": {
+   "x": 3040,
+   "y": 5010,
+   "w": 1440,
+   "h": 1638,
+   "title": "Koyo 1, running",
+   "page": "app",
+   "is_interactive": true
+  },
+  "PlantLoading.dc.html": {
+   "x": 4560,
+   "y": 5010,
+   "w": 1440,
+   "h": 900,
+   "title": "Koyo 1, loading",
+   "page": "app",
+   "is_interactive": true
+  },
+  "MainHead.dc.html": {
+   "x": 0,
+   "y": 8585,
+   "w": 1440,
+   "h": 1782,
+   "title": "Koyo 1, plant head opens here",
+   "page": "app",
    "is_interactive": true
   }
  },
  "order": [
+  "Dashboard.dc.html",
+  "DashboardLoading.dc.html",
+  "DashboardFailed.dc.html",
+  "DashboardEmpty.dc.html",
+  "MHome.dc.html",
+  "Plants.dc.html",
+  "PlantsList.dc.html",
+  "MPlants.dc.html",
+  "Main.dc.html",
+  "MainAlert.dc.html",
+  "MainRun.dc.html",
+  "PlantLoading.dc.html",
+  "PinnedTags.dc.html",
+  "MPlant.dc.html",
+  "MainHead.dc.html",
+  "MainSupervisor.dc.html",
+  "OilMill.dc.html",
+  "PlantB.dc.html",
+  "RiceMill.dc.html",
+  "PoultryFarm.dc.html",
+  "PlantD.dc.html",
+  "PlantConnecting.dc.html",
+  "PlantDelayed.dc.html",
+  "PlantNoLayout.dc.html",
+  "MPlantOffline.dc.html",
   "LevelMap.dc.html",
   "Login.dc.html",
   "LoginKiosk.dc.html",
   "LoginNoPlant.dc.html",
-  "Dashboard.dc.html",
   "DashboardMenu.dc.html",
-  "Plants.dc.html",
-  "MainManager.dc.html",
   "CoSetups.dc.html",
   "SetupKoyo.dc.html",
   "SetupPoultry.dc.html",
@@ -2138,25 +2445,11 @@
   "CompanyAPI.dc.html",
   "CompanyWhatsApp.dc.html",
   "CompanyTB.dc.html",
-  "MHome.dc.html",
-  "MPlants.dc.html",
   "MAlarms.dc.html",
   "MAlarmsLoading.dc.html",
   "MAlarmsNone.dc.html",
-  "MPlantOffline.dc.html",
   "MYou.dc.html",
-  "Main.dc.html",
-  "MainSupervisor.dc.html",
   "KioskPin.dc.html",
-  "PlantConnecting.dc.html",
-  "PlantDelayed.dc.html",
-  "PlantD.dc.html",
-  "PlantNoLayout.dc.html",
-  "PinnedTags.dc.html",
-  "PlantB.dc.html",
-  "RiceMill.dc.html",
-  "OilMill.dc.html",
-  "PoultryFarm.dc.html",
   "Alarms.dc.html",
   "AlarmDetail.dc.html",
   "AlarmsShelved.dc.html",
@@ -2273,7 +2566,6 @@
   "SettingsCloud.dc.html",
   "ConnUplinkDown.dc.html",
   "ConnCodeExpired.dc.html",
-  "MPlant.dc.html",
   "MAlarmsPlant.dc.html",
   "MAlarm.dc.html",
   "MTrip.dc.html",
@@ -2329,252 +2621,375 @@
    "y": -420,
    "text": "Frappe Factory · screens",
    "kind": "title1",
-   "maxW": 6000
+   "maxW": 6000,
+   "page": "old"
   },
   "sample": {
    "x": -1520,
    "y": -280,
-   "text": "Three levels. Management: operations managers and executives open here and see every factory. Plant: a plant head or shift supervisor opens on the one plant they are assigned to. Kiosk: engineers, inspectors and operators open on their tablet, and see what their position does at that kind of factory. Rows are grouped in that order, desktop first, then phone. Every button, menu, tab, filter and link works, so click through from any board; who you are signed in as travels with you, and Tweaks can change it. Koyo 1 at 08:46 on 22 Nov, 32 min after a lead trip, is the main story; the other plants are sample data. Each plant runs on its own box by default, linked to ERPNext on another site by address and API key. Installing Frappe Factory on that site too is optional. Desktop boards are 1440 × 900, kiosk boards 1180 × 820, phone boards 390 × 844.",
+   "text": "Old hand drawings. They are not Frappe UI and not the design any more. Each one goes when its real page is on the Frappe UI page. Three levels. Management: operations managers and executives open here and see every factory. Plant: a plant head or shift supervisor opens on the one plant they are assigned to. Kiosk: engineers, inspectors and operators open on their tablet, and see what their position does at that kind of factory. Rows are grouped in that order, desktop first, then phone. Every button, menu, tab, filter and link works, so click through from any board; who you are signed in as travels with you, and Tweaks can change it. Koyo 1 at 08:46 on 22 Nov, 32 min after a lead trip, is the main story; the other plants are sample data. Each plant runs on its own box by default, linked to ERPNext on another site by address and API key. Installing Frappe Factory on that site too is optional. Desktop boards are 1440 × 900, kiosk boards 1180 × 820, phone boards 390 × 844.",
    "size": "m",
-   "w": 900
+   "w": 900,
+   "page": "old"
   },
   "flow0": {
    "x": -1520,
    "y": -110,
    "text": "Start here · the three levels, and who opens where",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow1": {
    "x": -1520,
    "y": 1050,
    "text": "1 Management · all plants",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow2": {
    "x": -1520,
    "y": 2210,
    "text": "1 Management · what each plant and kiosk changed",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow3": {
    "x": -1520,
    "y": 3370,
    "text": "1 Management · positions, one title and different work at each plant",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow4": {
    "x": -1520,
    "y": 4530,
    "text": "1 Management · lists across all plants, and the states every list shares",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow5": {
    "x": -1520,
    "y": 5690,
    "text": "1 Management · add a plant",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow6": {
    "x": -1520,
    "y": 6850,
    "text": "1 Management · a type of factory with no template, set up from blank",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow7": {
    "x": -1520,
    "y": 8010,
    "text": "1 Management · app settings",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow8": {
    "x": -1520,
    "y": 9170,
    "text": "1 Management · on a phone, 390 × 844",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow9": {
    "x": -1520,
    "y": 10274,
    "text": "2 Plant · the plant head’s page, and the same plant for a shift supervisor",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow10": {
    "x": -1520,
    "y": 11434,
    "text": "2 Plant · every other kind of factory",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow11": {
    "x": -1520,
    "y": 12594,
    "text": "2 Plant · alarms",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow12": {
    "x": -1520,
    "y": 13754,
    "text": "2 Plant · interlock trips",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow13": {
    "x": -1520,
    "y": 14914,
    "text": "2 Plant · quality holds",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow14": {
    "x": -1520,
    "y": 16074,
    "text": "2 Plant · production runs, needs ERPNext",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow15": {
    "x": -1520,
    "y": 17234,
    "text": "2 Plant · downtime",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow16": {
    "x": -1520,
    "y": 18394,
    "text": "2 Plant · resources and power",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow17": {
    "x": -1520,
    "y": 19554,
    "text": "2 Plant · trends and shift handover",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow18": {
    "x": -1520,
    "y": 20714,
    "text": "2 Plant · build the plant’s own page and kiosks",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow19": {
    "x": -1520,
    "y": 21874,
    "text": "2 Plant · positions, and the checks and records each one does",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow20": {
    "x": -1520,
    "y": 23034,
    "text": "2 Plant setup · devices, alarm definitions and symbols",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow21": {
    "x": -1520,
    "y": 24194,
    "text": "2 Plant setup · process flow",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow22": {
    "x": -1520,
    "y": 25354,
    "text": "2 Plant setup · layout editor",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow23": {
    "x": -1520,
    "y": 26514,
    "text": "2 Plant setup · a layout for every plant",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow24": {
    "x": -1520,
    "y": 27674,
    "text": "2 Plant setup · plant settings",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow25": {
    "x": -1520,
    "y": 28834,
    "text": "2 Plant setup · units, for any kind of factory",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow26": {
    "x": -1520,
    "y": 29994,
    "text": "2 Plant setup · connector",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow27": {
    "x": -1520,
    "y": 31154,
    "text": "2 Plant · on a phone, 390 × 844",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow28": {
    "x": -1520,
    "y": 32258,
    "text": "3 Kiosk · opening and signing in, 1180 × 820 tablet",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow29": {
    "x": -1520,
    "y": 33338,
    "text": "3 Kiosk · operators, engineers and quality at the water plant",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow30": {
    "x": -1520,
    "y": 34418,
    "text": "3 Kiosk · the poultry quality engineer, and one person with two positions",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow31": {
    "x": -1520,
    "y": 35498,
    "text": "3 Kiosk · built for other kinds of factory",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow32": {
    "x": -1520,
    "y": 36578,
    "text": "OpsEdge box · its own local page, works without the internet",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
   },
   "flow33": {
    "x": -1520,
    "y": 37738,
    "text": "OpsEdge box · devices, tags, scan and update",
    "size": "m",
-   "w": 1400
+   "w": 1400,
+   "page": "old"
+  },
+  "app-title": {
+   "x": 0,
+   "y": -560,
+   "text": "Frappe Factory · screens",
+   "kind": "title1",
+   "maxW": 5000,
+   "page": "app"
+  },
+  "app-about": {
+   "x": 0,
+   "y": -190,
+   "w": 1440,
+   "page": "app",
+   "text": "Real pages, built with Frappe UI 1.3.0: these frames are the app's own pages, one for each state, with sample data. Links between them work. To use the filters, menus and dialogs, go to the running app at the end of this page: https://claude.ai/artifact/HaWTwnqMa55gxVeabT7S47\nPages not rebuilt yet are on the Old drawings page."
+  },
+  "app-live": {
+   "kind": "link",
+   "x": 0,
+   "y": 15716,
+   "w": 2880,
+   "h": 1888,
+   "href": "https://claude.ai/artifact/HaWTwnqMa55gxVeabT7S47",
+   "page": "app",
+   "call": {
+    "server": "Artifacts",
+    "tool": "render_artifact",
+    "input": {
+     "slug": "https://claude.ai/artifact/HaWTwnqMa55gxVeabT7S47"
+    }
+   }
+  },
+  "app-r0": {
+   "x": 0,
+   "y": 0,
+   "text": "Dashboard",
+   "kind": "title1",
+   "maxW": 5000,
+   "page": "app"
+  },
+  "app-r1": {
+   "x": 0,
+   "y": 2715,
+   "text": "Plants",
+   "kind": "title1",
+   "maxW": 5000,
+   "page": "app"
+  },
+  "app-r2": {
+   "x": 0,
+   "y": 4770,
+   "text": "Factory page, Koyo 1",
+   "kind": "title1",
+   "maxW": 5000,
+   "page": "app"
+  },
+  "app-r3": {
+   "x": 0,
+   "y": 8345,
+   "text": "Factory page, who opens it",
+   "kind": "title1",
+   "maxW": 5000,
+   "page": "app"
+  },
+  "app-r4": {
+   "x": 0,
+   "y": 10547,
+   "text": "Factory page, other factories",
+   "kind": "title1",
+   "maxW": 5000,
+   "page": "app"
+  },
+  "app-r5": {
+   "x": 0,
+   "y": 12595,
+   "text": "Factory page, no data yet or late",
+   "kind": "title1",
+   "maxW": 5000,
+   "page": "app"
+  },
+  "app-r99": {
+   "x": 0,
+   "y": 15476,
+   "text": "The app itself, running",
+   "kind": "title1",
+   "maxW": 5000,
+   "page": "app"
   }
  },
  "designSystems": []
