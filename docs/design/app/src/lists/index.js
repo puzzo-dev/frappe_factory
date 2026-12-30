@@ -1,12 +1,17 @@
 // What every list shows: one entry a DocType. `columns` are its fields, `quick`
-// the filters at the start of the row, `views` the saved views in the header.
+// the quick filters, `filters` the ones that are set when it opens. Every entry
+// has the List view. One with several statuses has a `kanban`, grouped by its
+// `status`; one that ends or is valid for a time has a `gantt`. No other views, and a
+// filter is never a view: see the README, checked by checks/views.mjs.
 import { duration } from '@/utils/format'
 
 export const priorityTheme = { P1: 'red', P2: 'amber', P3: 'gray' }
 const at = (name, id) => (row) => ({ name, params: { plant: row.plant, [id]: row.name } })
 const plant = { key: 'plant', label: 'Plant', type: 'plant', width: '6.5rem' }
 const assign = { label: 'Assign to me', icon: 'lucide-user-plus', done: 'Assigned', values: (u) => ({ assigned: u.name }) }
-const openClosed = { Open: 'red', Closed: 'gray' }
+// A Kanban `move` gives the values that a card gets in another column, or the
+// reason it can't go there.
+const never = (why) => () => why
 
 export const lists = {
   plants: {
@@ -15,10 +20,8 @@ export const lists = {
     noun: ['plant', 'plants'],
     icon: 'lucide-factory',
     empty: 'Add your first plant to see it here.',
-    views: [
-      { label: 'Cards', icon: 'lucide-layout-grid', cards: true },
-      { label: 'List', key: 'list' },
-    ],
+    noKanban: 'Cards and List: the cards already show each plant’s state',
+    types: ['cards', 'list'],
     quick: ['title', 'status'],
     // Plants that need somebody come first.
     sort: [{ key: 'urgency', direction: 'asc' }],
@@ -45,13 +48,21 @@ export const lists = {
     noun: ['alarm', 'alarms'],
     icon: 'lucide-bell',
     empty: 'Nothing is outside its limits.',
-    views: [
-      { label: 'Active', icon: 'lucide-bell', filters: [{ key: 'stage', op: 'is', value: 'Active' }], hide: ['ended', 'lasted'], sort: [{ key: 'priority', direction: 'asc' }, { key: 'raised', direction: 'desc' }] },
-      { label: 'Shelved', icon: 'lucide-bell-off', key: 'shelved', filters: [{ key: 'stage', op: 'is', value: 'Shelved' }], hide: ['state', 'lasted'], empty: 'No alarm is shelved.' },
-      { label: 'History', icon: 'lucide-history', key: 'history', filters: [{ key: 'stage', op: 'is', value: 'Closed' }], hide: ['state', 'ended'], empty: 'No alarm has closed yet.' },
-    ],
     quick: ['title', 'plant', 'priority', 'state'],
-    sort: [{ key: 'raised', direction: 'desc' }],
+    filters: [{ key: 'state', op: 'is not', value: 'Closed' }],
+    sort: [{ key: 'priority', direction: 'asc' }, { key: 'raised', direction: 'desc' }],
+    kanban: {
+      fields: ['priority', 'plant', 'reading', 'by', 'raised'],
+      move: (row, to, u) => {
+        if (to === 'Acknowledged' && row.state === 'Unacknowledged') return { state: to, by: u.name }
+        if (to === 'Closed' && row.state === 'Cleared, not acknowledged') return { state: to, by: u.name }
+        if (to === 'Shelved') return 'Shelving needs an end time. Open the alarm to shelve it.'
+        if (row.state === 'Shelved') return 'Open the alarm to end its shelving.'
+        return 'An alarm clears by itself, when its reading is back inside the limit.'
+      },
+    },
+    // An open alarm runs to now, a shelved one to the end of its shelving.
+    gantt: { start: 'raised', end: ['cleared', 'ended'], time: true, group: (p) => (p ? 'area' : 'plant'), label: (r) => r.title, zoom: 'Hour', heading: 'Alarm' },
     columns: [
       { key: 'title', label: 'Alarm', type: 'title', width: 2 },
       { key: 'priority', label: 'Priority', type: 'badge', theme: priorityTheme, width: '4rem' },
@@ -60,17 +71,18 @@ export const lists = {
       { key: 'area', label: 'Area', width: '7.5rem', hidden: true },
       { key: 'reading', label: 'Value', width: '5rem', align: 'right' },
       { key: 'limit', label: 'Limit', width: '6.5rem' },
-      { key: 'state', label: 'State', type: 'badge', theme: { Unacknowledged: 'amber', Acknowledged: 'blue', 'Cleared, not acknowledged': 'gray' }, width: '8rem' },
+      { key: 'state', label: 'State', type: 'badge', theme: { Unacknowledged: 'amber', Acknowledged: 'blue', 'Cleared, not acknowledged': 'green', Shelved: 'violet', Closed: 'gray' }, width: '10.5rem' },
       { key: 'by', label: 'Acknowledged by', type: 'user', width: '8.5rem' },
       { key: 'raised', label: 'Raised', type: 'date', width: '6rem' },
-      { key: 'ended', label: 'Shelved until', type: 'date', width: '6rem' },
-      { key: 'lasted', label: 'Lasted', type: 'duration', width: '6rem' },
+      { key: 'cleared', label: 'Cleared', type: 'date', width: '6rem', hidden: true },
+      { key: 'ended', label: 'Shelved until', type: 'date', width: '6rem', hidden: true },
+      { key: 'lasted', label: 'Lasted', type: 'duration', width: '6rem', hidden: true },
     ],
     route: at('Alarm', 'alarm'),
     phone: (r, p) => ({ title: r.title, text: [r.reading, p ? r.limit : null].filter(Boolean).join(', ') + (p ? '' : `, ${r.site}`), badge: 'priority', end: 'raised' }),
     bulk: [
       { label: 'Acknowledge', icon: 'lucide-check', done: 'Acknowledged', everyone: true, values: (u) => ({ state: 'Acknowledged', by: u.name }) },
-      { label: 'Shelve', icon: 'lucide-bell-off', done: 'Shelved', values: () => ({ stage: 'Shelved' }) },
+      { label: 'Shelve', icon: 'lucide-bell-off', done: 'Shelved', values: () => ({ state: 'Shelved' }) },
     ],
   },
 
@@ -80,21 +92,19 @@ export const lists = {
     noun: ['trip', 'trips'],
     icon: 'lucide-octagon-alert',
     empty: 'No interlock has stopped a line.',
-    views: [
-      { label: 'List' },
-      { label: 'Open', key: 'open', icon: 'lucide-octagon-alert', filters: [{ key: 'state', op: 'is', value: 'Open' }], empty: 'No line is stopped by an interlock.' },
-      { label: 'Interlocks', key: 'interlocks', icon: 'lucide-lock', list: 'interlocks' },
-    ],
     quick: ['name', 'plant', 'interlock', 'state'],
     sort: [{ key: 'at', direction: 'desc' }],
+    kanban: { fields: ['interlock', 'plant', 'phase', 'stopped'], move: never('Recovery steps are done in order, on the trip itself.') },
+    gantt: { start: 'at', end: 'restarted', time: true, back: 30, group: (p) => (p ? 'interlock' : 'plant'), label: (r, p) => (p ? r.name : `${r.name}, ${r.interlock}`), zoom: 'Hour', heading: 'Trip' },
     columns: [
       { key: 'name', label: 'Trip', type: 'title', width: '8rem' },
       { key: 'interlock', label: 'Interlock', width: 1.4 },
       { key: 'reading', label: 'Reading', width: '9rem' },
       plant,
-      { key: 'state', label: 'Status', type: 'badge', theme: openClosed, width: '5rem' },
-      { key: 'phase', label: 'Step or cause', width: 1.6 },
+      { key: 'state', label: 'Status', type: 'badge', theme: { Draining: 'red', Sampling: 'red', 'Finding the cause': 'amber', 'Waiting for QA': 'amber', 'Waiting for the key': 'amber', Restarted: 'green', Closed: 'gray' }, width: '9.5rem' },
+      { key: 'phase', label: 'Detail', width: 1.6 },
       { key: 'at', label: 'Tripped', type: 'date', width: '6rem' },
+      { key: 'restarted', label: 'Restarted', type: 'date', width: '6rem', hidden: true },
       { key: 'stopped', label: 'Stopped for', type: 'duration', width: '7rem' },
       { key: 'hold', label: 'Quality hold', width: '6rem', blank: 'None', hidden: true },
     ],
@@ -104,7 +114,7 @@ export const lists = {
 
   interlocks: {
     doctype: 'Alarm Definition',
-    title: 'Interlock trips',
+    title: 'Interlocks',
     noun: ['interlock', 'interlocks'],
     icon: 'lucide-lock',
     empty: 'No alarm definition is marked as an interlock.',
@@ -130,12 +140,10 @@ export const lists = {
     noun: ['hold', 'holds'],
     icon: 'lucide-shield',
     empty: 'No product is being held.',
-    views: [
-      { label: 'List' },
-      { label: 'Open', key: 'open', icon: 'lucide-shield-alert', filters: [{ key: 'state', op: 'is', value: 'Open' }], empty: 'No product is being held.' },
-    ],
     quick: ['name', 'plant', 'source', 'state'],
     sort: [{ key: 'state', direction: 'desc' }, { key: 'at', direction: 'desc' }],
+    kanban: { fields: ['reason', 'plant', 'held', 'at'], move: never('Held product is released or scrapped lot by lot, on the hold itself.') },
+    gantt: { start: 'at', end: 'closed', time: true, back: 30, group: (p) => (p ? 'source' : 'plant'), label: (r) => `${r.name}, ${r.reason}`, zoom: 'Day', heading: 'Hold' },
     create: { label: 'Hold product', everyone: true, only: 'plant' },
     columns: [
       { key: 'name', label: 'Hold', type: 'title', width: '7rem' },
@@ -143,9 +151,10 @@ export const lists = {
       { key: 'source', label: 'Raised by', width: '7.5rem', options: ['Interlock trip', 'Alarm rule', 'Routine check', 'By hand'] },
       plant,
       { key: 'held', label: 'Held', width: '8rem', align: 'right' },
-      { key: 'state', label: 'Status', type: 'badge', theme: { Open: 'amber', Closed: 'gray' }, width: '5rem' },
+      { key: 'state', label: 'Status', type: 'badge', theme: { 'On hold': 'amber', 'Waiting for approval': 'violet', 'Ready to close': 'blue', Closed: 'gray' }, width: '9.5rem' },
       { key: 'outcome', label: 'Outcome', width: 1.6 },
       { key: 'at', label: 'Opened', type: 'date', width: '6rem' },
+      { key: 'closed', label: 'Closed', type: 'date', width: '6rem', hidden: true },
     ],
     route: at('Hold', 'hold'),
     phone: (r, p) => ({ title: `${r.name}, ${r.reason}`, text: p ? r.held : `${r.site}, ${r.held}`, badge: 'state', end: 'at' }),
@@ -157,13 +166,10 @@ export const lists = {
     noun: ['stop', 'stops'],
     icon: 'lucide-clock',
     empty: 'No machine has stopped.',
-    views: [
-      { label: 'List' },
-      { label: 'Needs a reason', key: 'reasons', icon: 'lucide-circle-help', filters: [{ key: 'reason', op: 'is not set' }], empty: 'Every stop has a reason.' },
-      { label: 'Unplanned', key: 'unplanned', icon: 'lucide-circle-alert', filters: [{ key: 'type', op: 'is', value: 'Unplanned' }] },
-    ],
-    quick: ['where', 'plant', 'reason', 'type'],
+    quick: ['where', 'plant', 'state', 'type'],
     sort: [{ key: 'at', direction: 'desc' }],
+    noKanban: 'List and Gantt only: a stop has a start and an end, and nobody moves it',
+    gantt: { start: 'at', end: 'ended', time: true, group: (p) => (p ? 'where' : 'plant'), label: (r, p) => (p ? r.reason || 'Reason not given' : `${r.where}, ${r.reason || 'reason not given'}`), zoom: 'Hour', heading: 'Stop' },
     create: { label: 'Log downtime', everyone: true, only: 'plant' },
     columns: [
       { key: 'where', label: 'Machine', type: 'title', width: 1.2 },
@@ -171,41 +177,43 @@ export const lists = {
       { key: 'reason', label: 'Reason', width: 1.4, blank: 'Not given' },
       { key: 'type', label: 'Type', type: 'badge', theme: { Unplanned: 'amber', Planned: 'gray' }, width: '6.5rem' },
       { key: 'lost', label: 'Lost', type: 'duration', width: '6.5rem', align: 'right' },
-      { key: 'state', label: 'Status', type: 'badge', theme: { Stopped: 'red', Over: 'gray' }, width: '6rem' },
+      { key: 'state', label: 'Status', type: 'badge', theme: { Stopped: 'red', 'Needs a reason': 'amber', Over: 'gray' }, width: '7.5rem' },
       { key: 'by', label: 'Logged by', type: 'user', width: '9rem' },
       { key: 'at', label: 'Started', type: 'date', width: '6rem' },
+      { key: 'ended', label: 'Ended', type: 'date', width: '6rem', hidden: true },
     ],
     route: at('Stop', 'stop'),
     phone: (r, p) => ({ title: `${r.where}, ${duration(r.lost)}`, text: `${p ? '' : `${r.site}, `}${r.reason || 'Reason not given'}`, badge: 'type', end: 'at' }),
-    bulk: [{ label: 'Set reason', icon: 'lucide-tag', done: 'Gave a reason to', everyone: true, values: () => ({ reason: 'Short stop, cleared' }) }],
+    bulk: [{ label: 'Set reason', icon: 'lucide-tag', done: 'Gave a reason to', everyone: true, values: () => ({ reason: 'Short stop, cleared', state: 'Over' }) }],
   },
 
   production: {
     doctype: 'Production Run',
     title: 'Production',
-    plantTitle: 'Production runs',
     noun: ['run', 'runs'],
     icon: 'lucide-play',
     empty: 'No run has started.',
-    views: [
-      { label: 'Runs' },
-      { label: 'Running now', key: 'running', icon: 'lucide-play', filters: [{ key: 'state', op: 'is not', value: 'Completed' }], empty: 'No line is running.' },
-      { label: 'Work orders', key: 'work-orders', icon: 'lucide-clipboard-list', list: 'workOrders' },
-    ],
     quick: ['item', 'plant', 'shift', 'state'],
     sort: [{ key: 'at', direction: 'desc' }],
+    kanban: {
+      fields: ['name', 'plant', 'good', 'done', 'at'],
+      move: (row, to) => (row.state === 'Completed' ? 'A completed run can’t be opened again.' : to === 'Completed' ? 'Open the run to end it. Its counts are checked before they post to ERPNext.' : 'The line sets this. A run follows its machines.'),
+    },
+    gantt: { start: 'at', end: 'ended', time: true, planned: ['planned_start', 'planned_end'], group: (p) => (p ? 'line' : 'plant'), label: (r) => `${r.name}, ${r.shift.toLowerCase()}`, zoom: 'Hour', heading: 'Run' },
     create: { label: 'Start run', everyone: true, only: 'plant' },
     columns: [
       { key: 'item', label: 'Product', type: 'title', width: 1.5 },
       { key: 'name', label: 'Run', width: '5.5rem' },
       plant,
+      { key: 'line', label: 'Line', width: '7rem', hidden: true },
       { key: 'shift', label: 'Shift', width: '5.5rem', options: ['Morning', 'Afternoon', 'Night'], hidden: true },
       { key: 'good', label: 'Good output', type: 'number', unit: (r) => r.unit, width: '7.5rem', align: 'right' },
       { key: 'done', label: 'Of plan', type: 'progress', width: '7.5rem' },
       { key: 'rejects', label: 'Rejects', type: 'percent', width: '4rem', align: 'right' },
       { key: 'oee', label: 'OEE', type: 'percent', width: '3.5rem', align: 'right' },
-      { key: 'state', label: 'Status', type: 'badge', theme: { Running: 'green', 'Stopped by trip': 'red', Completed: 'gray', 'Not posted': 'amber' }, width: '7.5rem' },
+      { key: 'state', label: 'Status', type: 'badge', theme: { Running: 'green', 'Stopped by trip': 'red', 'Not posted': 'amber', Completed: 'gray' }, width: '7.5rem' },
       { key: 'at', label: 'Started', type: 'date', width: '6rem' },
+      { key: 'ended', label: 'Ended', type: 'date', width: '6rem', hidden: true },
     ],
     route: at('Run', 'run'),
     phone: (r, p) => ({ title: r.item, text: `${p ? r.shift : r.site}, ${r.good.toLocaleString('en-US')} ${r.unit}`, badge: 'state', end: 'at' }),
@@ -213,12 +221,15 @@ export const lists = {
 
   workOrders: {
     doctype: 'Work Order',
-    title: 'Production',
+    title: 'Work orders',
     noun: ['work order', 'work orders'],
     icon: 'lucide-clipboard-list',
     empty: 'Work orders come from ERPNext.',
     quick: ['item', 'plant', 'state'],
+    filters: [{ key: 'state', op: 'is not', value: 'Completed' }],
     sort: [{ key: 'due', direction: 'asc' }],
+    kanban: { fields: ['name', 'plant', 'made', 'done', 'due'], move: never('ERPNext sets this from the runs and stock entries of the order.') },
+    gantt: { start: 'start', end: 'due', progress: 'done', group: (p) => (p ? 'code' : 'plant'), label: (r) => `${r.name}, ${r.item}`, zoom: 'Day', heading: 'Work order' },
     columns: [
       { key: 'item', label: 'Product', type: 'title', width: 1.6 },
       { key: 'name', label: 'Work order', width: '7rem' },
@@ -227,7 +238,8 @@ export const lists = {
       { key: 'made', label: 'Made', type: 'number', unit: (r) => r.unit, width: '8rem', align: 'right' },
       { key: 'planned', label: 'Planned', type: 'number', unit: (r) => r.unit, width: '8rem', align: 'right' },
       { key: 'done', label: 'Done', type: 'progress', width: '8rem' },
-      { key: 'state', label: 'Status', type: 'badge', theme: { 'In process': 'blue', 'Stopped by trip': 'red', 'Not started': 'gray', Overdue: 'amber', Completed: 'green' }, width: '8rem' },
+      { key: 'state', label: 'Status', type: 'badge', theme: { 'Not started': 'gray', 'In process': 'blue', 'Stopped by trip': 'red', Overdue: 'amber', Completed: 'green' }, width: '8rem' },
+      { key: 'start', label: 'Planned start', type: 'date', width: '7rem', hidden: true },
       { key: 'due', label: 'Due', type: 'date', width: '6rem' },
     ],
     phone: (r) => ({ title: r.item, text: `${r.site}, ${r.made.toLocaleString('en-US')} of ${r.planned.toLocaleString('en-US')} ${r.unit}`, badge: 'state', end: 'due' }),
@@ -239,13 +251,11 @@ export const lists = {
     noun: ['job', 'jobs'],
     icon: 'lucide-wrench',
     empty: 'No maintenance job is open.',
-    views: [
-      { label: 'Open', filters: [{ key: 'state', op: 'is not', value: 'Done' }], icon: 'lucide-wrench' },
-      { label: 'Preventive', key: 'preventive', icon: 'lucide-calendar-clock', filters: [{ key: 'kind', op: 'is', value: 'Preventive' }] },
-      { label: 'Done', key: 'done', icon: 'lucide-circle-check', filters: [{ key: 'state', op: 'is', value: 'Done' }], sort: [{ key: 'due', direction: 'desc' }] },
-    ],
     quick: ['title', 'plant', 'kind', 'state'],
     sort: [{ key: 'due', direction: 'asc' }],
+    filters: [{ key: 'state', op: 'is not', value: 'Done' }],
+    kanban: { fields: ['machine', 'plant', 'kind', 'assigned', 'due'], move: (row, to) => (to === 'Overdue' ? 'A job is overdue when its due date has passed.' : { state: to }) },
+    gantt: { start: 'start', end: 'due', group: (p) => (p ? 'assigned' : 'plant'), label: (r) => `${r.machine}, ${r.title}`, zoom: 'Day', heading: 'Job', move: (row, dates) => dates },
     create: { label: 'New job' },
     columns: [
       { key: 'title', label: 'Job', type: 'title', width: 2 },
@@ -254,6 +264,7 @@ export const lists = {
       { key: 'kind', label: 'Kind', type: 'badge', theme: { Breakdown: 'red', Condition: 'amber', Planned: 'blue', Preventive: 'gray' }, width: '6.5rem' },
       { key: 'state', label: 'Status', type: 'badge', theme: { Open: 'gray', 'In progress': 'blue', 'Waiting for parts': 'amber', Overdue: 'red', Done: 'green' }, width: '8.5rem' },
       { key: 'assigned', label: 'Assigned to', type: 'user', width: '9.5rem' },
+      { key: 'start', label: 'Planned start', type: 'date', width: '7rem', hidden: true },
       { key: 'due', label: 'Due', type: 'date', width: '6rem' },
       { key: 'name', label: 'ID', width: '6.5rem', hidden: true },
     ],
@@ -266,10 +277,11 @@ export const lists = {
     doctype: 'Shift Handover',
     title: 'Shift handovers',
     noun: ['handover', 'handovers'],
-    icon: 'lucide-clipboard-list',
+    icon: 'lucide-handshake',
     empty: 'No shift has been handed over yet.',
     quick: ['change', 'from', 'state'],
     sort: [{ key: 'at', direction: 'desc' }],
+    noKanban: 'Open question: draft, signed and signed late are statuses',
     columns: [
       { key: 'change', label: 'Handover', type: 'title', width: 1.4 },
       { key: 'at', label: 'Shift change', type: 'date', width: '8rem' },
@@ -285,18 +297,14 @@ export const lists = {
 
   devices: {
     doctype: 'IoT Device Registry',
-    title: 'Devices and tags',
+    title: 'Devices',
     noun: ['device', 'devices'],
     icon: 'lucide-cpu',
     empty: 'Add a device, or let the edge box look for them.',
-    views: [
-      { label: 'Devices', icon: 'lucide-cpu' },
-      { label: 'Tags', key: 'tags', icon: 'lucide-tag', list: 'tags' },
-      { label: 'Found on the network', key: 'found', icon: 'lucide-radar', list: 'found' },
-      { label: 'Config versions', key: 'versions', icon: 'lucide-history', list: 'versions' },
-    ],
     quick: ['title', 'protocol', 'state'],
     sort: [{ key: 'state', direction: 'asc' }, { key: 'title', direction: 'asc' }],
+    noKanban: 'Open question: online, offline and found are statuses, set by the edge box',
+    links: [{ label: 'Config versions', icon: 'lucide-history', route: (p) => ({ name: 'PlantVersions', params: { plant: p } }) }],
     create: { label: 'Add device' },
     columns: [
       { key: 'title', label: 'Device', type: 'title', width: 1.4 },
@@ -304,24 +312,25 @@ export const lists = {
       { key: 'protocol', label: 'Protocol', width: '9rem', options: ['Edge agent', 'Modbus TCP', 'Modbus RTU', 'MQTT'] },
       { key: 'address', label: 'Address', width: '11rem' },
       { key: 'tags', label: 'Tags', type: 'number', align: 'right', width: '4rem' },
-      { key: 'state', label: 'Status', type: 'badge', theme: { Offline: 'red', Online: 'green' }, width: '5.5rem' },
+      { key: 'state', label: 'Status', type: 'badge', theme: { Offline: 'red', Online: 'green', Found: 'blue' }, width: '5.5rem' },
       { key: 'firmware', label: 'Firmware', width: '7rem' },
       { key: 'seen', label: 'Last data', type: 'date', width: '6rem' },
     ],
     route: at('Device', 'device'),
     phone: (r) => ({ title: r.title, text: `${r.what}, ${r.tags} tags`, badge: 'state', end: 'seen' }),
-    bulk: [{ label: 'Test connection', icon: 'lucide-activity', done: 'Tested' }],
+    bulk: [{ label: 'Test connection', icon: 'lucide-activity', done: 'Tested' }, { label: 'Ignore', icon: 'lucide-eye-off', done: 'Ignored' }],
   },
 
   tags: {
     doctype: 'Tag',
-    title: 'Devices and tags',
+    title: 'Tags',
     noun: ['tag', 'tags'],
     icon: 'lucide-tag',
     empty: 'Add tags to a device, or import them.',
     quick: ['title', 'device', 'quality'],
     sort: [],
     create: { label: 'Add tag' },
+    noKanban: 'Not a status: the quality of the last reading',
     columns: [
       { key: 'title', label: 'Tag', type: 'title', width: 1.6 },
       { key: 'name', label: 'Key', width: '7.5rem' },
@@ -338,29 +347,9 @@ export const lists = {
     phone: (r) => ({ title: r.title, text: `${r.name}, ${r.device}`, badge: 'quality', end: 'reading' }),
   },
 
-  found: {
-    doctype: 'IoT Device Registry',
-    title: 'Devices and tags',
-    noun: ['new device', 'new devices'],
-    icon: 'lucide-radar',
-    empty: 'The edge box has found nothing new on the plant network.',
-    quick: ['title', 'protocol'],
-    sort: [],
-    columns: [
-      { key: 'title', label: 'Device', type: 'title', width: 1.4 },
-      { key: 'protocol', label: 'Protocol', width: '9rem', options: ['Modbus TCP', 'MQTT'] },
-      { key: 'address', label: 'Address', width: '11rem' },
-      { key: 'guess', label: 'Looks like', width: 1.4 },
-      { key: 'tags', label: 'Tags', type: 'number', align: 'right', width: '4rem' },
-      { key: 'at', label: 'Found', type: 'date', width: '6rem' },
-    ],
-    phone: (r) => ({ title: r.title, text: r.guess, end: 'at' }),
-    bulk: [{ label: 'Add', icon: 'lucide-plus', done: 'Added' }, { label: 'Ignore', icon: 'lucide-eye-off', done: 'Ignored' }],
-  },
-
   versions: {
     doctype: 'Version',
-    title: 'Devices and tags',
+    title: 'Config versions',
     noun: ['version', 'versions'],
     icon: 'lucide-history',
     empty: 'The device setup has not changed yet.',
@@ -382,12 +371,8 @@ export const lists = {
     noun: ['setup', 'setups'],
     icon: 'lucide-list-tree',
     empty: 'A plant brings its first setups from its process template.',
-    views: [
-      { label: 'List' },
-      { label: 'Changed', key: 'changed', icon: 'lucide-git-compare', filters: [{ key: 'changes', op: 'is more than', value: 0 }] },
-      { label: 'Positions', key: 'positions', icon: 'lucide-contact', list: 'positions' },
-    ],
-    quick: ['title', 'plant', 'kind'],
+    noKanban: 'Not a status: a comparison with the template',
+    quick: ['title', 'plant', 'kind', 'state'],
     sort: [{ key: 'plant', direction: 'asc' }, { key: 'kind', direction: 'desc' }],
     columns: [
       { key: 'title', label: 'Setup', type: 'title', width: 1.6 },
@@ -405,11 +390,11 @@ export const lists = {
 
   positions: {
     doctype: 'Position',
-    title: 'Plant and kiosk setups',
+    title: 'Positions',
     noun: ['position', 'positions'],
     icon: 'lucide-contact',
     empty: 'Positions come with a process template.',
-    quick: ['title', 'plant', 'role'],
+    quick: ['title', 'plant', 'role', 'state'],
     sort: [{ key: 'title', direction: 'asc' }],
     columns: [
       { key: 'title', label: 'Position', type: 'title', width: 1 },
@@ -430,11 +415,6 @@ export const lists = {
     noun: ['symbol', 'symbols'],
     icon: 'lucide-shapes',
     empty: 'Upload an SVG to add your own symbol.',
-    views: [
-      { label: 'List' },
-      { label: 'Connections', key: 'connections', icon: 'lucide-spline', filters: [{ key: 'pack', op: 'is', value: 'Connections' }] },
-      { label: 'Your company', key: 'own', icon: 'lucide-building-2', filters: [{ key: 'owner', op: 'is', value: 'Your company' }], empty: 'Your company has not added a symbol yet.' },
-    ],
     quick: ['title', 'pack', 'owner'],
     sort: [{ key: 'pack', direction: 'asc' }],
     create: { label: 'New symbol' },
@@ -452,4 +432,9 @@ export const lists = {
     phone: (r) => ({ title: r.title, text: r.pack }),
   },
 }
-for (const [key, list] of Object.entries(lists)) list.key = key
+for (const [key, list] of Object.entries(lists)) {
+  list.key = key
+  // How far a record has got: the Kanban's columns and the Gantt's colours.
+  list.status = 'state'
+  list.types ??= ['list', list.kanban && 'kanban', list.gantt && 'gantt'].filter(Boolean)
+}

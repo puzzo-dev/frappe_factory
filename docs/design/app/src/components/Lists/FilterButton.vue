@@ -15,9 +15,10 @@ const remove = (i) => (filters.value = filters.value.filter((_, n) => n !== i))
 </script>
 
 <template>
+  <div class="flex shrink-0 items-center">
   <Popover align="end">
     <template #trigger>
-      <Button label="Filter" icon-left="lucide-list-filter">
+      <Button label="Filter" icon-left="lucide-list-filter" :class="filters.length && 'rounded-r-0'">
         <template v-if="filters.length" #suffix>
           <span class="rounded-3 bg-surface-gray-10 px-1.5 py-0.5 text-xs-medium text-ink-gray-1">{{ filters.length }}</span>
         </template>
@@ -41,4 +42,6 @@ const remove = (i) => (filters.value = filters.value.filter((_, n) => n !== i))
       </div>
     </div>
   </Popover>
+  <Button v-if="filters.length" icon="lucide-x" label="Clear filters" tooltip="Clear filters" class="rounded-l-0" @click="filters = []" />
+  </div>
 </template>

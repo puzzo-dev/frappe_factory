@@ -15,6 +15,7 @@ const back = (days, t) => {
   const d = new Date(Date.UTC(2026, 10, 22) - days * 86400000)
   return `${d.toISOString().slice(0, 10)}T${t}:00`
 }
+const plus = (iso, min) => new Date(Date.parse(`${iso}Z`) + min * 60000).toISOString().slice(0, 19)
 const pad = (n) => String(n).padStart(2, '0')
 const rows = (keys, list) => list.map((r) => { const o = Object.fromEntries(keys.map((k, i) => [k, r[i]])); return { ...o, site: site[o.plant] } })
 // Older rows: the same records again, further back, with other times.
@@ -29,13 +30,13 @@ const sites = (list) => list.map((r) => ({ ...r, site: site[r.plant] }))
 // Alarms
 const areas = { 'AT-401': 'Polishing', 'SP-2': 'Verification', 'DP-102': 'Pretreatment', 'LT-901': 'Utilities', 'EX-3': 'Pressing', 'FT-01': 'Intake', 'RO-1': 'Treatment', 'W-2': 'Whitening', 'LT-S2': 'Intake', 'TT-H3': 'House 3', 'FB-1': 'Feed mill', 'TT-F9': 'Filling', 'LX-H1': 'House 1', 'FT-201': 'RO', 'PT-11': 'Filling', 'PT-D1': 'Refining' }
 const active = alarms.map((a) => ({
-  name: a.id, stage: 'Active', title: a.title, priority: `P${a.priority}`, plant: a.plant, site: site[a.plant], source: a.source, area: areas[a.source],
-  reading: a.value, limit: a.limit, state: a.by ? 'Acknowledged' : 'Unacknowledged', by: a.by, raised: today(a.raised),
+  name: a.id, title: a.title, priority: `P${a.priority}`, plant: a.plant, site: site[a.plant], source: a.source, area: areas[a.source],
+  reading: a.value, limit: a.limit, state: a.id === 'ALM-0552' ? 'Cleared, not acknowledged' : a.by ? 'Acknowledged' : 'Unacknowledged', by: a.by, raised: today(a.raised),
 }))
 const shelved = rows(['name', 'title', 'priority', 'plant', 'source', 'reading', 'limit', 'by', 'raised', 'ended'], [
   ['ALM-2270', 'F9 jaw temperature low', 'P3', K, 'TT-F9', '96 °C', 'alert under 130', 'Musa A.', today('05:32'), today('14:00')],
   ['ALM-0866', 'H1 light level low', 'P3', P, 'LX-H1', '4 lux', 'alert under 10', 'Amaka F.', today('06:40'), today('10:00')],
-]).map((r) => ({ ...r, stage: 'Shelved', state: 'Shelved', area: areas[r.source] }))
+]).map((r) => ({ ...r, state: 'Shelved', area: areas[r.source] }))
 const closedSeed = rows(['title', 'priority', 'plant', 'source', 'reading', 'limit', 'by', 'lasted'], [
   ['RO permeate flow low', 'P3', K, 'FT-201', '4.6 m³/h', 'alert under 5', 'Sani I.', 15],
   ['Filler line 1 air pressure low', 'P2', B, 'PT-11', '4.9 bar', 'alert under 5.5', 'Chidi O.', 12],
@@ -51,12 +52,12 @@ const closed = [
   ...closedSeed.map((r, i) => ({ ...r, name: `ALM-${2269 - i * 3}`, raised: back(...closedTimes[i]) })),
   { ...active[0], name: 'ALM-2198', reading: '8.6 µg/L', by: 'Musa A.', raised: nov(14, '11:02'), lasted: 38 },
   ...older(closedSeed, 200, 9, 0.31, (i) => `ALM-${2190 - i * 2}`, (r, i, at) => ({ raised: at, lasted: r.lasted + (i * 7) % 40 })),
-].map((r) => ({ ...r, stage: 'Closed', state: 'Closed', area: areas[r.source] }))
+].map((r) => ({ ...r, state: 'Closed', area: areas[r.source] }))
 
 // Interlock trips
 const tripKeys = ['name', 'interlock', 'reading', 'plant', 'state', 'phase', 'at', 'stopped', 'hold']
 const tripSeed = rows(tripKeys, [
-  ['TRIP-0007', 'IL-01 Lead high-high', 'AT-401 9.4 µg/L', K, 'Open', 'Step 3 of 7, lab samples', today('08:14'), 32, 'QH-0031'],
+  ['TRIP-0007', 'IL-01 Lead high-high', 'AT-401 9.4 µg/L', K, 'Sampling', 'Two results under 3 µg/L', today('08:14'), 32, 'QH-0031'],
   ['TRIP-0006', 'IL-01 Lead high-high', 'AT-401 8.6 µg/L', K, 'Closed', 'Borehole pump restart', nov(14, '11:02'), 72, 'QH-0029'],
   ['B-TRIP-0012', 'IL-B2 Turbidity high', '4.6 NTU', B, 'Closed', 'Sand filter breakthrough', nov(12, '16:40'), 48, 'QH-0027'],
   ['O-TRIP-0004', 'IL-O1 Deodorizer vacuum lost', '9 mbar', O, 'Closed', 'Steam ejector nozzle worn', nov(9, '13:25'), 125, 'QH-0026'],
@@ -85,10 +86,10 @@ const interlocks = rows(['name', 'title', 'plant', 'source', 'limit', 'action', 
   ['IL-P1', 'House temperature high', P, 'TT-H1 to H4', '33 °C', 'Starts every fan and calls the farm technician', 2, oct(8, '08:00')],
 ])
 
-// Quality holds
+// Quality holds. A trip's step is the first one not done; a closed trip has none.
 const holdSeed = rows(['name', 'reason', 'source', 'plant', 'held', 'at', 'state', 'outcome'], [
-  ['QH-0032', 'H3 above 30 °C for 30 min', 'Alarm rule', P, '41 trays', today('08:35'), 'Open', 'Waiting for the shell and weight check'],
-  ['QH-0031', 'Lead trip, TRIP-0007', 'Interlock trip', K, '256 bags', today('08:14'), 'Open', '1 of 3 lots waiting for the lab'],
+  ['QH-0032', 'H3 above 30 °C for 30 min', 'Alarm rule', P, '41 trays', today('08:35'), 'On hold', 'Waiting for the shell and weight check'],
+  ['QH-0031', 'Lead trip, TRIP-0007', 'Interlock trip', K, '256 bags', today('08:14'), 'On hold', '1 of 3 lots waiting for the lab'],
   ['QH-0030', 'Coliform plate failed', 'Routine check', K, '40 bags', nov(18, '07:30'), 'Closed', 'Scrapped'],
   ['QH-0029', 'Lead trip, TRIP-0006', 'Interlock trip', K, '430 bags', nov(14, '11:02'), 'Closed', '310 released with deviation, 120 scrapped'],
   ['QH-0027', 'Turbidity trip, B-TRIP-0012', 'Interlock trip', B, '2,400 bottles', nov(12, '16:40'), 'Closed', 'Released'],
@@ -122,13 +123,14 @@ const stopSeed = rows(['at', 'lost', 'plant', 'where', 'reason', 'type', 'by', '
   [today('01:18'), 5, K, 'F3', '', 'Unplanned', 'PLC', 'Over'],
 ])
 const downtime = [
-  ...stopSeed.map((r, i) => ({ ...r, name: `STOP-${1042 - i}` })),
+  ...stopSeed.map((r, i) => ({ ...r, name: `STOP-${1042 - i}`, state: r.state === 'Over' && !r.reason ? 'Needs a reason' : r.state })),
   ...older(stopSeed.filter((r) => r.reason && r.state === 'Over'), 196, 1, 0.15, (i) => `STOP-${1029 - i}`, (r, i) => ({ lost: 2 + (r.lost + i * 5) % 26 })),
-]
+].map((r) => ({ ...r, ended: r.state === 'Stopped' ? '' : plus(r.at, r.lost) }))
 
 // Production
 const products = { [K]: ['Pure water, 50 cl sachet', 'bags', 7200], [D]: ['Pure water, 50 cl sachet', 'bags', 6000], [B]: ['Bottled water, 75 cl', 'bottles', 18000], [O]: ['Refined soybean oil, 1 L', 't', 8.4], [R]: ['Parboiled long grain, 50 kg', 'bags', 300], [P]: ['Table eggs, tray of 30', 'trays', 440] }
-const run = (name, plant, shift, at, good, planned, rejects, oee, state) => ({ name, item: products[plant][0], unit: products[plant][1], plant, site: site[plant], shift, at, good, planned, done: Math.min(100, Math.round((good / planned) * 100)), rejects, oee, state })
+const lines = { [K]: ['Sachet line'], [D]: ['Sachet line'], [B]: ['Filler line 1', 'Filler line 2'], [O]: ['Refinery'], [R]: ['Mill line'], [P]: ['Egg room'] }
+const run = (name, plant, shift, at, good, planned, rejects, oee, state) => ({ name, item: products[plant][0], unit: products[plant][1], plant, site: site[plant], shift, at, good, planned, done: Math.min(100, Math.round((good / planned) * 100)), rejects, oee, state, line: lines[plant][Number(name.slice(-1)) % lines[plant].length] })
 const runs = [
   run('RUN-0412', K, 'Morning', today('06:00'), 1743, 2490, 1.4, 70, 'Stopped by trip'),
   run('RUN-0790', B, 'Morning', today('06:00'), 14200, 18000, 0.8, 82, 'Running'),
@@ -148,24 +150,36 @@ const runs = [
     const good = plant === O ? Math.round(planned * share * 10) / 10 : Math.round(planned * share)
     return run(`RUN-0${String(406 - i).padStart(3, '0')}`, plant, shift, back(2 + Math.floor(i / 7), { Night: '22:00', Afternoon: '14:00', Morning: '06:00' }[shift]), good, planned, 0.6 + ((i * 7) % 19) / 10, Math.round(share * 92), 'Completed')
   }),
-]
+].map((r, i) => {
+  // A run is planned for its whole shift. It starts and ends when the line does.
+  const planned_start = `${r.at.slice(0, 11)}${{ Morning: '06', Afternoon: '14', Night: '22' }[r.shift]}:00:00`
+  const at = i < 5 ? r.at : plus(planned_start, (i * 11) % 34)
+  return { ...r, at, planned_start, planned_end: plus(planned_start, 480), ended: i < 5 ? '' : plus(planned_start, 480 - ((i * 17) % 46) + ((i * 7) % 28)) }
+})
 const orderDates = { Today: '2026-11-22', Tomorrow: '2026-11-23', Yesterday: '2026-11-21' }
 const itemCodes = { 'WO-0412': 'PW-50CL', 'WO-0118': 'RSO-1L', 'WO-0790': 'BW-75CL', 'WO-0233': 'PLG-50', 'WO-0051': 'EGG-T30', 'WO-0309': 'PW-50CL' }
-const wo = (name, item, code, plant, made, planned, unit, due, state) => ({ name, item, code, plant, site: site[plant], made, planned, unit, done: Math.min(100, Math.round((made / planned) * 100)), due, state })
+const daysBefore = (day, n) => new Date(Date.parse(day) - n * 86400000).toISOString().slice(0, 10)
+const wo = (name, item, code, plant, made, planned, unit, due, state, days = 0) => ({ name, item, code, plant, site: site[plant], made, planned, unit, done: Math.min(100, Math.round((made / planned) * 100)), start: daysBefore(due, days), due, state })
 const orders = [
-  ...workOrders.map((w) => wo(w.id, w.item, itemCodes[w.id], w.plant, w.done, w.planned, w.unit, orderDates[w.due], w.status)),
+  ...workOrders.map((w) => wo(w.id, w.item, itemCodes[w.id], w.plant, w.done, w.planned, w.unit, orderDates[w.due], w.status, { 'WO-0233': 2, 'WO-0309': 2, 'WO-0790': 1 }[w.id])),
   wo('WO-0413', 'Pure water, 50 cl sachet', 'PW-50CL', K, 0, 7200, 'bags', '2026-11-22', 'Not started'),
   wo('WO-0052', 'Layer mash, bulk', 'FEED-LM', P, 1.2, 2, 't', '2026-11-22', 'In process'),
   wo('WO-0414', 'Pure water, 50 cl sachet', 'PW-50CL', K, 0, 7200, 'bags', '2026-11-23', 'Not started'),
   wo('WO-0791', 'Bottled water, 75 cl', 'BW-75CL', B, 0, 18000, 'bottles', '2026-11-23', 'Not started'),
-  wo('WO-0119', 'Refined soybean oil, 5 L', 'RSO-5L', O, 0, 6, 't', '2026-11-24', 'Not started'),
-  wo('WO-0234', 'Parboiled long grain, 25 kg', 'PLG-25', R, 0, 800, 'bags', '2026-11-24', 'Not started'),
-  wo('WO-0310', 'Pure water, 50 cl sachet', 'PW-50CL', D, 0, 10000, 'bags', '2026-11-25', 'Not started'),
+  wo('WO-0119', 'Refined soybean oil, 5 L', 'RSO-5L', O, 0, 6, 't', '2026-11-25', 'Not started', 1),
+  wo('WO-0234', 'Parboiled long grain, 25 kg', 'PLG-25', R, 0, 800, 'bags', '2026-11-26', 'Not started', 2),
+  wo('WO-0310', 'Pure water, 50 cl sachet', 'PW-50CL', D, 0, 10000, 'bags', '2026-11-27', 'Not started', 2),
   wo('WO-0053', 'Table eggs, tray of 30', 'EGG-T30', P, 0, 440, 'trays', '2026-11-23', 'Not started'),
+  ...Array.from({ length: 24 }, (_, i) => {
+    const plant = [K, B, R, O, P][i % 5]
+    const [item, unit, planned] = products[plant]
+    const days = plant === K || plant === P ? 0 : 1 + (i % 2)
+    return wo({ [K]: 'WO-0', [B]: 'WO-0', [R]: 'WO-0', [O]: 'WO-0', [P]: 'WO-00' }[plant] + ({ [K]: 411, [B]: 789, [R]: 232, [O]: 117, [P]: 50 }[plant] - Math.floor(i / 5)), item, { [K]: 'PW-50CL', [B]: 'BW-75CL', [R]: 'PLG-50', [O]: 'RSO-1L', [P]: 'EGG-T30' }[plant], plant, planned, planned, unit, back(1 + Math.floor(i / 5) * (days + 1), '00:00').slice(0, 10), 'Completed', days)
+  }),
 ]
 
 // Maintenance
-const job = (name, title, machine, plant, kind, assigned, due, state) => ({ name, title, machine, plant, site: site[plant], kind, assigned, due, state })
+const job = (name, title, machine, plant, kind, assigned, due, state) => ({ name, title, machine, plant, site: site[plant], kind, assigned, start: daysBefore(due, { Preventive: 1, Planned: 1, Condition: 0, Breakdown: 0 }[kind]), due, state })
 const jobs = [
   job('MNT-0080', 'Clean the membranes in place', 'RO-1', B, 'Preventive', 'Chidi O.', '2026-11-20', 'Overdue'),
   job('MNT-0087', 'Inspect motor and screw after the overload', 'EX-3', O, 'Breakdown', 'Femi A.', '2026-11-22', 'Open'),
@@ -203,6 +217,9 @@ const devices = rows(['name', 'title', 'what', 'protocol', 'address', 'tags', 's
   ['at-401', 'AT-401 analyser', 'Lead at SP-1 and SP-2', 'Modbus RTU', 'COM1, unit 4', 6, 'Online', '1.8', ago(3)],
   ['filler-plcs', 'Filler PLCs F1 to F10', 'Ten sachet fillers', 'MQTT', 'factory/koyo/filler/+', 60, 'Online', '2.0.4', ago(1)],
   ['gen-1', 'Gen-1 controller', 'Generator', 'Modbus RTU', 'COM2, unit 1', 12, 'Online', '7.31', ago(5)],
+  ['f11', 'Filler PLC F11', 'Looks like an eleventh sachet filler', 'MQTT', 'factory/koyo/filler/11', 6, 'Found', '', today('07:58')],
+  ['vfd-501', 'VFD at 192.168.10.44', 'Looks like a pump drive', 'Modbus TCP', '192.168.10.44:502', 9, 'Found', '', today('07:12')],
+  ['lt-902', 'Level sensor LT-902', 'Looks like a second diesel tank', 'Modbus TCP', '192.168.10.47:502', 2, 'Found', '', nov(21, '16:40')],
   ['em-1', 'EM-1 energy meter', 'Grid incomer', 'Modbus TCP', '192.168.10.31:502', 6, 'Offline', '4.0', ago(7800)],
 ]).map((r) => ({ ...r, plant: K, site: site[K] }))
 const tag = (name, title, address, unit, poll, deadband, value, quality = 'Good', interlock = '', device = 'PLC-1') => ({ name, title, address, poll, deadband, reading: `${value}${unit && unit !== '%' ? ' ' : ''}${unit}`, quality, interlock, device, write: 'No', plant: K, site: site[K] })
@@ -230,11 +247,6 @@ const tags = [
   ...Array.from({ length: 10 }, (_, i) => tag(`F${i + 1}.COUNT`, `F${i + 1} good sachets`, `factory/koyo/filler/${i + 1}/good`, '', '1 s', '1', String(3486 - i * 41), 'Good', '', 'Filler PLCs')),
   ...Array.from({ length: 10 }, (_, i) => tag(`F${i + 1}.TJAW`, `F${i + 1} jaw temperature`, `factory/koyo/filler/${i + 1}/tjaw`, '°C', '1 s', '1', i === 8 ? '96' : String(141 + (i % 4)), i === 8 ? 'Bad' : 'Good', '', 'Filler PLCs')),
 ]
-const found = rows(['name', 'title', 'protocol', 'address', 'guess', 'tags', 'at'], [
-  ['f11', 'Filler PLC F11', 'MQTT', 'factory/koyo/filler/11', 'An eleventh sachet filler', 6, today('07:58')],
-  ['vfd-501', 'VFD at 192.168.10.44', 'Modbus TCP', '192.168.10.44:502', 'A pump drive, by its register map', 9, today('07:12')],
-  ['lt-902', 'Level sensor LT-902', 'Modbus TCP', '192.168.10.47:502', 'A second diesel tank', 2, nov(21, '16:40')],
-]).map((r) => ({ ...r, plant: K, site: site[K] }))
 const versions = rows(['name', 'title', 'by', 'state', 'at'], [
   ['v18', 'AT-401 alert limit 4 to 5 µg/L', 'Ngozi E.', 'Live', nov(18, '16:20')],
   ['v17', 'Added EM-1 energy meter with 6 tags', 'Ibrahim K.', 'Replaced', nov(12, '09:41')],
@@ -296,7 +308,10 @@ const plantRows = plants.map((p) => ({
 
 export const sampleLists = reactive({
   plants: plantRows,
-  alarms: [...active, ...shelved, ...closed],
-  trips: sites(trips), interlocks, holds: sites(holds), downtime: sites(downtime), production: runs, workOrders: orders,
-  maintenance: jobs, handovers, devices, tags, found, versions, setups, positions, symbols: symbolRows,
+  alarms: [...active.map((a) => ({ ...a, cleared: a.state.startsWith('Cleared') ? today('08:32') : '' })), ...shelved, ...closed.map((a) => ({ ...a, cleared: plus(a.raised, a.lasted) }))],
+  trips: sites(trips).map((t) => ({ ...t, restarted: t.state === 'Closed' ? plus(t.at, t.stopped) : '' })),
+  interlocks,
+  holds: sites(holds).map((h, i) => ({ ...h, closed: h.state === 'Closed' ? plus(h.at, 1500 + ((i * 7) % 11) * 260) : '' })),
+  downtime: sites(downtime), production: runs, workOrders: orders,
+  maintenance: jobs, handovers, devices, tags, versions, setups, positions, symbols: symbolRows,
 })

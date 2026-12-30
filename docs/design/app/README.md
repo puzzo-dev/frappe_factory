@@ -4,7 +4,7 @@ The pages of the Frappe Factory portal as a Vue 3 app on the real `frappe-ui` pa
 
 Only the portal at `/factory` is drawn. The workspace comes from Frappe by itself.
 
-**Built so far:** Dashboard, the plant page and every list: plants, alarms, interlock trips, quality holds, production runs, work orders, downtime, maintenance, shift handovers, devices and tags, plant and kiosk setups, positions and symbols. [SCREENS.md](SCREENS.md) says which page and state replaces each of the boards in `../boards/`. Until a page is built, its board is still the design for its content and flow, not for its look.
+**Built so far:** Dashboard, the plant page, every list with its views, and the record pages of an alarm, an interlock trip, a quality hold, a production run, a machine stop and a shift handover. [SCREENS.md](SCREENS.md) says which page and state replaces each of the boards in `../boards/`. Until a page is built, its board is still the design for its content and flow, not for its look.
 
 ```sh
 npm install
@@ -23,13 +23,28 @@ The same split as Frappe CRM's `frontend/src`.
 | --- | --- |
 | `pages/` | One component per route |
 | `components/`, `components/Layouts/` | Shared parts; the shell, sidebar, page header and account menu |
-| `lists/` | One entry a list: its DocType, columns, quick filters, saved views, actions and the page a row opens. `pages/List.vue` draws them all |
+| `lists/` | One entry a list: its DocType, columns, quick filters, the filters it opens with, its Kanban and Gantt, actions and the page a row opens. `pages/List.vue` draws them all |
 | `components/custom/` | The only parts that are not frappe-ui, listed below |
 | `data/` | **The seam.** Each file has one composable and, at the top, the call that replaces it |
 | `stores/`, `composables/`, `utils/` | The signed-in person; phone or desktop; CSV export |
 | `sample/` | Sample records and the Preview menu. Delete it when `data/` is real |
 
 A composable in `data/` returns what `useList` and `useCall` return: `{ data, loading, error, reload }`, with `data` null until it has loaded. No page or component imports `sample/`; the check fails if one does. Three things still need a line changed when `sample/` goes: `stores/session.js` (the user), `components/Layouts/accountMenu.js` (the Preview group) and the names and options in `data/plants.js`.
+
+
+## The page header changes the view, the list holds the filters
+
+A rule from the user, for every page, phone and kiosk included. The header reads Production / List, Production / Kanban or Production / Gantt, with the plant's name in front inside a plant. A filter never sits in that menu.
+
+- **List** for every list. **Kanban** only for records with several statuses, one column a status. **Gantt** only for records that end or are valid for a time: an end date, an end time or both. A record that is still open runs to now. A list with only List shows no menu.
+- Anything that filters (active, shelved, needs a reason, one plant) is a quick filter or a row in Filter. A list may open with a filter set, such as alarms that are not closed. It shows in Filter and can be cleared. A link can bring a filter: `/downtime?state=Needs a reason`.
+- Another DocType is another list, with its own menu entry or route: runs and work orders, trips and interlocks, devices and tags.
+- The view is in the path, as in CRM: `/production/view/kanban`. Filters and sort stay the same across the views.
+- A card may only be dropped where nothing else is needed. Ending a run, releasing a hold or closing a trip needs its own page, so the card goes back and says so. The rule is `move` in each list's `kanban`.
+
+[VIEWS.md](VIEWS.md) has the table of every list, its statuses, its start and end, and its views. `npm run check` writes it and fails on a filter in a page header, a view without the fields for it, or a list with several statuses and no Kanban or reason.
+
+**Packages for this:** `frappe-gantt` 1.4.2, Frappe's own. Its `timeline` entry is the one behind Desk's Gantt view, and it already uses Frappe's design tokens. `vuedraggable`, as in Frappe CRM's Kanban.
 
 ## What each page needs
 
@@ -70,7 +85,7 @@ The layout editor and the kiosk keypad will be the others.
 | --- | --- |
 | Shell, sidebar, phone tabs | Frappe CRM: 240 px sidebar, app menu at the top, flat list with small icons, Collapse at the bottom. Built with `DesktopShell`, `Sidebar` and `MobileShell`, as in the Tickets recipes |
 | Dashboard | Frappe CRM's: Refresh in the page header, a filter row under it, five `NumberCard`s a row, then charts two across in `ChartCard` at `h-80` |
-| Any list | The CRM site's list: view menu in the header, quick filters at the start of the row, then Refresh, Filter, Sort, Columns and More, a gray header bar with checkboxes, 40 px rows that open the record, an action bar for picked rows, and a footer with 20, 50, 100, Load More and the count. It is `ListView` from `frappe-ui/experimental`, the component that CRM site uses. frappe-ui calls it parked until `frappe-ui/list` has columns set by data, so it is used in one file only, `pages/List.vue`. A phone gets `frappe-ui/list` rows |
+| Any list | The CRM site's list: breadcrumbs and the view menu in the header (Production / List), quick filters at the start of the row, then Refresh, Filter, Sort, Columns and More, a gray header bar with checkboxes, 40 px rows that open the record, an action bar for picked rows, and a footer with 20, 50, 100, Load More and the count. It is `ListView` from `frappe-ui/experimental`, the component that CRM site uses. frappe-ui calls it parked until `frappe-ui/list` has columns set by data, so it is used in one file only, `pages/List.vue`. A phone gets `frappe-ui/list` rows |
 | Plant cards | Name and status on one line, then output against the plan, which leads, then OEE and alarms in columns that end at the card's edge. The same places on every card; a figure that is not known is a dash |
 | Plant | Content with a 20rem panel on the right, as a CRM record |
 

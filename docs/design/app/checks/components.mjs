@@ -10,6 +10,8 @@ const customParts = {
   'components/custom/SymbolDrawing.vue': 'a symbol of the plant drawings, an SVG kept in its own record',
   'components/custom/PlantMimic.vue': 'the live process drawing: frappe-ui has no process diagram',
 }
+// Frappe's own packages beside frappe-ui, and one that Frappe CRM uses too.
+const alsoUsed = { vuedraggable: 'the Kanban’s drag and drop, as in Frappe CRM', 'frappe-gantt/timeline': 'the Gantt view, Frappe’s own package, the one behind Desk’s Gantt' }
 const controls = new Set(['a', 'button', 'input', 'select', 'option', 'textarea', 'table', 'thead', 'tbody', 'tr', 'td', 'th', 'dialog', 'details', 'summary', 'progress', 'meter', 'form', 'label'])
 const drawing = new Set(['svg', 'path', 'canvas', 'polyline', 'rect', 'circle', 'line'])
 const layout = new Set(['div', 'span', 'section', 'aside', 'header', 'main', 'p', 'h1', 'h2', 'h3', 'dl', 'dt', 'dd', 'ul', 'li'])
@@ -37,6 +39,7 @@ for (const file of files) {
       const { tag } = node
       const pkg = from[tag]
       if (pkg?.startsWith('frappe-ui')) uses[file].add(tag)
+      else if (alsoUsed[pkg]) null
       else if (/^[.@]\//.test(pkg ?? '')) locals[file].add(pkg.startsWith('@/') ? pkg.slice(2) : path.posix.normalize(path.posix.join(path.posix.dirname(file), pkg)))
       else if (tag === 'component') {
         const is = node.props.find((p) => p.arg?.content === 'is')?.exp?.loc.source ?? ''
@@ -70,6 +73,7 @@ for (const page of files.filter((f) => f.startsWith('pages/') && !f.includes('No
   console.log(`${page.slice(6, -4)}: ${[...names].sort().join(', ')}${parts.some((f) => f in customParts) ? ' + custom ' + parts.filter((f) => f in customParts).map((f) => path.basename(f, '.vue')) : ''}`)
 }
 console.log(`Shell: ${[...new Set(['components/Layouts/AppLayout.vue', 'components/Layouts/AppSidebar.vue', 'components/Layouts/AccountSheet.vue', 'App.vue'].flatMap((f) => [...uses[f]]))].sort().join(', ')}`)
+for (const [pkg, why] of Object.entries(alsoUsed)) console.log(`Package: ${pkg}, ${why}`)
 for (const [f, why] of Object.entries(customParts)) console.log(`Custom: src/${f}, ${why}`)
 console.log(problems.length ? `\n${problems.join('\n')}\n${problems.length} problems` : `\n${files.length} files, no raw controls, drawn charts or off-token colours`)
 process.exit(problems.length ? 1 : 0)

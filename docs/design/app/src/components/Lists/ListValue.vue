@@ -30,9 +30,9 @@ const text = computed(() => {
     <Avatar :label="value" size="sm" class="shrink-0" />
     <span class="truncate text-base">{{ value }}</span>
   </div>
-  <div v-else-if="column.type === 'progress' && value != null" class="flex min-w-0 items-center gap-2">
-    <Progress :value="value" size="sm" class="w-16 shrink-0" :aria-label="column.label" />
-    <span class="text-base tabular-nums">{{ value }}%</span>
+  <div v-else-if="column.type === 'progress' && value != null" class="flex shrink-0 items-center gap-2">
+    <div class="w-14 shrink-0"><Progress :value="value" size="sm" :aria-label="column.label" /></div>
+    <span class="w-9 text-right text-base tabular-nums">{{ value }}%</span>
   </div>
   <div v-else-if="column.type === 'symbol'" class="flex min-w-0 items-center gap-3">
     <SymbolDrawing v-if="symbolSvg[row.name]" :svg="symbolSvg[row.name]" class="size-7 shrink-0" />

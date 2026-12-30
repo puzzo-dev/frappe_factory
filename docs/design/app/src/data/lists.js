@@ -2,11 +2,13 @@
 //   useList({
 //     doctype: list.doctype,
 //     fields: ['name', ...list.columns.map((c) => c.key)],
-//     filters: () => toFrappeFilters([...view.filters, ...filters.value]),
+//     filters: () => toFrappeFilters(filters.value),
 //     orderBy: () => sort.value.map((s) => `${s.key} ${s.direction}`).join(', '),
 //     limit: () => pageLength.value,
 //   })
-// and `frappe.client.get_count` for the total. `loadMore` is its `next`.
+// and `frappe.client.get_count` for the total. `loadMore` is its `next`. The
+// Kanban asks for each column's rows and count, and the Gantt for the records
+// in the dates it shows; both keep the same filters and sort.
 import { computed, reactive, ref, watch } from 'vue'
 import { sampleLists } from '@/sample/lists'
 import { preview } from '@/sample/preview'
@@ -21,22 +23,17 @@ const test = {
   'is set': (a) => a !== '' && a != null,
   'is not set': (a) => a === '' || a == null,
 }
-const matches = (row, f) => f.value === '' || f.value == null ? /set$/.test(f.op) ? test[f.op](row[f.key]) : true : test[f.op](row[f.key], f.value)
+export const passes = (row, f) => f.value === '' || f.value == null ? /set$/.test(f.op) ? test[f.op](row[f.key]) : true : test[f.op](row[f.key], f.value)
 const compare = (a, b) => (typeof a === 'number' && typeof b === 'number' ? a - b : String(a ?? '').localeCompare(String(b ?? ''), 'en', { numeric: true }))
 
-export function useListRows({ list, plant, view, filters, sort }) {
+export function useListRows({ list, plant, filters, sort, all: everything }) {
   const pageLength = ref(20)
   const shown = ref(20)
   watch(list, () => (pageLength.value = 20))
-  watch([pageLength, list, view, filters, sort], () => (shown.value = pageLength.value), { deep: true })
+  watch([pageLength, list, filters, sort], () => (shown.value = pageLength.value), { deep: true })
 
-  const inView = computed(() =>
-    sampleLists[list.value.key].filter(
-      (r) => (!plant.value || r.plant === plant.value) && (view.value?.filters ?? []).every((f) => matches(r, f)),
-    ),
-  )
   const all = computed(() => {
-    const rows = inView.value.filter((r) => filters.value.every((f) => matches(r, f)))
+    const rows = sampleLists[list.value.key].filter((r) => (!plant.value || r.plant === plant.value) && filters.value.every((f) => passes(r, f)))
     return rows.sort((a, b) => {
       for (const s of sort.value) {
         const by = compare(a[s.key], b[s.key])
@@ -45,7 +42,7 @@ export function useListRows({ list, plant, view, filters, sort }) {
       return 0
     })
   })
-  const source = sampleResource(() => all.value.slice(0, shown.value))
+  const source = sampleResource(() => (everything.value ? all.value : all.value.slice(0, shown.value)))
   return reactive({
     data: computed(() => source.data),
     loading: computed(() => source.loading),

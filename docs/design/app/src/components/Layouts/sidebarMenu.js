@@ -7,6 +7,7 @@ export const managementNav = [
       { label: 'Alarms', icon: 'lucide-bell', route: { name: 'Alarms' }, count: 'alarms' },
       { label: 'Interlock trips', icon: 'lucide-octagon-alert', route: { name: 'Trips' }, count: 'trips' },
       { label: 'Production', icon: 'lucide-play', route: { name: 'Production' } },
+      { label: 'Work orders', icon: 'lucide-clipboard-list', route: { name: 'WorkOrders' } },
       { label: 'Downtime', icon: 'lucide-clock', route: { name: 'Downtime' } },
       { label: 'Quality holds', icon: 'lucide-shield', route: { name: 'Holds' }, count: 'holds' },
       { label: 'Maintenance', icon: 'lucide-wrench', route: { name: 'Maintenance' } },
@@ -16,6 +17,8 @@ export const managementNav = [
     label: 'Setup',
     items: [
       { label: 'Plant and kiosk setups', icon: 'lucide-list-tree', route: { name: 'Setups' } },
+      { label: 'Positions', icon: 'lucide-contact', route: { name: 'Positions' } },
+      { label: 'Interlocks', icon: 'lucide-lock', route: { name: 'Interlocks' } },
       { label: 'Symbol library', icon: 'lucide-shapes', route: { name: 'Symbols' } },
     ],
   },
@@ -30,11 +33,12 @@ export const plantNav = (plant, edits) => {
         { label: 'Alarms', icon: 'lucide-bell', route: to('PlantAlarms'), count: 'alarms' },
         { label: 'Interlock trips', icon: 'lucide-octagon-alert', route: to('PlantTrips'), count: 'trips' },
         { label: 'Quality holds', icon: 'lucide-shield', route: to('PlantHolds'), count: 'holds' },
-        { label: 'Production runs', icon: 'lucide-play', route: to('PlantRuns') },
+        { label: 'Production', icon: 'lucide-play', route: to('PlantProduction') },
+        { label: 'Work orders', icon: 'lucide-clipboard-list', route: to('PlantWorkOrders') },
         { label: 'Downtime', icon: 'lucide-clock', route: to('PlantDowntime'), count: 'downtime' },
         { label: 'Resources', icon: 'lucide-droplet', route: to('PlantResources') },
         { label: 'Trends', icon: 'lucide-chart-line', route: to('PlantTrends') },
-        { label: 'Shift handover', icon: 'lucide-clipboard-list', route: to('PlantHandover') },
+        { label: 'Shift handover', icon: 'lucide-handshake', route: to('PlantHandover') },
       ],
     },
     ...(edits
@@ -42,7 +46,9 @@ export const plantNav = (plant, edits) => {
           {
             label: 'Setup',
             items: [
-              { label: 'Devices and tags', icon: 'lucide-cpu', route: to('PlantDevices') },
+              { label: 'Devices', icon: 'lucide-cpu', route: to('PlantDevices') },
+              { label: 'Tags', icon: 'lucide-tag', route: to('PlantTags') },
+              { label: 'Interlocks', icon: 'lucide-lock', route: to('PlantInterlocks') },
               { label: 'Process flow', icon: 'lucide-workflow', route: to('PlantFlow') },
               { label: 'Layouts', icon: 'lucide-layout-dashboard', route: to('PlantLayouts') },
               { label: 'Symbol library', icon: 'lucide-shapes', route: to('PlantSymbols') },

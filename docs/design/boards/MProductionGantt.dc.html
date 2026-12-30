@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phone: Production / Gantt · Frappe Factory</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+@property --fui-spinner-angle{syntax: "<angle>"; inherits: false; initial-value: 0deg;}.b-MProductionGantt [data-sonner-toaster]{position:fixed;width:var(--width);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;box-sizing:border-box;padding:0;margin:0;list-style:none;outline:none;z-index:999999999;transition:transform .4s ease}.b-MProductionGantt [data-sonner-toaster][data-x-position=right]{right:var(--offset-right)}.b-MProductionGantt [data-sonner-toaster][data-y-position=bottom]{bottom:var(--offset-bottom)}.b-MProductionGantt [data-sonner-toaster]{position:fixed;right:var(--mobile-offset-right);left:var(--mobile-offset-left);width:100%}.b-MProductionGantt [data-sonner-toaster][data-y-position=bottom]{bottom:calc(var(--mobile-offset-bottom) + max(env(safe-area-inset-bottom),0px))}.b-MProductionGantt *,.b-MProductionGantt :before,.b-MProductionGantt :after{--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-ring-inset: ;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(147 197 253 / .5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000}.b-MProductionGantt ::backdrop{--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-ring-inset: ;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(147 197 253 / .5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000}.b-MProductionGantt *,.b-MProductionGantt :before,.b-MProductionGantt :after{box-sizing:border-box;border-width:0;border-style:solid;border-color:var(--outline-gray-1)}.b-MProductionGantt :before,.b-MProductionGantt :after{--tw-content: ""}.b-MProductionGantt,.b-MProductionGantt{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji",Segoe UI Symbol,"Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}.b-MProductionGantt{margin:0;line-height:inherit}.b-MProductionGantt h1{font-size:inherit;font-weight:inherit}.b-MProductionGantt a{color:inherit;text-decoration:inherit}.b-MProductionGantt button,.b-MProductionGantt input{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}.b-MProductionGantt button{text-transform:none}.b-MProductionGantt button{-webkit-appearance:button;background-color:transparent;background-image:none}.b-MProductionGantt :-moz-focusring{outline:auto}.b-MProductionGantt :-moz-ui-invalid{box-shadow:none}.b-MProductionGantt ::-webkit-inner-spin-button,.b-MProductionGantt ::-webkit-outer-spin-button{height:auto}.b-MProductionGantt ::-webkit-search-decoration{-webkit-appearance:none}.b-MProductionGantt ::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}.b-MProductionGantt h1{margin:0}.b-MProductionGantt ol{list-style:none;margin:0;padding:0}.b-MProductionGantt input::-moz-placeholder{opacity:1;color:#c7c7c7}.b-MProductionGantt input::placeholder{opacity:1;color:#c7c7c7}.b-MProductionGantt button,.b-MProductionGantt [role=button]{cursor:pointer}.b-MProductionGantt svg{display:block;vertical-align:middle}.b-MProductionGantt [hidden]:where(:not([hidden=until-found])){display:none}.b-MProductionGantt input:where([type=text]){-webkit-appearance:none;-moz-appearance:none;appearance:none;background-color:#fff;border-color:oklch(.683 0 0 / var(--tw-border-opacity, 1));border-width:1px;border-radius:0;padding:.5rem .75rem;font-size:1rem;line-height:1.5rem;--tw-shadow: 0 0 #0000}.b-MProductionGantt input:where([type=text]):focus{outline:2px solid transparent;outline-offset:2px;--tw-ring-inset: var(--tw-empty, );--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: oklch(.587 .174 252.167 / var(--tw-ring-opacity, 1));--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow);border-color:oklch(.587 .174 252.167 / var(--tw-border-opacity, 1))}.b-MProductionGantt input::-moz-placeholder{color:oklch(.683 0 0 / var(--tw-text-opacity, 1));opacity:1}.b-MProductionGantt input::placeholder{color:oklch(.683 0 0 / var(--tw-text-opacity, 1));opacity:1}.b-MProductionGantt ::-webkit-datetime-edit-fields-wrapper{padding:0}.b-MProductionGantt ::-webkit-date-and-time-value{min-height:1.5em;text-align:inherit}.b-MProductionGantt ::-webkit-datetime-edit{display:inline-flex}.b-MProductionGantt ::-webkit-datetime-edit,.b-MProductionGantt ::-webkit-datetime-edit-year-field,.b-MProductionGantt ::-webkit-datetime-edit-month-field,.b-MProductionGantt ::-webkit-datetime-edit-day-field,.b-MProductionGantt ::-webkit-datetime-edit-hour-field,.b-MProductionGantt ::-webkit-datetime-edit-minute-field,.b-MProductionGantt ::-webkit-datetime-edit-second-field,.b-MProductionGantt ::-webkit-datetime-edit-millisecond-field,.b-MProductionGantt ::-webkit-datetime-edit-meridiem-field{padding-top:0;padding-bottom:0}.b-MProductionGantt{font-family:InterVar,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji",Segoe UI Symbol,"Noto Color Emoji";font-optical-sizing:auto}.b-MProductionGantt,.b-MProductionGantt,.b-MProductionGantt button,.b-MProductionGantt span,.b-MProductionGantt div{font-variation-settings:"opsz" 24,"cv11" 1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.b-MProductionGantt :focus-visible{outline:var(--focus-outline-default);outline-offset:0px}.b-MProductionGantt{--surface-base: oklch(1 0 0);--surface-gray-1: oklch(.979 0 0);--surface-gray-2: oklch(.964 0 0);--surface-gray-3: oklch(.946 0 0);--surface-gray-4: oklch(.913 0 0);--surface-gray-8: oklch(.439 0 0);--surface-gray-9: oklch(.341 0 0);--surface-elevation-2: oklch(1 0 0);--surface-elevation-3: oklch(1 0 0);--surface-red-4: oklch(.867 .068 18.55);--surface-green-4: oklch(.872 .084 155.952);--surface-amber-4: oklch(.917 .063 91.484);--ink-gray-4: oklch(.683 0 0);--ink-gray-5: oklch(.586 0 0);--ink-gray-6: oklch(.439 0 0);--ink-gray-7: oklch(.341 0 0);--ink-gray-8: oklch(.205 0 0);--ink-gray-9: oklch(.168 0 0);--outline-gray-1: oklch(.946 0 0);--outline-gray-2: oklch(.913 0 0);--outline-gray-3: oklch(.83 0 0);--outline-gray-4: oklch(.683 0 0);--outline-red-5: oklch(.595 .208 26.283);--outline-green-5: oklch(.67 .124 159.024);--outline-amber-5: oklch(.723 .152 71.82);--elevation-sm: inset 0px .25px 1.5px 0px #ffffff29, 0px 0px 1px 0px #00000033, 0px 1px 3px 0px #00000024;--elevation-base: inset 0px .25px 1.5px 0px #ffffff29, 0px 0px 1.5px 0px #00000029, 0px 2px 5px 0px #00000024;--focus-outline-default: 2px solid #c9c9c9e5;--radius-4: 8px;--radius-full: 9999px}.b-MProductionGantt .text-xs-medium{font-size:12px;line-height:1.35;font-weight:500;letter-spacing:.02em}.b-MProductionGantt .text-xl-semibold{font-size:17px;line-height:1.35;font-weight:600;letter-spacing:.015em}.b-MProductionGantt .truncate{overflow-x:clip;text-overflow:ellipsis;white-space:nowrap;min-width:0;min-height:0}.b-MProductionGantt .lucide-bell:where(:not(svg)){display:block;width:1em;height:1em;flex-shrink:0}.b-MProductionGantt .lucide-chart-gantt:where(:not(svg)){display:block;width:1em;height:1em;flex-shrink:0}.b-MProductionGantt .lucide-chevron-down:where(:not(svg)){display:block;width:1em;height:1em;flex-shrink:0}.b-MProductionGantt .lucide-factory:where(:not(svg)){display:block;width:1em;height:1em;flex-shrink:0}.b-MProductionGantt .lucide-gauge:where(:not(svg)){display:block;width:1em;height:1em;flex-shrink:0}.b-MProductionGantt .lucide-list-filter:where(:not(svg)){display:block;width:1em;height:1em;flex-shrink:0}.b-MProductionGantt .lucide-menu:where(:not(svg)){display:block;width:1em;height:1em;flex-shrink:0}.b-MProductionGantt .pointer-events-none{pointer-events:none}.b-MProductionGantt .fixed{position:fixed}.b-MProductionGantt .absolute{position:absolute}.b-MProductionGantt .relative{position:relative}.b-MProductionGantt .inset-0{inset:0}.b-MProductionGantt .end-0{inset-inline-end:0px}.b-MProductionGantt .left-0{left:0}.b-MProductionGantt .top-0{top:0}.b-MProductionGantt .top-1\/2{top:50%}.b-MProductionGantt .isolate{isolation:isolate}.b-MProductionGantt .-z-10{z-index:-10}.b-MProductionGantt .z-10{z-index:10}.b-MProductionGantt .z-50{z-index:50}.b-MProductionGantt .z-\[1\]{z-index:1}.b-MProductionGantt .mx-\[var\(--\\_page-header-mobile-title-inset\)\]{margin-left:var(--_page-header-mobile-title-inset);margin-right:var(--_page-header-mobile-title-inset)}.b-MProductionGantt .box-border{box-sizing:border-box}.b-MProductionGantt .flex{display:flex}.b-MProductionGantt .inline-flex{display:inline-flex}.b-MProductionGantt .grid{display:grid}.b-MProductionGantt .size-4{width:1rem;height:1rem}.b-MProductionGantt .size-6{width:1.5rem;height:1.5rem}.b-MProductionGantt .h-6\.5{height:1.625rem}.b-MProductionGantt .h-7{height:1.75rem}.b-MProductionGantt .h-\[52px\]{height:52px}.b-MProductionGantt .h-full{height:100%}.b-MProductionGantt .min-h-0{min-height:0px}.b-MProductionGantt .min-h-14{min-height:3.5rem}.b-MProductionGantt .min-h-screen{min-height:1275px}.b-MProductionGantt .w-full{width:100%}.b-MProductionGantt .min-w-0{min-width:0px}.b-MProductionGantt .max-w-\[35\%\]{max-width:35%}.b-MProductionGantt .flex-1{flex:1 1 0%}.b-MProductionGantt .shrink-0{flex-shrink:0}.b-MProductionGantt .-translate-y-1\/2{--tw-translate-y: -50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.b-MProductionGantt .touch-none{touch-action:none}.b-MProductionGantt .select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.b-MProductionGantt .appearance-none{-webkit-appearance:none;-moz-appearance:none;appearance:none}.b-MProductionGantt .auto-cols-fr{grid-auto-columns:minmax(0,1fr)}.b-MProductionGantt .grid-flow-col{grid-auto-flow:column}.b-MProductionGantt .flex-col{flex-direction:column}.b-MProductionGantt .flex-wrap{flex-wrap:wrap}.b-MProductionGantt .items-start{align-items:flex-start}.b-MProductionGantt .items-center{align-items:center}.b-MProductionGantt .justify-end{justify-content:flex-end}.b-MProductionGantt .justify-center{justify-content:center}.b-MProductionGantt .justify-between{justify-content:space-between}.b-MProductionGantt .gap-1{gap:.25rem}.b-MProductionGantt .gap-2{gap:.5rem}.b-MProductionGantt .gap-4{gap:1rem}.b-MProductionGantt .overflow-hidden{overflow:hidden}.b-MProductionGantt .overflow-y-auto{overflow-y:auto}.b-MProductionGantt .overscroll-auto{overscroll-behavior:auto}.b-MProductionGantt .whitespace-nowrap{white-space:nowrap}.b-MProductionGantt .rounded-4{border-radius:var(--radius-4)}.b-MProductionGantt .rounded-\[7px\]{border-radius:7px}.b-MProductionGantt .border{border-width:1px}.b-MProductionGantt .border-0{border-width:0px}.b-MProductionGantt .border-b{border-bottom-width:1px}.b-MProductionGantt .border-t{border-top-width:1px}.b-MProductionGantt .border-\[--surface-gray-2\]{border-color:var(--surface-gray-2)}.b-MProductionGantt .border-outline-gray-1{--tw-border-opacity: 1;border-color:color-mix(in srgb,var(--outline-gray-1, oklch(.946 0 0)) calc(var(--tw-border-opacity, 1) * 100%),transparent)}.b-MProductionGantt .border-outline-gray-2{--tw-border-opacity: 1;border-color:color-mix(in srgb,var(--outline-gray-2, oklch(.913 0 0)) calc(var(--tw-border-opacity, 1) * 100%),transparent)}.b-MProductionGantt .bg-surface-base{--tw-bg-opacity: 1;background-color:color-mix(in srgb,var(--surface-base, oklch(1 0 0)) calc(var(--tw-bg-opacity, 1) * 100%),transparent)}.b-MProductionGantt .bg-surface-elevation-2{--tw-bg-opacity: 1;background-color:color-mix(in srgb,var(--surface-elevation-2, oklch(1 0 0)) calc(var(--tw-bg-opacity, 1) * 100%),transparent)}.b-MProductionGantt .bg-surface-elevation-3{--tw-bg-opacity: 1;background-color:color-mix(in srgb,var(--surface-elevation-3, oklch(1 0 0)) calc(var(--tw-bg-opacity, 1) * 100%),transparent)}.b-MProductionGantt .bg-surface-gray-2{--tw-bg-opacity: 1;background-color:color-mix(in srgb,var(--surface-gray-2, oklch(.964 0 0)) calc(var(--tw-bg-opacity, 1) * 100%),transparent)}.b-MProductionGantt .bg-transparent{background-color:transparent}.b-MProductionGantt .p-0{padding:0}.b-MProductionGantt .p-px{padding:1px}.b-MProductionGantt .px-2{padding-left:.5rem;padding-right:.5rem}.b-MProductionGantt .px-3{padding-left:.75rem;padding-right:.75rem}.b-MProductionGantt .px-4{padding-left:1rem;padding-right:1rem}.b-MProductionGantt .py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.b-MProductionGantt .py-2{padding-top:.5rem;padding-bottom:.5rem}.b-MProductionGantt .py-4{padding-top:1rem;padding-bottom:1rem}.b-MProductionGantt .py-\[5px\]{padding-top:5px;padding-bottom:5px}.b-MProductionGantt .pb-3{padding-bottom:.75rem}.b-MProductionGantt .pe-2{padding-inline-end:.5rem}.b-MProductionGantt .ps-2{padding-inline-start:.5rem}.b-MProductionGantt .pt-4{padding-top:1rem}.b-MProductionGantt .text-center{text-align:center}.b-MProductionGantt .text-base{font-size:14px;line-height:1.35;letter-spacing:.02em;font-weight:420}.b-MProductionGantt .text-sm{font-size:13px;line-height:1.35;letter-spacing:.02em;font-weight:420}.b-MProductionGantt .leading-\[16\.1px\]{line-height:16.1px}.b-MProductionGantt .leading-tight{line-height:1.25}.b-MProductionGantt .leading-tighter{line-height:1.15}.b-MProductionGantt .text-inherit{color:inherit}.b-MProductionGantt .text-ink-gray-5{--tw-text-opacity: 1;color:color-mix(in srgb,var(--ink-gray-5, oklch(.586 0 0)) calc(var(--tw-text-opacity, 1) * 100%),transparent)}.b-MProductionGantt .text-ink-gray-8{--tw-text-opacity: 1;color:color-mix(in srgb,var(--ink-gray-8, oklch(.205 0 0)) calc(var(--tw-text-opacity, 1) * 100%),transparent)}.b-MProductionGantt .text-ink-gray-9{--tw-text-opacity: 1;color:color-mix(in srgb,var(--ink-gray-9, oklch(.168 0 0)) calc(var(--tw-text-opacity, 1) * 100%),transparent)}.b-MProductionGantt .no-underline{text-decoration-line:none}.b-MProductionGantt .placeholder-ink-gray-4::-moz-placeholder{--tw-placeholder-opacity: 1;color:color-mix(in srgb,var(--ink-gray-4, oklch(.683 0 0)) calc(var(--tw-placeholder-opacity, 1) * 100%),transparent)}.b-MProductionGantt .placeholder-ink-gray-4::placeholder{--tw-placeholder-opacity: 1;color:color-mix(in srgb,var(--ink-gray-4, oklch(.683 0 0)) calc(var(--tw-placeholder-opacity, 1) * 100%),transparent)}.b-MProductionGantt .shadow-base{--tw-shadow: var(--elevation-base);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000),var(--tw-ring-shadow, 0 0 #0000),var(--tw-shadow)}.b-MProductionGantt .outline-none{outline:2px solid transparent;outline-offset:2px}.b-MProductionGantt .transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.b-MProductionGantt .transition-\[background-color\,color\,box-shadow\]{transition-property:background-color,color,box-shadow;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.b-MProductionGantt .transition-\[width\,height\,transform\]{transition-property:width,height,transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.b-MProductionGantt .transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.b-MProductionGantt .duration-150{transition-duration:.15s}.b-MProductionGantt .duration-200{transition-duration:.2s}.b-MProductionGantt .ease-\[cubic-bezier\(0\.23\,1\,0\.32\,1\)\]{transition-timing-function:cubic-bezier(.23,1,.32,1)}.b-MProductionGantt .ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.b-MProductionGantt .\[-webkit-overflow-scrolling\:touch\]{-webkit-overflow-scrolling:touch}.b-MProductionGantt .focus\:border-outline-gray-4:focus{--tw-border-opacity: 1;border-color:color-mix(in srgb,var(--outline-gray-4, oklch(.683 0 0)) calc(var(--tw-border-opacity, 1) * 100%),transparent)}.b-MProductionGantt .focus\:bg-surface-base:focus{--tw-bg-opacity: 1;background-color:color-mix(in srgb,var(--surface-base, oklch(1 0 0)) calc(var(--tw-bg-opacity, 1) * 100%),transparent)}.b-MProductionGantt .focus\:shadow-sm:focus{--tw-shadow: var(--elevation-sm);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000),var(--tw-ring-shadow, 0 0 #0000),var(--tw-shadow)}.b-MProductionGantt .focus\:ring-0:focus{--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(0px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow, 0 0 #0000)}.b-MProductionGantt .focus-visible\:ring-0:focus-visible{--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(0px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow, 0 0 #0000)}.b-MProductionGantt .active\:scale-95:active{--tw-scale-x: .95;--tw-scale-y: .95;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.b-MProductionGantt .active\:bg-surface-gray-4:active{--tw-bg-opacity: 1;background-color:color-mix(in srgb,var(--surface-gray-4, oklch(.913 0 0)) calc(var(--tw-bg-opacity, 1) * 100%),transparent)}.b-MProductionGantt .group[data-state=checked]:active .group-\[\[data-state\=checked\]\:active\]\:border-\[color\:var\(--surface-gray-8\)\]{border-color:var(--surface-gray-8)}.b-MProductionGantt .group[data-state=checked]:hover .group-\[\[data-state\=checked\]\:hover\]\:border-\[color\:var\(--surface-gray-9\)\]{border-color:var(--surface-gray-9)}.b-MProductionGantt .data-\[scrolled\]\:after\:border-outline-gray-2[data-scrolled]:after{content:var(--tw-content);--tw-border-opacity: 1;border-color:color-mix(in srgb,var(--outline-gray-2, oklch(.913 0 0)) calc(var(--tw-border-opacity, 1) * 100%),transparent)}.b-MProductionGantt .max-sm\:h-\[calc\(1275px-10\.75rem\)\]{height:calc(1275px - 10.75rem)}.b-MProductionGantt .max-sm\:flex-none{flex:none}.b-MProductionGantt .\[\&\:has\(\:focus-visible\)\]\:ring-2:has(:focus-visible){--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow, 0 0 #0000)}.b-MProductionGantt .\[\&\:has\(\:focus-visible\)\]\:ring-outline-gray-3:has(:focus-visible){--tw-ring-opacity: 1;--tw-ring-color: color-mix(in srgb, var(--outline-gray-3, oklch(.83 0 0)) calc(var(--tw-ring-opacity, 1) * 100%), transparent)}@property --fui-step-arc-angle{syntax: "<angle>"; inherits: false; initial-value: 0deg;}.b-MProductionGantt :where(.gantt-timeline,.gantt-timeline *,.gantt-timeline *:before,.gantt-timeline *:after,.gantt-loading,.gantt-rows-hint,.gantt-rows-hint *){box-sizing:border-box}.b-MProductionGantt :where(.gantt-timeline) .ellipsis{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;vertical-align:middle}.b-MProductionGantt .gantt-timeline-host{position:relative}.b-MProductionGantt .gantt-button{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:4px 8px;border:0;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}.b-MProductionGantt .gantt-button[hidden]{display:none}.b-MProductionGantt .gantt-button:hover{background:var(--surface-gray-2, #f3f3f3)}.b-MProductionGantt .gantt-button .icon{flex-shrink:0;width:16px;height:16px}.b-MProductionGantt .gantt-timeline{position:relative;height:100%;overflow:auto;overflow-anchor:none;direction:ltr;container-type:inline-size;scroll-padding-top:var(--gantt-head-height, 48px)}.b-MProductionGantt .gantt-canvas{position:relative;display:flex;flex-direction:column;min-height:100%}.b-MProductionGantt .gantt-header{position:sticky;top:0;z-index:3;display:flex;flex-shrink:0;height:var(--gantt-head-height, 48px);background:var(--bg-color, #fff);border-bottom:1px solid var(--border-color, #ededed)}.b-MProductionGantt .gantt-name-head{position:sticky;left:0;z-index:1;display:flex;flex-shrink:0;align-items:flex-end;width:var(--gantt-name-width, 280px);padding:0 var(--padding-md, 15px) var(--padding-sm, 7px);background:var(--bg-color, #fff);border-right:1px solid var(--border-color, #ededed);color:var(--ink-gray-6, #525252);font-size:var(--text-sm, 13px);font-weight:var(--font-weight-regular, 420);letter-spacing:.02em;text-align:start}.b-MProductionGantt .gantt-name-label{flex:1;min-width:0;padding-bottom:calc(var(--spacing, .25rem) * .5)}.b-MProductionGantt .gantt-name>.ellipsis{flex:1;min-width:0}.b-MProductionGantt .gantt-name>.ellipsis,.b-MProductionGantt .gantt-edge>.ellipsis{text-align:left;unicode-bidi:plaintext}.b-MProductionGantt .gantt-scale{position:relative;flex-shrink:0}.b-MProductionGantt .gantt-upper{position:absolute;top:calc(var(--spacing, .25rem) * 1.5);padding:0 var(--padding-sm, 7px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--ink-gray-7, #383838);font-size:var(--text-sm, 13px);font-weight:var(--font-weight-medium, 500);letter-spacing:.02em}.b-MProductionGantt .gantt-lower{position:absolute;bottom:calc(var(--spacing, .25rem) * 1.5);display:flex;justify-content:center;color:var(--ink-gray-6, #525252);font-variant-numeric:tabular-nums;font-size:var(--text-xs, 12px);font-weight:var(--font-weight-regular, 420);letter-spacing:.02em}.b-MProductionGantt .gantt-lower span{padding:1px calc(var(--spacing, .25rem) * 1.5);border-radius:var(--radius-full, 9999px)}.b-MProductionGantt .gantt-lower.muted{color:var(--ink-gray-5, #7c7c7c)}.b-MProductionGantt .gantt-scale:not([data-zoom=Day]) .gantt-lower{justify-content:flex-start}.b-MProductionGantt .gantt-body{position:relative;display:flex;flex:1 0 auto;flex-direction:column;overflow-x:clip}.b-MProductionGantt .gantt-body:after{content:"";position:sticky;left:0;z-index:2;flex:1;width:var(--gantt-name-width, 280px);border-right:1px solid var(--border-color, #ededed);background:var(--bg-color, #fff)}.b-MProductionGantt .gantt-grid{position:absolute;top:0;bottom:0;left:var(--gantt-name-width, 280px);pointer-events:none}.b-MProductionGantt .gantt-off{position:absolute;top:0;bottom:0;background:var(--surface-gray-1, #f8f8f8)}.b-MProductionGantt .gantt-today{position:absolute;z-index:1;top:0;bottom:0;width:1px;background:var(--ink-gray-7, #383838)}.b-MProductionGantt .gantt-row{--gantt-label-halo: var(--bg-color, #fff);position:relative;display:flex;flex-shrink:0;height:var(--gantt-row-height, 40px);border-bottom:1px solid var(--border-color, #ededed)}.b-MProductionGantt .gantt-space{flex-shrink:0}.b-MProductionGantt .gantt-name{position:sticky;left:0;z-index:2;display:flex;flex-shrink:0;align-items:center;width:var(--gantt-name-width, 280px);min-width:0;margin-bottom:-1px;padding:0 var(--padding-md, 15px);border:0;border-right:1px solid var(--border-color, #ededed);border-bottom:1px solid var(--border-color, #ededed);background:var(--bg-color, #fff);color:var(--ink-gray-8, #171717);text-align:left;font-family:inherit;font-size:var(--text-base, 14px);font-weight:var(--font-weight-regular, 420);letter-spacing:.02em}.b-MProductionGantt .gantt-name:hover{background:var(--surface-gray-1, #f8f8f8)}.b-MProductionGantt .gantt-lane{position:relative;flex-shrink:0;-webkit-user-select:none;-moz-user-select:none;user-select:none}.b-MProductionGantt .gantt-bar{position:absolute;z-index:1;top:calc((var(--gantt-row-height, 40px) - 24px) / 2);height:24px;overflow:hidden;border:1px solid var(--outline-gray-4, #999999);border-radius:var(--radius-sm, 4px);background:var(--surface-gray-4, #e2e2e2);cursor:pointer}.b-MProductionGantt .gantt-label{z-index:2;position:absolute;top:calc(50% - 10px);line-height:20px;white-space:nowrap;direction:ltr;unicode-bidi:isolate;cursor:pointer;color:var(--ink-gray-7, #383838);font-size:var(--text-sm, 13px);font-weight:var(--font-weight-regular, 420);letter-spacing:.02em}.b-MProductionGantt .gantt-edge{position:absolute;top:50%;z-index:2;display:flex;padding:calc(var(--spacing, .25rem) * .5) calc(var(--spacing, .25rem) * 1.5);border:0;border-radius:var(--radius-full, 9999px);background:var(--gantt-label-halo);color:var(--ink-gray-5, #7c7c7c);white-space:pre;font-variant-numeric:tabular-nums;transform:translateY(-50%);font-family:inherit;font-size:var(--text-xs, 12px);font-weight:var(--font-weight-regular, 420);letter-spacing:.02em}.b-MProductionGantt .gantt-edge[hidden]{display:none}.b-MProductionGantt .gantt-edge:hover{background:var(--surface-gray-2, #f3f3f3);color:var(--ink-gray-7, #383838)}.b-MProductionGantt .gantt-loading{position:absolute;top:calc(var(--gantt-head-height, 48px) + var(--spacing, .25rem) * 2);z-index:4;padding:calc(var(--spacing, .25rem) * .5) calc(var(--spacing, .25rem) * 2.5);border:1px solid var(--border-color, #ededed);border-radius:var(--radius-full, 9999px);background:var(--bg-color, #fff);color:var(--ink-gray-6, #525252);box-shadow:var( --shadow-sm, inset 0px .25px 1.5px 0px #ffffff29, 0px 0px 1px 0px #00000033, 0px 1px 3px 0px #00000024 );pointer-events:none;font-size:var(--text-xs, 12px);font-weight:var(--font-weight-regular, 420);letter-spacing:.02em}.b-MProductionGantt .gantt-timeline-host>.gantt-rows-hint[hidden]{display:none}.b-MProductionGantt .gantt-timeline-host>.gantt-rows-hint{position:absolute;bottom:var(--padding-md, 15px);left:calc(var(--gantt-name-width, 280px) + (100% - var(--gantt-name-width, 280px)) / 2);z-index:4;transform:translate(-50%);box-shadow:var( --shadow-sm, inset 0px .25px 1.5px 0px #ffffff29, 0px 0px 1px 0px #00000033, 0px 1px 3px 0px #00000024 )}.b-MProductionGantt .gantt-rows-hint.gantt-button{background:var(--bg-color, #fff)}.b-MProductionGantt .gantt-rows-hint.gantt-button:hover{background:var(--surface-gray-2, #f3f3f3)}.b-MProductionGantt .gantt-bar{-webkit-user-select:none;-moz-user-select:none;user-select:none}.b-MProductionGantt .gantt-bar.tone-green{border-color:var(--outline-green-5, #43ac79);background:var(--surface-green-4, #a8e6be)}.b-MProductionGantt .gantt-bar.tone-amber{border-color:var(--outline-amber-5, #df9311);background:var(--surface-amber-4, #f3e3b4)}.b-MProductionGantt .gantt-bar.tone-red{border-color:var(--outline-red-5, #e03434);background:var(--surface-red-4, #fdc2c2)}.b-MProductionGantt .gantt-name-head .gantt-toggle-all{margin:0 var(--padding-xs, 5px) calc(var(--spacing, .25rem) * -.5) calc(-1 * var(--padding-xs, 5px))}.b-MProductionGantt .gantt-group{gap:var(--padding-xs, 5px);padding-left:var(--padding-sm, 7px);color:var(--ink-gray-8, #171717)}.b-MProductionGantt .gantt-group>svg{flex-shrink:0;margin:0;color:var(--ink-gray-5, #7c7c7c)}.b-MProductionGantt .gantt-group-label{display:flex;align-items:center;gap:var(--padding-xs, 5px);min-width:0;overflow:hidden;white-space:nowrap;font-size:var(--text-base, 14px);font-weight:var(--font-weight-medium, 500);letter-spacing:.015em}.b-MProductionGantt .gantt-group-count{flex-shrink:0;max-width:65%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-gray-5, #7c7c7c);font-variant-numeric:tabular-nums;font-size:var(--text-sm, 13px);font-weight:var(--font-weight-regular, 420);letter-spacing:.02em}.b-MProductionGantt .gantt-row.in-group .gantt-name{padding-left:calc(var(--padding-md, 15px) + var(--spacing, .25rem) * 5)}.b-MProductionGantt .gantt-timeline-host{--gantt-name-width: 0px}.b-MProductionGantt .gantt-body:after,.b-MProductionGantt .gantt-name-head,.b-MProductionGantt .gantt-row:not(.gantt-group-row):not(.gantt-more-row)>.gantt-name{display:none}.b-MProductionGantt .gantt-group-row>.gantt-name{width:auto;max-width:calc(390px - 32px);padding-right:var(--padding-md, 15px);border-right:0}.b-MProductionGantt .gantt-group-count{max-width:none}.b-MProductionGantt .gantt-rollup-dates{display:none}.b-MProductionGantt .gantt-group-row>.gantt-lane{position:absolute;inset:0 auto 0 0}.b-MProductionGantt .gantt-ghost{position:absolute;top:calc((var(--gantt-row-height, 40px) - 24px) / 2);height:24px;border:1px dashed var(--outline-gray-4, #999999);border-radius:var(--radius-sm, 4px);pointer-events:none}.b-MProductionGantt .gantt-name:focus-visible,.b-MProductionGantt .gantt-bar:focus-visible,.b-MProductionGantt .gantt-edge:focus-visible{outline:var(--focus-outline-default, 2px solid #c9c9c9e5)}.b-MProductionGantt .gantt-name:focus-visible{outline-offset:-2px}.b-MProductionGantt .gantt-tooltip-anchor{position:fixed;pointer-events:none}.b-MProductionGantt .gantt-note.moved{color:var(--ink-gray-5, #7c7c7c)}.b-MProductionGantt .gantt-rollup{position:absolute;top:50%;height:6px;border-radius:3px;background:var(--surface-gray-3, #ededed);transform:translateY(-50%);pointer-events:none}.b-MProductionGantt .gantt-rollup-dates{position:absolute;top:50%;z-index:1;background:var(--gantt-label-halo);color:var(--ink-gray-5, #7c7c7c);white-space:nowrap;transform:translateY(-50%);pointer-events:none;font-size:var(--text-xs, 12px);font-weight:var(--font-weight-regular, 420);letter-spacing:.02em}.b-MProductionGantt .gantt-host{--bg-color: var(--surface-base);--border-color: var(--outline-gray-1);--gantt-name-width: 16rem}.b-MProductionGantt .gantt-host .gantt-note.moved,.b-MProductionGantt .gantt-host .gantt-off{display:none}.b-MProductionGantt .gantt-host .gantt-scale[data-zoom=Hour] .gantt-lower.muted{color:var(--ink-gray-6)}
+.b-MProductionGantt{position:relative;transform:translate(0,0);font-family:Inter,sans-serif}
+.b-MProductionGantt *:not(.flow){animation:none!important;transition:none!important}
+</style>
+</helmet>
+<div class="b-MProductionGantt" data-theme="light" style="width: 390px; height: 1275px; box-sizing: border-box; overflow: hidden"><div id="app" data-v-app=""><section aria-label="Notifications alt+T" aria-live="polite" aria-relevant="additions text" aria-atomic="false"><ol data-sonner-toaster="" data-sonner-theme="light" class="" dir="ltr" data-theme="light" data-rich-colors="false" data-y-position="bottom" data-x-position="right" style="--front-toast-height: 0px; --width: 356px; --gap: 14px; --offset-top: 24px; --offset-right: 24px; --offset-bottom: calc(24px + var(--toast-offset-bottom, 0px)); --offset-left: 24px; --mobile-offset-top: 16px; --mobile-offset-right: 16px; --mobile-offset-bottom: calc(16px + var(--toast-offset-bottom, 0px)); --mobile-offset-left: 16px;"></ol></section><div data-slot="mobile-shell" class="fixed inset-0 flex touch-none flex-col overflow-hidden bg-surface-base text-ink-gray-8"><div class="[@media(display-mode:standalone)]:pt-[env(safe-area-inset-top)]"><header class="z-10 flex h-[52px] flex-col justify-center border-b bg-surface-base px-3"><div class="relative flex h-full w-full items-center" style="--_page-header-mobile-title-inset: 48px;"><h1 class="mx-[var(--\_page-header-mobile-title-inset)] min-w-0 flex-1 truncate text-center text-xl-semibold leading-tight text-ink-gray-9">Production</h1><div class="absolute end-0 top-1/2 z-[1] flex max-w-[35%] -translate-y-1/2 justify-end"></div></div></header></div><main data-slot="mobile-shell-scroll" class="flex-1 overflow-y-auto overscroll-auto bg-surface-base [-webkit-overflow-scrolling:touch]"><span hidden=""></span><div class="flex min-h-0 flex-1 flex-col"><div class="flex items-start justify-between gap-2 px-3 pb-3 pt-4 sm:px-5"><button type="button" data-slot="trigger" id="reka-dropdown-menu-trigger-v-26" aria-haspopup="menu" aria-expanded="false" data-state="closed" data-view-switcher="" class="inline-flex items-center justify-center gap-2 transition-colors shrink-0 text-ink-gray-8 bg-surface-gray-2 hover:bg-surface-gray-3 active:bg-surface-gray-4 h-7 text-base px-2 rounded-4" aria-label="Gantt"><span class="lucide-chart-gantt size-4" aria-hidden="true" style="background: none; mask: none;"> <svg aria-hidden="true" style="display:block;width:100%;height:100%" class="lucide lucide-chart-gantt" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M10 6h8"></path> <path d="M12 16h6"></path> <path d="M3 3v16a2 2 0 0 0 2 2h16"></path> <path d="M8 11h7"></path> </svg></span><span class="truncate leading-tighter">Gantt</span><span class="lucide-chevron-down size-4" aria-hidden="true" style="background: none; mask: none;"> <svg aria-hidden="true" style="display:block;width:100%;height:100%" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="m6 9 6 6 6-6"></path> </svg></span></button><div class="flex min-w-0 flex-wrap items-center gap-2 flex-1"><div class="relative flex items-center w-full sm:w-44"><input type="text" placeholder="Product" class="text-base rounded-4 h-7 py-1.5 ps-2 pe-2 border border-[--surface-gray-2] bg-surface-gray-2 placeholder-ink-gray-4 hover:border-outline-elevation-2 hover:bg-surface-gray-3 focus:bg-surface-base focus:border-outline-gray-4 focus:shadow-sm focus:ring-0 text-ink-gray-8 leading-tighter transition-colors w-full dark:[color-scheme:dark]" id="frappe-ui-v-27" data-slot="control" data-state="valid" data-size="sm" data-variant="subtle" aria-label="Product" value=""></div></div><div class="flex shrink-0 items-center"><button type="button" data-slot="trigger" id="reka-popover-trigger-v-28" aria-haspopup="dialog" aria-expanded="false" data-state="closed" class="inline-flex items-center justify-center gap-2 transition-colors shrink-0 text-ink-gray-8 bg-surface-gray-2 hover:bg-surface-gray-3 active:bg-surface-gray-4 h-7 text-base px-2 rounded-4" aria-label="Filter"><span class="lucide-list-filter size-4" aria-hidden="true" style="background: none; mask: none;"> <svg aria-hidden="true" style="display:block;width:100%;height:100%" class="lucide lucide-list-filter" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M2 5h20"></path> <path d="M6 12h12"></path> <path d="M9 19h6"></path> </svg></span><span class="truncate leading-tighter">Filter</span></button></div></div><div class="flex min-h-0 flex-1 flex-col max-sm:h-[calc(100dvh-10.75rem)] max-sm:flex-none"><div class="gantt-host min-h-0 flex-1 border-t border-outline-gray-1 gantt-timeline-host" style="--gantt-columns-width: 0px;"><div class="gantt-timeline">
+			<div class="gantt-canvas " style="width: calc(var(--gantt-name-width, 280px) + 6336px)">
+				
+			<div class="gantt-header">
+				<div class="gantt-name-head"><button type="button" class="gantt-button gantt-toggle-all" aria-label="Close all groups" data-tooltip="Close all groups"><svg class="icon icon-sm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6l5 5 5-5M7 13l5 5 5-5"></path></svg></button><span class="gantt-name-label ellipsis">Run</span></div>
+				<div class="gantt-scale" data-zoom="Hour" style="width: 6336px; margin-left: -3358.73px;"><div class="gantt-upper" data-x="2112" data-width="1056" style="left: 3038px; max-width: 1056px;">Sat 21 Nov</div><div class="gantt-upper" data-x="3168" data-width="1056" style="left: 3358.73px; max-width: 1056px;">Sun 22 Nov · Today</div><div class="gantt-upper" data-x="4224" data-width="1056" style="left: 4224px; max-width: 1056px">Mon 23 Nov</div><div class="gantt-upper" data-x="5280" data-width="1056" style="left: 5280px; max-width: 1056px">Tue 24 Nov</div><div class="gantt-lower muted " style="left: 2112px; width: 44px"><span>00:00</span></div><div class="gantt-lower muted " style="left: 2156px; width: 44px"><span>01:00</span></div><div class="gantt-lower muted " style="left: 2200px; width: 44px"><span>02:00</span></div><div class="gantt-lower muted " style="left: 2244px; width: 44px"><span>03:00</span></div><div class="gantt-lower muted " style="left: 2288px; width: 44px"><span>04:00</span></div><div class="gantt-lower muted " style="left: 2332px; width: 44px"><span>05:00</span></div><div class="gantt-lower muted " style="left: 2376px; width: 44px"><span>06:00</span></div><div class="gantt-lower muted " style="left: 2420px; width: 44px"><span>07:00</span></div><div class="gantt-lower muted " style="left: 2464px; width: 44px"><span>08:00</span></div><div class="gantt-lower  " style="left: 2508px; width: 44px"><span>09:00</span></div><div class="gantt-lower  " style="left: 2552px; width: 44px"><span>10:00</span></div><div class="gantt-lower  " style="left: 2596px; width: 44px"><span>11:00</span></div><div class="gantt-lower  " style="left: 2640px; width: 44px"><span>12:00</span></div><div class="gantt-lower  " style="left: 2684px; width: 44px"><span>13:00</span></div><div class="gantt-lower  " style="left: 2728px; width: 44px"><span>14:00</span></div><div class="gantt-lower  " style="left: 2772px; width: 44px"><span>15:00</span></div><div class="gantt-lower  " style="left: 2816px; width: 44px"><span>16:00</span></div><div class="gantt-lower  " style="left: 2860px; width: 44px"><span>17:00</span></div><div class="gantt-lower muted " style="left: 2904px; width: 44px"><span>18:00</span></div><div class="gantt-lower muted " style="left: 2948px; width: 44px"><span>19:00</span></div><div class="gantt-lower muted " style="left: 2992px; width: 44px"><span>20:00</span></div><div class="gantt-lower muted " style="left: 3036px; width: 44px"><span>21:00</span></div><div class="gantt-lower muted " style="left: 3080px; width: 44px"><span>22:00</span></div><div class="gantt-lower muted " style="left: 3124px; width: 44px"><span>23:00</span></div><div class="gantt-lower muted " style="left: 3168px; width: 44px"><span>00:00</span></div><div class="gantt-lower muted " style="left: 3212px; width: 44px"><span>01:00</span></div><div class="gantt-lower muted " style="left: 3256px; width: 44px"><span>02:00</span></div><div class="gantt-lower muted " style="left: 3300px; width: 44px"><span>03:00</span></div><div class="gantt-lower muted " style="left: 3344px; width: 44px"><span>04:00</span></div><div class="gantt-lower muted " style="left: 3388px; width: 44px"><span>05:00</span></div><div class="gantt-lower muted " style="left: 3432px; width: 44px"><span>06:00</span></div><div class="gantt-lower muted " style="left: 3476px; width: 44px"><span>07:00</span></div><div class="gantt-lower muted " style="left: 3520px; width: 44px"><span>08:00</span></div><div class="gantt-lower  " style="left: 3564px; width: 44px"><span>09:00</span></div><div class="gantt-lower  " style="left: 3608px; width: 44px"><span>10:00</span></div><div class="gantt-lower  " style="left: 3652px; width: 44px"><span>11:00</span></div><div class="gantt-lower  " style="left: 3696px; width: 44px"><span>12:00</span></div><div class="gantt-lower  " style="left: 3740px; width: 44px"><span>13:00</span></div><div class="gantt-lower  " style="left: 3784px; width: 44px"><span>14:00</span></div><div class="gantt-lower  " style="left: 3828px; width: 44px"><span>15:00</span></div><div class="gantt-lower  " style="left: 3872px; width: 44px"><span>16:00</span></div><div class="gantt-lower  " style="left: 3916px; width: 44px"><span>17:00</span></div><div class="gantt-lower muted " style="left: 3960px; width: 44px"><span>18:00</span></div><div class="gantt-lower muted " style="left: 4004px; width: 44px"><span>19:00</span></div><div class="gantt-lower muted " style="left: 4048px; width: 44px"><span>20:00</span></div><div class="gantt-lower muted " style="left: 4092px; width: 44px"><span>21:00</span></div><div class="gantt-lower muted " style="left: 4136px; width: 44px"><span>22:00</span></div><div class="gantt-lower muted " style="left: 4180px; width: 44px"><span>23:00</span></div><div class="gantt-lower muted " style="left: 4224px; width: 44px"><span>00:00</span></div><div class="gantt-lower muted " style="left: 4268px; width: 44px"><span>01:00</span></div><div class="gantt-lower muted " style="left: 4312px; width: 44px"><span>02:00</span></div><div class="gantt-lower muted " style="left: 4356px; width: 44px"><span>03:00</span></div><div class="gantt-lower muted " style="left: 4400px; width: 44px"><span>04:00</span></div><div class="gantt-lower muted " style="left: 4444px; width: 44px"><span>05:00</span></div><div class="gantt-lower muted " style="left: 4488px; width: 44px"><span>06:00</span></div><div class="gantt-lower muted " style="left: 4532px; width: 44px"><span>07:00</span></div><div class="gantt-lower muted " style="left: 4576px; width: 44px"><span>08:00</span></div><div class="gantt-lower  " style="left: 4620px; width: 44px"><span>09:00</span></div><div class="gantt-lower  " style="left: 4664px; width: 44px"><span>10:00</span></div><div class="gantt-lower  " style="left: 4708px; width: 44px"><span>11:00</span></div><div class="gantt-lower  " style="left: 4752px; width: 44px"><span>12:00</span></div><div class="gantt-lower  " style="left: 4796px; width: 44px"><span>13:00</span></div><div class="gantt-lower  " style="left: 4840px; width: 44px"><span>14:00</span></div><div class="gantt-lower  " style="left: 4884px; width: 44px"><span>15:00</span></div><div class="gantt-lower  " style="left: 4928px; width: 44px"><span>16:00</span></div><div class="gantt-lower  " style="left: 4972px; width: 44px"><span>17:00</span></div><div class="gantt-lower muted " style="left: 5016px; width: 44px"><span>18:00</span></div><div class="gantt-lower muted " style="left: 5060px; width: 44px"><span>19:00</span></div><div class="gantt-lower muted " style="left: 5104px; width: 44px"><span>20:00</span></div><div class="gantt-lower muted " style="left: 5148px; width: 44px"><span>21:00</span></div><div class="gantt-lower muted " style="left: 5192px; width: 44px"><span>22:00</span></div><div class="gantt-lower muted " style="left: 5236px; width: 44px"><span>23:00</span></div><div class="gantt-lower muted " style="left: 5280px; width: 44px"><span>00:00</span></div><div class="gantt-lower muted " style="left: 5324px; width: 44px"><span>01:00</span></div><div class="gantt-lower muted " style="left: 5368px; width: 44px"><span>02:00</span></div><div class="gantt-lower muted " style="left: 5412px; width: 44px"><span>03:00</span></div><div class="gantt-lower muted " style="left: 5456px; width: 44px"><span>04:00</span></div><div class="gantt-lower muted " style="left: 5500px; width: 44px"><span>05:00</span></div><div class="gantt-lower muted " style="left: 5544px; width: 44px"><span>06:00</span></div><div class="gantt-lower muted " style="left: 5588px; width: 44px"><span>07:00</span></div><div class="gantt-lower muted " style="left: 5632px; width: 44px"><span>08:00</span></div><div class="gantt-lower  " style="left: 5676px; width: 44px"><span>09:00</span></div><div class="gantt-lower  " style="left: 5720px; width: 44px"><span>10:00</span></div><div class="gantt-lower  " style="left: 5764px; width: 44px"><span>11:00</span></div><div class="gantt-lower  " style="left: 5808px; width: 44px"><span>12:00</span></div><div class="gantt-lower  " style="left: 5852px; width: 44px"><span>13:00</span></div><div class="gantt-lower  " style="left: 5896px; width: 44px"><span>14:00</span></div><div class="gantt-lower  " style="left: 5940px; width: 44px"><span>15:00</span></div><div class="gantt-lower  " style="left: 5984px; width: 44px"><span>16:00</span></div><div class="gantt-lower  " style="left: 6028px; width: 44px"><span>17:00</span></div><div class="gantt-lower muted " style="left: 6072px; width: 44px"><span>18:00</span></div><div class="gantt-lower muted " style="left: 6116px; width: 44px"><span>19:00</span></div><div class="gantt-lower muted " style="left: 6160px; width: 44px"><span>20:00</span></div><div class="gantt-lower muted " style="left: 6204px; width: 44px"><span>21:00</span></div><div class="gantt-lower muted " style="left: 6248px; width: 44px"><span>22:00</span></div><div class="gantt-lower muted " style="left: 6292px; width: 44px"><span>23:00</span></div></div>
+			</div>
+				<div class="gantt-body" role="list">
+					<div class="gantt-grid" style="width: 6336px; margin-left: -3358.73px;">
+			<div class="gantt-off" style="left: 2112px; width: 396px"></div><div class="gantt-off" style="left: 2904px; width: 264px"></div><div class="gantt-off" style="left: 3168px; width: 396px"></div><div class="gantt-off" style="left: 3960px; width: 264px"></div><div class="gantt-off" style="left: 4224px; width: 396px"></div><div class="gantt-off" style="left: 5016px; width: 264px"></div><div class="gantt-off" style="left: 5280px; width: 396px"></div><div class="gantt-off" style="left: 6072px; width: 264px"></div>
+			<div class="gantt-today" style="left: 3553.733333333333px"></div></div><div class="gantt-row gantt-group-row" data-row-group="koyo-1" role="listitem" aria-setsize="25" aria-posinset="1" style="margin-top: 0px;">
+				<button type="button" class="gantt-name gantt-group" data-group="koyo-1" aria-expanded="true">
+					<svg class="icon icon-sm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+					<span class="gantt-group-label">Koyo 1</span>
+					<span class="gantt-group-count">8</span>
+				</button>
+				<div class="gantt-lane" style="width: 6336px; margin-left: -3358.73px;"><div class="gantt-rollup " style="left: 1685.2px; width: 343.20000000000005px" data-tooltip="20 – 22 Nov"></div><div class="gantt-rollup " style="left: 2029.8666666666668px; width: 332.93333333333294px" data-tooltip="20 – 22 Nov"></div><div class="gantt-rollup " style="left: 2382.6px; width: 341px" data-tooltip="20 – 22 Nov"></div><div class="gantt-rollup " style="left: 2751.4666666666667px; width: 331.4666666666667px" data-tooltip="20 – 22 Nov"></div><div class="gantt-rollup " style="left: 3095.4px; width: 313.1333333333332px" data-tooltip="20 – 22 Nov"></div><div class="gantt-rollup " style="left: 3432px; width: 121.73333333333312px" data-tooltip="20 – 22 Nov"></div><span class="gantt-rollup-dates" style="left: 3561.733333333333px">20 – 22 Nov</span></div>
+			</div><div class="gantt-row in-group " data-id="RUN-0412" data-row-group="koyo-1" role="listitem" aria-setsize="25" aria-posinset="2" style="margin-top: 0px;">
+				
+			<button type="button" class="gantt-name " data-id="RUN-0412">
+				<span class="ellipsis">RUN-0412, morning</span>
+			</button>
+				<div class="gantt-lane" style="width: 6336px; margin-left: -3358.73px;">
+					<div class="gantt-ghost " style="left: 3432px; width: 352px"></div>
+					
+					<div class="gantt-bar tone-red " role="button" data-id="RUN-0412" aria-label="RUN-0412, morning, 22 Nov, 06:00–08:46, Stopped by trip, drawn against its plan" style="left: 3432px; width: 121.73333333333312px">
+					
+					
+					
+					
+					
+				</div>
+					<span class="gantt-label " style="left: 3561.733333333333px"><bdi>RUN-0412, morning</bdi><span class="gantt-note moved"> · <bdi>drawn against its plan</bdi></span></span>
+					<button type="button" class="gantt-edge" data-id="RUN-0412" hidden=""></button>
+				</div>
+			</div><div class="gantt-row in-group " data-id="RUN-0411" data-row-group="koyo-1" role="listitem" aria-setsize="25" aria-posinset="3" style="margin-top: 0px;">
+				
+			<button type="button" class="gantt-name " data-id="RUN-0411">
+				<span class="ellipsis">RUN-0411, night</span>
+			</button>
+				<div class="gantt-lane" style="width: 6336px; margin-left: -3358.73px;">
+					<div class="gantt-ghost " style="left: 3080px; width: 352px"></div>
+					
+					<div class="gantt-bar  " role="button" data-id="RUN-0411" aria-label="RUN-0411, night, 21 Nov, 22:21 – 22 Nov, 05:28, Completed, drawn against its plan" style="left: 3095.4px; width: 313.1333333333332px">
+					
+					
+					
+					
+					
+				</div>
+					<span class="gantt-label " style="left: 3416.5333333333333px"><bdi>RUN-0411, night</bdi><span class="gantt-note moved"> · <bdi>drawn against its plan</bdi></span></span>
+					<button type="button" class="gantt-edge" data-id="RUN-0411" hidden=""></button>
+				</div>
+			</div><div class="gantt-row in-group " data-id="RUN-0410" data-row-group="koyo-1" role="listitem" aria-setsize="25" aria-posinset="4" style="margin-top: 0px;">
+				
+			<button type="button" class="gantt-name " data-id="RUN-0410">
+				<span class="ellipsis">RUN-0410, afternoon</span>
+			</button>
+				<div class="gantt-lane" style="width: 6336px; margin-left: -3358.73px;">
+					<div class="gantt-ghost " style="left: 2728px; width: 352px"></div>
+					
+					<div class="gantt-bar  " role="button" data-id="RUN-0410" aria-label="RUN-0410, afternoon, 21 Nov, 14:32–22:04, Completed, drawn against its plan" style="left: 2751.4666666666667px; width: 331.4666666666667px">
+					
+					
+					
+					
+					
+				</div>
+					<span class="gantt-label " style="left: 3090.9333333333334px" hidden=""><bdi>RUN-0410, afternoon</bdi><span class="gantt-note moved"> · <bdi>drawn against its plan</bdi></span></span>
+					<button type="button" class="gantt-edge" data-id="RUN-0410" data-side="left" style="left: 3364.73px; max-width: 366px;">‹ <span class="ellipsis">RUN-0410, afternoon</span> · 21 Nov, 22:04</button>
+				</div>
+			</div><div class="gantt-row in-group " data-id="RUN-0409" data-row-group="koyo-1" role="listitem" aria-setsize="25" aria-posinset="5" style="margin-top: 0px;">
+				
+			<button type="button" class="gantt-name " data-id="RUN-0409">
+				<span class="ellipsis">RUN-0409, morning</span>
+			</button>
+				<div class="gantt-lane" style="width: 6336px; margin-left: -3358.73px;">
+					<div class="gantt-ghost " style="left: 2376px; width: 352px"></div>
+					
+					<div class="gantt-bar  " role="button" data-id="RUN-0409" aria-label="RUN-0409, morning, 21 Nov, 06:09–13:54, Completed, drawn against its plan" style="left: 2382.6px; width: 341px">
+					
+					
+					
+					
+					
+				</div>
+					<span class="gantt-label " style="left: 2731.6px" hidden=""><bdi>RUN-0409, morning</bdi><span class="gantt-note moved"> · <bdi>drawn against its plan</bdi></span></span>
+					<button type="button" class="gantt-edge" data-id="RUN-0409" data-side="left" style="left: 3364.73px; max-width: 366px;">‹ <span class="ellipsis">RUN-0409, morning</span> · 21 Nov, 13:54</button>
+				</div>
+			</div><div class="gantt-row in-group " data-id="RUN-0408" data-row-group="koyo-1" role="listitem" aria-setsize="25" aria-posinset="6" style="margin-top: 0px;">
+				
+			<button type="button" class="gantt-name " data-id="RUN-0408">
+				<span class="ellipsis">RUN-0408, night</span>
+			</button>
+				<div class="gantt-lane" style="width: 6336px; margin-left: -3358.73px;">
+					<div class="gantt-ghost " style="left: 2024px; width: 352px"></div>
+					
+					<div class="gantt-bar  " role="button" data-id="RUN-0408" aria-label="RUN-0408, night, 20 Nov, 22:20 – 21 Nov, 05:16, Completed, drawn against its plan" style="left: 2038.6666666666667px; width: 305.06666666666683px">
+					
+					
+					
+					
+					
+				</div>
+					<span class="gantt-label " style="left: 2351.7333333333336px" hidden=""><bdi>RUN-0408, night</bdi><span class="gantt-note moved"> · <bdi>drawn against its plan</bdi></span></span>
+					<button type="button" class="gantt-edge" data-id="RUN-0408" data-side="left" style="left: 3364.73px; max-width: 366px;">‹ <span class="ellipsis">RUN-0408, night</span> · 21 Nov, 05:16</button>
+				</div>
+			</div><div class="gantt-row in-group " data-id="RUN-0406" data-row-group="koyo-1" role="listitem" aria-setsize="25" aria-posinset="7" style="margin-top: 0px;">
+				
+			<button type="button" class="gantt-name " data-id="RUN-0406">
+				<span class="ellipsis">RUN-0406, night</span>
+			</button>
+				<div class="gantt-lane" style="width: 6336px; margin-left: -3358.73px;">
+					<div class="gantt-ghost " style="left: 2024px; width: 352px"></div>
+					
+					<div class="gantt-bar  " role="button" data-id="RUN-0406" aria-label="RUN-0406, night, 20 Nov, 22:08 – 21 Nov, 05:42, Completed, drawn against its plan" style="left: 2029.8666666666668px; width: 332.93333333333294px">
+					
+					
+					
+					
+					
+				</div>
+					<span class="gantt-label " style="left: 2370.7999999999997px" hidden=""><bdi>RUN-0406, night</bdi><span class="gantt-note moved"> · <bdi>drawn against its plan</bdi></span></span>
+					<button type="button" class="gantt-edge" data-id="RUN-0406" data-side="left" style="left: 3364.73px; max-width: 366px;">‹ <span class="ellipsis">RUN-0406, night</span> · 21 Nov, 05:42</button>
+				</div>
+			</div><div class="gantt-row in-group " data-id="RUN-0407" data-row-group="koyo-1" role="listitem" aria-setsize="25" aria-posinset="8" style="margin-top: 0px;">
+				
+			<button type="button" class="gantt-name " data-id="RUN-0407">
+				<span class="ellipsis">RUN-0407, afternoon</span>
+			</button>
+				<div class="gantt-lane" style="width: 6336px; margin-left: -3358.73px;">
+					<div class="gantt-ghost " style="left: 1672px; width: 352px"></div>
+					
+					<div class="gantt-bar tone-amber " role="button" data-id="RUN-0407" aria-label="RUN-0407, afternoon, 20 Nov, 14:31–21:52, Not posted, drawn against its plan" style="left: 1694.7333333333333px; width: 323.4000000000001px">
+					
+					
+					
+					
+					
+				</div>
+					<span class="gantt-label " style="left: 2026.1333333333334px" hidden=""><bdi>RUN-0407, afternoon</bdi><span class="gantt-note moved"> · <bdi>drawn against its plan</bdi></span></span>
+					<button type="button" class="gantt-edge" data-id="RUN-0407" data-side="left" style="left: 3364.73px; max-width: 366px;">‹ <span class="ellipsis">RUN-0407, afternoon</span> · 20 Nov, 21:52</button>
+				</div>
+			</div><div class="gantt-row in-group " data-id="RUN-0402" data-row-group="koyo-1" role="listitem" aria-setsize="25" aria-posinset="9" style="margin-top: 0px;">
+				
+			<button type="button" class="gantt-name " data-id="RUN-0402">
+				<span class="ellipsis">RUN-0402, afternoon</span>
+			</button>
+				<div class="gantt-lane" style="width: 6336px; margin-left: -3358.73px;">
+					<div class="gantt-ghost " style="left: 1672px; width: 352px"></div>
+					
+					<div class="gantt-bar  " role="button" data-id="RUN-0402" aria-label="RUN-0402, afternoon, 20 Nov, 14:18–22:06, Completed, drawn against its plan" style="left: 1685.2px; width: 343.20000000000005px">
+					
+					
+					
+					
+					
+				</div>
+					<span class="gantt-label " style="left: 2036.4px" hidden=""><bdi>RUN-0402, afternoon</bdi><span class="gantt-note moved"> · <bdi>drawn against its plan</bdi></span></span>
+					<button type="button" class="gantt-edge" data-id="RUN-0402" data-side="left" style="left: 3364.73px; max-width: 366px;">‹ <span class="ellipsis">RUN-0402, afternoon</span> · 20 Nov, 22:06</button>
+				</div>
+			</div><div class="gantt-row gantt-group-row" data-row-group="oil-mill" role="listitem" aria-setsize="25" aria-posinset="10" style="margin-top: 0px;">
+				<button type="button" class="gantt-name gantt-group" data-group="oil-mill" aria-expanded="true">
+					<svg class="icon icon-sm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+					<span class="gantt-group-label">Oil mill</span>
+					<span class="gantt-group-count">2</span>
+				</button>
+				<div class="gantt-lane" style="width: 6336px; margin-left: -3358.73px;"><div class="gantt-rollup " style="left: 2029.1333333333332px; width: 324.8666666666668px" data-tooltip="20 – 22 Nov"></div><div class="gantt-rollup " style="left: 3432px; width: 121.73333333333312px" data-tooltip="20 – 22 Nov"></div><span class="gantt-rollup-dates" style="left: 3561.733333333333px">20 – 22 Nov</span></div>
+			</div><div class="gantt-row in-group " data-id="RUN-0118" data-row-group="oil-mill" role="listitem" aria-setsize="25" aria-posinset="11" style="margin-top: 0px;">
+				
+			<button type="button" class="gantt-name " data-id="RUN-0118">
+				<span class="ellipsis">RUN-0118, morning</span>
+			</button>
+				<div class="gantt-lane" style="width: 6336px; margin-left: -3358.73px;">
+					<div class="gantt-ghost " style="left: 3432px; width: 352px"></div>
+					
+					<div class="gantt-bar tone-green " role="button" data-id="RUN-0118" aria-label="RUN-0118, morning, 22 Nov, 06:00–08:46, Running, drawn against its plan" style="left: 3432px; width: 121.73333333333312px">
+					
+					
+					
+					
+					
+				</div>
+					<span class="gantt-label " style="left: 3561.733333333333px"><bdi>RUN-0118, morning</bdi><span class="gantt-note moved"> · <bdi>drawn against its plan</bdi></span></span>
+					<button type="button" class="gantt-edge" data-id="RUN-0118" hidden=""></button>
+				</div>
+			</div><div class="gantt-row in-group " data-id="RUN-0403" data-row-group="oil-mill" role="listitem" aria-setsize="25" aria-posinset="12" style="margin-top: 0px;">
+				
+			<button type="button" class="gantt-name " data-id="RUN-0403">
+				<span class="ellipsis">RUN-0403, night</span>
+			</button>
+				<div class="gantt-lane" style="width: 6336px; margin-left: -3358.73px;">
+					<div class="gantt-ghost " style="left: 2024px; width: 352px"></div>
+					
+					<div class="gantt-bar  " role="button" data-id="RUN-0403" aria-label="RUN-0403, night, 20 Nov, 22:07 – 21 Nov, 05:30, Completed, drawn against its plan" style="left: 2029.1333333333332px; width: 324.8666666666668px">
+					
+					
+					
+					
+					
+				</div>
+					<span class="gantt-label " style="left: 2362px" hidden=""><bdi>RUN-0403, night</bdi><span class="gantt-note moved"> · <bdi>drawn against its plan</bdi></span></span>
+					<button type="button" class="gantt-edge" data-id="RUN-0403" data-side="left" style="left: 3364.73px; max-width: 366px;">‹ <span class="ellipsis">RUN-0403, night</span> · 21 Nov, 05:30</button>
+				</div>
+			</div><div class="gantt-row gantt-group-row" data-row-group="plant-b" role="listitem" aria-setsize="25" aria-posinset="13" style="margin-top: 0px;">
+				<button type="button" class="gantt-name gantt-group" data-group="plant-b" aria-expanded="true">
+					<svg class="icon icon-sm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+					<span class="gantt-group-label">Plant B</span>
+					<span class="gantt-group-count">2</span>
+				</button>
+				<div class="gantt-lane" style="width: 6336px; margin-left: -3358.73px;"><div class="gantt-rollup " style="left: 1685.9333333333334px; width: 351.26666666666665px" data-tooltip="20 – 22 Nov"></div><div class="gantt-rollup " style="left: 3432px; width: 121.73333333333312px" data-tooltip="20 – 22 Nov"></div><span class="gantt-rollup-dates" style="left: 3561.733333333333px">20 – 22 Nov</span></div>
+			</div><div class="gantt-row in-group " data-id="RUN-0790" data-row-group="plant-b" role="listitem" aria-setsize="25" aria-posinset="14" style="margin-top: 0px;">
+				
+			<button type="button" class="gantt-name " data-id="RUN-0790">
+				<span class="ellipsis">RUN-0790, morning</span>
+			</button>
+				<div class="gantt-lane" style="width: 6336px; margin-left: -3358.73px;">
+					<div class="gantt-ghost " style="left: 3432px; width: 352px"></div>
+					
+					<div class="gantt-bar tone-green " role="button" data-id="RUN-0790" aria-label="RUN-0790, morning, 22 Nov, 06:00–08:46, Running, drawn against its plan" style="left: 3432px; width: 121.73333333333312px">
+					
+					
+					
+					
+					
+				</div>
+					<span class="gantt-label " style="left: 3561.733333333333px"><bdi>RUN-0790, morning</bdi><span class="gantt-note moved"> · <bdi>drawn against its plan</bdi></span></span>
+					<button type="button" class="gantt-edge" data-id="RUN-0790" hidden=""></button>
+				</div>
+			</div><div class="gantt-row in-group " data-id="RUN-0405" data-row-group="plant-b" role="listitem" aria-setsize="25" aria-posinset="15" style="margin-top: 0px;">
+				
+			<button type="button" class="gantt-name " data-id="RUN-0405">
+				<span class="ellipsis">RUN-0405, afternoon</span>
+			</button>
+				<div class="gantt-lane" style="width: 6336px; margin-left: -3358.73px;">
+					<div class="gantt-ghost " style="left: 1672px; width: 352px"></div>
+					
+					<div class="gantt-bar  " role="button" data-id="RUN-0405" aria-label="RUN-0405, afternoon, 20 Nov, 14:19–22:18, Completed, drawn against its plan" style="left: 1685.9333333333334px; width: 351.26666666666665px">
+					
+					
+					
+					
+					
+				</div>
+					<span class="gantt-label " style="left: 2045.2px" hidden=""><bdi>RUN-0405, afternoon</bdi><span class="gantt-note moved"> · <bdi>drawn against its plan</bdi></span></span>
+					<button type="button" class="gantt-edge" data-id="RUN-0405" data-side="left" style="left: 3364.73px; max-width: 366px;">‹ <span class="ellipsis">RUN-0405, afternoon</span> · 20 Nov, 22:18</button>
+				</div>
+			</div><div class="gantt-row gantt-group-row" data-row-group="plant-d" role="listitem" aria-setsize="25" aria-posinset="16" style="margin-top: 0px;">
+				<button type="button" class="gantt-name gantt-group" data-group="plant-d" aria-expanded="true">
+					<svg class="icon icon-sm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+					<span class="gantt-group-label">Plant D</span>
+					<span class="gantt-group-count">1</span>
+				</button>
+				<div class="gantt-lane" style="width: 6336px; margin-left: -3358.73px;"><div class="gantt-rollup " style="left: 2028.4px; width: 316.7999999999997px" data-tooltip="20 – 21 Nov"></div><span class="gantt-rollup-dates" style="left: 2353.2px" hidden="">20 – 21 Nov</span></div>
+			</div><div class="gantt-row in-group " data-id="RUN-0400" data-row-group="plant-d" role="listitem" aria-setsize="25" aria-posinset="17" style="margin-top: 0px;">
+				
+			<button type="button" class="gantt-name " data-id="RUN-0400">
+				<span class="ellipsis">RUN-0400, night</span>
+			</button>
+				<div class="gantt-lane" style="width: 6336px; margin-left: -3358.73px;">
+					<div class="gantt-ghost " style="left: 2024px; width: 352px"></div>
+					
+					<div class="gantt-bar  " role="button" data-id="RUN-0400" aria-label="RUN-0400, night, 20 Nov, 22:06 – 21 Nov, 05:18, Completed, drawn against its plan" style="left: 2028.4px; width: 316.7999999999997px">
+					
+					
+					
+					
+					
+				</div>
+					<span class="gantt-label " style="left: 2353.2px" hidden=""><bdi>RUN-0400, night</bdi><span class="gantt-note moved"> · <bdi>drawn against its plan</bdi></span></span>
+					<button type="button" class="gantt-edge" data-id="RUN-0400" data-side="left" style="left: 3364.73px; max-width: 366px;">‹ <span class="ellipsis">RUN-0400, night</span> · 21 Nov, 05:18</button>
+				</div>
+			</div><div class="gantt-row gantt-group-row" data-row-group="poultry-farm" role="listitem" aria-setsize="25" aria-posinset="18" style="margin-top: 0px;">
+				<button type="button" class="gantt-name gantt-group" data-group="poultry-farm" aria-expanded="true">
+					<svg class="icon icon-sm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+					<span class="gantt-group-label">Poultry farm</span>
+					<span class="gantt-group-count">3</span>
+				</button>
+				<div class="gantt-lane" style="width: 6336px; margin-left: -3358.73px;"><div class="gantt-rollup " style="left: 970.9333333333333px; width: 354.9333333333333px" data-tooltip="19 – 22 Nov"></div><div class="gantt-rollup " style="left: 1341.2666666666667px; width: 327.79999999999995px" data-tooltip="19 – 22 Nov"></div><div class="gantt-rollup " style="left: 3410px; width: 143.73333333333312px" data-tooltip="19 – 22 Nov"></div><span class="gantt-rollup-dates" style="left: 3561.733333333333px">19 – 22 Nov</span></div>
+			</div><div class="gantt-row in-group " data-id="RUN-0051" data-row-group="poultry-farm" role="listitem" aria-setsize="25" aria-posinset="19" style="margin-top: 0px;">
+				
+			<button type="button" class="gantt-name " data-id="RUN-0051">
+				<span class="ellipsis">RUN-0051, morning</span>
+			</button>
+				<div class="gantt-lane" style="width: 6336px; margin-left: -3358.73px;">
+					<div class="gantt-ghost " style="left: 3432px; width: 352px"></div>
+					
+					<div class="gantt-bar tone-green " role="button" data-id="RUN-0051" aria-label="RUN-0051, morning, 22 Nov, 05:30–08:46, Running, drawn against its plan" style="left: 3410px; width: 143.73333333333312px">
+					
+					
+					
+					
+					
+				</div>
+					<span class="gantt-label " style="left: 3561.733333333333px"><bdi>RUN-0051, morning</bdi><span class="gantt-note moved"> · <bdi>drawn against its plan</bdi></span></span>
+					<button type="button" class="gantt-edge" data-id="RUN-0051" hidden=""></button>
+				</div>
+			</div><div class="gantt-row in-group " data-id="RUN-0401" data-row-group="poultry-farm" role="listitem" aria-setsize="25" aria-posinset="20" style="margin-top: 0px;">
+				
+			<button type="button" class="gantt-name " data-id="RUN-0401">
+				<span class="ellipsis">RUN-0401, morning</span>
+			</button>
+				<div class="gantt-lane" style="width: 6336px; margin-left: -3358.73px;">
+					<div class="gantt-ghost " style="left: 1320px; width: 352px"></div>
+					
+					<div class="gantt-bar  " role="button" data-id="RUN-0401" aria-label="RUN-0401, morning, 20 Nov, 06:29–13:56, Completed, drawn against its plan" style="left: 1341.2666666666667px; width: 327.79999999999995px">
+					
+					
+					
+					
+					
+				</div>
+					<span class="gantt-label " style="left: 1677.0666666666666px" hidden=""><bdi>RUN-0401, morning</bdi><span class="gantt-note moved"> · <bdi>drawn against its plan</bdi></span></span>
+					<button type="button" class="gantt-edge" data-id="RUN-0401" data-side="left" style="left: 3364.73px; max-width: 366px;">‹ <span class="ellipsis">RUN-0401, morning</span> · 20 Nov, 13:56</button>
+				</div>
+			</div><div class="gantt-row in-group " data-id="RUN-0394" data-row-group="poultry-farm" role="listitem" aria-setsize="25" aria-posinset="21" style="margin-top: 0px;">
+				
+			<button type="button" class="gantt-name " data-id="RUN-0394">
+				<span class="ellipsis">RUN-0394, night</span>
+			</button>
+				<div class="gantt-lane" style="width: 6336px; margin-left: -3358.73px;">
+					<div class="gantt-ghost " style="left: 968px; width: 352px"></div>
+					
+					<div class="gantt-bar  " role="button" data-id="RUN-0394" aria-label="RUN-0394, night, 19 Nov, 22:04 – 20 Nov, 06:08, Completed, drawn against its plan" style="left: 970.9333333333333px; width: 354.9333333333333px">
+					
+					
+					
+					
+					
+				</div>
+					<span class="gantt-label " style="left: 1333.8666666666666px" hidden=""><bdi>RUN-0394, night</bdi><span class="gantt-note moved"> · <bdi>drawn against its plan</bdi></span></span>
+					<button type="button" class="gantt-edge" data-id="RUN-0394" data-side="left" style="left: 3364.73px; max-width: 366px;">‹ <span class="ellipsis">RUN-0394, night</span> · 20 Nov, 06:08</button>
+				</div>
+			</div><div class="gantt-row gantt-group-row" data-row-group="rice-mill" role="listitem" aria-setsize="25" aria-posinset="22" style="margin-top: 0px;">
+				<button type="button" class="gantt-name gantt-group" data-group="rice-mill" aria-expanded="true">
+					<svg class="icon icon-sm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+					<span class="gantt-group-label">Rice mill</span>
+					<span class="gantt-group-count">3</span>
+				</button>
+				<div class="gantt-lane" style="width: 6336px; margin-left: -3358.73px;"><div class="gantt-rollup " style="left: 971.6666666666666px; width: 362.9999999999999px" data-tooltip="19 – 22 Nov"></div><div class="gantt-rollup " style="left: 1342px; width: 315.33333333333326px" data-tooltip="19 – 22 Nov"></div><div class="gantt-rollup " style="left: 3432px; width: 121.73333333333312px" data-tooltip="19 – 22 Nov"></div><span class="gantt-rollup-dates" style="left: 3561.733333333333px">19 – 22 Nov</span></div>
+			</div><div class="gantt-row in-group " data-id="RUN-0233" data-row-group="rice-mill" role="listitem" aria-setsize="25" aria-posinset="23" style="margin-top: 0px;">
+				
+			<button type="button" class="gantt-name " data-id="RUN-0233">
+				<span class="ellipsis">RUN-0233, morning</span>
+			</button>
+				<div class="gantt-lane" style="width: 6336px; margin-left: -3358.73px;">
+					<div class="gantt-ghost " style="left: 3432px; width: 352px"></div>
+					
+					<div class="gantt-bar tone-green " role="button" data-id="RUN-0233" aria-label="RUN-0233, morning, 22 Nov, 06:00–08:46, Running, drawn against its plan" style="left: 3432px; width: 121.73333333333312px">
+					
+					
+					
+					
+					
+				</div>
+					<span class="gantt-label " style="left: 3561.733333333333px"><bdi>RUN-0233, morning</bdi><span class="gantt-note moved"> · <bdi>drawn against its plan</bdi></span></span>
+					<button type="button" class="gantt-edge" data-id="RUN-0233" hidden=""></button>
+				</div>
+			</div><div class="gantt-row in-group " data-id="RUN-0404" data-row-group="rice-mill" role="listitem" aria-setsize="25" aria-posinset="24" style="margin-top: 0px;">
+				
+			<button type="button" class="gantt-name " data-id="RUN-0404">
+				<span class="ellipsis">RUN-0404, morning</span>
+			</button>
+				<div class="gantt-lane" style="width: 6336px; margin-left: -3358.73px;">
+					<div class="gantt-ghost " style="left: 1320px; width: 352px"></div>
+					
+					<div class="gantt-bar  " role="button" data-id="RUN-0404" aria-label="RUN-0404, morning, 20 Nov, 06:30–13:40, Completed, drawn against its plan" style="left: 1342px; width: 315.33333333333326px">
+					
+					
+					
+					
+					
+				</div>
+					<span class="gantt-label " style="left: 1665.3333333333333px" hidden=""><bdi>RUN-0404, morning</bdi><span class="gantt-note moved"> · <bdi>drawn against its plan</bdi></span></span>
+					<button type="button" class="gantt-edge" data-id="RUN-0404" data-side="left" style="left: 3364.73px; max-width: 366px;">‹ <span class="ellipsis">RUN-0404, morning</span> · 20 Nov, 13:40</button>
+				</div>
+			</div><div class="gantt-row in-group " data-id="RUN-0397" data-row-group="rice-mill" role="listitem" aria-setsize="25" aria-posinset="25" style="margin-top: 0px;">
+				
+			<button type="button" class="gantt-name " data-id="RUN-0397">
+				<span class="ellipsis">RUN-0397, night</span>
+			</button>
+				<div class="gantt-lane" style="width: 6336px; margin-left: -3358.73px;">
+					<div class="gantt-ghost " style="left: 968px; width: 352px"></div>
+					
+					<div class="gantt-bar  " role="button" data-id="RUN-0397" aria-label="RUN-0397, night, 19 Nov, 22:05 – 20 Nov, 06:20, Completed, drawn against its plan" style="left: 971.6666666666666px; width: 362.9999999999999px">
+					
+					
+					
+					
+					
+				</div>
+					<span class="gantt-label " style="left: 1342.6666666666665px" hidden=""><bdi>RUN-0397, night</bdi><span class="gantt-note moved"> · <bdi>drawn against its plan</bdi></span></span>
+					<button type="button" class="gantt-edge" data-id="RUN-0397" data-side="left" style="left: 3364.73px; max-width: 366px;">‹ <span class="ellipsis">RUN-0397, night</span> · 20 Nov, 06:20</button>
+				</div>
+			</div>
+					<div class="gantt-space" style="height: 0px;"></div>
+				</div>
+			</div></div><div class="gantt-loading" hidden=""></div><button type="button" class="gantt-button gantt-rows-hint" hidden=""><svg class="icon icon-sm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"></path></svg><span class="gantt-button-label">6 rows in these dates</span></button><div class="gantt-tooltip-anchor"></div></div><div class="flex items-center justify-between gap-4 border-t border-outline-gray-1 px-3 py-2 sm:px-5"><div class="flex items-center gap-2"><div aria-label="Scale" data-orientation="horizontal" dir="ltr" style="outline: medium;" role="radiogroup" aria-orientation="horizontal" aria-required="false"><div data-slot="tab-buttons" class="inline-flex shrink-0 items-center relative isolate bg-surface-gray-2 gap-1 p-px rounded-4"><div class="pointer-events-none absolute inset-0 overflow-hidden rounded-4"><div data-slot="tab-indicator" class="pointer-events-none absolute left-0 top-0 motion-reduce:transition-none transition-[width,height,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] -z-10 bg-surface-elevation-3 shadow-base rounded-[7px]" style="width: 0px; height: 0px; transform: translate(-12px, -119.5px);"></div></div><button role="radio" type="button" aria-checked="true" data-state="active" data-orientation="horizontal" data-active="" data-slot="tab-button" data-value="Hour" class="inline-flex appearance-none border-0 bg-transparent p-0 text-inherit no-underline focus-visible:ring-0 focus-visible:focus-ring disabled:pointer-events-none disabled:opacity-60 rounded-[7px]" value="Hour"><span class="inline-flex box-border shrink-0 select-none items-center justify-center whitespace-nowrap outline-none transition-[background-color,color,box-shadow] duration-150 ease-out motion-reduce:transition-none text-sm leading-[16.1px] text-ink-gray-8 h-6.5 gap-2 px-2 py-[5px] rounded-[7px]" data-state="active"><span class="min-w-0 truncate">Hour</span></span></button><button role="radio" type="button" aria-checked="false" data-state="inactive" data-orientation="horizontal" data-slot="tab-button" data-value="Day" class="inline-flex appearance-none border-0 bg-transparent p-0 text-inherit no-underline focus-visible:ring-0 focus-visible:focus-ring disabled:pointer-events-none disabled:opacity-60 rounded-[7px]" value="Day"><span class="inline-flex box-border shrink-0 select-none items-center justify-center whitespace-nowrap outline-none transition-[background-color,color,box-shadow] duration-150 ease-out motion-reduce:transition-none text-sm leading-[16.1px] text-ink-gray-5 h-6.5 gap-2 px-2 py-[5px] rounded-[7px] hover:text-ink-gray-8" data-state="inactive"><span class="min-w-0 truncate">Day</span></span></button><button role="radio" type="button" aria-checked="false" data-state="inactive" data-orientation="horizontal" data-slot="tab-button" data-value="Week" class="inline-flex appearance-none border-0 bg-transparent p-0 text-inherit no-underline focus-visible:ring-0 focus-visible:focus-ring disabled:pointer-events-none disabled:opacity-60 rounded-[7px]" value="Week"><span class="inline-flex box-border shrink-0 select-none items-center justify-center whitespace-nowrap outline-none transition-[background-color,color,box-shadow] duration-150 ease-out motion-reduce:transition-none text-sm leading-[16.1px] text-ink-gray-5 h-6.5 gap-2 px-2 py-[5px] rounded-[7px] hover:text-ink-gray-8" data-state="inactive"><span class="min-w-0 truncate">Week</span></span></button><button role="radio" type="button" aria-checked="false" data-state="inactive" data-orientation="horizontal" data-slot="tab-button" data-value="Month" class="inline-flex appearance-none border-0 bg-transparent p-0 text-inherit no-underline focus-visible:ring-0 focus-visible:focus-ring disabled:pointer-events-none disabled:opacity-60 rounded-[7px]" value="Month"><span class="inline-flex box-border shrink-0 select-none items-center justify-center whitespace-nowrap outline-none transition-[background-color,color,box-shadow] duration-150 ease-out motion-reduce:transition-none text-sm leading-[16.1px] text-ink-gray-5 h-6.5 gap-2 px-2 py-[5px] rounded-[7px] hover:text-ink-gray-8" data-state="inactive"><span class="min-w-0 truncate">Month</span></span></button></div></div><button type="button" class="inline-flex items-center justify-center gap-2 transition-colors shrink-0 text-ink-gray-8 bg-surface-gray-2 hover:bg-surface-gray-3 active:bg-surface-gray-4 h-7 text-base px-2 rounded-4" aria-label="Today"><span class="truncate leading-tighter">Today</span></button></div></div></div></div></main><nav data-slot="mobile-nav" class="grid shrink-0 auto-cols-fr grid-flow-col border-t border-outline-gray-2 bg-surface-elevation-2 [@media(display-mode:standalone)]:pb-[max(1rem,env(safe-area-inset-bottom))]"><a class="flex min-h-14 flex-col items-center justify-center gap-1 py-2 transition active:scale-95" data-slot="mobile-nav-item" data-state="inactive" aria-label="Home" href="MHome.dc.html"><span class="lucide-gauge text-ink-gray-5 size-6" aria-hidden="true" style="background: none; mask: none;"> <svg aria-hidden="true" style="display:block;width:100%;height:100%" class="lucide lucide-gauge" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="m12 14 4-4"></path> <path d="M3.34 19a10 10 0 1 1 17.32 0"></path> </svg></span><span class="text-xs-medium leading-tighter text-ink-gray-5">Home</span></a><a class="flex min-h-14 flex-col items-center justify-center gap-1 py-2 transition active:scale-95" data-slot="mobile-nav-item" data-state="inactive" aria-label="Plants" href="MPlants.dc.html"><span class="lucide-factory text-ink-gray-5 size-6" aria-hidden="true" style="background: none; mask: none;"> <svg aria-hidden="true" style="display:block;width:100%;height:100%" class="lucide lucide-factory" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M12 16h.01"></path> <path d="M16 16h.01"></path> <path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"></path> <path d="M8 16h.01"></path> </svg></span><span class="text-xs-medium leading-tighter text-ink-gray-5">Plants</span></a><a class="flex min-h-14 flex-col items-center justify-center gap-1 py-2 transition active:scale-95" data-slot="mobile-nav-item" data-state="inactive" aria-label="Alarms" href="MAlarms.dc.html"><span class="lucide-bell text-ink-gray-5 size-6" aria-hidden="true" style="background: none; mask: none;"> <svg aria-hidden="true" style="display:block;width:100%;height:100%" class="lucide lucide-bell" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M10.268 21a2 2 0 0 0 3.464 0"></path> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path> </svg></span><span class="text-xs-medium leading-tighter text-ink-gray-5">Alarms</span></a><button type="button" data-slot="mobile-nav-item" data-state="inactive" aria-label="Menu" class="flex min-h-14 flex-col items-center justify-center gap-1 py-2 transition active:scale-95"><span class="lucide-menu text-ink-gray-5 size-6" aria-hidden="true" style="background: none; mask: none;"> <svg aria-hidden="true" style="display:block;width:100%;height:100%" class="lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M4 5h16"></path> <path d="M4 12h16"></path> <path d="M4 19h16"></path> </svg></span><span class="text-xs-medium leading-tighter text-ink-gray-5">Menu</span></button></nav></div><div></div></div><div data-v-2cb3af41="" class="fixed inset-0 z-50 overflow-y-auto dialog-scroll-container pointer-events-none"><div data-v-2cb3af41="" class="flex min-h-screen flex-col items-center px-4 py-4 text-center justify-center" data-position="center"></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1275}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

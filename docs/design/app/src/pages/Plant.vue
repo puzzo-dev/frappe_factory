@@ -185,7 +185,7 @@ const limits = computed(() => now.value.trend.limits.map((l) => ({ ...l, color: 
                 :reference-lines="now.output.plan ? [{ value: now.output.plan, label: 'Plan', dashed: true }] : []"
                
               >
-                <template #actions><Button variant="ghost" label="View runs" :route="to('PlantRuns')" /></template>
+                <template #actions><Button variant="ghost" label="View runs" :route="to('PlantProduction')" /></template>
               </BarChart>
             </ChartCard>
           </div>

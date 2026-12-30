@@ -10,14 +10,19 @@ const next = (path, name, title, scope) => ({
   meta: { title, scope },
 })
 
-// Every list is the same page; `list` names its entry in `lists/`.
+// Every list is the same page; `list` names its entry in `lists/`. The view
+// type is in the path, as in CRM: /production/view/kanban.
 const list = (path, name, list, scope) => ({
-  path,
+  path: `${path}/view/:viewType?`,
+  alias: path,
   name,
   component: () => import('@/pages/List.vue'),
   props: true,
   meta: { list, scope, scroll: false },
 })
+
+// A record's page. The panel and the tabs scroll by themselves.
+const record = (path, name, component, title, parent) => ({ path, name, component, props: true, meta: { title, parent, scope: 'plant', scroll: false } })
 
 const routes = [
   { path: '/', redirect: () => homeFor() },
@@ -34,20 +39,23 @@ const routes = [
   list('/alarms', 'Alarms', 'alarms'),
   list('/trips', 'Trips', 'trips'),
   list('/production', 'Production', 'production'),
+  list('/work-orders', 'WorkOrders', 'workOrders'),
   list('/downtime', 'Downtime', 'downtime'),
   list('/holds', 'Holds', 'holds'),
   list('/maintenance', 'Maintenance', 'maintenance'),
   list('/setups', 'Setups', 'setups'),
+  list('/positions', 'Positions', 'positions'),
+  list('/interlocks', 'Interlocks', 'interlocks'),
   list('/symbols', 'Symbols', 'symbols'),
   next('/settings', 'Settings', 'Settings'),
   list('/plants/:plant/alarms', 'PlantAlarms', 'alarms', 'plant'),
   list('/plants/:plant/trips', 'PlantTrips', 'trips', 'plant'),
-  next('/plants/:plant/trips/:trip', 'Trip', 'TRIP-0007', 'plant'),
+  record('/plants/:plant/trips/:trip', 'Trip', () => import('@/pages/records/Trip.vue'), 'Interlock trip', 'PlantTrips'),
   list('/plants/:plant/handovers', 'PlantHandovers', 'handovers', 'plant'),
-  next('/plants/:plant/alarms/:alarm', 'Alarm', 'Alarm', 'plant'),
-  next('/plants/:plant/holds/:hold', 'Hold', 'Quality hold', 'plant'),
-  next('/plants/:plant/runs/:run', 'Run', 'Production run', 'plant'),
-  next('/plants/:plant/downtime/:stop', 'Stop', 'Machine stop', 'plant'),
+  record('/plants/:plant/alarms/:alarm', 'Alarm', () => import('@/pages/records/Alarm.vue'), 'Alarm', 'PlantAlarms'),
+  record('/plants/:plant/holds/:hold', 'Hold', () => import('@/pages/records/Hold.vue'), 'Quality hold', 'PlantHolds'),
+  record('/plants/:plant/production/:run', 'Run', () => import('@/pages/records/Run.vue'), 'Production run', 'PlantProduction'),
+  record('/plants/:plant/downtime/:stop', 'Stop', () => import('@/pages/records/Stop.vue'), 'Machine stop', 'PlantDowntime'),
   next('/plants/:plant/jobs/:job', 'Job', 'Maintenance job', 'plant'),
   next('/plants/:plant/devices/:device', 'Device', 'Device', 'plant'),
   next('/plants/:plant/tags/:tag', 'Tag', 'Tag', 'plant'),
@@ -55,12 +63,16 @@ const routes = [
   next('/positions/:position', 'Position', 'Position'),
   next('/symbols/:symbol', 'Symbol', 'Symbol'),
   list('/plants/:plant/holds', 'PlantHolds', 'holds', 'plant'),
-  list('/plants/:plant/runs', 'PlantRuns', 'production', 'plant'),
+  list('/plants/:plant/production', 'PlantProduction', 'production', 'plant'),
+  list('/plants/:plant/work-orders', 'PlantWorkOrders', 'workOrders', 'plant'),
   list('/plants/:plant/downtime', 'PlantDowntime', 'downtime', 'plant'),
   next('/plants/:plant/resources', 'PlantResources', 'Resources', 'plant'),
   next('/plants/:plant/trends', 'PlantTrends', 'Trends', 'plant'),
-  next('/plants/:plant/handover', 'PlantHandover', 'Shift handover', 'plant'),
+  record('/plants/:plant/handover', 'PlantHandover', () => import('@/pages/records/Handover.vue'), 'Shift handover'),
   list('/plants/:plant/devices', 'PlantDevices', 'devices', 'plant'),
+  list('/plants/:plant/tags', 'PlantTags', 'tags', 'plant'),
+  list('/plants/:plant/interlocks', 'PlantInterlocks', 'interlocks', 'plant'),
+  list('/plants/:plant/config-versions', 'PlantVersions', 'versions', 'plant'),
   next('/plants/:plant/flow', 'PlantFlow', 'Process flow', 'plant'),
   next('/plants/:plant/layouts', 'PlantLayouts', 'Layouts', 'plant'),
   list('/plants/:plant/symbols', 'PlantSymbols', 'symbols', 'plant'),
@@ -76,4 +88,8 @@ export const router = createRouter({
   routes,
 })
 
-if (artifact) router.push('/')
+if (artifact) {
+  router.push('/')
+  // The canvas boards are taken from this build, page by page.
+  window.previewRouter = router
+}

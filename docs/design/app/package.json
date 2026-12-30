@@ -7,16 +7,18 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "check": "node checks/components.mjs && node checks/screens.mjs",
+    "check": "node checks/components.mjs && node checks/views.mjs && node checks/screens.mjs",
     "preview-page": "vite build --mode artifact && node scripts/one-page.mjs"
   },
   "engines": {
     "node": ">=20.19.0"
   },
   "dependencies": {
+    "frappe-gantt": "1.4.2",
     "frappe-ui": "1.3.0",
     "vue": "3.5.48",
-    "vue-router": "4.6.5"
+    "vue-router": "4.6.5",
+    "vuedraggable": "4.1.0"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "6.1.2",

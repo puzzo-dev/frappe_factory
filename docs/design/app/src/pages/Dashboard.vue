@@ -43,7 +43,6 @@ const exportFigures = () =>
       <Dropdown
         align="end"
         :options="[
-          { group: 'Plant', options: options.map((o) => ({ label: o.label, selected: plant === o.value, onClick: () => (plant = o.value) })) },
           { label: 'Refresh', icon: 'lucide-refresh-cw', onClick: refresh },
           { label: 'Export', icon: 'lucide-download', onClick: exportFigures },
         ]"
@@ -80,7 +79,10 @@ const exportFigures = () =>
   </div>
 
   <div v-else class="space-y-4 px-3 pb-10 pt-5 sm:px-5">
-    <TabButtons v-if="isPhone" v-model="period" :options="periods" fluid />
+    <div v-if="isPhone" class="space-y-2">
+      <TabButtons v-model="period" :options="periods" fluid />
+      <Select v-model="plant" :options="options" class="w-full" aria-label="Plant" />
+    </div>
     <div v-else class="flex items-center gap-2">
       <TabButtons v-model="period" :options="periods" />
       <Select v-model="plant" :options="options" aria-label="Plant" />
@@ -166,7 +168,7 @@ const exportFigures = () =>
           <ListHeaderCell>Status</ListHeaderCell>
         </ListHeader>
         <ListRows v-slot="{ item }" :items="view.workOrders" row-key="id">
-          <ListRow :route="{ name: 'PlantRuns', params: { plant: item.plant } }">
+          <ListRow :route="{ name: 'PlantProduction', params: { plant: item.plant } }">
             <ListCell>
               <div class="min-w-0">
                 <div class="truncate text-base text-ink-gray-8">{{ item.item }}</div>

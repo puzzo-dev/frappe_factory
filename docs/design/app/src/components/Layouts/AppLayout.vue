@@ -1,5 +1,5 @@
 <script setup>
-import { Avatar, DesktopShell, MobileNav, MobileNavItem, MobileShell } from 'frappe-ui'
+import { DesktopShell, MobileNav, MobileNavItem, MobileShell } from 'frappe-ui'
 import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { user } from '@/stores/session'
@@ -37,9 +37,7 @@ const plant = computed(() => user.value.plant)
             :route="{ name: 'PlantHandover', params: { plant } }"
           />
         </template>
-        <MobileNavItem label="You" :active="account" @click="account = true">
-          <Avatar :label="user.name" size="md" />
-        </MobileNavItem>
+        <MobileNavItem label="Menu" icon="lucide-menu" :active="account" @click="account = true" />
       </MobileNav>
     </template>
   </MobileShell>

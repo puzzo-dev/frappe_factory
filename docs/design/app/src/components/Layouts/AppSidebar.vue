@@ -32,7 +32,7 @@ const visiting = computed(() => plant.value && user.value.level === 'management'
 // Management can move between plants and stay on the same page.
 const openPlant = computed({
   get: () => plant.value?.id,
-  set: (id) => router.push({ name: route.params.trip ? 'PlantTrips' : route.name, params: { plant: id } }),
+  set: (id) => router.push({ name: route.meta.parent ?? route.name, params: { plant: id } }),
 })
 </script>
 
@@ -57,7 +57,7 @@ const openPlant = computed({
             :label="item.label"
             :icon="item.icon"
             :route="item.route"
-            :active="route.name === item.route.name"
+            :active="(route.meta.parent ?? route.name) === item.route.name"
           >
             <template v-if="counts[item.count]" #suffix>
               <Badge variant="ghost" :label="String(counts[item.count])" />
