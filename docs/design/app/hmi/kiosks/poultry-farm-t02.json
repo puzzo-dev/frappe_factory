@@ -1,0 +1,122 @@
+{
+ "kiosk_code": "poultry-farm-t02",
+ "plant": "poultry-farm",
+ "title": "Flock and egg lab T-02",
+ "based_on": "Quality view, from Poultry farm v1",
+ "tablet": "T-02",
+ "positions": [
+  {
+   "title": "Quality engineer",
+   "people": [
+    "Uche N."
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "message",
+   "kind": "message",
+   "title": "Plant message",
+   "width": "full",
+   "shown_to": [],
+   "settings": {
+    "show": "banner"
+   }
+  },
+  {
+   "id": "flock",
+   "kind": "machines",
+   "title": "Flock health",
+   "width": "full",
+   "shown_to": [],
+   "settings": {
+    "items": [
+     "H1",
+     "H2",
+     "H3",
+     "H4"
+    ],
+    "state": "{item}.health",
+    "main": {
+     "label": "Dead today",
+     "source": "{item}.dead"
+    },
+    "second": {
+     "label": "Lay rate and feed",
+     "source": "{item}.lay"
+    }
+   }
+  },
+  {
+   "id": "checks",
+   "kind": "check",
+   "title": "Checks today",
+   "width": "half",
+   "shown_to": [],
+   "settings": {
+    "form": "eggs",
+    "checks": "All checks of the position"
+   }
+  },
+  {
+   "id": "held",
+   "kind": "holds",
+   "title": "Held eggs",
+   "width": "half",
+   "shown_to": [],
+   "settings": {
+    "hold": "Open holds of this plant"
+   }
+  },
+  {
+   "id": "vaccines",
+   "kind": "jobs",
+   "title": "Vaccines due",
+   "width": "half",
+   "shown_to": [],
+   "settings": {
+    "assigned": "From the flock plan"
+   }
+  },
+  {
+   "id": "examine",
+   "kind": "record",
+   "title": "Examine a dead bird",
+   "width": "quarter",
+   "shown_to": [],
+   "settings": {
+    "form": "examine"
+   }
+  },
+  {
+   "id": "vaccinate",
+   "kind": "record",
+   "title": "Log a vaccination",
+   "width": "quarter",
+   "shown_to": [],
+   "settings": {
+    "form": "vaccine"
+   }
+  },
+  {
+   "id": "fault",
+   "kind": "record",
+   "title": "Report a fault",
+   "width": "quarter",
+   "shown_to": [],
+   "settings": {
+    "form": "fault"
+   }
+  },
+  {
+   "id": "call",
+   "kind": "call",
+   "title": "Call supervisor",
+   "width": "quarter",
+   "shown_to": [],
+   "settings": {
+    "calls": "Shift supervisor"
+   }
+  }
+ ]
+}

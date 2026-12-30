@@ -1,0 +1,127 @@
+{
+ "kiosk_code": "koyo-1-t02",
+ "plant": "koyo-1",
+ "title": "Filling hall T-02",
+ "based_on": "Line view, from Sachet and bottled water v3",
+ "tablet": "T-02",
+ "positions": [
+  {
+   "title": "Filling operator",
+   "people": [
+    "Kemi E.",
+    "Sani I.",
+    "Yusuf B."
+   ]
+  },
+  {
+   "title": "Quality engineer",
+   "people": [
+    "Grace O."
+   ]
+  },
+  {
+   "title": "Shift supervisor",
+   "people": [
+    "Musa A."
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "message",
+   "kind": "message",
+   "title": "Plant message",
+   "width": "full",
+   "shown_to": [],
+   "settings": {
+    "show": "banner"
+   }
+  },
+  {
+   "id": "fillers",
+   "kind": "machines",
+   "title": "Fillers",
+   "width": "full",
+   "shown_to": [],
+   "settings": {
+    "items": [
+     "F1",
+     "F2",
+     "F3",
+     "F4",
+     "F5"
+    ],
+    "state": "{item}.STATE",
+    "main": {
+     "label": "Sachets",
+     "source": "{item}.good"
+    },
+    "second": {
+     "label": "An hour",
+     "source": "{item}.rate"
+    }
+   }
+  },
+  {
+   "id": "why",
+   "kind": "stops",
+   "title": "Why it stopped",
+   "width": "full",
+   "shown_to": [],
+   "settings": {
+    "reasons": [
+     "Power dip",
+     "Generator changeover",
+     "Jaw jam",
+     "Film change or splice",
+     "Seal temperature low",
+     "Waiting for water",
+     "No film",
+     "Other"
+    ]
+   }
+  },
+  {
+   "id": "rejects",
+   "kind": "record",
+   "title": "Log rejects",
+   "width": "quarter",
+   "shown_to": [],
+   "settings": {
+    "form": "rejects"
+   }
+  },
+  {
+   "id": "sample",
+   "kind": "check",
+   "title": "Record a sample",
+   "width": "quarter",
+   "shown_to": [
+    "Quality engineer"
+   ],
+   "settings": {
+    "form": "sample"
+   }
+  },
+  {
+   "id": "fault",
+   "kind": "record",
+   "title": "Report a fault",
+   "width": "quarter",
+   "shown_to": [],
+   "settings": {
+    "form": "fault"
+   }
+  },
+  {
+   "id": "call",
+   "kind": "call",
+   "title": "Call supervisor",
+   "width": "quarter",
+   "shown_to": [],
+   "settings": {
+    "calls": "Shift supervisor"
+   }
+  }
+ ]
+}

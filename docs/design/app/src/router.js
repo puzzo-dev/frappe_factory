@@ -2,15 +2,6 @@ import { createMemoryHistory, createRouter, createWebHistory } from 'vue-router'
 import { homeFor } from '@/stores/session'
 import { openSettings } from '@/stores/settings'
 
-// `next` marks a route whose page is still only on the design canvas.
-const next = (path, name, title, scope) => ({
-  path,
-  name,
-  component: () => import('@/pages/NotRebuilt.vue'),
-  props: true,
-  meta: { title, scope },
-})
-
 // Every list is the same page; `list` names its entry in `lists/`. The view
 // type is in the path, as in CRM: /plants/koyo-1/production/view/kanban.
 const list = (path, name, list, scope) => ({
@@ -31,7 +22,8 @@ const routes = [
   { path: '/', redirect: () => homeFor() },
   { path: '/dashboard', name: 'Dashboard', component: () => import('@/pages/Dashboard.vue'), meta: { title: 'Dashboard' } },
   list('/plants', 'Plants', 'plants'),
-  { path: '/plants/new', name: 'AddPlant', component: () => import('@/pages/NotRebuilt.vue'), meta: { title: 'New plant' } },
+  { path: '/plants/new', name: 'AddPlant', component: () => import('@/pages/NewPlant.vue'), meta: { title: 'New plant', scroll: false } },
+  { path: '/plants/new/kiosks/:kiosk', name: 'NewPlantKiosk', component: () => import('@/pages/KioskEdit.vue'), props: true, meta: { title: 'Kiosk builder', parent: 'Plants', scroll: false } },
   {
     path: '/plants/:plant',
     name: 'Plant',
@@ -86,7 +78,18 @@ const routes = [
   record('/plants/:plant/layouts/:layout', 'Layout', () => import('@/pages/LayoutEditor.vue'), 'Layout', 'PlantLayouts'),
   list('/plants/:plant/symbols', 'PlantSymbols', 'symbols', 'plant'),
   { path: '/plants/:plant/settings', name: 'PlantSettings', component: { render: () => null } },
-  next('/plants/:plant/kiosks/:kiosk', 'KioskBuilder', 'Kiosk builder', 'plant'),
+  record('/plants/:plant/kiosks/:kiosk', 'KioskBuilder', () => import('@/pages/KioskEdit.vue'), 'Kiosk builder', 'PlantSettings'),
+  { path: '/login', name: 'Login', component: () => import('@/pages/Login.vue'), meta: { title: 'Log in', shell: false } },
+  { path: '/kiosk', name: 'KioskOpen', component: () => import('@/pages/KioskOpen.vue'), meta: { title: 'Open a kiosk', shell: false } },
+  { path: '/kiosk/:kiosk', name: 'Kiosk', component: () => import('@/pages/Kiosk.vue'), props: true, meta: { title: 'Kiosk', shell: false } },
+  // OpsEdge serves these from the box itself, not from the Frappe site.
+  { path: '/edge/login', name: 'EdgeLogin', component: () => import('@/pages/edge/Login.vue'), meta: { title: 'OpsEdge', shell: false } },
+  { path: '/edge', name: 'EdgeStatus', component: () => import('@/pages/edge/Status.vue'), meta: { title: 'OpsEdge', shell: false } },
+  { path: '/edge/devices', name: 'EdgeDevices', component: () => import('@/pages/edge/Devices.vue'), meta: { title: 'OpsEdge', shell: false } },
+  { path: '/edge/tags', name: 'EdgeTags', component: () => import('@/pages/edge/Tags.vue'), meta: { title: 'OpsEdge', shell: false } },
+  { path: '/edge/scan', name: 'EdgeScan', component: () => import('@/pages/edge/Scan.vue'), meta: { title: 'OpsEdge', shell: false } },
+  { path: '/edge/pairing', name: 'EdgePair', component: () => import('@/pages/edge/Pair.vue'), meta: { title: 'OpsEdge', shell: false } },
+  { path: '/edge/logs', name: 'EdgeLogs', component: () => import('@/pages/edge/Logs.vue'), meta: { title: 'OpsEdge', shell: false } },
 ]
 
 const artifact = import.meta.env.MODE === 'artifact'

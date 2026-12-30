@@ -1,22 +1,22 @@
 # Boards to pages
 
-The 322 boards are 54 real pages with 320 states between them, and 2 boards that get no page. 42 pages are built, covering 261 of the boards. Written by `checks/screens.mjs`, which fails if a board is missing or listed twice.
+The 326 boards are 54 real pages with 326 states between them, 54 pages are built, covering 326 of the boards. Written by `checks/screens.mjs`, which fails if a board is missing or listed twice.
 
 Settings open in a dialog over the page, as in Frappe CRM. Alarm definitions, positions, checks and records were pages of their own on the canvas and move into Plant settings. These stay pages because they need the room: Process flow, Layout editor and Kiosk builder (each a drawing area with a panel), Setup (two versions side by side) and New plant (steps).
 
-A list for all plants and the same list for one plant are one page. A phone board is the same page on a small screen. Routes of pages not built yet are proposals.
+A list for all plants and the same list for one plant are one page. A phone board is the same page on a small screen. The kiosk pages run on tablets at the plant and the edge pages on the box itself, so neither has the sidebar.
 
 ## Signing in
 
 | Page | Route | Kind | Built | States (board) |
 | --- | --- | --- | --- | --- |
-| Log in | `/login` | LoginBox | No | Log in (`Login`), A kiosk role is sent to its tablet (`LoginKiosk`), No plant assigned (`LoginNoPlant`) |
+| Log in | `/login` | LoginBox | Yes | Log in (`Login`), A kiosk role is sent to its tablet (`LoginKiosk`), No plant assigned (`LoginNoPlant`), Phone (`MLogin`) |
 
 ## On every page
 
 | Page | Route | Kind | Built | States (board) |
 | --- | --- | --- | --- | --- |
-| Account menu | `menu` | Dropdown, or a BottomSheet on a phone | No | Menu and app switcher (`DashboardMenu`), Phone (`MYou`), Phone, supervisor (`MYouSupervisor`), Change your kiosk PIN (`KioskPin`) |
+| Account menu | `menu` | Dropdown, or a BottomSheet on a phone | Yes | Phone, how alarms sound (`MAlarmSounds`), Menu and app switcher (`DashboardMenu`), Phone (`MYou`), Phone, supervisor (`MYouSupervisor`), Change your kiosk PIN (`KioskPin`) |
 
 ## Management
 
@@ -24,7 +24,7 @@ A list for all plants and the same list for one plant are one page. A phone boar
 | --- | --- | --- | --- | --- |
 | Dashboard | `/dashboard` | Dashboard | Yes | Live (`Dashboard`), Loading (`DashboardLoading`), Could not load (`DashboardFailed`), No plants yet (`DashboardEmpty`), Phone (`MHome`) |
 | Plants | `/plants` | List, with cards as its first view | Yes | Cards (`Plants`), List (`PlantsList`), Phone (`MPlants`) |
-| New plant | `/plants/new` | Steps | No | Industry (`AddPlant`), Details (`AddPlantDetails`), Where it runs (`AddPlantEdge`), Layout (`AddPlantLayout`), Done (`AddPlantDone`), Blank type: positions (`BlankPositions`), Blank type: checks (`BlankChecks`), Blank type: kiosks (`BlankKiosks`), Blank type: done (`BlankFinish`) |
+| New plant | `/plants/new` | Steps | Yes | Phone (`MAddPlant`), Industry (`AddPlant`), Details (`AddPlantDetails`), Where it runs (`AddPlantEdge`), Layout (`AddPlantLayout`), Done (`AddPlantDone`), Blank type: positions (`BlankPositions`), Blank type: checks (`BlankChecks`), Blank type: kiosks (`BlankKiosks`), Blank type: done (`BlankFinish`) |
 | Production | `/production, /plants/:plant/production` | List, Kanban, Gantt | Yes | List (`CoProduction`), Kanban, one plant selected (`CoProductionKanban`), Kanban, no plant selected (`KanbanPickPlant`), Phone, no plant selected (`MKanbanPickPlant`), Gantt (`CoProductionGantt`), One plant, List (`Runs`), One plant, Kanban (`RunsKanban`), One plant, Gantt (`RunsGantt`), Gantt by day (`RunsGanttDay`), The view menu open (`ViewMenu`), Phone, List (`MProduction`), Phone, Kanban (`MProductionKanban`), Phone, Gantt (`MProductionGantt`) |
 | Work orders | `/work-orders, /plants/:plant/work-orders` | List, Kanban, Gantt | Yes | List (`WorkOrders`), Kanban, one plant selected (`WorkOrdersKanban`), Gantt (`WorkOrdersGantt`), One plant, List (`PlantWorkOrders`), One plant, Kanban (`PlantWorkOrdersKanban`), One plant, Gantt (`PlantWorkOrdersGantt`), New work order (`WorkOrderNew`), Phone, Gantt (`MWorkOrdersGantt`) |
 | Work order | `/plants/:plant/work-orders/:order` | Record | Yes | With its job cards and runs (`WorkOrder`), Phone (`MWorkOrder`) |
@@ -80,27 +80,27 @@ A list for all plants and the same list for one plant are one page. A phone boar
 | Layouts | `/plants/:plant/layouts` | List | Yes | Live (`Layouts`), New layout (`LayoutNew`) |
 | Layout editor | `/plants/:plant/layouts/:layout` | Editor of the layout JSON | Yes | How an item looks (`LayoutLook`), The layout as JSON (`LayoutJson`), Import JSON (`LayoutImport`), Phone (`MLayout`), Koyo 1 (`LayoutEditor`), A pipe selected (`LayoutConnection`), Drawing a pipe (`LayoutConnect`), A loose end (`LayoutLooseEnd`), Empty (`LayoutEmpty`), Drawn from the flow (`LayoutFromFlow`), Preview (`LayoutPreview`), Publish (`LayoutPublishConfirm`), Someone else published first (`LayoutConflict`), Published (`LayoutPublished`), Koyo 1 power (`LayoutUtilities`), Plant B (`LayoutPlantB`), Plant D (`LayoutPlantD`), Rice mill (`LayoutRice`), Oil mill (`LayoutOil`), Poultry farm (`LayoutPoultry`) |
 | Plant settings | `/plants/:plant/settings, over any page` | SettingsDialog | Yes | An alarm definition (`AlarmDefEdit`), General (`SettingsGeneral`), Plant page, water (`SettingsPlantPage`), Plant page, poultry (`SettingsPlantPagePoultry`), Kiosks, water (`SettingsKiosks`), Kiosks, poultry (`SettingsKiosksPoultry`), Positions, water (`SettingsPositions`), Positions, poultry (`SettingsPositionsPoultry`), Checks and records, water (`SettingsChecks`), Checks and records, poultry (`SettingsChecksPoultry`), One position, water (`PositionEdit`), One position, poultry (`PositionEditPoultry`), One check: fill volume (`CheckEdit`), One check: egg quality (`CheckEditPoultry`), One check, tied to an interlock (`CheckLocked`), One record (`RecordEdit`), Alarm definitions (`AlarmDefs`), Production units, water (`SettingsUnits`), Reading units, water (`SettingsUnitsReadings`), Production units, oil (`SettingsUnitsOil`), Reading units, oil (`SettingsUnitsOilReadings`), Production units, poultry (`SettingsUnitsPoultry`), Reading units, poultry (`SettingsUnitsPoultryReadings`), Add a unit (`SettingsUnitAdd`), A unit in use (`SettingsUnitInUse`), Shifts (`SettingsShifts`), Downtime reasons (`SettingsReasons`), Data retention (`SettingsRetention`), Notifications (`SettingsNotify`), WhatsApp (`SettingsWhatsApp`), Commands (`SettingsCommands`), People and roles (`SettingsPeople`), Connector: own box (`Settings`), Connector: on the ERPNext site (`SettingsCloud`), Connector: unsaved (`ConnUnsaved`), Connector: test failed (`ConnTestFailed`), Connector: on the ERPNext site, uplink down (`ConnUplinkDown`), Connector: key refused (`ConnKeyRefused`), Connector: a record rejected (`SettingsSyncProblem`), Connector: no Frappe Factory there (`ConnNoFactory`), Connector: S3 backup (`ConnBackup`), Connector: S3 backup failed (`ConnBackupFailed`), Connector: box with ERPNext (`SettingsPlantSite`), Connector: no internet, records wait (`ConnERPDown`), Connector: code expired (`ConnCodeExpired`) |
-| Kiosk builder | `/plants/:plant/kiosks/:kiosk` | Editor | No | Filling hall (`KioskEdit`), Poultry houses (`KioskEditPoultry`), Quality lab, water (`KioskEditQA`), Quality lab, poultry (`KioskEditQAPoultry`), Blank type (`KioskEditBlank`), Preview by position (`KioskPreview`) |
+| Kiosk builder | `/plants/:plant/kiosks/:kiosk` | Editor of the kiosk’s JSON | Yes | Add a block (`KioskEditAdd`), As JSON (`KioskJson`), Filling hall (`KioskEdit`), Poultry houses (`KioskEditPoultry`), Quality lab, water (`KioskEditQA`), Quality lab, poultry (`KioskEditQAPoultry`), Blank type (`KioskEditBlank`), Preview by position (`KioskPreview`) |
 
 ## Kiosk (OpsKiosk)
 
 | Page | Route | Kind | Built | States (board) |
 | --- | --- | --- | --- | --- |
-| Sign in | `/kiosk` | Kiosk | No | Open a session (`KioskOpen`), Name and PIN (`KioskLogin`), First sign-in (`KioskFirstSignIn`), Locked (`KioskLocked`), Choose a position (`KioskTwoPositions`) |
-| Kiosk | `/kiosk/:kiosk` | Kiosk | No | Operator, water (`KioskLine`), Maintenance, water (`KioskMaint`), Quality, water (`KioskQA`), Quality, poultry (`KioskQAPoultry`), Engineers, oil mill (`KioskEngineer`), Houses, poultry (`KioskPoultry`), Idle warning (`KioskIdle`), No internet (`KioskOffline`), Save failed, retrying (`KioskSaveRetry`), Close the session (`KioskClosing`), Log rejects (`KioskRejects`), Report a fault (`KioskFault`), Request a part (`KioskSpare`) |
-| Kiosk check | `/kiosk/:kiosk/checks/:check` | Kiosk | No | Record a sample (`KioskSample`), Ten eggs (`KioskEggCheck`), Failed (`KioskEggFailed`), Release the line (`KioskRelease`), Decide a held lot (`KioskDecide`) |
+| Sign in | `/kiosk, /kiosk/:kiosk` | Kiosk | Yes | Who is working here (`KioskNames`), Open a session (`KioskOpen`), Name and PIN (`KioskLogin`), First sign-in (`KioskFirstSignIn`), Locked (`KioskLocked`), Choose a position (`KioskTwoPositions`) |
+| Kiosk | `/kiosk/:kiosk` | Kiosk | Yes | Operator, water (`KioskLine`), Maintenance, water (`KioskMaint`), Quality, water (`KioskQA`), Quality, poultry (`KioskQAPoultry`), Engineers, oil mill (`KioskEngineer`), Houses, poultry (`KioskPoultry`), Idle warning (`KioskIdle`), No internet (`KioskOffline`), Save failed, retrying (`KioskSaveRetry`), Close the session (`KioskClosing`), Log rejects (`KioskRejects`), Report a fault (`KioskFault`), Request a part (`KioskSpare`) |
+| Kiosk check | `/kiosk/:kiosk` | Form over the kiosk | Yes | Record a sample (`KioskSample`), Ten eggs (`KioskEggCheck`), Failed (`KioskEggFailed`), Release the line (`KioskRelease`), Decide a held lot (`KioskDecide`) |
 
 ## Edge box (OpsEdge, its own local page)
 
 | Page | Route | Kind | Built | States (board) |
 | --- | --- | --- | --- | --- |
-| Sign in and pair | `/login` | LoginBox | No | Log in (`EdgeLogin`), Locked (`EdgeLocked`), First boot (`EdgeUnpaired`), Pairing and network (`EdgePair`) |
-| Status | `/` | Dashboard | No | Live (`EdgeStatus`), No link (`EdgeUplinkDown`), Clock not synced (`EdgeClockUnsynced`) |
-| Devices | `/devices` | List | No | Live (`EdgeDevices`), A device offline (`EdgeDeviceOffline`), Scan (`EdgeScan`), Scan found nothing (`EdgeScanEmpty`) |
-| Live tags | `/tags` | List | No | Live (`EdgeTags`) |
-| Logs and update | `/logs` | List | No | Live (`EdgeLogs`), Update installing (`EdgeUpdating`) |
+| Sign in and pair | `/edge/login, /edge/pairing` | LoginBox, page | Yes | Log in (`EdgeLogin`), Locked (`EdgeLocked`), First boot (`EdgeUnpaired`), Pairing and network (`EdgePair`) |
+| Status | `/edge` | Dashboard | Yes | Live (`EdgeStatus`), No link (`EdgeUplinkDown`), Clock not synced (`EdgeClockUnsynced`) |
+| Devices and scan | `/edge/devices, /edge/scan` | Table | Yes | Live (`EdgeDevices`), A device offline (`EdgeDeviceOffline`), Scan (`EdgeScan`), Scan found nothing (`EdgeScanEmpty`) |
+| Live tags | `/edge/tags` | Table | Yes | Live (`EdgeTags`) |
+| Logs and update | `/edge/logs` | Table | Yes | Live (`EdgeLogs`), Update installing (`EdgeUpdating`) |
 
-## Boards with no page
+## First drawings that got no page
 
-- `LevelMap`: A guide to the three levels, not a screen.
+- `LevelMap`: It was a guide to the three levels, not a screen. The levels are described in ../README.md and on the canvas.
 - `CoReports`: Frappe already gives this in the workspace: its report list, and Auto Email Report for sending one on a schedule. The portal draws nothing for it.

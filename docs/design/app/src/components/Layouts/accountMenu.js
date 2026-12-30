@@ -2,6 +2,8 @@ import { toast, useColorScheme, useResolvedColorScheme } from 'frappe-ui'
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { usePreviewMenu } from '@/sample/previewMenu'
+import { isPhone } from '@/composables/screen'
+import { account } from '@/stores/account'
 import { user } from '@/stores/session'
 
 // The page that hosts the one-page preview owns `data-theme`, so there the
@@ -40,7 +42,9 @@ export function useAccountMenu() {
       icon: scheme.value === 'dark' ? 'lucide-sun' : 'lucide-moon',
       onClick: toggle,
     },
-    { label: 'Log out', icon: 'lucide-log-out', onClick: leave('/logout') },
+    ...(isPhone.value ? [{ label: 'Alarms on this phone', icon: 'lucide-bell', onClick: () => (account.open = 'alarms') }] : []),
+    ...(user.value.pin ? [{ label: 'Kiosk PIN', icon: 'lucide-key-round', onClick: () => (account.open = 'pin') }] : []),
+    { label: 'Log out', icon: 'lucide-log-out', onClick: () => router.push({ name: 'Login' }) },
     previewMenu.value,
   ])
 }

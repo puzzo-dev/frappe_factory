@@ -13,9 +13,9 @@ const customParts = {
 }
 // Frappe's own packages beside frappe-ui, and one that Frappe CRM uses too.
 const alsoUsed = { vuedraggable: 'the Kanban’s drag and drop, as in Frappe CRM', 'frappe-gantt/timeline': 'the Gantt view, Frappe’s own package, the one behind Desk’s Gantt' }
-const controls = new Set(['a', 'button', 'input', 'select', 'option', 'textarea', 'table', 'thead', 'tbody', 'tr', 'td', 'th', 'dialog', 'details', 'summary', 'progress', 'meter', 'form', 'label'])
+const controls = new Set(['a', 'button', 'input', 'select', 'option', 'textarea', 'table', 'thead', 'tbody', 'tr', 'td', 'th', 'dialog', 'details', 'summary', 'progress', 'meter', 'label'])
 const drawing = new Set(['svg', 'path', 'canvas', 'polyline', 'rect', 'circle', 'line'])
-const layout = new Set(['div', 'span', 'section', 'aside', 'header', 'main', 'p', 'h1', 'h2', 'h3', 'dl', 'dt', 'dd', 'ul', 'li'])
+const layout = new Set(['div', 'span', 'section', 'aside', 'header', 'main', 'p', 'h1', 'h2', 'h3', 'dl', 'form', 'dt', 'dd', 'ul', 'li'])
 const vue = new Set(['template', 'slot', 'component', 'Teleport', 'Transition', 'KeepAlive', 'Suspense'])
 const router = new Set(['RouterLink', 'RouterView'])
 const rawColour = /\b(?:bg|text|border|ring|fill|stroke|divide)-(?:slate|zinc|neutral|stone|gray|red|blue|green|amber|orange|yellow|teal|cyan|violet|purple|pink|black|white)(?:-\d+)?\b|#[0-9a-f]{3,8}\b|\brgb\(|\boklch\(/i
@@ -52,7 +52,8 @@ for (const file of files) {
       for (const p of node.props) {
         const text = p.value?.content ?? p.exp?.loc.source ?? ''
         if (!custom && p.name === 'html') fail(node, 'v-html')
-        if (!custom && layout.has(tag) && p.type === 7 && p.name === 'on') fail(node, `<${tag}> has a ${p.arg?.content} handler`)
+        // A log in form is a form, so Enter works and a password manager finds it.
+        if (!custom && layout.has(tag) && p.type === 7 && p.name === 'on' && !(tag === 'form' && p.arg?.content === 'submit')) fail(node, `<${tag}> has a ${p.arg?.content} handler`)
         if ((p.name === 'class' || p.arg?.content === 'class' || p.name === 'style' || p.arg?.content === 'style') && rawColour.test(text)) fail(node, `colour off the token scale: ${text.match(rawColour)[0]}`)
       }
     }

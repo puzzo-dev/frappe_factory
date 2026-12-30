@@ -37,7 +37,10 @@ const finish = () => {
   toast.success({ reset: `${count(picked.value.length, 'change')} taken back to the template`, copy: `Copied to ${to.value.map((p) => plantById[p].name).join(' and ')}`, update: `${plantById[record.data.row.plant].name} now runs version 3` }[doing.value])
   doing.value = null
 }
-const edit = computed(() => ({ name: 'PlantSettings', params: { plant: record.data?.row.plant }, query: { tab: record.data?.row.kind === 'Kiosk' ? 'kiosks' : 'page' } }))
+const edit = computed(() => {
+  const plant = record.data?.row.plant
+  return record.data?.row.kind === 'Kiosk' ? { name: 'KioskBuilder', params: { plant, kiosk: props.setup } } : { name: 'PlantSettings', params: { plant }, query: { tab: 'page' } }
+})
 const menu = computed(() => [
   { label: 'Go back to the template', icon: 'lucide-undo-2', disabled: !record.data?.changes.length, onClick: () => start('reset') },
   { label: 'Copy to other plants', icon: 'lucide-copy', disabled: !record.data?.changes.length, onClick: () => start('copy') },

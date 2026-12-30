@@ -1,0 +1,35 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "kiosk",
+ "title": "Kiosk Profile",
+ "description": "What one tablet shows. A kiosk is a list of blocks of twelve kinds, so a new type of factory needs no code. A block never gives a right: that comes from the person's Frappe role.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["kiosk_code", "plant", "title", "based_on", "tablet", "positions", "blocks"],
+ "properties": {
+  "kiosk_code": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+  "plant": {"type": "string"},
+  "title": {"type": "string", "minLength": 1},
+  "based_on": {"type": "string"},
+  "tablet": {"type": "string"},
+  "positions": {
+   "type": "array", "minItems": 1,
+   "items": {"type": "object", "additionalProperties": false, "required": ["title", "people"], "properties": {"title": {"type": "string"}, "people": {"type": "array", "items": {"type": "string"}}}}
+  },
+  "blocks": {
+   "type": "array", "minItems": 1,
+   "items": {
+    "type": "object", "additionalProperties": false,
+    "required": ["id", "kind", "title", "width", "shown_to"],
+    "properties": {
+     "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+     "kind": {"enum": ["message", "machines", "readings", "count", "check", "record", "round", "jobs", "stops", "holds", "layout", "call"]},
+     "title": {"type": "string", "minLength": 1},
+     "width": {"enum": ["quarter", "half", "full"]},
+     "shown_to": {"type": "array", "items": {"type": "string"}, "description": "Positions that see it. Empty means everyone on this kiosk."},
+     "settings": {"type": "object", "description": "What the kind asks for: items and sources for machines, tags for readings, reasons for stops, a layout, a form."}
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,182 @@
+{
+ "kiosk_code": "poultry-farm-t01",
+ "plant": "poultry-farm",
+ "title": "Houses T-01",
+ "based_on": "Houses view, from Poultry farm v1",
+ "tablet": "T-01",
+ "positions": [
+  {
+   "title": "House attendant",
+   "people": [
+    "Bisi A.",
+    "Tope M.",
+    "Uche N."
+   ]
+  },
+  {
+   "title": "Quality engineer",
+   "people": [
+    "Uche N."
+   ]
+  },
+  {
+   "title": "Farm technician",
+   "people": [
+    "Amaka F."
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "message",
+   "kind": "message",
+   "title": "Plant message",
+   "width": "full",
+   "shown_to": [],
+   "settings": {
+    "show": "banner"
+   }
+  },
+  {
+   "id": "houses",
+   "kind": "machines",
+   "title": "Houses",
+   "width": "full",
+   "shown_to": [],
+   "settings": {
+    "items": [
+     "H1",
+     "H2",
+     "H3",
+     "H4"
+    ],
+    "state": "{item}.FLOCK",
+    "main": {
+     "label": "Temperature",
+     "source": "{item}.TEMP"
+    },
+    "second": {
+     "label": "Lay rate",
+     "source": "{item}.lay"
+    }
+   }
+  },
+  {
+   "id": "eggs",
+   "kind": "count",
+   "title": "Egg collection",
+   "width": "half",
+   "shown_to": [
+    "House attendant"
+   ],
+   "settings": {
+    "items": [
+     "H1",
+     "H2",
+     "H3"
+    ],
+    "unit": "trays of 30",
+    "adds_to": "Production run"
+   }
+  },
+  {
+   "id": "round",
+   "kind": "round",
+   "title": "Daily round",
+   "width": "half",
+   "shown_to": [
+    "House attendant"
+   ],
+   "settings": {
+    "points": [
+     "Drinkers flowing in every house",
+     "Feed lines full",
+     "Litter dry",
+     "Dead birds removed"
+    ]
+   }
+  },
+  {
+   "id": "checks",
+   "kind": "check",
+   "title": "Checks today",
+   "width": "half",
+   "shown_to": [
+    "Quality engineer"
+   ],
+   "settings": {
+    "form": "eggs",
+    "checks": "All checks of the position"
+   }
+  },
+  {
+   "id": "held",
+   "kind": "holds",
+   "title": "Held eggs",
+   "width": "half",
+   "shown_to": [
+    "Quality engineer"
+   ],
+   "settings": {
+    "hold": "Open holds of this plant"
+   }
+  },
+  {
+   "id": "jobs",
+   "kind": "jobs",
+   "title": "My jobs",
+   "width": "full",
+   "shown_to": [
+    "Farm technician"
+   ],
+   "settings": {
+    "assigned": "The person signed in"
+   }
+  },
+  {
+   "id": "dead",
+   "kind": "record",
+   "title": "Log dead birds",
+   "width": "quarter",
+   "shown_to": [
+    "House attendant",
+    "Quality engineer"
+   ],
+   "settings": {
+    "form": "dead"
+   }
+  },
+  {
+   "id": "weigh",
+   "kind": "check",
+   "title": "Weigh birds",
+   "width": "quarter",
+   "shown_to": [
+    "House attendant"
+   ],
+   "settings": {
+    "form": "weigh"
+   }
+  },
+  {
+   "id": "fault",
+   "kind": "record",
+   "title": "Report a fault",
+   "width": "quarter",
+   "shown_to": [],
+   "settings": {
+    "form": "fault"
+   }
+  },
+  {
+   "id": "call",
+   "kind": "call",
+   "title": "Call supervisor",
+   "width": "quarter",
+   "shown_to": [],
+   "settings": {
+    "calls": "Shift supervisor"
+   }
+  }
+ ]
+}

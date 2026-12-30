@@ -4,7 +4,7 @@ The pages of the Frappe Factory portal as a Vue 3 app on the real `frappe-ui` pa
 
 Only the portal at `/factory` is drawn. The workspace comes from Frappe by itself.
 
-**Built so far:** Dashboard, the plant page, every list with its views, the record pages of an alarm, an interlock trip, a quality hold, a production run, a work order, a machine stop and a shift handover, and the settings of the company and of a plant. [SCREENS.md](SCREENS.md) says which page and state replaces each of the boards in `../boards/`. Until a page is built, its board is still the design for its content and flow, not for its look.
+**Built:** every page of the portal, the kiosk (OpsKiosk) and the edge box's own page (OpsEdge). [SCREENS.md](SCREENS.md) lists each page with its route and states.
 
 ```sh
 npm install
@@ -91,6 +91,14 @@ DocTypes and methods are the ones in `../../erd.md` and `../../trd.md` unless ma
 | | Charts | `plant.get_series` with the tag's limits as reference lines; good output an hour from the counter tag |
 | | Active alarms, Acknowledge | Alarm with its Alarm Definition; `alarms.acknowledge(alarm, comment)` |
 | | Power, time left | Resource Meter: `low_level`, `capacity`; Resource Reading. Time left is worked out on the server |
+| Resources | Tanks, power, consumables | Resource Meter, Bin and Item in ERPNext; the Utilities layout for power. Request makes a Material Request, a refill a Stock Entry |
+| Trends | Charts, sets | `plant.get_series(tags, from, to)`; a saved set is **new** |
+| Maintenance job | Steps, parts | Maintenance Job with its steps; parts are a Stock Entry of type Material Issue |
+| Device, tag, symbol | Details, used by | IoT Device Registry, Tag, HMI Symbol. "Used by" is **new**: `layout.where_used` |
+| Position, setup | Checks, what the plant changed | Factory Position, Floor Check; `setup.compare(name)` is **new** and sets a plant against its Process Template |
+| New plant | Steps | Plant Area as a draft, Process Template, a pairing code for the box |
+| Kiosk | Blocks | `kiosk.get(code)` for the Kiosk Profile, then the socket. Records go to the box |
+| Edge box | Every page | The agent's local endpoints on the box, not Frappe |
 | Sidebar | Counts | **New**: one call for open alarms, trips, holds and stops with no reason |
 | Settings | Company | Frappe Factory Settings, User and Role, Process Template, Quality Hold Template, ERPNext Settings, Webhook, WhatsApp |
 | | Plant | Plant Area with the ERPNext links above, Factory Position, Floor Check, Kiosk Profile, Shift Type, Downtime Reason, Alarm Definition, Factory Notification, ERPNext Connector. `units` and `reading_units` per plant are **new** |
@@ -104,8 +112,29 @@ Rights are checked on the server. Hiding a button for a shift supervisor is only
 | --- | --- |
 | `components/custom/SymbolDrawing.vue` | One symbol of the library, drawn from its JSON |
 | `components/custom/PlantDrawing.vue` | The one renderer of plant layouts. frappe-ui has charts but no process diagram. See "Plant drawings" |
+| `components/custom/LayoutCanvas.vue` | The drawing surface of the layout editor, around `PlantDrawing` |
 
-The layout editor and the kiosk keypad will be the others.
+The kiosk's PIN pad and its big answer buttons are frappe-ui Buttons.
+
+## Kiosks
+
+A kiosk is data too: one Kiosk Profile, JSON in `hmi/kiosks/<code>.json` with `hmi/kiosk.schema.json`. It has the positions that use the tablet and a list of blocks. There are twelve kinds of block: message, machines and areas, readings, count, check, record, round, jobs, stop reasons, held product, layout and call. They fit any factory; what makes a kiosk a water plant's or a poultry farm's is the names, the checks and the settings.
+
+- `components/Kiosk/KioskScreen.vue` is the one renderer. The tablet (`pages/Kiosk.vue`), the builder and its preview (`pages/KioskEdit.vue`) all use it.
+- `shown_to` on a block lists the positions that see it. Empty is everyone. It never gives a right: those come from the person's Frappe role and are checked on the server.
+- Signing in is a Frappe user with a PIN, both checked on the plant's box, so it works without internet. A person with two positions says which one. Forms carry the person's name.
+- Buttons on a tablet are 48 px high or more, and one of a few answers is `PickOne.vue`, not a dropdown.
+- `checks/hmi.mjs` holds each kiosk to the schema, and to positions and layouts that exist.
+
+**To build:** the values a block shows are named by a source such as `{item}.STATE`. The server turns a source into a tag or into a number it adds up itself, such as good count, rate or lay rate.
+
+## New plant
+
+`pages/NewPlant.vue` is one page with steps, and each step is a form as data in `data/newPlant.js`. A Process Template fills the plant in. A type of factory with no template gets four more steps (positions, checks, kiosks, template), and can be kept as a template at the end. **To build:** the draft is saved after each step, so "Finish later" works.
+
+## The edge box
+
+`pages/edge/` is served by the box itself on the plant network, with technician accounts of its own, so it opens without internet and without Frappe. It shows whether the box reaches its devices. Nothing is set up there except pairing: devices, tags, alarms and layouts are changed in Frappe Factory and arrive as a new config version.
 
 ## Plant drawings
 

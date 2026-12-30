@@ -1,0 +1,99 @@
+{
+ "kiosk_code": "oil-mill-t01",
+ "plant": "oil-mill",
+ "title": "Bottling T-01",
+ "based_on": "Line view, from Edible oil v1",
+ "tablet": "T-01",
+ "positions": [
+  {
+   "title": "Bottling operator",
+   "people": [
+    "Rekiya S.",
+    "Danladi M."
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "message",
+   "kind": "message",
+   "title": "Plant message",
+   "width": "full",
+   "shown_to": [],
+   "settings": {
+    "show": "banner"
+   }
+  },
+  {
+   "id": "line",
+   "kind": "machines",
+   "title": "Bottling line",
+   "width": "full",
+   "shown_to": [],
+   "settings": {
+    "items": [
+     "BF-1",
+     "CP-1",
+     "LB-1",
+     "CT-1"
+    ],
+    "state": "{item}.RUN",
+    "main": {
+     "label": "Bottles",
+     "source": "{item}.good"
+    },
+    "second": {
+     "label": "A minute",
+     "source": "{item}.rate"
+    }
+   }
+  },
+  {
+   "id": "why",
+   "kind": "stops",
+   "title": "Why it stopped",
+   "width": "full",
+   "shown_to": [],
+   "settings": {
+    "reasons": [
+     "No bottles",
+     "Cap jam",
+     "Label change",
+     "Oil low",
+     "Power dip",
+     "Other"
+    ]
+   }
+  },
+  {
+   "id": "rejects",
+   "kind": "record",
+   "title": "Log rejects",
+   "width": "quarter",
+   "shown_to": [],
+   "settings": {
+    "form": "rejects"
+   }
+  },
+  {
+   "id": "fault",
+   "kind": "record",
+   "title": "Report a fault",
+   "width": "quarter",
+   "shown_to": [],
+   "settings": {
+    "form": "fault"
+   }
+  },
+  {
+   "id": "call",
+   "kind": "call",
+   "title": "Call supervisor",
+   "width": "quarter",
+   "shown_to": [],
+   "settings": {
+    "calls": "Shift supervisor"
+   }
+  }
+ ]
+}

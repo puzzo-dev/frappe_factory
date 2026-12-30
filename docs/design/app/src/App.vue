@@ -1,5 +1,6 @@
 <script setup>
 import { FrappeUIProvider } from 'frappe-ui'
+import AccountDialogs from '@/components/AccountDialogs.vue'
 import AppLayout from '@/components/Layouts/AppLayout.vue'
 import SettingsWindow from '@/components/Settings/SettingsWindow.vue'
 </script>
@@ -10,5 +11,6 @@ import SettingsWindow from '@/components/Settings/SettingsWindow.vue'
       <RouterView :key="$route.params.plant" />
     </AppLayout>
     <SettingsWindow />
+    <AccountDialogs />
   </FrappeUIProvider>
 </template>

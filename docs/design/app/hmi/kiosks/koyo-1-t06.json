@@ -1,0 +1,104 @@
+{
+ "kiosk_code": "koyo-1-t06",
+ "plant": "koyo-1",
+ "title": "Quality lab T-06",
+ "based_on": "Quality view, from Sachet and bottled water v3",
+ "tablet": "T-06",
+ "positions": [
+  {
+   "title": "Quality engineer",
+   "people": [
+    "Grace O.",
+    "Funmi T."
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "message",
+   "kind": "message",
+   "title": "Plant message",
+   "width": "full",
+   "shown_to": [],
+   "settings": {
+    "show": "banner"
+   }
+  },
+  {
+   "id": "analysers",
+   "kind": "readings",
+   "title": "Water analysers",
+   "width": "full",
+   "shown_to": [],
+   "settings": {
+    "tags": [
+     "AT-401.LEAD",
+     "AT-302.COND",
+     "AT-303.TURB",
+     "UV-301.INT"
+    ]
+   }
+  },
+  {
+   "id": "held",
+   "kind": "holds",
+   "title": "Held product",
+   "width": "half",
+   "shown_to": [],
+   "settings": {
+    "hold": "Open holds of this plant"
+   }
+  },
+  {
+   "id": "checks",
+   "kind": "check",
+   "title": "Routine checks",
+   "width": "half",
+   "shown_to": [],
+   "settings": {
+    "form": "sample",
+    "checks": "All checks of the position"
+   }
+  },
+  {
+   "id": "sample",
+   "kind": "check",
+   "title": "Record a sample",
+   "width": "quarter",
+   "shown_to": [],
+   "settings": {
+    "form": "sample"
+   }
+  },
+  {
+   "id": "complaint",
+   "kind": "record",
+   "title": "Log a complaint",
+   "width": "quarter",
+   "shown_to": [],
+   "settings": {
+    "form": "complaint"
+   }
+  },
+  {
+   "id": "fault",
+   "kind": "record",
+   "title": "Report a fault",
+   "width": "quarter",
+   "shown_to": [],
+   "settings": {
+    "form": "fault"
+   }
+  },
+  {
+   "id": "call",
+   "kind": "call",
+   "title": "Call supervisor",
+   "width": "quarter",
+   "shown_to": [],
+   "settings": {
+    "calls": "Shift supervisor"
+   }
+  }
+ ]
+}

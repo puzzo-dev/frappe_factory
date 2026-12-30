@@ -1,0 +1,126 @@
+{
+ "kiosk_code": "oil-mill-t03",
+ "plant": "oil-mill",
+ "title": "Engineers T-03",
+ "based_on": "Maintenance view, from Edible oil v1",
+ "tablet": "T-03",
+ "positions": [
+  {
+   "title": "Plant engineer",
+   "people": [
+    "Zubair B.",
+    "Femi A."
+   ]
+  },
+  {
+   "title": "Quality engineer",
+   "people": [
+    "Hauwa D."
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "message",
+   "kind": "message",
+   "title": "Plant message",
+   "width": "full",
+   "shown_to": [],
+   "settings": {
+    "show": "banner"
+   }
+  },
+  {
+   "id": "readings",
+   "kind": "readings",
+   "title": "Readings",
+   "width": "full",
+   "shown_to": [],
+   "settings": {
+    "tags": [
+     "TT-CK",
+     "EX-1.AMPS",
+     "EX-2.AMPS",
+     "TT-DO",
+     "PT-VAC"
+    ]
+   }
+  },
+  {
+   "id": "line",
+   "kind": "layout",
+   "title": "Pressing line",
+   "width": "full",
+   "shown_to": [],
+   "settings": {
+    "layout": "oil-mill-line"
+   }
+  },
+  {
+   "id": "jobs",
+   "kind": "jobs",
+   "title": "My jobs",
+   "width": "half",
+   "shown_to": [],
+   "settings": {
+    "assigned": "The person signed in"
+   }
+  },
+  {
+   "id": "alarms",
+   "kind": "message",
+   "title": "Machine alarms",
+   "width": "half",
+   "shown_to": [],
+   "settings": {
+    "show": "list",
+    "only": "Machines on this kiosk"
+   }
+  },
+  {
+   "id": "fault",
+   "kind": "record",
+   "title": "Report a fault",
+   "width": "quarter",
+   "shown_to": [],
+   "settings": {
+    "form": "fault"
+   }
+  },
+  {
+   "id": "spare",
+   "kind": "record",
+   "title": "Request a spare part",
+   "width": "quarter",
+   "shown_to": [],
+   "settings": {
+    "form": "spare"
+   }
+  },
+  {
+   "id": "walk",
+   "kind": "round",
+   "title": "Start a round",
+   "width": "quarter",
+   "shown_to": [],
+   "settings": {
+    "points": [
+     "Leaks at the presses",
+     "Gearbox oil level",
+     "Belt guards on",
+     "Steam traps"
+    ]
+   }
+  },
+  {
+   "id": "call",
+   "kind": "call",
+   "title": "Call supervisor",
+   "width": "quarter",
+   "shown_to": [],
+   "settings": {
+    "calls": "Shift supervisor"
+   }
+  }
+ ]
+}

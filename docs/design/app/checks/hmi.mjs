@@ -11,12 +11,28 @@ const problems = []
 const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'))
 const folder = (dir) => Object.fromEntries(fs.readdirSync(`hmi/${dir}`).map((f) => [f.replace('.json', ''), read(`hmi/${dir}/${f}`)]))
 const ajv = new Ajv({ allErrors: true, strict: false })
-const schema = Object.fromEntries(['layout', 'symbol', 'flow', 'values'].map((n) => [n, ajv.compile(read(`hmi/${n}.schema.json`))]))
+const schema = Object.fromEntries(['layout', 'symbol', 'flow', 'values', 'kiosk'].map((n) => [n, ajv.compile(read(`hmi/${n}.schema.json`))]))
 const [symbols, layouts, flows, tags, samples] = ['symbols', 'layouts', 'flows', 'tags', 'samples'].map(folder)
 const hold = (name, set, where) => {
   for (const [file, json] of Object.entries(set)) if (!schema[name](json)) problems.push(...schema[name].errors.map((e) => `hmi/${where}/${file}.json${e.instancePath} ${e.message}`))
 }
 hold('symbol', symbols, 'symbols'), hold('layout', layouts, 'layouts'), hold('flow', flows, 'flows'), hold('values', samples, 'samples')
+
+// A kiosk is blocks. A block names only positions of its kiosk, tags and layouts
+// of its plant, and nobody needs to scroll past two banners.
+const kiosks = folder('kiosks')
+hold('kiosk', kiosks, 'kiosks')
+for (const [name, k] of Object.entries(kiosks)) {
+  const bad = (text) => problems.push(`hmi/kiosks/${name}.json ${text}`)
+  if (k.kiosk_code !== name) bad(`is for ${k.kiosk_code}`)
+  if (new Set(k.blocks.map((b) => b.id)).size !== k.blocks.length) bad('has the same block id twice')
+  if (k.blocks.filter((b) => b.settings?.show === 'banner').length > 1) bad('has two banners')
+  const titles = k.positions.map((p) => p.title)
+  for (const b of k.blocks) {
+    for (const p of b.shown_to) if (!titles.includes(p)) bad(`${b.id} is shown to ${p}, which isn't a position of this kiosk`)
+    if (b.kind === 'layout' && layouts[b.settings.layout]?.plant !== k.plant) bad(`${b.id} shows a layout of another plant`)
+  }
+}
 
 // One renderer: no plant has a drawing of its own.
 for (const file of fs.readdirSync('src', { recursive: true })) {
@@ -66,7 +82,7 @@ expect('on the generator the grid line is off, and the other way round', run.flo
 const blank = seen['plant-d.connecting']
 if (Object.values(blank.items).some((i) => i.state === 'running')) problems.push('Plant D: something runs with no values')
 
-console.log(`${Object.keys(symbols).length} symbols, ${Object.keys(layouts).length} layouts of ${plants.size} plants, ${Object.keys(samples).length} sets of values, drawn from JSON`)
+console.log(`${Object.keys(symbols).length} symbols, ${Object.keys(layouts).length} layouts of ${plants.size} plants, ${Object.keys(samples).length} sets of values, ${Object.keys(kiosks).length} kiosks, drawn from JSON`)
 if (problems.length) {
   console.error(problems.join('\n'))
   console.error(`${problems.length} problems`)

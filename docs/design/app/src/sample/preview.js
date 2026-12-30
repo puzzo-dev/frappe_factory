@@ -7,7 +7,7 @@ export const people = {
   manager: { name: 'Tunde B.', role: 'Operations Manager', level: 'management', edits: true },
   executive: { name: 'Adaeze K.', role: 'Operations Executive', level: 'management', edits: true },
   head: { name: 'Ngozi E.', role: 'Factory Manager', level: 'plant', plant: 'koyo-1', edits: true },
-  supervisor: { name: 'Musa A.', role: 'Floor Supervisor', level: 'plant', plant: 'koyo-1', edits: false },
+  supervisor: { name: 'Musa A.', role: 'Floor Supervisor', level: 'plant', plant: 'koyo-1', edits: false, pin: true },
 }
 
 export const preview = reactive({ person: 'manager', state: 'live' })

@@ -13,7 +13,9 @@ const plant = computed(() => user.value.plant)
 </script>
 
 <template>
-  <MobileShell v-if="isPhone" class="bg-surface-base text-ink-gray-8">
+  <!-- A kiosk, the log in page and the edge box have no sidebar. -->
+  <div v-if="route.meta.shell === false" class="h-screen w-full overflow-y-auto bg-surface-base text-ink-gray-8"><slot /></div>
+  <MobileShell v-else-if="isPhone" class="bg-surface-base text-ink-gray-8">
     <slot />
     <AccountSheet v-model:open="account" />
     <template #nav>

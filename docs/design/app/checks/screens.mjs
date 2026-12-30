@@ -5,15 +5,15 @@ import fs from 'node:fs'
 // [page, route, archetype, done, { board: state }]
 const groups = {
   'Signing in': [
-    ['Log in', '/login', 'LoginBox', 0, { Login: 'Log in', LoginKiosk: 'A kiosk role is sent to its tablet', LoginNoPlant: 'No plant assigned' }],
+    ['Log in', '/login', 'LoginBox', 1, { Login: 'Log in', LoginKiosk: 'A kiosk role is sent to its tablet', LoginNoPlant: 'No plant assigned', MLogin: 'Phone' }],
   ],
   'On every page': [
-    ['Account menu', 'menu', 'Dropdown, or a BottomSheet on a phone', 0, { DashboardMenu: 'Menu and app switcher', MYou: 'Phone', MYouSupervisor: 'Phone, supervisor', KioskPin: 'Change your kiosk PIN' }],
+    ['Account menu', 'menu', 'Dropdown, or a BottomSheet on a phone', 1, { MAlarmSounds: 'Phone, how alarms sound', DashboardMenu: 'Menu and app switcher', MYou: 'Phone', MYouSupervisor: 'Phone, supervisor', KioskPin: 'Change your kiosk PIN' }],
   ],
   Management: [
     ['Dashboard', '/dashboard', 'Dashboard', 1, { Dashboard: 'Live', DashboardLoading: 'Loading', DashboardFailed: 'Could not load', DashboardEmpty: 'No plants yet', MHome: 'Phone' }],
     ['Plants', '/plants', 'List, with cards as its first view', 1, { Plants: 'Cards', PlantsList: 'List', MPlants: 'Phone' }],
-    ['New plant', '/plants/new', 'Steps', 0, { AddPlant: 'Industry', AddPlantDetails: 'Details', AddPlantEdge: 'Where it runs', AddPlantLayout: 'Layout', AddPlantDone: 'Done', BlankPositions: 'Blank type: positions', BlankChecks: 'Blank type: checks', BlankKiosks: 'Blank type: kiosks', BlankFinish: 'Blank type: done' }],
+    ['New plant', '/plants/new', 'Steps', 1, { MAddPlant: 'Phone', AddPlant: 'Industry', AddPlantDetails: 'Details', AddPlantEdge: 'Where it runs', AddPlantLayout: 'Layout', AddPlantDone: 'Done', BlankPositions: 'Blank type: positions', BlankChecks: 'Blank type: checks', BlankKiosks: 'Blank type: kiosks', BlankFinish: 'Blank type: done' }],
     ['Production', '/production, /plants/:plant/production', 'List, Kanban, Gantt', 1, { CoProduction: 'List', CoProductionKanban: 'Kanban, one plant selected', KanbanPickPlant: 'Kanban, no plant selected', MKanbanPickPlant: 'Phone, no plant selected', CoProductionGantt: 'Gantt', Runs: 'One plant, List', RunsKanban: 'One plant, Kanban', RunsGantt: 'One plant, Gantt', RunsGanttDay: 'Gantt by day', ViewMenu: 'The view menu open', MProduction: 'Phone, List', MProductionKanban: 'Phone, Kanban', MProductionGantt: 'Phone, Gantt' }],
     ['Work orders', '/work-orders, /plants/:plant/work-orders', 'List, Kanban, Gantt', 1, { WorkOrders: 'List', WorkOrdersKanban: 'Kanban, one plant selected', WorkOrdersGantt: 'Gantt', PlantWorkOrders: 'One plant, List', PlantWorkOrdersKanban: 'One plant, Kanban', PlantWorkOrdersGantt: 'One plant, Gantt', WorkOrderNew: 'New work order', MWorkOrdersGantt: 'Phone, Gantt' }],
     ['Work order', '/plants/:plant/work-orders/:order', 'Record', 1, { WorkOrder: 'With its job cards and runs', MWorkOrder: 'Phone' }],
@@ -60,29 +60,29 @@ const groups = {
     ['Layouts', '/plants/:plant/layouts', 'List', 1, { Layouts: 'Live', LayoutNew: 'New layout' }],
     ['Layout editor', '/plants/:plant/layouts/:layout', 'Editor of the layout JSON', 1, { LayoutLook: 'How an item looks', LayoutJson: 'The layout as JSON', LayoutImport: 'Import JSON', MLayout: 'Phone', LayoutEditor: 'Koyo 1', LayoutConnection: 'A pipe selected', LayoutConnect: 'Drawing a pipe', LayoutLooseEnd: 'A loose end', LayoutEmpty: 'Empty', LayoutFromFlow: 'Drawn from the flow', LayoutPreview: 'Preview', LayoutPublishConfirm: 'Publish', LayoutConflict: 'Someone else published first', LayoutPublished: 'Published', LayoutUtilities: 'Koyo 1 power', LayoutPlantB: 'Plant B', LayoutPlantD: 'Plant D', LayoutRice: 'Rice mill', LayoutOil: 'Oil mill', LayoutPoultry: 'Poultry farm' }],
     ['Plant settings', '/plants/:plant/settings, over any page', 'SettingsDialog', 1, { AlarmDefEdit: 'An alarm definition', SettingsGeneral: 'General', SettingsPlantPage: 'Plant page, water', SettingsPlantPagePoultry: 'Plant page, poultry', SettingsKiosks: 'Kiosks, water', SettingsKiosksPoultry: 'Kiosks, poultry', SettingsPositions: 'Positions, water', SettingsPositionsPoultry: 'Positions, poultry', SettingsChecks: 'Checks and records, water', SettingsChecksPoultry: 'Checks and records, poultry', PositionEdit: 'One position, water', PositionEditPoultry: 'One position, poultry', CheckEdit: 'One check: fill volume', CheckEditPoultry: 'One check: egg quality', CheckLocked: 'One check, tied to an interlock', RecordEdit: 'One record', AlarmDefs: 'Alarm definitions', SettingsUnits: 'Production units, water', SettingsUnitsReadings: 'Reading units, water', SettingsUnitsOil: 'Production units, oil', SettingsUnitsOilReadings: 'Reading units, oil', SettingsUnitsPoultry: 'Production units, poultry', SettingsUnitsPoultryReadings: 'Reading units, poultry', SettingsUnitAdd: 'Add a unit', SettingsUnitInUse: 'A unit in use', SettingsShifts: 'Shifts', SettingsReasons: 'Downtime reasons', SettingsRetention: 'Data retention', SettingsNotify: 'Notifications', SettingsWhatsApp: 'WhatsApp', SettingsCommands: 'Commands', SettingsPeople: 'People and roles', Settings: 'Connector: own box', SettingsCloud: 'Connector: on the ERPNext site', ConnUnsaved: 'Connector: unsaved', ConnTestFailed: 'Connector: test failed', ConnUplinkDown: 'Connector: on the ERPNext site, uplink down', ConnKeyRefused: 'Connector: key refused', SettingsSyncProblem: 'Connector: a record rejected', ConnNoFactory: 'Connector: no Frappe Factory there', ConnBackup: 'Connector: S3 backup', ConnBackupFailed: 'Connector: S3 backup failed', SettingsPlantSite: 'Connector: box with ERPNext', ConnERPDown: 'Connector: no internet, records wait', ConnCodeExpired: 'Connector: code expired' }],
-    ['Kiosk builder', '/plants/:plant/kiosks/:kiosk', 'Editor', 0, { KioskEdit: 'Filling hall', KioskEditPoultry: 'Poultry houses', KioskEditQA: 'Quality lab, water', KioskEditQAPoultry: 'Quality lab, poultry', KioskEditBlank: 'Blank type', KioskPreview: 'Preview by position' }],
+    ['Kiosk builder', '/plants/:plant/kiosks/:kiosk', 'Editor of the kiosk’s JSON', 1, { KioskEditAdd: 'Add a block', KioskJson: 'As JSON', KioskEdit: 'Filling hall', KioskEditPoultry: 'Poultry houses', KioskEditQA: 'Quality lab, water', KioskEditQAPoultry: 'Quality lab, poultry', KioskEditBlank: 'Blank type', KioskPreview: 'Preview by position' }],
   ],
   'Kiosk (OpsKiosk)': [
-    ['Sign in', '/kiosk', 'Kiosk', 0, { KioskOpen: 'Open a session', KioskLogin: 'Name and PIN', KioskFirstSignIn: 'First sign-in', KioskLocked: 'Locked', KioskTwoPositions: 'Choose a position' }],
-    ['Kiosk', '/kiosk/:kiosk', 'Kiosk', 0, { KioskLine: 'Operator, water', KioskMaint: 'Maintenance, water', KioskQA: 'Quality, water', KioskQAPoultry: 'Quality, poultry', KioskEngineer: 'Engineers, oil mill', KioskPoultry: 'Houses, poultry', KioskIdle: 'Idle warning', KioskOffline: 'No internet', KioskSaveRetry: 'Save failed, retrying', KioskClosing: 'Close the session', KioskRejects: 'Log rejects', KioskFault: 'Report a fault', KioskSpare: 'Request a part' }],
-    ['Kiosk check', '/kiosk/:kiosk/checks/:check', 'Kiosk', 0, { KioskSample: 'Record a sample', KioskEggCheck: 'Ten eggs', KioskEggFailed: 'Failed', KioskRelease: 'Release the line', KioskDecide: 'Decide a held lot' }],
+    ['Sign in', '/kiosk, /kiosk/:kiosk', 'Kiosk', 1, { KioskNames: 'Who is working here', KioskOpen: 'Open a session', KioskLogin: 'Name and PIN', KioskFirstSignIn: 'First sign-in', KioskLocked: 'Locked', KioskTwoPositions: 'Choose a position' }],
+    ['Kiosk', '/kiosk/:kiosk', 'Kiosk', 1, { KioskLine: 'Operator, water', KioskMaint: 'Maintenance, water', KioskQA: 'Quality, water', KioskQAPoultry: 'Quality, poultry', KioskEngineer: 'Engineers, oil mill', KioskPoultry: 'Houses, poultry', KioskIdle: 'Idle warning', KioskOffline: 'No internet', KioskSaveRetry: 'Save failed, retrying', KioskClosing: 'Close the session', KioskRejects: 'Log rejects', KioskFault: 'Report a fault', KioskSpare: 'Request a part' }],
+    ['Kiosk check', '/kiosk/:kiosk', 'Form over the kiosk', 1, { KioskSample: 'Record a sample', KioskEggCheck: 'Ten eggs', KioskEggFailed: 'Failed', KioskRelease: 'Release the line', KioskDecide: 'Decide a held lot' }],
   ],
   'Edge box (OpsEdge, its own local page)': [
-    ['Sign in and pair', '/login', 'LoginBox', 0, { EdgeLogin: 'Log in', EdgeLocked: 'Locked', EdgeUnpaired: 'First boot', EdgePair: 'Pairing and network' }],
-    ['Status', '/', 'Dashboard', 0, { EdgeStatus: 'Live', EdgeUplinkDown: 'No link', EdgeClockUnsynced: 'Clock not synced' }],
-    ['Devices', '/devices', 'List', 0, { EdgeDevices: 'Live', EdgeDeviceOffline: 'A device offline', EdgeScan: 'Scan', EdgeScanEmpty: 'Scan found nothing' }],
-    ['Live tags', '/tags', 'List', 0, { EdgeTags: 'Live' }],
-    ['Logs and update', '/logs', 'List', 0, { EdgeLogs: 'Live', EdgeUpdating: 'Update installing' }],
+    ['Sign in and pair', '/edge/login, /edge/pairing', 'LoginBox, page', 1, { EdgeLogin: 'Log in', EdgeLocked: 'Locked', EdgeUnpaired: 'First boot', EdgePair: 'Pairing and network' }],
+    ['Status', '/edge', 'Dashboard', 1, { EdgeStatus: 'Live', EdgeUplinkDown: 'No link', EdgeClockUnsynced: 'Clock not synced' }],
+    ['Devices and scan', '/edge/devices, /edge/scan', 'Table', 1, { EdgeDevices: 'Live', EdgeDeviceOffline: 'A device offline', EdgeScan: 'Scan', EdgeScanEmpty: 'Scan found nothing' }],
+    ['Live tags', '/edge/tags', 'Table', 1, { EdgeTags: 'Live' }],
+    ['Logs and update', '/edge/logs', 'Table', 1, { EdgeLogs: 'Live', EdgeUpdating: 'Update installing' }],
   ],
 }
 
 const boards = fs.readdirSync('../boards').filter((f) => f.endsWith('.dc.html')).map((f) => f.slice(0, -8))
 // Boards that get no page of their own.
 const dropped = {
-  LevelMap: 'A guide to the three levels, not a screen.',
+  LevelMap: 'It was a guide to the three levels, not a screen. The levels are described in ../README.md and on the canvas.',
   CoReports: 'Frappe already gives this in the workspace: its report list, and Auto Email Report for sending one on a schedule. The portal draws nothing for it.',
 }
-const listed = Object.values(groups).flat().flatMap((p) => Object.keys(p[4])).concat(Object.keys(dropped))
+const listed = Object.values(groups).flat().flatMap((p) => Object.keys(p[4]))
 const bad = [
   ...boards.filter((b) => !listed.includes(b)).map((b) => `${b} has no page`),
   ...listed.filter((b, i) => listed.indexOf(b) !== i).map((b) => `${b} is listed twice`),
@@ -95,11 +95,11 @@ const doneStates = done.reduce((n, p) => n + Object.keys(p[4]).length, 0)
 const out = [
   '# Boards to pages',
   '',
-  `The ${boards.length} boards are ${pages.length} real pages with ${states} states between them, and ${Object.keys(dropped).length} boards that get no page. ${done.length} pages are built, covering ${doneStates} of the boards. Written by \`checks/screens.mjs\`, which fails if a board is missing or listed twice.`,
+  `The ${boards.length} boards are ${pages.length} real pages with ${states} states between them, ${done.length} pages are built, covering ${doneStates} of the boards. Written by \`checks/screens.mjs\`, which fails if a board is missing or listed twice.`,
   '',
   'Settings open in a dialog over the page, as in Frappe CRM. Alarm definitions, positions, checks and records were pages of their own on the canvas and move into Plant settings. These stay pages because they need the room: Process flow, Layout editor and Kiosk builder (each a drawing area with a panel), Setup (two versions side by side) and New plant (steps).',
   '',
-  'A list for all plants and the same list for one plant are one page. A phone board is the same page on a small screen. Routes of pages not built yet are proposals.',
+  'A list for all plants and the same list for one plant are one page. A phone board is the same page on a small screen. The kiosk pages run on tablets at the plant and the edge pages on the box itself, so neither has the sidebar.',
   '',
 ]
 for (const [name, list] of Object.entries(groups)) {
@@ -107,7 +107,7 @@ for (const [name, list] of Object.entries(groups)) {
   for (const [page, route, kind, built, map] of list) out.push(`| ${page} | \`${route}\` | ${kind} | ${built ? 'Yes' : 'No'} | ${Object.entries(map).map(([b, s]) => `${s} (\`${b}\`)`).join(', ')} |`)
   out.push('')
 }
-out.push('## Boards with no page', '', ...Object.entries(dropped).map(([b, why]) => `- \`${b}\`: ${why}`), '')
+out.push('## First drawings that got no page', '', ...Object.entries(dropped).map(([b, why]) => `- \`${b}\`: ${why}`), '')
 if (!bad.length) fs.writeFileSync('SCREENS.md', out.join('\n'))
 console.log(bad.length ? bad.join('\n') : `${boards.length} boards, ${pages.length} pages, ${states} states, ${done.length} built covering ${doneStates}`)
 process.exit(bad.length ? 1 : 0)

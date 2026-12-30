@@ -1,10 +1,10 @@
 # Screen design sources
 
-- `app/`: **the pages in real frappe-ui components**, as a Vue app with sample data. Start here to build a page. [Its README](app/README.md) has the layout, the data each page needs and the custom parts; [SCREENS.md](app/SCREENS.md) says which boards become which page. The boards below are drawn by hand: use them for content and flow, not for the look.
-- `boards/`: the boards (`*.dc.html`) and `canvas.json`, the same files as [Frappe Factory screens](https://claude.ai/artifact/8NiCgasgTHvjFr3z7civXz). The first page of the canvas, Frappe UI, holds the app's own pages, one board a state. The second holds the old drawings that are not rebuilt yet, each marked OLD.
-- `screens/`: a picture of every board. `../images/screens/` holds the ones [screens.md](../screens.md) shows.
+- `app/`: **the pages in real frappe-ui components**, as a Vue app with sample data. Start here to build a page. [Its README](app/README.md) has the layout, the data each page needs and the custom parts; [SCREENS.md](app/SCREENS.md) says which boards become which page. The boards below are made from these pages.
+- `boards/`: the boards (`*.dc.html`) and `canvas.json`, the same files as [Frappe Factory screens](https://claude.ai/artifact/8NiCgasgTHvjFr3z7civXz). Every board is one of the app's own pages in one state, drawn from its real HTML and CSS.
+- `screens/`: pictures of the first hand-drawn boards, kept for the record. They are not the design any more. `../images/screens/` holds the ones [screens.md](../screens.md) shows.
 - `review/`: the frappe-ui standards with a result for each, in [standards.md](review/standards.md), and the scripts that check them.
-- `build/`: the Python that generates every board.
+- `build/`: the Python that made the first hand-drawn boards. Not used any more.
 
 ## Where a plant runs
 
