@@ -46,7 +46,7 @@ const main = computed(() => (finished.value ? null : open.value ? { label: 'Fini
 </script>
 
 <template>
-  <RecordPage :resource="record" :plant="plant" :parent="{ label: 'Maintenance', route: { name: 'PlantMaintenance', params: { plant } } }" :tabs="tabs">
+  <RecordPage :resource="record" :parent="{ label: 'Maintenance', route: { name: 'Maintenance' } }" :tabs="tabs">
     <template #actions>
       <Button label="Use a part" icon-left="lucide-package" @click="picking = true" />
       <Button v-if="main" variant="solid" :label="main.label" :icon-left="main.icon" :disabled="main.disabled" @click="main.onClick" />

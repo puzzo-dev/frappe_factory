@@ -22,9 +22,9 @@ const form = computed(() => listForm('tag', props.plant, record.data?.row))
 </script>
 
 <template>
-  <RecordPage :resource="record" :plant="plant" :parent="{ label: 'Tags', route: { name: 'PlantTags', params: { plant } } }" :tabs="tabs">
+  <RecordPage :resource="record" :parent="{ label: 'Tags', route: { name: 'Tags' } }" :tabs="tabs">
     <template #actions>
-      <Button label="Open in Trends" icon-left="lucide-chart-line" :route="{ name: 'PlantTrends', params: { plant } }" />
+      <Button label="Open in Trends" icon-left="lucide-chart-line" :route="{ name: 'Plant', params: { plant }, query: { tab: 'trends', tag } }" />
       <Button label="Edit" icon-left="lucide-pencil" @click="editing = true" />
     </template>
     <template #phone><Button variant="ghost" icon="lucide-pencil" label="Edit" @click="editing = true" /></template>

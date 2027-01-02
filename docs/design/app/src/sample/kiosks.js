@@ -2,6 +2,7 @@
 // behind its buttons.
 import { tagsOfPlant, valuesOf } from '@/data/hmi'
 import { number } from '@/utils/format'
+import { rejectReasonsOf } from './links'
 
 const f = (label, type, value, more = {}) => ({ label, type, value, ...more })
 const pick = (label, value, options, more = {}) => ({ label, type: 'pick', value, options, wide: true, ...more })
@@ -14,7 +15,7 @@ const go = (label, form, row) => ({ label, form, row })
 export const people = {
   'Kemi E.': { user: 'kemi.e@koyo1.ng', until: '1 Dec' }, 'Sani I.': { user: 'sani.i@koyo1.ng', until: '30 Nov' }, 'Yusuf B.': { user: 'yusuf.b@koyo1.ng', first: true },
   'Grace O.': { user: 'grace.o@koyo1.ng', until: '29 Nov' }, 'Musa A.': { user: 'musa.a@koyo1.ng', until: '1 Dec' }, 'Ibrahim K.': { user: 'ibrahim.k@koyo1.ng', until: '30 Nov' },
-  'Uche N.': { user: 'uche.n@koyofarm.ng', until: '1 Dec' }, 'Zubair B.': { user: 'zubair.b@koyooil.ng', until: '28 Nov' },
+  'Dele O.': { user: 'dele.o@koyo1.ng', until: '30 Nov' }, 'Uche N.': { user: 'uche.n@koyofarm.ng', until: '1 Dec' }, 'Zubair B.': { user: 'zubair.b@koyooil.ng', until: '28 Nov' },
 }
 
 // Readings come from the same tags and values as the plant drawing.
@@ -29,7 +30,7 @@ const reads = (plant, values, codes, fix = {}) => codes.map((c) => ({ ...tag(pla
 const trip = { theme: 'red', title: 'Line stopped by the lead interlock at 08:14', text: 'Do not restart. The supervisor is running the recovery steps.' }
 const fillers = (from, good) => good.map((g, i) => M(`F${from + i}`, 'Stopped', 'gray', `${number(g)} sachets`, '0 an hour'))
 const samples = {
-  'koyo-1-t02': { place: 'Fillers F1 to F5', message: trip, fillers: fillers(1, [3486, 3445, 3404, 3363, 3322]), why: { title: 'Why did all fillers stop at 07:40?', note: 'Stopped for 3 min. 1 of 2 stops without a reason.', picked: null } },
+  'koyo-1-t02': { place: 'Fillers F1 to F5', message: trip, fillers: fillers(1, [4042, 4001, 3960, 3919, 3878]), why: { title: 'Why did all fillers stop at 07:40?', note: 'Stopped for 3 min. 1 of 2 stops without a reason.', picked: null } },
   'koyo-1-t03': { place: 'Fillers F6 to F10', message: trip, fillers: [...fillers(6, [3281, 3240, 3199]), M('F9', 'In repair', 'amber', '1,204 sachets', 'MNT-0088'), ...fillers(10, [3117])], why: { title: 'Why did all fillers stop at 07:40?', note: 'Stopped for 3 min. 1 of 3 stops without a reason.', picked: null } },
   'koyo-1-t05': {
     place: 'All machines',
@@ -66,7 +67,7 @@ const samples = {
     message: { theme: 'red', title: 'EX-3 tripped on motor overload at 07:41', text: 'EX-1 and EX-2 carry the line at 67% of the seed rate.' },
     readings: reads('oil-mill', 'oil-mill.alert', ['TT-CK', 'EX-1.AMPS', 'EX-2.AMPS', 'TT-DO', 'PT-VAC']),
     jobs: [R('EX-3, inspect the motor and the screw', 'MNT-0087, opened by the 07:41 trip', ['In progress', 'blue'], go('Finish job', 'finish')), R('Deodorizer, clean the steam ejector', 'MNT-0095, due 24 Nov', ['Open', 'gray'], go('Start job'))],
-    alarms: [R('EX-3 overload trip', '48 A against 40, at 07:41', ['P2', 'amber'], go('Acknowledge')), R('Seed feed under plan', '2.7 of 4.1 t/h since 07:42', ['P3', 'gray'], go('Acknowledge'))],
+    alarms: [R('EX-3 overload trip', '48 A against 40, at 07:41', ['P2', 'amber'], go('Acknowledge')), R('Cake flow low', '8.4 t/h, under 11 since 07:42', ['P3', 'gray'], go('Acknowledge'))],
   },
   'oil-mill-t01': { place: 'Bottling line', message: null, line: [M('BF-1', 'Running', 'green', '6,998 bottles', '42 a minute'), M('CP-1', 'Running', 'green', '6,995 bottles', '42 a minute'), M('LB-1', 'Running', 'green', '6,990 bottles', '42 a minute'), M('CT-1', 'Running', 'green', '582 cartons', '3 a minute')], why: null },
   'plant-b-t01': {
@@ -112,14 +113,14 @@ export const tests = {
   'Crust and shape, O1': [['Loaves with a split or pale crust, of 3', 0, 0]],
 }
 const between = (lo, hi) => (lo === hi ? `Must be ${lo}` : lo ? `${lo} to ${hi} passes` : `${hi} or less passes`)
-const why = { koyo: ['Seal leak', 'Under-fill', 'Over-fill', 'Film misprint', 'No date code', 'Other'], lagos: ['Too hot', 'Too long', 'Oven stopped', 'Other'], oil: ['Under-fill', 'Cap loose', 'Label crooked', 'Dented bottle', 'Leaks', 'Other'] }
+const why = (kiosk) => (kiosk.startsWith('lagos') ? ['Too hot', 'Too long', 'Oven stopped', 'Other'] : rejectReasonsOf(kiosk.replace(/-t\d+$/, '')))
 const unit = { koyo: 'sachets', lagos: 'loaves', oil: 'bottles' }
 const factory = (kiosk) => kiosk.split('-')[0]
 const some = (list) => (list.length ? list : ['All machines'])
 export const kioskForms = {
-  rejects: ({ kiosk, machines }, who) => ({ title: factory(kiosk) === 'lagos' ? 'Log burnt loaves' : 'Log rejects', save: 'Save rejects', done: (v) => `${v['How many']} rejects saved on ${v.Machine}`, size: '2xl', note: by(who), sections: [{ fields: [pick('Machine', some(machines)[0], some(machines), need), pick('Why', null, why[factory(kiosk)] ?? why.koyo, need), f('How many', 'number', '', { ...need, description: `In ${unit[factory(kiosk)] ?? 'units'}. Taken off the good output of this run` })] }] }),
-  fault: ({ machines }, who) => ({ title: 'Report a fault', save: 'Report fault', done: 'Fault reported. MNT-0096 is with maintenance', size: '2xl', note: by(who), sections: [{ fields: [pick('Machine', null, some(machines), need), pick('What is wrong', null, ['Leak', 'Noise or vibration', 'Overheating', 'Pressure out of range', 'Won’t start', 'Other'], need), pick('Is it still running?', null, ['Still running', 'Stopped'], need), f('Note', 'textarea', '', { placeholder: 'What you saw or heard' })] }] }),
-  spare: ({ jobs, parts }, who) => ({ title: 'Request a spare part', save: 'Request', done: 'Request sent. The storekeeper is told', size: '2xl', note: by(who), sections: [{ fields: [sel('For job', jobs[0] ?? 'No job', [...jobs, 'No job']), pick('Needed by', 'Today', ['Now', 'Today', 'Tomorrow'], need)] }, { label: 'Parts', add: 'Add part', table: T([{ key: 'part', label: 'Part', width: 1.6, phone: true }, { key: 'stock', label: 'In store', width: 1.2 }, { key: 'ask', label: 'Quantity', type: 'input', width: '7rem', phone: true }], parts) }] }),
+  rejects: ({ kiosk, machines }, who) => ({ title: factory(kiosk) === 'lagos' ? 'Log burnt loaves' : 'Log rejects', save: 'Save rejects', done: (v) => `${v['How many']} rejects saved on ${v.Machine}`, size: '2xl', note: by(who), sections: [{ fields: [pick('Machine', some(machines)[0], some(machines), need), pick('Why', null, why(kiosk), need), f('How many', 'number', '', { ...need, description: `In ${unit[factory(kiosk)] ?? 'units'}. It is saved as a reject of this run` })] }] }),
+  fault: ({ machines }, who) => ({ title: 'Report a fault', save: 'Report fault', done: 'Fault reported. Maintenance has a job for it', size: '2xl', note: by(who), sections: [{ fields: [pick('Machine', null, some(machines), need), pick('What is wrong', null, ['Leak', 'Noise or vibration', 'Overheating', 'Pressure out of range', 'Won’t start', 'Other'], need), pick('Is it still running?', null, ['Still running', 'Stopped'], need), f('Note', 'textarea', '', { placeholder: 'What you saw or heard' })] }] }),
+  spare: ({ jobs, parts }, who) => ({ title: 'Request a spare part', save: 'Request', done: 'Material Request sent to ERPNext', size: '2xl', note: by(who), sections: [{ fields: [sel('For job', jobs[0] ?? 'No job', [...jobs, 'No job']), pick('Needed by', 'Today', ['Now', 'Today', 'Tomorrow'], need)] }, { label: 'Parts', add: 'Add part', table: T([{ key: 'part', label: 'Part', width: 1.6, phone: true }, { key: 'stock', label: 'In store', width: 1.2 }, { key: 'ask', label: 'Quantity', type: 'input', width: '7rem', phone: true }], parts) }] }),
   sample: (_, who) => ({ title: 'Record a sample', save: 'Save sample', done: (v) => `Sample S-6 saved. It ${Number(v['Result, µg/L']) < 3 ? 'passes' : 'fails'}`, size: '2xl', note: by(who), sections: [{ fields: [pick('For', 'TRIP-0007, sample 2', ['TRIP-0007, sample 2', 'QH-0031, lot L1', 'Routine check'], need), pick('Sample point', 'SP-1, after UV', ['SP-1, after UV', 'SP-2, T4 outlet', 'A filler'], need), sel('Test and method', 'Lead, ASV meter', ['Lead, ICP-MS lab', 'Conductivity'], need), f('Taken at', 'text', '08:47'), f('Result, µg/L', 'number', '', { ...need, description: 'Under 3 passes for release' }), f('Meter photo', 'text', '', { placeholder: 'Tap to take a photo', disabled: true })] }] }),
   measure: ({ row }, who) => {
     const test = tests[row] ?? [['Result', -1e9, 1e9]]

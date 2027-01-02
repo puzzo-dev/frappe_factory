@@ -18,221 +18,105 @@
  "fg_warehouse": "Koyo 1 Finished Goods - KI",
  "scrap_warehouse": "Koyo 1 Scrap - KI",
  "pinned_tags": [
-  "AT-401 Lead",
-  "AT-301 pH",
-  "AT-302 Conductivity",
-  "AT-303 Turbidity",
-  "UV-301 Intensity",
-  "FT-201 Permeate"
+  "AT-401.LEAD",
+  "AT-301.PH",
+  "AT-302.COND",
+  "AT-303.TURB",
+  "UV-301.INT",
+  "FT-201.FLOW"
  ],
+ "shift_location": "Koyo 1",
+ "shifts": ["Morning", "Afternoon", "Night"],
  "shift_numbers": [
   "Good output",
   "Downtime",
   "Open run",
   "Supervisor"
  ],
- "show_power": 1,
  "layout_version": 4,
  "layout": {
-  "drawings": [
+  "canvas": {"width": 1695, "height": 660, "grid": 5},
+  "areas": [{"area": "process", "x": 20, "y": 50}, {"area": "packing", "x": 1135, "y": 300}, {"area": "power", "x": 1135, "y": 50}],
+  "connections": [
    {
-    "name": "koyo-1-sachet-line",
-    "area": "Process",
-    "title": "Treatment and filling",
-    "description": "Borehole to ten fillers, with the quarantine loop",
-    "canvas": {"width": 1000, "height": 640, "grid": 10},
-    "assets": [
-     {"device": "BH-1", "x": 16, "y": 89, "w": 56, "h": 56, "label": {"at": "bottom"}},
-     {"device": "T1", "x": 80, "y": 52, "w": 100, "h": 116, "label": {"at": "bottom"}},
-     {"device": "P-101", "x": 184, "y": 82, "w": 56, "h": 56, "label": {"at": "bottom"}},
-     {"device": "MMF-101", "x": 248, "y": 68, "w": 72, "h": 84, "label": {"at": "bottom"}},
-     {"device": "CF-102", "x": 320, "y": 68, "w": 72, "h": 84, "label": {"at": "bottom"}},
-     {"device": "DS-1", "x": 400, "y": 18, "w": 40, "h": 40, "label": {"at": "right"}},
-     {"device": "CF-201", "x": 394, "y": 84, "w": 52, "h": 52, "label": {"at": "bottom"}},
-     {"device": "P-201", "x": 458, "y": 80, "w": 60, "h": 60, "label": {"at": "bottom"}},
-     {"device": "RO-1", "x": 536, "y": 69, "w": 164, "h": 82, "label": {"at": "bottom"}},
-     {"device": "RJ-1", "x": 764, "y": 12, "w": 72, "h": 56, "label": {"at": "right"}},
-     {"device": "T2", "x": 796, "y": 242, "w": 100, "h": 116, "label": {"at": "bottom"}},
-     {"device": "P-301", "x": 728, "y": 272, "w": 56, "h": 56, "flip": true, "label": {"at": "bottom"}},
-     {"device": "DP-A", "x": 605, "y": 197, "w": 38, "h": 38, "label": {"at": "top"}},
-     {"device": "DP-B", "x": 645, "y": 197, "w": 38, "h": 38, "label": {"at": "top"}},
-     {"device": "DP-C", "x": 685, "y": 197, "w": 38, "h": 38, "label": {"at": "top"}},
-     {"device": "CF-301", "x": 564, "y": 274, "w": 52, "h": 52, "flip": true, "label": {"at": "bottom"}},
-     {"device": "UV-301", "x": 497, "y": 269, "w": 62, "h": 62, "flip": true, "label": {"at": "bottom"}},
-     {"device": "AT-401", "x": 435, "y": 195, "w": 54, "h": 54, "label": {"at": "top"}},
-     {"device": "XV-301", "x": 436, "y": 274, "w": 52, "h": 52, "flip": true, "label": {"at": "left", "dx": 12, "dy": -26}},
-     {"device": "T4", "x": 310, "y": 242, "w": 100, "h": 116, "label": {"at": "top"}},
-     {"device": "P-401", "x": 246, "y": 272, "w": 56, "h": 56, "flip": true, "label": {"at": "bottom"}},
-     {"device": "XV-402", "x": 337, "y": 381, "w": 46, "h": 46, "rotation": 90, "label": {"at": "left"}},
-     {"device": "T5", "x": 416, "y": 390, "w": 92, "h": 100, "label": {"at": "right"}},
-     {"device": "P-501", "x": 595, "y": 440, "w": 50, "h": 50, "label": {"at": "bottom"}},
-     {"device": "IX-501", "x": 688, "y": 429, "w": 64, "h": 72, "label": {"at": "top"}},
-     {"device": "F1", "x": 42, "y": 546, "w": 56, "h": 56, "label": {"at": "bottom"}},
-     {"device": "F2", "x": 134, "y": 546, "w": 56, "h": 56, "label": {"at": "bottom"}},
-     {"device": "F3", "x": 226, "y": 546, "w": 56, "h": 56, "label": {"at": "bottom"}},
-     {"device": "F4", "x": 318, "y": 546, "w": 56, "h": 56, "label": {"at": "bottom"}},
-     {"device": "F5", "x": 410, "y": 546, "w": 56, "h": 56, "label": {"at": "bottom"}},
-     {"device": "F6", "x": 502, "y": 546, "w": 56, "h": 56, "label": {"at": "bottom"}},
-     {"device": "F7", "x": 594, "y": 546, "w": 56, "h": 56, "label": {"at": "bottom"}},
-     {"device": "F8", "x": 686, "y": 546, "w": 56, "h": 56, "label": {"at": "bottom"}},
-     {"device": "F9", "x": 778, "y": 546, "w": 56, "h": 56, "label": {"at": "bottom"}},
-     {"device": "F10", "x": 870, "y": 546, "w": 56, "h": 56, "label": {"at": "bottom"}}
-    ],
-    "connections": [
-     {"id": "C01", "kind": "pipe", "from": {"device": "BH-1", "port": "out"}, "to": {"device": "T1", "port": "left"}},
-     {"id": "C02", "kind": "pipe", "from": {"device": "T1", "port": "right"}, "to": {"device": "P-101", "port": "in"}, "state": {"follows": ["P-101"]}},
-     {"id": "C03", "kind": "pipe", "from": {"device": "P-101", "port": "out"}, "to": {"device": "MMF-101", "port": "in"}, "state": {"follows": ["P-101"]}},
-     {"id": "C04", "kind": "pipe", "from": {"device": "MMF-101", "port": "out"}, "to": {"device": "CF-102", "port": "in"}, "state": {"follows": ["P-101"]}},
-     {"id": "C05", "kind": "pipe", "from": {"device": "CF-102", "port": "out"}, "to": {"device": "CF-201", "port": "in"}, "state": {"follows": ["P-101"]}},
-     {"id": "C06", "kind": "signal", "from": {"device": "DS-1", "port": "bottom"}, "to": {"device": "CF-201", "port": "top"}},
-     {"id": "C07", "kind": "pipe", "from": {"device": "CF-201", "port": "out"}, "to": {"device": "P-201", "port": "in"}, "state": {"follows": ["P-201"]}},
-     {"id": "C08", "kind": "pipe", "from": {"device": "P-201", "port": "out"}, "to": {"device": "RO-1", "port": "in"}, "state": {"follows": ["P-201"]}},
-     {"id": "C09", "kind": "pipe", "from": {"device": "RO-1", "port": "out"}, "to": {"device": "T2", "port": "top"}, "state": {"follows": ["P-201"]}},
-     {"id": "C10", "kind": "pipe", "from": {"device": "RO-1", "port": "reject"}, "to": {"device": "RJ-1", "port": "in"}, "route": [[680, 40]], "state": {"follows": ["P-201"]}},
-     {"id": "C11", "kind": "pipe", "from": {"device": "T2", "port": "left"}, "to": {"device": "P-301", "port": "in"}, "state": {"follows": ["P-301"]}},
-     {"id": "C12", "kind": "pipe", "from": {"device": "P-301", "port": "out"}, "to": {"device": "CF-301", "port": "in"}, "state": {"follows": ["P-301"]}},
-     {"id": "C13", "kind": "pipe", "from": {"device": "CF-301", "port": "out"}, "to": {"device": "UV-301", "port": "in"}, "state": {"follows": ["P-301"]}},
-     {"id": "C14", "kind": "pipe", "from": {"device": "UV-301", "port": "out"}, "to": {"device": "XV-301", "port": "in"}, "state": {"follows": ["P-301"]}},
-     {"id": "C15", "kind": "signal", "from": {"device": "DP-A", "port": "bottom"}, "to": {"device": "P-301", "port": "out"}, "route": [[624, 300]]},
-     {"id": "C16", "kind": "signal", "from": {"device": "DP-B", "port": "bottom"}, "to": {"device": "P-301", "port": "out"}, "route": [[664, 300]]},
-     {"id": "C17", "kind": "signal", "from": {"device": "DP-C", "port": "bottom"}, "to": {"device": "P-301", "port": "out"}, "route": [[704, 300]]},
-     {"id": "C18", "kind": "signal", "from": {"device": "AT-401", "port": "bottom"}, "to": {"device": "XV-301", "port": "top"}},
-     {"id": "C19", "kind": "pipe", "from": {"device": "XV-301", "port": "out"}, "to": {"device": "T4", "port": "right"}, "state": {"follows": ["P-301", "XV-301"]}},
-     {"id": "C20", "kind": "pipe", "from": {"device": "T4", "port": "left"}, "to": {"device": "P-401", "port": "in"}, "state": {"follows": ["P-401"]}},
-     {
-      "id": "C21",
-      "kind": "pipe",
-      "from": {"device": "P-401", "port": "out"},
-      "to": {"device": "F1", "port": "top"},
-      "route": [[222, 300], [222, 520], [70, 520]],
-      "state": {"follows": ["P-401", "F1"]}
-     },
-     {
-      "id": "C22",
-      "kind": "pipe",
-      "from": {"device": "P-401", "port": "out"},
-      "to": {"device": "F2", "port": "top"},
-      "route": [[222, 300], [222, 520], [162, 520]],
-      "state": {"follows": ["P-401", "F2"]}
-     },
-     {
-      "id": "C23",
-      "kind": "pipe",
-      "from": {"device": "P-401", "port": "out"},
-      "to": {"device": "F3", "port": "top"},
-      "route": [[222, 300], [222, 520], [254, 520]],
-      "state": {"follows": ["P-401", "F3"]}
-     },
-     {
-      "id": "C24",
-      "kind": "pipe",
-      "from": {"device": "P-401", "port": "out"},
-      "to": {"device": "F4", "port": "top"},
-      "route": [[222, 300], [222, 520], [346, 520]],
-      "state": {"follows": ["P-401", "F4"]}
-     },
-     {
-      "id": "C25",
-      "kind": "pipe",
-      "from": {"device": "P-401", "port": "out"},
-      "to": {"device": "F5", "port": "top"},
-      "route": [[222, 300], [222, 520], [438, 520]],
-      "state": {"follows": ["P-401", "F5"]}
-     },
-     {
-      "id": "C26",
-      "kind": "pipe",
-      "from": {"device": "P-401", "port": "out"},
-      "to": {"device": "F6", "port": "top"},
-      "route": [[222, 300], [222, 520], [530, 520]],
-      "state": {"follows": ["P-401", "F6"]}
-     },
-     {
-      "id": "C27",
-      "kind": "pipe",
-      "from": {"device": "P-401", "port": "out"},
-      "to": {"device": "F7", "port": "top"},
-      "route": [[222, 300], [222, 520], [622, 520]],
-      "state": {"follows": ["P-401", "F7"]}
-     },
-     {
-      "id": "C28",
-      "kind": "pipe",
-      "from": {"device": "P-401", "port": "out"},
-      "to": {"device": "F8", "port": "top"},
-      "route": [[222, 300], [222, 520], [714, 520]],
-      "state": {"follows": ["P-401", "F8"]}
-     },
-     {
-      "id": "C29",
-      "kind": "pipe",
-      "from": {"device": "P-401", "port": "out"},
-      "to": {"device": "F9", "port": "top"},
-      "route": [[222, 300], [222, 520], [806, 520]],
-      "state": {"follows": ["P-401", "F9"]}
-     },
-     {
-      "id": "C30",
-      "kind": "pipe",
-      "from": {"device": "P-401", "port": "out"},
-      "to": {"device": "F10", "port": "top"},
-      "route": [[222, 300], [222, 520], [898, 520]],
-      "state": {"follows": ["P-401", "F10"]}
-     },
-     {
-      "id": "C31",
-      "kind": "pipe",
-      "from": {"device": "XV-301", "port": "divert"},
-      "to": {"device": "T5", "port": "top"},
-      "state": {"follows": ["P-301"], "when": [{"tag": "XV-301.ZSD", "op": "=", "value": true}]}
-     },
-     {"id": "C32", "kind": "pipe", "from": {"device": "T4", "port": "bottom"}, "to": {"device": "XV-402", "port": "in"}, "state": {"follows": ["XV-402"]}},
-     {"id": "C33", "kind": "pipe", "from": {"device": "XV-402", "port": "out"}, "to": {"device": "T5", "port": "left"}, "state": {"follows": ["XV-402"]}},
-     {"id": "C34", "kind": "pipe", "from": {"device": "T5", "port": "out"}, "to": {"device": "P-501", "port": "in"}, "state": {"follows": ["P-501"]}},
-     {"id": "C35", "kind": "pipe", "from": {"device": "P-501", "port": "out"}, "to": {"device": "IX-501", "port": "in"}, "state": {"follows": ["P-501"]}},
-     {
-      "id": "C36",
-      "kind": "pipe",
-      "from": {"device": "IX-501", "port": "out"},
-      "to": {"device": "T1", "port": "top"},
-      "route": [[960, 465], [960, 12], [130, 12]],
-      "is_return": true,
-      "state": {"follows": ["P-501"]}
-     }
-    ]
+    "id": "C01",
+    "kind": "pipe",
+    "from": {"device": "P-401", "port": "out"},
+    "to": {"device": "F1", "port": "top"},
+    "state": {"follows": ["P-401", "F1"]},
+    "route": [[1219, 435], [1219, 336], [1272, 336]]
    },
    {
-    "name": "koyo-1-utilities",
-    "area": "Utilities",
-    "title": "Utilities and power",
-    "description": "Grid, changeover switch, generator, day tank and boards",
-    "canvas": {"width": 900, "height": 400, "grid": 10},
-    "assets": [
-     {"device": "GRID", "x": 40, "y": 60, "w": 60, "h": 60, "label": {"at": "bottom"}},
-     {"device": "EM-1", "x": 180, "y": 60, "w": 60, "h": 60, "label": {"at": "bottom"}},
-     {"device": "ATS-1", "x": 378, "y": 128, "w": 84, "h": 84, "label": {"at": "top"}},
-     {"device": "DT-1", "x": 34, "y": 254, "w": 72, "h": 72, "label": {"at": "bottom"}},
-     {"device": "GEN-1", "x": 194, "y": 254, "w": 72, "h": 72, "label": {"at": "bottom"}},
-     {"device": "DB-RO", "x": 530, "y": 290, "w": 60, "h": 60, "label": {"at": "bottom"}},
-     {"device": "DB-FILL", "x": 650, "y": 290, "w": 60, "h": 60, "label": {"at": "bottom"}},
-     {"device": "DB-AUX", "x": 770, "y": 290, "w": 60, "h": 60, "label": {"at": "bottom"}}
-    ],
-    "connections": [
-     {"id": "C01", "kind": "power", "from": {"device": "GRID", "port": "out"}, "to": {"device": "EM-1", "port": "in"}, "state": {"follows": ["GRID"]}},
-     {"id": "C02", "kind": "power", "from": {"device": "EM-1", "port": "out"}, "to": {"device": "ATS-1", "port": "grid"}, "route": [[500, 90], [500, 156]], "state": {"follows": ["EM-1"]}},
-     {"id": "C03", "kind": "pipe", "from": {"device": "DT-1", "port": "out"}, "to": {"device": "GEN-1", "port": "in"}, "state": {"follows": ["GEN-1"]}},
-     {
-      "id": "C04",
-      "kind": "power",
-      "from": {"device": "GEN-1", "port": "out"},
-      "to": {"device": "ATS-1", "port": "generator"},
-      "route": [[340, 290], [340, 156]],
-      "state": {"follows": ["GEN-1"]}
-     },
-     {"id": "C05", "kind": "power", "from": {"device": "ATS-1", "port": "out"}, "to": {"device": "DB-RO", "port": "in"}, "route": [[420, 240], [560, 240]], "state": {"follows": ["DB-RO"]}},
-     {"id": "C06", "kind": "power", "from": {"device": "ATS-1", "port": "out"}, "to": {"device": "DB-FILL", "port": "in"}, "route": [[420, 240], [680, 240]], "state": {"follows": ["DB-FILL"]}},
-     {"id": "C07", "kind": "power", "from": {"device": "ATS-1", "port": "out"}, "to": {"device": "DB-AUX", "port": "in"}, "route": [[420, 240], [800, 240]], "state": {"follows": ["DB-AUX"]}}
-    ]
+    "id": "C02",
+    "kind": "pipe",
+    "from": {"device": "P-401", "port": "out"},
+    "to": {"device": "F2", "port": "top"},
+    "state": {"follows": ["P-401", "F2"]},
+    "route": [[1219, 435], [1219, 336], [1360, 336]]
+   },
+   {
+    "id": "C03",
+    "kind": "pipe",
+    "from": {"device": "P-401", "port": "out"},
+    "to": {"device": "F3", "port": "top"},
+    "state": {"follows": ["P-401", "F3"]},
+    "route": [[1219, 435], [1219, 336], [1448, 336]]
+   },
+   {
+    "id": "C04",
+    "kind": "pipe",
+    "from": {"device": "P-401", "port": "out"},
+    "to": {"device": "F4", "port": "top"},
+    "state": {"follows": ["P-401", "F4"]},
+    "route": [[1219, 435], [1219, 336], [1536, 336]]
+   },
+   {
+    "id": "C05",
+    "kind": "pipe",
+    "from": {"device": "P-401", "port": "out"},
+    "to": {"device": "F5", "port": "top"},
+    "state": {"follows": ["P-401", "F5"]},
+    "route": [[1219, 435], [1219, 336], [1624, 336]]
+   },
+   {
+    "id": "C06",
+    "kind": "pipe",
+    "from": {"device": "P-401", "port": "out"},
+    "to": {"device": "F6", "port": "top"},
+    "state": {"follows": ["P-401", "F6"]},
+    "route": [[1219, 435], [1219, 491], [1272, 491]]
+   },
+   {
+    "id": "C07",
+    "kind": "pipe",
+    "from": {"device": "P-401", "port": "out"},
+    "to": {"device": "F7", "port": "top"},
+    "state": {"follows": ["P-401", "F7"]},
+    "route": [[1219, 435], [1219, 491], [1360, 491]]
+   },
+   {
+    "id": "C08",
+    "kind": "pipe",
+    "from": {"device": "P-401", "port": "out"},
+    "to": {"device": "F8", "port": "top"},
+    "state": {"follows": ["P-401", "F8"]},
+    "route": [[1219, 435], [1219, 491], [1448, 491]]
+   },
+   {
+    "id": "C09",
+    "kind": "pipe",
+    "from": {"device": "P-401", "port": "out"},
+    "to": {"device": "F9", "port": "top"},
+    "state": {"follows": ["P-401", "F9"]},
+    "route": [[1219, 435], [1219, 491], [1536, 491]]
+   },
+   {
+    "id": "C10",
+    "kind": "pipe",
+    "from": {"device": "P-401", "port": "out"},
+    "to": {"device": "F10", "port": "top"},
+    "state": {"follows": ["P-401", "F10"]},
+    "route": [[1219, 435], [1219, 491], [1624, 491]]
    }
   ]
  }

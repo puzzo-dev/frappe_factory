@@ -21,7 +21,7 @@ const stopped = computed(() => (trips.data ?? []).filter((t) => sees(t.plant)).f
       theme="red"
       :title="`${plantById[t.plant].name} has been stopped by the lead interlock since ${t.since}`"
       :description="`Recovery is at step ${t.step} of ${t.steps}.`"
-      :primary-action="{ label: 'Open trip', onClick: () => router.push({ name: 'Trip', params: { plant: t.plant, trip: t.id } }) }"
+      :primary-action="{ label: 'Open trip', onClick: () => router.push({ name: 'Trip', params: { trip: t.id } }) }"
     />
   </div>
 </template>

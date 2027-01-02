@@ -11,6 +11,7 @@ import { isPhone } from '@/composables/screen'
 import { hasBox } from '@/data/hmi'
 import { kioskById, kioskLive, peopleOf } from '@/data/kiosks'
 import { plantById } from '@/data/plants'
+import { crewAt, hoursOf, shiftAt, today } from '@/data/shifts'
 import { useKioskSession } from '@/stores/kiosk'
 
 // The tablet at the plant. One person at a time: name, then PIN; a person with
@@ -20,6 +21,12 @@ const route = useRoute()
 const router = useRouter()
 const profile = computed(() => kioskById(props.kiosk))
 const people = computed(() => peopleOf(profile.value))
+// The people with this shift come first: HRMS's Shift Assignment, or the app's own.
+// The rest are one tap away, since people swap shifts.
+const everyone = ref(false)
+const now = shiftAt(today('08:46'))
+const working = computed(() => crewAt(profile.value.plant, today('08:46')).map((r) => r.employee))
+const listed = computed(() => (everyone.value || !people.value.some((p) => working.value.includes(p.name)) ? people.value : people.value.filter((p) => working.value.includes(p.name))))
 const live = computed(() => kioskLive(props.kiosk, route.query.state))
 const offline = computed(() => route.query.state === 'offline')
 const boxed = computed(() => hasBox(profile.value?.plant))
@@ -48,7 +55,7 @@ const choosing = computed(() => session.person && !session.position)
 const screen = computed(() => (!session.person ? 'names' : choosing.value ? 'positions' : 'work'))
 
 // Forms
-const { form, open, ask, saved, press } = useKioskWork(profile, live, computed(() => session.person?.name))
+const { form, open, ask, saved, press, reason } = useKioskWork(profile, live, computed(() => session.person?.name), computed(() => session.position))
 
 const idle = ref(false)
 const closing = ref(false)
@@ -85,9 +92,9 @@ const plant = computed(() => plantById[profile.value?.plant]?.name ?? 'Lagos bak
       <div v-if="screen === 'names'" class="grid gap-10 p-5 md:grid-cols-[minmax(0,1fr)_24rem]">
         <section>
           <h2 class="text-xl-semibold text-ink-gray-9">Who is working here?</h2>
-          <p class="mt-1.5 text-p-base text-ink-gray-6">Tap your name, then enter your PIN.</p>
+          <p class="mt-1.5 text-p-base text-ink-gray-6">{{ now.shift }} shift, {{ hoursOf(now.shift) }}. Tap your name, then enter your PIN.</p>
           <ul class="mt-5 space-y-2">
-            <li v-for="p in people" :key="p.name">
+            <li v-for="p in listed" :key="p.name">
               <Button class="!h-16 w-full !justify-start !px-4" size="lg" :variant="picked?.name === p.name ? 'outline' : 'subtle'" :aria-pressed="picked?.name === p.name" @click="pick(p)">
                 <template #prefix><Avatar :label="p.name" size="2xl" /></template>
                 <span class="flex flex-col items-start gap-1">
@@ -98,6 +105,7 @@ const plant = computed(() => plantById[profile.value?.plant]?.name ?? 'Lagos bak
               </Button>
             </li>
           </ul>
+          <Button v-if="listed.length < people.length" class="mt-3" size="lg" variant="ghost" icon-left="lucide-users" label="Show people of other shifts" @click="everyone = true" />
           <p class="mt-5 text-p-base text-ink-gray-5">Not in the list? The plant head adds people on this kiosk’s record.</p>
         </section>
         <section v-if="picked">
@@ -136,7 +144,7 @@ const plant = computed(() => plantById[profile.value?.plant]?.name ?? 'Lagos bak
 
       <template v-else>
         <Alert v-if="offline" class="mx-5 mt-5" :theme="boxed ? 'amber' : 'red'" :title="boxed ? 'No internet since 08:43. Everything here still works' : 'No connection since 08:43. What you see is from then'" :description="boxed ? 'Entries are saved at the plant, and alarms still sound. 2 records are sent on when the internet is back.' : 'What you enter is kept on this tablet and sent when the connection is back. Alarms can’t reach this tablet until then.'" :dismissible="false" />
-        <KioskScreen class="min-h-0 flex-1" :kiosk="profile" :live="live" :position="session.position" @act="ask" @press="press" />
+        <KioskScreen class="min-h-0 flex-1" :kiosk="profile" :live="live" :position="session.position" @act="ask" @press="press" @reason="reason" />
       </template>
     </div>
 
@@ -145,7 +153,7 @@ const plant = computed(() => plantById[profile.value?.plant]?.name ?? 'Lagos bak
       <p class="text-p-base text-ink-gray-7">Nobody has tapped for 9 minutes. This kiosk logs you out in 28 seconds, so nobody else saves under your name.</p>
     </Dialog>
     <Dialog v-model:open="closing" title="Close this kiosk" size="lg" :actions="[{ label: 'Close kiosk', variant: 'solid', size: 'lg', onClick: shut }, { label: 'Give the reason first', size: 'lg', onClick: () => (closing = false) }]">
-      <Alert theme="amber" title="One stop has no reason" description="07:40, all fillers, 3 min. It goes to the handover as an open item if you close now." :dismissible="false" />
+      <Alert theme="amber" title="One stop has no reason" description="07:40, all fillers, 3 min. It stays under Downtime as Needs a reason." :dismissible="false" />
       <dl class="mt-5 divide-y divide-outline-gray-1">
         <div v-for="[k, v] in [['Signed in', 'Kemi E. since 06:02, Sani I. 06:10 to 06:40'], ['Stops with a reason', '6 of 7'], ['Rejects logged', '212 sachets'], ['Samples', 'None from this kiosk']]" :key="k" class="flex gap-4 py-2.5 text-p-base">
           <dt class="w-36 shrink-0 text-ink-gray-5">{{ k }}</dt>

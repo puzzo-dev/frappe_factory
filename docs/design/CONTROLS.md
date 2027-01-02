@@ -1,5 +1,7 @@
 # Every control, and what it does
 
+**From before the structure of 30 December: menus, Resources, handover and the plant pages have changed since. The new list follows in the next commit.**
+
 6332 controls on 96 pages, pressed one by one on 30 December 2026.
 
 How it was done: each page was opened from its board at 1440 pixels, in a simulated page (jsdom with a layout engine), not in a real browser. Every control a page shows was pressed or filled in once, and so was everything in each menu, window and list of options it opened, up to four deep; long lists of options stop at the fourth. Every menu and window was also closed with Escape. Things that only make sense by hand were tried apart: a kiosk from PIN to a saved check, a stop reason and a release, turning machines on and off with refusals, no answer, Halt and approval, and making a plant, a work order and a run from start to end.

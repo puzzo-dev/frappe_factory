@@ -8,18 +8,14 @@
  "runs_on": "OpsKiosk",
  "login_again": "30 days",
  "sign_out": "5 min",
- "manages": [
-  {
-   "position": "House attendant",
-   "people": ["Bisi A.", "Tope M.", "Uche N."],
-   "devices": ["H1", "H1-FEED", "H1-WATER", "H2", "H2-FEED", "H2-WATER", "H3", "H3-FEED", "H3-WATER", "H4", "H4-FEED", "H4-WATER"]
-  },
-  {"position": "Quality engineer", "people": ["Uche N."], "devices": ["H1", "H1-WATER", "H2", "H2-WATER", "H3", "H3-WATER", "H4", "H4-WATER"]},
-  {
-   "position": "Farm technician",
-   "people": ["Amaka F."],
-   "devices": ["H1-PAD", "H1-FAN1", "H1-FAN2", "H2-PAD", "H2-FAN1", "H2-FAN2", "H3-PAD", "H3-FAN1", "H3-FAN2", "H4-PAD", "H4-FAN1", "H4-FAN2", "EG-1", "PK-1"]
-  }
+ "areas": ["houses", "water"],
+ "positions": ["House attendant", "Quality engineer", "Farm technician"],
+ "people": [
+  {"user": "Bisi A.", "position": "House attendant"},
+  {"user": "Tope M.", "position": "House attendant"},
+  {"user": "Uche N.", "position": "House attendant"},
+  {"user": "Uche N.", "position": "Quality engineer"},
+  {"user": "Amaka F.", "position": "Farm technician"}
  ],
  "blocks": [
   {"id": "message", "kind": "message", "title": "Plant message", "width": "full", "shown_to": [], "settings": {"show": "banner"}},
@@ -50,6 +46,7 @@
   {"id": "checks", "kind": "check", "title": "Checks today", "width": "half", "shown_to": ["Quality engineer"], "settings": {"form": "eggs", "checks": "All checks of the position"}},
   {"id": "held", "kind": "holds", "title": "Held eggs", "width": "half", "shown_to": ["Quality engineer"], "settings": {"hold": "Open holds of this plant"}},
   {"id": "jobs", "kind": "jobs", "title": "My jobs", "width": "full", "shown_to": ["Farm technician"], "settings": {"assigned": "The person signed in"}},
+  {"id": "area", "kind": "layout", "title": "My areas", "width": "full", "shown_to": [], "settings": {"area": "mine"}},
   {"id": "dead", "kind": "record", "title": "Log dead birds", "width": "quarter", "shown_to": ["House attendant", "Quality engineer"], "settings": {"form": "dead"}},
   {"id": "weigh", "kind": "check", "title": "Weigh birds", "width": "quarter", "shown_to": ["House attendant"], "settings": {"form": "weigh"}},
   {"id": "fault", "kind": "record", "title": "Report a fault", "width": "quarter", "shown_to": [], "settings": {"form": "fault"}},

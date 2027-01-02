@@ -1,0 +1,28 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "area",
+ "title": "Plant Area",
+ "description": "The Plant Areas of one plant with `area_type` Area, by code. An area is a part of the plant that somebody looks after, with its own drawing. Named {plant}-{area_code}. A product line is a Plant Area too, with `area_type` Line and no drawing.",
+ "type": "object",
+ "additionalProperties": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["doctype", "area_code", "plant", "area_name", "area_type", "layout", "layout_version"],
+  "properties": {
+   "doctype": {"const": "Plant Area"},
+   "area_code": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+   "plant": {"description": "Link to Plant.", "type": "string"},
+   "area_name": {"type": "string", "minLength": 1},
+   "area_type": {"const": "Area"},
+   "description": {"type": "string"},
+   "assigned_to": {"description": "Link to Position: who looks after the area first. They get its alarms first.", "type": "string"},
+   "also_here": {"description": "Table MultiSelect of Position: who else works there.", "type": "array", "uniqueItems": true, "items": {"type": "string"}},
+   "product_lines": {"description": "Table MultiSelect of Plant Area with `area_type` Line, on a plant with more than one line. Empty when the area serves them all, like power.", "type": "array", "minItems": 1, "items": {"type": "string"}},
+   "layout": {"$ref": "area-layout", "description": "JSON field: the drawing of this area."},
+   "layout_version": {"type": "integer", "minimum": 0, "description": "Goes up by one each time this drawing is published."},
+   "layout_draft": {"$ref": "area-layout", "description": "JSON field: the drawing being edited, from the area or from the whole plant. Publishing copies it to `layout` and empties it."},
+   "layout_draft_status": {"enum": ["", "Draft", "Pending approval"]},
+   "layout_draft_by": {"type": "string", "description": "Link to User."}
+  }
+ }
+}

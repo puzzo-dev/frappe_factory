@@ -1,12 +1,17 @@
 // Sample records for the pages a list row opens. Each page has one full record
 // with its states; any other id gets the fields its list row has.
 import { hasERPNext } from '@/stores/session'
+import { pageOf } from '@/utils/pageOf'
+import { bomOf, materialsOf } from './boms'
+import { today } from './dates'
+import { crewSection, shiftField } from './shiftParts'
 import { inERPNext, sampleLists } from './lists'
 import { preview } from './preview'
 import { rowPages } from './rowPages'
 import { workOrderTheme } from '../lists'
+import { jobCard } from './jobCard'
 
-const to = (name, params) => ({ name, params: { plant: 'koyo-1', ...params } })
+const to = (name, params, query) => pageOf(name, 'koyo-1', params, query)
 const trip = to('Trip', { trip: 'TRIP-0007' })
 const hold = to('Hold', { hold: 'QH-0031' })
 const F = (label, value, more) => ({ label, value, ...more })
@@ -21,11 +26,9 @@ export const pageStates = {
   Trip: { live: 'Sampling', failed: 'A sample failed', release: 'Waiting for QA', reset: 'Waiting for the key reset', restarted: 'Restarted' },
   Hold: { live: 'Deciding lots', deviation: 'Deviation needs a second person', ready: 'Ready to close', refused: 'ERPNext refused the stock move', closed: 'Closed' },
   Run: { live: 'Running', refused: 'Ended, not posted', alone: 'Without ERPNext' },
-  PlantHandover: { live: 'Draft', blocked: 'Can not close yet', submitted: 'Submitted', accepted: 'Accepted' },
   Stop: { live: 'Needs a reason', given: 'Reason given' },
   Layout: { live: 'Editing', blank: 'New and empty', loose: 'A pipe with a loose end', conflict: 'Someone else published first' },
   PlantFlow: { live: 'Published', waiting: 'A change to approve', rejected: 'A change was rejected', deadend: 'A path ends nowhere', locked: 'No approval workflow' },
-  PlantResources: { live: 'Live', diesel: 'Diesel low', grid: 'On the grid', unmeasured: 'A source not measured' },
 }
 
 // ---- Alarm
@@ -37,7 +40,7 @@ const alarm = {
   told: [{ name: 'Musa A.', role: 'Floor Supervisor', how: 'WhatsApp', at: '08:26', state: 'Delivered' }, { name: 'Grace O.', role: 'Quality Inspector', how: 'In the app', at: '08:26', state: 'Read' }],
   sections: [
     { label: 'Details', fields: [F('Priority', 'P2', { badge: 'amber' }), F('Value', '6.1 µg/L'), F('Limit', 'Alert at 5 µg/L'), F('Tag', 'SP-2, grab sample'), F('Area', 'Verification'), F('Raised', 'Today, 08:26'), F('Respond by', '08:41'), F('Acknowledged by', 'Nobody yet')] },
-    { label: 'Linked records', fields: [F('Interlock trip', 'TRIP-0007', { route: trip }), F('Quality hold', 'QH-0031', { route: hold }), F('Definition', 'ALD-0014', { route: { ...to('PlantSettings'), query: { tab: 'alarms' } } })] },
+    { label: 'Linked records', fields: [F('Interlock trip', 'TRIP-0007', { route: trip }), F('Quality hold', 'QH-0031', { route: hold }), F('Definition', 'ALD-0014', { route: to('PlantSettings', null, { tab: 'alarms' }) })] },
   ],
   activity: alarmSeen,
 }
@@ -63,7 +66,7 @@ const tripBase = {
   samples: [S(1, '2.1 µg/L', '08:36', 'ICP-MS lab', 'Pass')], next: 2,
   reading: { title: 'AT-401 lead', unit: 'µg/L', data: leadHour, limits },
   sections: [
-    { label: 'Details', fields: [F('Interlock', 'IL-01 Lead high-high'), F('Reading', '9.4 µg/L, trips at 8'), F('Tripped', 'Today, 08:14:06'), F('Stopped for', '32 min'), F('Output lost', 'About 480 bags'), F('Fillers', '9 stopped, F9 in repair')] },
+    { label: 'Details', fields: [F('Interlock', 'IL-01 Lead high-high', { route: to('Interlock', { interlock: 'IL-01' }) }), F('Reading', '9.4 µg/L, trips at 8'), F('Tripped', 'Today, 08:14:06'), F('Stopped for', '32 min'), F('Output lost', 'About 480 bags'), F('Fillers', '9 stopped, F9 in repair')] },
     { label: 'T5 quarantine', fields: [F('Level', '2.3 of 5 m³, full in 1 h 10 min', { progress: 46 })] },
     { label: 'Linked records', fields: [F('Quality hold', 'QH-0031', { route: hold }), F('Machine stop', 'STOP-1042', { route: to('Stop', { stop: 'STOP-1042' }) }), F('Production run', 'RUN-0412', { route: to('Run', { run: 'RUN-0412' }) })] },
   ],
@@ -105,50 +108,28 @@ const holdStates = {
 // ---- Production run
 const runBase = {
   id: 'RUN-0412', title: 'Pure water, 50 cl sachet', subtitle: 'Koyo 1, morning shift', icon: 'lucide-play', status: ['Stopped by trip', 'red'], canEnd: true,
-  cards: [{ title: 'Good output', value: 1743, target: 2490, deltaCaption: 'Bags, plan to now' }, { title: 'OEE', value: 70, suffix: '%', target: 80 }, { title: 'Rejects', value: 1.4, suffix: '%', deltaCaption: '500 sachets' }, { title: 'Run time', value: '2 h 04 min', deltaCaption: 'Of 2 h 46 min' }],
+  cards: [{ title: 'Good output', value: 1743, target: 2490, deltaCaption: 'Bags, plan to now' }, { title: 'OEE', value: 70, suffix: '%', target: 80 }, { title: 'Rejects', value: 1.4, suffix: '%', deltaCaption: '489 sachets' }, { title: 'Run time', value: '2 h 04 min', deltaCaption: 'Of 2 h 46 min' }],
   output: [{ hour: '06:00', good: 800 }, { hour: '07:00', good: 760 }, { hour: '08:00', good: 183 }], plan: 900,
   oee: [{ part: 'Availability', value: 75 }, { part: 'Performance', value: 95 }, { part: 'Quality', value: 98.6 }],
-  fillers: Array.from({ length: 10 }, (_, i) => ({ name: `F${i + 1}`, operator: i < 5 ? 'Kemi E.' : 'Sani I.', good: i === 8 ? 0 : 3486 - i * 41, rejects: i === 8 ? 0 : 38 + ((i * 17) % 41), speed: i === 8 ? 0 : 32, state: i === 8 ? 'In repair' : 'Stopped' })),
+  fillers: Array.from({ length: 10 }, (_, i) => ({ name: `F${i + 1}`, operator: i < 5 ? 'Kemi E.' : 'Sani I.', good: i === 8 ? 0 : 4042 - i * 41 - (i === 9 ? 1 : 0), speed: i === 8 ? 0 : 32, state: i === 8 ? 'In repair' : 'Stopped' })),
   stops: sampleLists.downtime.filter((s) => s.plant === 'koyo-1' && ['STOP-1042', 'STOP-1040', 'STOP-1039', 'STOP-1036'].includes(s.name)),
-  materials: [{ name: 'Printed film, 50 cl', code: 'FILM-50CL', planned: '149 kg', used: '107 kg', batch: 'FLM-2611', state: 'Enough' }, { name: 'Outer bag', code: 'BAG-20', planned: '2,490', used: '1,768', batch: 'BAG-1108', state: 'Enough' }, { name: 'Antiscalant', code: 'AS-20L', planned: '1.2 L', used: '0.8 L', batch: 'AS-0911', state: 'Low' }],
+  order: 'WO-0412',
   sections: [
-    { label: 'Details', fields: [F('Pack', 'Bag of 20, 10 L'), F('Shift', 'Morning, 06:00 to 14:00'), F('Started', 'Today, 06:00'), F('Fillers', 'F1 to F10, F9 out'), F('Interlock trip', 'TRIP-0007', { route: trip })] },
-    { label: 'In ERPNext', fields: [F('Work order', 'WO-0412', { route: to('WorkOrder', { order: 'WO-0412' }) }), F('Job card', 'JC-0412, on hold', { route: to('PlantJobCards') }), F('Workstation', 'Sachet line'), F('Plant floor', 'Koyo 1'), F('Takes from', inERPNext['koyo-1'].source), F('Posts to', inERPNext['koyo-1'].finished)] },
-    { label: 'Crew', fields: [F('Supervisor', 'Musa A.', { user: true }), F('F1 to F5', 'Kemi E.', { user: true }), F('F6 to F10', 'Sani I.', { user: true }), F('Quality', 'Grace O.', { user: true })] },
+    { label: 'Details', fields: [F('Pack', 'Bag of 20, 10 L'), shiftField(today('06:00')), F('Started', 'Today, 06:00'), F('Fillers', 'F1 to F10, F9 out'), F('Interlock trip', 'TRIP-0007', { route: trip })] },
+    { label: 'In ERPNext', fields: [F('Work order', 'WO-0412', { route: to('WorkOrder', { order: 'WO-0412' }) }), F('Job card', 'JC-0412, on hold', { route: to('JobCard', { card: 'JC-0412' }) }), F('Workstation', 'Sachet line'), F('Plant floor', 'Koyo 1'), F('Takes from', inERPNext['koyo-1'].source), F('Posts to', inERPNext['koyo-1'].finished)] },
+    crewSection('koyo-1', today('06:00')),
   ],
   activity: [A('08:14', null, 'Stopped by TRIP-0007', null, 'lucide-octagon-alert'), A('07:26', 'Kemi E.', 'gave a reason for the F4 stop, film change or splice'), A('06:00', 'Musa A.', 'started the run from WO-0412')],
 }
 const runStates = {
   refused: { status: ['Ended, not posted', 'amber'], canEnd: false, retry: true, alert: { theme: 'red', title: 'ERPNext didn’t accept the Manufacture entry', text: '“Job Card JC-0412 is already completed.” The counts are kept. Reopen the job card in ERPNext, then try again.' }, activity: [A('14:06', null, 'ERPNext refused the Manufacture entry', null, 'lucide-circle-x'), A('14:05', 'Musa A.', 'ended the run'), ...runBase.activity] },
-  alone: { alert: { theme: 'blue', title: 'ERPNext isn’t linked', text: 'Counts, OEE and stops work the same, but nothing posts to stock.', action: 'Open connector', route: { ...to('PlantSettings'), query: { tab: 'connector' } } }, sections: runBase.sections.filter((s) => s.label !== 'In ERPNext') },
-}
-
-// ---- Shift handover
-const handItems = [{ name: 'H1', title: 'Finish TRIP-0007: second sample, cause, key reset', who: 'Bola N.', by: 'Before restart' }, { name: 'H2', title: 'Backwash the carbon filter, ΔP at 1.3 bar', who: 'Ibrahim K.', by: 'Today, 16:00' }, { name: 'H3', title: 'Collect antiscalant from the store, MR-0193', who: 'Funmi T.', by: 'Today, 15:00' }, { name: 'H4', title: 'Put F9 back after the jaw heater swap, run 40 test sachets', who: 'Ibrahim K.', by: 'Today, 10:00' }]
-const handCards = (final) => (final ? [{ title: 'Good output', value: 4910, target: 7200, deltaCaption: 'Bags' }, { title: 'Downtime', value: '1 h 31 min', deltaCaption: '1 h 18 min from the trip' }, { title: 'Alarms', value: 6, deltaCaption: 'All acknowledged' }, { title: 'Rejects', value: 1.5, suffix: '%', deltaCaption: '1,480 sachets' }] : [{ title: 'Good output', value: 1743, target: 2490, deltaCaption: 'Bags, plan to now' }, { title: 'Downtime', value: '45 min', deltaCaption: '32 min still running' }, { title: 'Alarms', value: 4, deltaCaption: '1 not acknowledged' }, { title: 'Rejects', value: 1.4, suffix: '%', deltaCaption: '500 sachets' }])
-const checks = (n) => [['Lead grab sample every 2 hours', '06:30 and 08:30, Grace O.'], ['Filler seal and date code check', '07:05, Kemi E.'], ['Diesel dip reading logged', '13:40, Funmi T.'], ['Filling hall cleaned', '13:50, Sani I.']].map(([label, done], i) => ({ label, done: i < n, by: i < n ? done : 'Due by 14:00' }))
-const handBase = {
-  id: 'Morning to afternoon', row: 'HO-412', title: 'Morning to afternoon', subtitle: 'Koyo 1, 22 Nov', icon: 'lucide-handshake', status: ['Draft', 'gray'], draft: true,
-  cards: handCards(false), items: handItems, checks: checks(2),
-  openItems: [{ name: 'O1', title: 'TRIP-0007 is still open', text: 'Lead interlock at 08:14, 2 of 7 steps done', state: 'Tripped', route: trip }, { name: 'O2', title: '3 stops have no reason', text: 'All fillers at 07:40, F7 at 05:32, F3 at 01:18', state: 'Needs a reason', route: { ...to('PlantDowntime'), query: { state: 'Needs a reason' } } }, { name: 'O3', title: 'Antiscalant 22 h, diesel 41 h', text: 'MR-0193 is raised for antiscalant', state: 'Low', route: to('PlantResources') }],
-  safety: 'Lead spike started after the grid dropped at 07:40 and the borehole pump restarted. Suspect sediment from T1. The T4 batch from 07:55 to 08:14 is in T5, do not release it.',
-  sections: [
-    { label: 'Details', fields: [F('Shift', 'Morning, 06:00 to 14:00'), F('Date', '22 Nov 2026'), F('Outgoing', 'Musa A.', { user: true }), F('Incoming', 'Bola N.', { user: true }), F('Run', 'RUN-0412', { route: to('Run', { run: 'RUN-0412' }) })] },
-    { label: 'Crew', fields: [F('06:02', 'Kemi E.', { user: true }), F('05:58', 'Sani I.', { user: true }), F('06:00', 'Grace O.', { user: true }), F('06:10', 'Ibrahim K.', { user: true }), F('06:01', 'Ade O.', { user: true }), F('07:30', 'Funmi T.', { user: true }), F('Absent', 'Yusuf B.', { user: true })] },
-    { label: 'Last handover', fields: [F('Signed', '06:04, Ibrahim K. to Musa A.'), F('Said', 'F9 jaw heater was failing and was swapped at 05:32.')] },
-  ],
-  activity: [A('08:44', 'Musa A.', 'saved the draft'), A('06:04', 'Musa A.', 'accepted the shift from Ibrahim K.')],
-}
-const handStates = {
-  blocked: { status: ['Overdue', 'red'], checks: checks(3), alert: { theme: 'red', title: 'The morning shift can’t close yet', text: 'It is 14:12 and nothing has been submitted, so Bola N. can’t start the afternoon run.' } },
-  submitted: { status: ['Submitted', 'blue'], draft: false, remind: true, cards: handCards(true), checks: checks(4), openItems: [], alert: { theme: 'blue', title: 'Waiting for Bola N. to accept', text: 'Musa A. submitted it at 13:58. The morning shift closes when Bola accepts.' }, activity: [A('13:58', 'Musa A.', 'submitted the handover'), ...handBase.activity] },
-  accepted: { status: ['Accepted', 'green'], draft: false, cards: handCards(true), checks: checks(4), openItems: [], alert: { theme: 'green', title: 'Accepted by Bola N. at 14:06', text: '“T5 nearly full, starting the recycle pump.” The morning shift is closed.' }, activity: [A('14:06', 'Bola N.', 'accepted the shift'), A('13:58', 'Musa A.', 'submitted the handover'), ...handBase.activity] },
+  alone: { alert: { theme: 'blue', title: 'ERPNext isn’t linked', text: 'Counts, OEE and stops work the same, but nothing posts to stock.', action: 'Open connector', route: to('PlantSettings', null, { tab: 'connector' }) }, sections: runBase.sections.filter((s) => s.label !== 'In ERPNext') },
 }
 
 // ---- Machine stop
 const stopBase = {
   id: 'STOP-1040', title: 'All fillers, 3 min', subtitle: 'Koyo 1, stopped at 07:40', icon: 'lucide-clock', status: ['Needs a reason', 'amber'], given: '',
-  sections: [{ label: 'Details', fields: [F('Machine', 'All fillers'), F('Started', 'Today, 07:40'), F('Ended', 'Today, 07:43'), F('Type', 'Unplanned', { badge: 'amber' }), F('Logged by', 'Automatic'), F('Output lost', 'About 45 bags')] }, { label: 'Linked records', fields: [F('Production run', 'RUN-0412', { route: to('Run', { run: 'RUN-0412' }) })] }],
+  sections: [{ label: 'Details', fields: [F('Started', 'Today, 07:40'), F('Ended', 'Today, 07:43'), F('Type', 'Unplanned', { badge: 'amber' }), F('Logged by', 'Automatic'), F('Output lost', 'About 45 bags')] }],
   activity: [A('07:43', null, 'The fillers restarted', null, 'lucide-play'), A('07:40', null, 'All fillers stopped', null, 'lucide-square')],
   hint: 'The grid dropped at 07:40.',
 }
@@ -167,20 +148,17 @@ function workOrder(id) {
   const open = !['Completed', 'Closed'].includes(o.state)
   return {
     id: o.name, title: o.item, subtitle: `${o.site}, ${qty(o, 'planned')}`, icon: 'lucide-clipboard-list', status: [o.state, workOrderTheme[o.state]], open, row: o,
-    cards: [{ title: 'Produced', value: o.made, target: o.planned, deltaCaption: o.unit }, { title: 'Done', value: o.done, suffix: '%' }, ...(erp ? [{ title: 'Job cards', value: cards.length }] : [{ title: 'Still to make', value: Math.max(0, o.planned - o.made), deltaCaption: o.unit }]), { title: 'Runs', value: runs.length }],
     jobCards: cards, runs,
-    materials: o.code === 'PW-50CL'
-      ? [{ name: 'Printed film, 50 cl', code: 'FILM-50CL', needed: '432 kg', moved: '149 kg', used: '107 kg' }, { name: 'Outer bag', code: 'BAG-20', needed: '7,200', moved: '2,490', used: '1,768' }, { name: 'Antiscalant', code: 'AS-20L', needed: '3.5 L', moved: '1.2 L', used: '0.8 L' }]
-      : [],
+    materials: materialsOf(o),
     sections: [
-      { label: 'Details', fields: [...(erp ? [F('Item', o.code)] : []), F('To make', qty(o, 'planned')), F('Produced', qty(o, 'made'), { progress: o.done }), F('Planned start', dated(o.start)), F('Planned end', dated(o.due)), ...(erp ? [F('BOM', `BOM-${o.code}-001`)] : [F('Ordered for', o.customer || 'Stock'), ...(o.notes ? [F('Notes', o.notes)] : [])])] },
+      { label: 'Details', fields: [...(erp ? [F('Item', o.code)] : []), F('To make', qty(o, 'planned')), F('Produced', `${qty(o, 'made')}, ${o.done}%`, { progress: o.done }), F('Still to make', `${Math.max(0, +(o.planned - o.made).toFixed(2)).toLocaleString('en-US')} ${o.unit}`), F('Planned start', dated(o.start)), F('Planned end', dated(o.due)), ...(bomOf(o) ? [F('BOM', bomOf(o).name, erp ? { site: `/app/bom/${bomOf(o).name}` } : { route: { name: 'Bom', params: { bom: bomOf(o).name } } })] : []), ...(erp ? [] : [F('Ordered for', o.customer || 'Stock'), ...(o.notes ? [F('Notes', o.notes)] : [])])] },
       { label: 'Plant', fields: [F('Plant', o.site, { route: { name: 'Plant', params: { plant: o.plant } } }), ...(!erp ? [] : [F('Company', at.company), F('Plant floor', at.floor), F('Source', at.source), F('In progress', at.wip), F('Finished', at.finished)])] },
     ],
     activity: [...(o.made ? [A('06:00', 'Musa A.', `started ${runs[0]?.name ?? 'a run'}`)] : []), A(o.own ? 'Today, 08:46' : dated(o.start), o.own ?? 'Bisi O.', erp ? 'submitted the work order in ERPNext' : 'created the work order')],
   }
 }
 
-const pages = { WorkOrder: workOrder, Alarm: [alarm, alarmStates], Trip: [tripBase, tripStates], Hold: [holdBase, holdStates], Run: [runBase, runStates], PlantHandover: [handBase, handStates], Stop: [stopBase, stopStates] }
+const pages = { WorkOrder: workOrder, JobCard: jobCard, Alarm: [alarm, alarmStates], Trip: [tripBase, tripStates], Hold: [holdBase, holdStates], Run: [runBase, runStates], Stop: [stopBase, stopStates] }
 
 // The record a page asks for: one of the records above in the state picked under
 // Preview, or the page made from the list row with that id.

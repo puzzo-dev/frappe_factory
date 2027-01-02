@@ -28,8 +28,8 @@ export const markers = { 1: 'var(--surface-red-7)', 2: 'var(--surface-red-7)', 3
 // Kinds of connection: `case` is the line's outer width and `bore` its inside.
 export { kinds }
 export const flows = {
-  running: { label: 'Running', edge: ink('gray-6'), bore: 'var(--surface-gray-4)', arrows: true },
-  off: { label: 'Off', edge: ink('gray-5'), bore: base },
+  running: { label: 'Running', edge: ink('gray-6'), bore: ink('gray-6'), arrows: true },
+  off: { label: 'Off', edge: ink('gray-4'), bore: base },
   blocked: { label: 'Blocked', edge: ink('amber-7'), bore: base, bars: true },
   nodata: { label: 'No data', edge: ink('gray-5'), dotted: true },
 }
@@ -58,6 +58,8 @@ export function drawSymbol(symbol, { state = 'running', level = null, code = nul
   const look = states[state] ?? states.stopped
   const box = symbol.bindings.find((b) => b.effect === 'Clip by level')?.box
   return symbol.svg
+    // A part that is only there in one state, such as the two positions of a switch.
+    .replace(/<path class="[^"]*ff-when-(running|stopped)[^>]*>/g, (all, when) => ((state === 'running') === (when === 'running') ? all : ''))
     .replaceAll('UID', id)
     .replace(/<rect class="ff-level"[^>]*>/, (tag) => {
       if (!box) return tag

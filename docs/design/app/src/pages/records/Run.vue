@@ -1,19 +1,40 @@
 <script setup>
 import { Button, Dialog, Dropdown, FormControl, toast } from 'frappe-ui'
 import { BarChart, ChartCard, NumberCard } from 'frappe-ui/charts'
-import { computed, reactive, ref } from 'vue'
+import { computed, reactive, ref, shallowRef } from 'vue'
+import FormDialog from '@/components/FormDialog.vue'
 import RecordPage from '@/components/Record/RecordPage.vue'
 import RowsTable from '@/components/Record/RowsTable.vue'
-import { useRecord } from '@/data/records'
+import { materialColumns, materialsOf, useRecord } from '@/data/records'
+import { listForm } from '@/data/forms'
+import { lists } from '@/lists'
+import { linkedToRun, rejectCard } from '@/data/runs'
 import { hasERPNext } from '@/stores/session'
+import { number } from '@/utils/format'
 
 const props = defineProps({ plant: { type: String, required: true }, run: { type: String, required: true } })
 const record = useRecord('Run', props.run, 'production')
+// The rows of the work order, read as they are: the run keeps no materials of its own.
+const materials = computed(() => (record.data ? materialsOf(record.data.order) : []))
+// What links to this run. In the app: the same lists, with the run in the filter.
+const here = (list) => linkedToRun(list, props.run)
+const rejects = computed(() => here('rejects'))
+const holds = computed(() => here('holds'))
+const rejected = computed(() => Math.round(rejects.value.reduce((n, r) => n + r.quantity, 0) * 100) / 100)
+const cards = computed(() => record.data?.cards.map((c) => (c.title === 'Rejects' ? rejectCard(c, props.run) : c)))
+const short = (list, keys, phone) => keys.map((key) => ({ ...lists[list].columns.find((c) => c.key === key), hidden: false, phone: phone.includes(key) }))
+const rejectColumns = short('rejects', ['name', 'device', 'reason', 'quantity', 'by', 'at'], ['quantity'])
+const holdColumns = short('holds', ['name', 'reason', 'held', 'state', 'at'], ['state'])
+const form = shallowRef(null)
+const open = ref(false)
+const log = (name) => ((form.value = listForm(name, props.plant, { run: props.run })), (open.value = true))
 const tabs = computed(() => [
   { key: 'overview', label: 'Overview', icon: 'lucide-gauge' },
   ...(record.data?.fillers.length ? [{ key: 'fillers', label: 'Fillers', icon: 'lucide-factory', count: record.data.fillers.length }] : []),
   { key: 'stops', label: 'Stops', icon: 'lucide-clock', count: record.data?.stops.length },
-  ...(record.data?.materials.length ? [{ key: 'materials', label: 'Materials', icon: 'lucide-package', count: record.data.materials.length }] : []),
+  { key: 'rejects', label: 'Rejects', icon: 'lucide-package-x', count: rejects.value.length },
+  { key: 'holds', label: 'Holds', icon: 'lucide-shield', count: holds.value.length },
+  { key: 'materials', label: 'Materials', icon: 'lucide-package' },
 ])
 const fillerColumns = [
   { key: 'name', label: 'Filler', width: 1 },
@@ -24,26 +45,18 @@ const fillerColumns = [
   { key: 'state', label: 'Status', type: 'badge', theme: { Stopped: 'red', 'In repair': 'amber', Running: 'green' }, width: '6rem', phone: true },
 ]
 const stopColumns = [
-  { key: 'where', label: 'Machine', width: 1 },
+  { key: 'where', label: 'Device', width: 1 },
   { key: 'reason', label: 'Reason', width: 1.8, blank: 'Not given' },
   { key: 'type', label: 'Type', type: 'badge', theme: { Unplanned: 'amber', Planned: 'gray' }, width: '6.5rem' },
   { key: 'lost', label: 'Lost', type: 'duration', align: 'right', width: '6rem', phone: true },
   { key: 'at', label: 'Started', type: 'date', width: '6.5rem' },
-]
-const materialColumns = [
-  { key: 'name', label: 'Item', width: 1.6 },
-  { key: 'code', label: 'Item code', width: 1 },
-  { key: 'batch', label: 'Batch', width: 1 },
-  { key: 'used', label: 'Used', align: 'right', width: '6rem', phone: true },
-  { key: 'planned', label: 'Planned', align: 'right', width: '6rem' },
-  { key: 'state', label: 'Stock', type: 'badge', theme: { Enough: 'green', Low: 'amber' }, width: '5rem', phone: true },
 ]
 const ending = ref(false)
 const count = reactive({ good: '', rejects: '' })
 const unit = computed(() => record.data?.cards[0].deltaCaption?.split(',')[0].toLowerCase() ?? 'units')
 const ask = () => {
   count.good = String(record.data.cards[0].value)
-  count.rejects = String(Math.round((record.data.cards[0].value * 20 * record.data.cards[2].value) / 100))
+  count.rejects = String(rejected.value)
   ending.value = true
 }
 // In the app: run.end(good, rejects), which posts a Manufacture entry.
@@ -59,7 +72,7 @@ const retry = () => {
 </script>
 
 <template>
-  <RecordPage :resource="record" :plant="plant" :parent="{ label: 'Production', route: { name: 'PlantProduction', params: { plant } } }" :tabs="tabs">
+  <RecordPage :resource="record" :parent="{ label: 'Production runs', route: { name: 'Production' } }" :tabs="tabs">
     <template #actions>
       <Button v-if="record.data.retry" variant="solid" label="Try posting again" @click="retry" />
       <Button v-else-if="record.data.canEnd" variant="solid" label="End run" icon-left="lucide-square" @click="ask" />
@@ -72,7 +85,7 @@ const retry = () => {
 
     <template #overview="{ doc }">
       <div class="grid grid-cols-2 gap-4 xl:grid-cols-4">
-        <NumberCard v-for="c in doc.cards" :key="c.title" v-bind="c" />
+        <NumberCard v-for="c in cards" :key="c.title" v-bind="c" />
       </div>
       <div class="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-2">
         <ChartCard class="h-80">
@@ -83,19 +96,35 @@ const retry = () => {
         </ChartCard>
       </div>
     </template>
-    <template #fillers="{ doc }"><RowsTable :columns="fillerColumns" :rows="doc.fillers" /></template>
+    <template #fillers="{ doc }"><RowsTable :columns="fillerColumns" :rows="doc.fillers.map((f) => ({ ...f, rejects: rejects.filter((r) => r.device === f.name).reduce((n, r) => n + r.quantity, 0) }))" /></template>
     <template #stops="{ doc }">
-      <RowsTable v-if="doc.stops.length" :columns="stopColumns" :rows="doc.stops" :route="(r) => ({ name: 'Stop', params: { plant, stop: r.name } })" />
+      <RowsTable v-if="doc.stops.length" :columns="stopColumns" :rows="doc.stops" :route="(r) => ({ name: 'Stop', params: { stop: r.name } })" />
       <p v-else class="py-8 text-center text-base text-ink-gray-5">Nothing stopped during this run</p>
     </template>
-    <template #materials="{ doc }"><RowsTable :columns="materialColumns" :rows="doc.materials" /></template>
+    <template v-for="[key, title, rows, columns, name, button, page, param] in [['rejects', 'Rejects', rejects, rejectColumns, 'reject', 'Log rejects', 'Reject', 'reject'], ['holds', 'Quality holds', holds, holdColumns, 'hold', 'Hold product', 'Hold', 'hold']]" :key="key" #[key]>
+      <div class="mb-3 flex min-h-7 flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg-semibold text-ink-gray-8">{{ key === 'rejects' && rejects.length ? `${number(rejected)} ${rejects[0].unit} rejected` : title }}</h2>
+        <Button :label="button" icon-left="lucide-plus" @click="log(name)" />
+      </div>
+      <RowsTable v-if="rows.length" :columns="columns" :rows="rows" :route="(r) => ({ name: page, params: { [param]: r.name } })" />
+      <p v-else class="py-8 text-center text-base text-ink-gray-5">{{ key === 'rejects' ? 'Nothing was rejected in this run' : 'Nothing from this run is on hold' }}</p>
+    </template>
+    <template #materials="{ doc }">
+      <div class="mb-3 flex min-h-7 flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg-semibold text-ink-gray-8">Materials of {{ doc.order }}</h2>
+        <Button label="Open work order" icon-left="lucide-clipboard-list" :route="{ name: 'WorkOrder', params: { order: doc.order } }" />
+      </div>
+      <RowsTable v-if="materials.length" :columns="materialColumns" :rows="materials" />
+      <p v-else class="py-8 text-center text-base text-ink-gray-5">The work order has no materials</p>
+    </template>
   </RecordPage>
 
+  <FormDialog v-model:open="open" :form="form" />
   <Dialog v-model:open="ending" :title="`End ${run}?`">
     <p class="mb-4 text-p-base text-ink-gray-7">{{ hasERPNext ? 'The counts below are posted to ERPNext as a Manufacture entry. ' : '' }}The run can’t be started again.</p>
     <div class="grid gap-4 sm:grid-cols-2">
       <FormControl v-model="count.good" type="number" :label="`Good ${unit}`" description="As the machines counted them" />
-      <FormControl v-model="count.rejects" type="number" label="Rejected pieces" />
+      <FormControl v-model="count.rejects" type="number" label="Rejected" disabled description="The sum of this run’s rejects" />
     </div>
     <template #actions="{ close }">
       <Button label="Cancel" @click="close" />

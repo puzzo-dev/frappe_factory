@@ -8,26 +8,18 @@
  "runs_on": "OpsKiosk",
  "login_again": "30 days",
  "sign_out": "5 min",
- "manages": [
-  {"position": "Plant engineer", "people": ["Zubair B.", "Femi A."], "devices": ["E-1", "CL-1", "CK-1", "EX-1", "EX-2", "EX-3", "SC-1", "FP-1", "NT-1", "BL-1", "HX-1", "DO-1", "BF-1"]},
-  {"position": "Quality engineer", "people": ["Hauwa D."], "devices": ["T-C", "NT-1", "BL-1", "DO-1", "T-R"]}
- ],
+ "areas": ["pressing", "refining", "bottling"],
+ "positions": ["Plant engineer", "Quality engineer"],
+ "people": [{"user": "Zubair B.", "position": "Plant engineer"}, {"user": "Femi A.", "position": "Plant engineer"}, {"user": "Hauwa D.", "position": "Quality engineer"}],
  "blocks": [
   {"id": "message", "kind": "message", "title": "Plant message", "width": "full", "shown_to": [], "settings": {"show": "banner"}},
   {"id": "readings", "kind": "readings", "title": "Readings", "width": "full", "shown_to": [], "settings": {"tags": ["TT-CK", "EX-1.AMPS", "EX-2.AMPS", "TT-DO", "PT-VAC"]}},
-  {"id": "line", "kind": "layout", "title": "Pressing line", "width": "full", "shown_to": [], "settings": {"layout": "oil-mill-line"}},
+  {"id": "area", "kind": "layout", "title": "My areas", "width": "full", "shown_to": [], "settings": {"area": "mine"}},
   {"id": "jobs", "kind": "jobs", "title": "My jobs", "width": "half", "shown_to": [], "settings": {"assigned": "The person signed in"}},
   {"id": "alarms", "kind": "message", "title": "Machine alarms", "width": "half", "shown_to": [], "settings": {"show": "list", "only": "Machines on this kiosk"}},
   {"id": "fault", "kind": "record", "title": "Report a fault", "width": "quarter", "shown_to": [], "settings": {"form": "fault"}},
   {"id": "spare", "kind": "record", "title": "Request a spare part", "width": "quarter", "shown_to": [], "settings": {"form": "spare"}},
-  {
-   "id": "walk",
-   "kind": "round",
-   "title": "Start a round",
-   "width": "quarter",
-   "shown_to": [],
-   "settings": {"points": ["Leaks at the presses", "Gearbox oil level", "Belt guards on", "Steam traps"]}
-  },
+  {"id": "walk", "kind": "round", "title": "Start a round", "width": "quarter", "shown_to": [], "settings": {"points": ["Leaks at the presses", "Gearbox oil level", "Belt guards on", "Steam traps"]}},
   {"id": "call", "kind": "call", "title": "Call supervisor", "width": "quarter", "shown_to": [], "settings": {"calls": "Shift supervisor"}}
  ]
 }

@@ -10,8 +10,7 @@ const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws
 const { lists } = await vite.ssrLoadModule('/src/lists/index.js')
 const { viewTypes } = await vite.ssrLoadModule('/src/stores/views.js')
 await vite.close()
-// A route list(path, name, list, scope): the lists that also open across plants.
-const across = new Set([...fs.readFileSync('src/router.js', 'utf8').matchAll(/^  list\('[^']+', '\w+', '(\w+)'(, 'plant')?\)/gm)].filter((m) => !m[2]).map((m) => m[1]))
+// Every list is global: a route has no scope, and a plant is only ever a filter.
 
 const problems = []
 const rows = []
@@ -27,13 +26,18 @@ for (const [key, list] of Object.entries(lists)) {
   // One board, one plant. Across plants, Plant is the first quick filter.
   const plantField = list.columns.some((c) => c.type === 'plant')
   if (list.kanban?.fields.includes('plant')) fail('a Kanban card shows the plant, but a board is only ever one plant’s')
-  if (list.scope === 'plant' && (across.has(key) || plantField)) fail('has `scope: plant`, so it opens inside a plant only and has no Plant field')
-  if (list.kanban && across.has(key) && !plantField) fail('opens across plants with a Kanban, so it needs the Plant field to pick a board')
-  if (across.has(key) && plantField && list.quick[0] !== 'plant') fail('opens across plants, so Plant is its first quick filter')
-  if (list.gantt?.group === 'plant') fail('the Gantt groups by plant by itself; `group` is for inside one plant')
+  if (list.scope) fail('has `scope`. Every list is global; Plant is a filter in it')
+  if (list.kanban && !plantField && key !== 'plants') fail('has a Kanban, so it needs the Plant field to pick a board')
+  // What belongs to a run is asked for by its run first; the plant comes next.
+  const first = field('run') && list.quick[0] === 'run' ? list.quick[1] : list.quick[0]
+  if (plantField && first !== 'plant') fail('Plant is its first quick filter, or the second after Production run')
+  // A card has no labels beside its values, so a number has to say what it counts.
+  for (const f of list.kanban?.fields ?? []) if (typeof f === 'string' ? !field(f) || /number|percent|duration|date|progress/.test(field(f).type) : !f.label || !f.text) fail(`the Kanban card's ${f.key ?? f} needs { key, label, text } to say what it is without a label`)
+  if (list.kanban?.add && !statuses.includes(list.kanban.add)) fail(`a new record starts in ${list.kanban.add}, which is not one of its statuses`)
+  for (const key of ['group', 'heading', 'planned', 'back']) if (list.gantt?.[key]) fail(`the Gantt has \`${key}\`, which frappe-gantt has no use for`)
   const ends = [list.gantt?.end ?? []].flat()
   for (const name of list.gantt ? [list.gantt.start, ...ends] : []) if (field(name)?.type !== 'date') fail(`the Gantt uses ${name}, which is not a date field of the list`)
-  rows.push([list.title, list.doctype, statuses.length ? `${status.label}: ${statuses.join(', ')}` : 'None', ends.length ? `${field(list.gantt.start).label} to ${ends.map((e) => field(e).label.toLowerCase()).join(' or ')}` : 'None', list.types.map((t) => viewTypes[t].label).join(', '), key === 'plants' || (across.has(key) && !plantField) ? 'Everywhere' : across.has(key) ? 'In a plant and across plants' : 'In a plant only', list.noKanban ?? ''])
+  rows.push([list.title, list.doctype, statuses.length ? `${status.label}: ${statuses.join(', ')}` : 'None', ends.length ? `${field(list.gantt.start).label} to ${ends.map((e) => field(e).label.toLowerCase()).join(' or ')}` : 'None', list.types.map((t) => viewTypes[t].label).join(', '), list.quick.map((k) => field(k)?.label ?? k).join(', ') || 'None', list.noKanban ?? ''])
 }
 
 // The board gets its plant from the page, and drops any other plant's rows.
@@ -46,10 +50,10 @@ if (!/plant: \{ type: String, required: true \}/.test(boardFile) || !/r\.plant =
 // or a row of buttons that nobody has listed here, fails.
 const buttonsFor = {
   'pages/Dashboard.vue': 'the period, the dashboard’s own filter, on the page and not in its header',
-  'pages/Trends.vue': 'the time the charts show, on the page and not in its header',
-  'pages/records/Plant.vue': 'the layout field as a drawing or as its JSON',
+  'components/PlantTrends.vue': 'the time the charts show, on the plant’s Trends tab',
+  'components/DrawingTabs.vue': 'which drawing of the plant shows: the whole plant or one area',
+  'components/Kiosk/KioskBlock.vue': 'one of a few answers on a tablet, not a list',
   'pages/records/Kiosk.vue': 'the manages field as a drawing or as its JSON, and the position it is for',
-  'components/Gantt/GanttView.vue': 'the scale of the time line',
   'pages/Plant.vue': 'the product line whose live page shows: a page, not a list',
 }
 const pickers = new Set(['Select', 'TabButtons', 'Tabs', 'MultiSelect', 'Combobox', 'Checkbox', 'TextInput'])
@@ -79,15 +83,16 @@ const table = [
   '- **List:** every list.',
   '- **Kanban:** a list whose records have several statuses, one column a status.',
   '- **Gantt:** a list whose records end or are valid for a time: an end date, an end time or both. A record that is still open runs to now.',
-  '- **One board, one plant.** A record belongs to one plant. Across plants the list’s own Plant filter says which board shows, as Project does for ERPNext’s Task board. It carries over from the list and back. With no plant chosen the board is empty and asks for one; none is picked by default, and clearing it empties the board again. No drop can move a record to another plant.',
-  '- Across plants a Gantt has one group a plant. Inside a plant no view has another plant’s records or a Plant filter.',
+  '- **One board, one plant.** A record belongs to one plant. The list’s own Plant filter says which board shows, as Project does for ERPNext’s Task board. It carries over from the list and back. With no plant chosen the board is empty and asks for one; none is picked by default, and clearing it empties the board again. No drop can move a record to another plant.',
+  '- Every list is global. A person who is given one plant sees only its records, and no Plant filter.',
+  '- A Gantt has one group a plant. With one plant in the filter it groups by the list’s own field.',
   '- A list with only List shows no view switcher.',
   '- Another DocType is another list, with its own menu entry or route.',
   '- A list may open with a filter set. It shows in Filter and can be cleared.',
   '',
   'Written by `checks/views.mjs` from `src/lists/index.js`, and part of `npm run check`.',
   '',
-  '| List | DocType | Statuses | Start and end | Views | Opens | Why no Kanban |',
+  '| List | DocType | Statuses | Start and end | Views | Quick filters | Why no Kanban |',
   '| --- | --- | --- | --- | --- | --- | --- |',
   ...rows.map((r) => `| ${r.join(' | ')} |`),
   '',

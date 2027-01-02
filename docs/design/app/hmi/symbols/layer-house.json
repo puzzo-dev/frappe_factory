@@ -7,25 +7,25 @@
  "asset_types": [
   "House"
  ],
- "width": 190,
+ "width": 220,
  "height": 116,
- "svg": "<rect class=\"ff-shell ff-edge\" x=\"1\" y=\"1\" width=\"188\" height=\"114\" rx=\"6\" stroke-width=\"1.5\"/>",
+ "svg": "<rect class=\"ff-shell ff-edge\" x=\"1\" y=\"1\" width=\"218\" height=\"114\" rx=\"6\" stroke-width=\"1.5\"/>",
  "ports": [
   {
    "port_id": "feed",
-   "x": 95,
+   "x": 110,
    "y": 1,
    "direction": "In"
   },
   {
    "port_id": "water",
-   "x": 120,
+   "x": 135,
    "y": 1,
    "direction": "In"
   },
   {
    "port_id": "eggs",
-   "x": 95,
+   "x": 110,
    "y": 115,
    "direction": "Out"
   },
@@ -37,7 +37,7 @@
   },
   {
    "port_id": "right",
-   "x": 189,
+   "x": 219,
    "y": 58,
    "direction": "Both"
   }
@@ -49,7 +49,7 @@
    "effect": "Show/hide",
    "required": false,
    "at": [
-    186,
+    216,
     4
    ]
   }
@@ -71,7 +71,7 @@
   },
   {
    "slot": "top-right",
-   "x": 180,
+   "x": 210,
    "y": 19,
    "anchor": "end"
   },
@@ -89,7 +89,7 @@
   },
   {
    "slot": "bottom-right",
-   "x": 180,
+   "x": 210,
    "y": 108,
    "anchor": "end"
   }

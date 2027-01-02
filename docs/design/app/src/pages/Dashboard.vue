@@ -11,12 +11,13 @@ import StoppedPlants from '@/components/StoppedPlants.vue'
 import { isPhone } from '@/composables/screen'
 import { periods, useDashboard } from '@/data/dashboard'
 import { plantOptions, usePlants } from '@/data/plants'
+import { user } from '@/stores/session'
 import { lists } from '@/lists'
 import { exportCsv } from '@/utils/exportCsv'
 
 const router = useRouter()
 const period = ref('today')
-const plant = ref('all')
+const plant = ref(user.value.plant ?? 'all')
 const options = computed(() => [{ label: 'All plants', value: 'all' }, ...plantOptions.value])
 
 const plants = usePlants()
@@ -84,11 +85,11 @@ const exportFigures = () =>
   <div v-else class="space-y-4 px-3 pb-10 pt-5 sm:px-5">
     <div v-if="isPhone" class="space-y-2">
       <TabButtons v-model="period" :options="periods" fluid />
-      <Select v-model="plant" :options="options" class="w-full" aria-label="Plant" />
+      <Select v-if="!user.plant" v-model="plant" :options="options" class="w-full" aria-label="Plant" />
     </div>
     <div v-else class="flex items-center gap-2">
       <TabButtons v-model="period" :options="periods" />
-      <Select v-model="plant" :options="options" aria-label="Plant" />
+      <Select v-if="!user.plant" v-model="plant" :options="options" aria-label="Plant" />
     </div>
 
     <StoppedPlants :plant="plant === 'all' ? null : plant" />
@@ -131,7 +132,7 @@ const exportFigures = () =>
           y="minutes"
           horizontal
           :series-config="{ minutes: { label: 'Minutes lost', showDataLabels: true } }"
-          @select="({ row }) => row?.id && router.push({ name: 'PlantDowntime', params: { plant: row.id } })"
+          @select="({ row }) => row?.id && router.push({ name: 'Downtime', query: { plant: row.id } })"
         />
         <BarChart
           v-else
@@ -144,7 +145,7 @@ const exportFigures = () =>
           :series-config="{ minutes: { label: 'Minutes lost', showDataLabels: true } }"
         >
           <template #actions>
-            <Button variant="ghost" label="View downtime" :route="{ name: 'PlantDowntime', params: { plant } }" />
+            <Button variant="ghost" label="View downtime" :route="{ name: 'Downtime', query: { plant } }" />
           </template>
         </BarChart>
       </ChartCard>
@@ -171,9 +172,9 @@ const exportFigures = () =>
       <div v-for="g in view.orders" :key="g.plant" class="mt-5">
         <div class="mb-1 flex h-7 items-center justify-between">
           <h3 class="text-base-medium text-ink-gray-8">{{ g.name }} <span class="text-ink-gray-5">{{ g.rows.length }}</span></h3>
-          <Button variant="ghost" label="Open list" :route="{ name: 'PlantWorkOrders', params: { plant: g.plant } }" />
+          <Button variant="ghost" label="Open list" :route="{ name: 'WorkOrders', query: { plant: g.plant } }" />
         </div>
-        <RowsTable :columns="orderColumns" :rows="g.rows" :route="(r) => ({ name: 'WorkOrder', params: { plant: g.plant, order: r.name } })" />
+        <RowsTable :columns="orderColumns" :rows="g.rows" :route="(r) => ({ name: 'WorkOrder', params: { order: r.name } })" />
       </div>
     </section>
   </div>

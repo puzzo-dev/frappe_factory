@@ -2,7 +2,7 @@
 // lead trip of 22 Nov written in.
 import { tagsOfPlant } from '@/data/hmi'
 import { sampleLists } from './lists'
-import { leadHour } from './recordPages'
+import { sampleState } from './plantPage'
 
 const now = Date.parse('2026-11-22T08:46:00Z')
 export const ranges = [{ value: '1h', label: '1 h', hours: 1 }, { value: '8h', label: '8 h', hours: 8 }, { value: '24h', label: '24 h', hours: 24 }, { value: '7d', label: '7 days', hours: 168 }, { value: '30d', label: '30 days', hours: 720 }]
@@ -29,9 +29,10 @@ export function trendSeries(plant, name, range) {
   return Array.from({ length: n + 1 }, (_, i) => {
     const at = now - (n - i) * ((hours * 3600000) / n)
     let v = base * (1 + 0.035 * Math.sin(i / 6 + seed) + 0.015 * Math.sin(i * 1.9 + seed))
-    if (plant === 'koyo-1' && hours <= 24) {
+    const today = plant === 'koyo-1' && sampleState(plant)
+    if (today && name === 'AT-401.LEAD' && hours <= 24 && at >= Date.parse('2026-11-22T07:46:00Z')) v = today.trend.data[Math.min(30, Math.round((at - Date.parse('2026-11-22T07:46:00Z')) / 120000))].value
+    if (today?.status === 'Tripped' && hours <= 24) {
       const minutes = (at - Date.parse('2026-11-22T07:46:00Z')) / 60000
-      if (name === 'AT-401.LEAD' && minutes >= 0) v = leadHour[Math.min(30, Math.round(minutes / 2))].value
       if (name === 'LT-401.LVL' && minutes >= 28) v = Math.max(0, 66 - (minutes - 28) * 5)
       if (name === 'LT-501.LVL' && minutes >= 28) v = Math.min(46, 6 + (minutes - 28) * 1.3)
     }

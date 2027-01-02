@@ -54,7 +54,7 @@ const done = computed(() => `${record.data?.done} of 7 done`)
 </script>
 
 <template>
-  <RecordPage :resource="record" :plant="plant" :parent="{ label: 'Interlock trips', route: { name: 'PlantTrips', params: { plant } } }" :tabs="tabs">
+  <RecordPage :resource="record" :parent="{ label: 'Interlock trips', route: { name: 'Trips' } }" :tabs="tabs">
     <template #actions>
       <Button label="Report" icon-left="lucide-file-text" @click="report" />
     </template>

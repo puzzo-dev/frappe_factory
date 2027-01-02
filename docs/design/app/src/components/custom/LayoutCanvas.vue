@@ -32,6 +32,14 @@ const down = (id, e) => {
   const p = at(e)
   drag.value = { id, dx: p.x - item.x, dy: p.y - item.y, group: `${id} ${Date.now()}` }
 }
+const frame = (code, e) => {
+  if (props.readonly) return
+  e.stopPropagation()
+  if (props.editor.tool || props.editor.from) return
+  props.editor.pick({ area: code })
+  const p = at(e)
+  drag.value = { area: code, dx: p.x - props.editor.frame.x, dy: p.y - props.editor.frame.y, group: `${code} ${Date.now()}` }
+}
 const line = (id, e) => {
   if (props.readonly) return
   e.stopPropagation()
@@ -42,7 +50,8 @@ const move = (e) => {
   if (props.readonly) return
   const p = at(e)
   if (props.editor.from) pointer.value = p
-  if (drag.value) props.editor.move(drag.value.id, p.x - drag.value.dx, p.y - drag.value.dy, drag.value.group)
+  if (drag.value?.area) props.editor.moveArea(drag.value.area, p.x - drag.value.dx, p.y - drag.value.dy, drag.value.group)
+  else if (drag.value) props.editor.move(drag.value.id, p.x - drag.value.dx, p.y - drag.value.dy, drag.value.group)
 }
 const up = () => (drag.value = null)
 const empty = (e) => {
@@ -67,6 +76,9 @@ const key = (e) => {
   else if (nudge[e.key] && item) {
     const g = props.editor.layout.canvas.grid
     props.editor.move(item.id, item.x + nudge[e.key][0] * g, item.y + nudge[e.key][1] * g, `nudge ${item.id}`)
+  } else if (nudge[e.key] && props.editor.frame) {
+    const { frame: f, layout } = props.editor
+    props.editor.moveArea(f.area, f.x + nudge[e.key][0] * layout.canvas.grid, f.y + nudge[e.key][1] * layout.canvas.grid, `nudge ${f.area}`)
   } else return
   e.preventDefault()
 }
@@ -103,12 +115,13 @@ onBeforeUnmount(() => window.removeEventListener('pointerup', up))
       :tags="editor.tags"
       :live="live"
       :ports="!readonly"
-      :selected="readonly ? null : editor.item?.id"
+      :selected="readonly ? null : editor.item?.id ?? editor.frame?.area"
       :line="readonly ? null : editor.connection?.id"
       :alarms="readonly"
       @item="down"
       @connection="line"
       @port="port"
+      @area="frame"
     >
       <template #under>
         <template v-if="!readonly">

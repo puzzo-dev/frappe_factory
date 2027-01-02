@@ -67,7 +67,7 @@ const add = ({ close: shut }) => {
 </script>
 
 <template>
-  <RecordPage :resource="record" :plant="plant" :parent="{ label: 'Quality holds', route: { name: 'PlantHolds', params: { plant } } }" :tabs="tabs">
+  <RecordPage :resource="record" :parent="{ label: 'Quality holds', route: { name: 'Holds' } }" :tabs="tabs">
     <template #actions>
       <template v-if="record.data.approve">
         <Button label="Decline" @click="answer(false)" />

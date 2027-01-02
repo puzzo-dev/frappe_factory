@@ -8,76 +8,15 @@
  "runs_on": "OpsKiosk",
  "login_again": "30 days",
  "sign_out": "5 min",
- "manages": [
-  {
-   "position": "Quality engineer",
-   "people": [],
-   "devices": []
-  }
- ],
+ "areas": [],
+ "positions": ["Quality engineer"],
+ "people": [],
  "blocks": [
-  {
-   "id": "message",
-   "kind": "message",
-   "title": "Plant message",
-   "width": "full",
-   "shown_to": [],
-   "settings": {
-    "show": "banner"
-   }
-  },
-  {
-   "id": "checks",
-   "kind": "check",
-   "title": "Checks",
-   "width": "half",
-   "shown_to": [],
-   "settings": {
-    "form": "measure",
-    "checks": "All checks of the position"
-   }
-  },
-  {
-   "id": "held",
-   "kind": "holds",
-   "title": "Held product",
-   "width": "half",
-   "shown_to": [],
-   "settings": {}
-  },
-  {
-   "id": "readings",
-   "kind": "readings",
-   "title": "Readings",
-   "width": "full",
-   "shown_to": [],
-   "settings": {
-    "tags": [
-     "O1.TEMP",
-     "O2.TEMP",
-     "O3.TEMP"
-    ]
-   }
-  },
-  {
-   "id": "fault",
-   "kind": "record",
-   "title": "Report a fault",
-   "width": "quarter",
-   "shown_to": [],
-   "settings": {
-    "form": "fault"
-   }
-  },
-  {
-   "id": "call",
-   "kind": "call",
-   "title": "Call supervisor",
-   "width": "quarter",
-   "shown_to": [],
-   "settings": {
-    "calls": "Shift supervisor"
-   }
-  }
+  {"id": "message", "kind": "message", "title": "Plant message", "width": "full", "shown_to": [], "settings": {"show": "banner"}},
+  {"id": "checks", "kind": "check", "title": "Checks", "width": "half", "shown_to": [], "settings": {"form": "measure", "checks": "All checks of the position"}},
+  {"id": "held", "kind": "holds", "title": "Held product", "width": "half", "shown_to": [], "settings": {}},
+  {"id": "readings", "kind": "readings", "title": "Readings", "width": "full", "shown_to": [], "settings": {"tags": ["O1.TEMP", "O2.TEMP", "O3.TEMP"]}},
+  {"id": "fault", "kind": "record", "title": "Report a fault", "width": "quarter", "shown_to": [], "settings": {"form": "fault"}},
+  {"id": "call", "kind": "call", "title": "Call supervisor", "width": "quarter", "shown_to": [], "settings": {"calls": "Shift supervisor"}}
  ]
 }

@@ -27,7 +27,13 @@ export default defineConfig(({ mode }) => {
     canvas && canvasFont,
   ],
   define: canvas ? { 'process.env.NODE_ENV': '"production"' } : {},
-  resolve: { alias: { '@': new URL('./src', import.meta.url).pathname } },
+  resolve: {
+    alias: {
+      '@': new URL('./src', import.meta.url).pathname,
+      // frappe-gantt lets only CSS files ask for its style sheet; Vite asks from JS.
+      'frappe-gantt.css': new URL('./node_modules/frappe-gantt/dist/frappe-gantt.css', import.meta.url).pathname,
+    },
+  },
   // `--mode artifact` makes one self-contained page out of the same app.
   build:
     mode === 'artifact'

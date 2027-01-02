@@ -34,3 +34,5 @@ export const timeAgo = (iso) => {
 
 export const number = (n, digits) =>
   n == null || n === '' ? '' : typeof n === 'number' ? n.toLocaleString('en-US', digits == null ? undefined : { minimumFractionDigits: digits, maximumFractionDigits: digits }) : n
+// How a unit follows its number: 96%, 12 bar, 42/min.
+export const withUnit = (unit) => (unit === '%' || unit.startsWith('/') || unit.startsWith('°') ? unit : ` ${unit}`)

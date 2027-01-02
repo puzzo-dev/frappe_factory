@@ -7,6 +7,7 @@ export function validateLayout(layout, { symbols, tags }) {
   const add = (level, where, text, many) => found.push({ level, ...where, text, many })
   const ids = new Set()
   const byId = Object.fromEntries(layout.items.map((i) => [i.id, i]))
+  const known = { ...Object.fromEntries((layout.beyond ?? []).map((i) => [i.id, i])), ...byId }
   const readable = (tag, where, name) => {
     if (!tags[tag]) add('error', where, `${name} reads ${tag}, a tag this plant doesn't have`)
   }
@@ -29,13 +30,14 @@ export function validateLayout(layout, { symbols, tags }) {
       if (!states[rule.state]) add('error', where, `${item.id} has an unknown state, ${rule.state}`)
       for (const w of rule.when) readable(w.tag, where, item.id)
     }
-    for (const id of item.state?.follows ?? []) if (!byId[id]) add('error', where, `${item.id} follows ${id}, which isn't on the layout`)
+    for (const id of item.state?.follows ?? []) if (!known[id]) add('error', where, `${item.id} follows ${id}, which isn't on the layout`)
     if (item.level) readable(item.level.tag, where, item.id)
     for (const f of item.figures ?? []) if (f.tag) readable(f.tag, where, item.id)
     if (symbol.bindings.some((b) => b.property === 'Level' && b.required) && !item.level) add('warning', where, `${item.id} has no level tag on its device, so it will show empty`, 'have no level tag, so they will show empty')
-    if (symbol.bindings.some((b) => b.property === 'State') && !item.state) add('warning', where, `${item.id} has no state tag on its device, so it will never show as running`, 'have no state tag, so they will never show as running')
-    const { width, height } = layout.canvas
-    if (item.x < 0 || item.y < 0 || item.x + item.w > width || item.y + item.h > height) add('warning', where, `${item.id} is partly off the canvas`)
+    if (symbol.bindings.some((b) => b.property === 'State' && b.element === 'ff-body') && !item.state) add('warning', where, `${item.id} has no state tag on its device, so it will never show as running`, 'have no state tag, so they will never show as running')
+    if (symbol.category === 'Analyser' && !item.figures?.length) add('warning', where, `${item.id} has no tag on its device, so it shows no reading`, 'have no tag on their device, so they show no reading')
+    const frame = layout.frames?.find((f) => f.area === item.area) ?? { x: 0, y: 0, w: layout.canvas.width, h: layout.canvas.height }
+    if (item.x < frame.x || item.y < frame.y || item.x + item.w > frame.x + frame.w || item.y + item.h > frame.y + frame.h) add('warning', where, `${item.id} is partly off ${layout.frames ? frame.title : 'the canvas'}`)
   }
   const joined = new Set()
   const lines = new Set()
@@ -51,8 +53,17 @@ export function validateLayout(layout, { symbols, tags }) {
       else if (!item.missing && symbols[item.symbol] && !symbols[item.symbol].ports.some((p) => p.port_id === end.port)) add('error', where, `${kind} ${c.id} ${name} at a port ${item.id} doesn't have, ${end.port}`)
       if (item) joined.add(item.id)
     }
-    for (const id of [...(c.state?.follows ?? []), ...(c.state?.blocked_by ? [c.state.blocked_by] : [])]) if (!byId[id]) add('error', where, `${kind} ${c.id} follows ${id}, which isn't on the layout`)
+    for (const id of [...(c.state?.follows ?? []), ...(c.state?.blocked_by ? [c.state.blocked_by] : [])]) if (!known[id]) add('error', where, `${kind} ${c.id} follows ${id}, which isn't on the layout`)
     for (const w of c.state?.when ?? []) readable(w.tag, where, `${kind} ${c.id}`)
+  }
+  // What leaves this area is kept on the whole plant, and joins an asset here.
+  for (const e of layout.exits ?? []) {
+    if (byId[e.item]) joined.add(e.item)
+    else add('error', {}, `${kinds[e.kind]?.label ?? e.kind} ${e.out ? 'to' : 'from'} ${e.title} joins ${e.item}, which isn't here any more. Put it back, or remove that connection on the whole plant`)
+  }
+  for (const f of layout.frames ?? []) {
+    if (f.x < 0 || f.y < 0 || f.x + f.w > layout.canvas.width || f.y + f.h > layout.canvas.height) add('warning', { area: f.area }, `${f.title} is partly off the canvas`)
+    for (const g of layout.frames) if (g.area > f.area && f.x < g.x + g.w && g.x < f.x + f.w && f.y < g.y + g.h && g.y < f.y + f.h) add('warning', { area: f.area }, `${f.title} and ${g.title} overlap`)
   }
   for (const item of layout.items) if (!joined.has(item.id) && symbols[item.symbol]?.ports.length && item.asset === item.id) add('warning', { item: item.id }, `${item.id} isn't connected to anything`)
   return found
@@ -70,12 +81,14 @@ export function inShort(problems) {
 }
 
 // The layout and the process flow must tell the same story.
-// `others` are the plant's other drawings: a link that crosses from one to another
-// is on neither, and that is right.
+// `others` are the drawings of the plant's other areas: a link that crosses from one
+// to another is on neither. On the whole plant there are none, and power is not part
+// of the flow.
 export function compareWithFlow(layout, flow, others = []) {
   const elsewhere = new Set(others.flatMap((d) => d.items.map((i) => i.asset)))
   const asset = Object.fromEntries(layout.items.map((i) => [i.id, i.asset]))
-  const drawn = new Set(layout.connections.filter((c) => c.kind !== 'signal' && c.from.item && c.to.item).map((c) => `${asset[c.from.item]} → ${asset[c.to.item]}`))
+  const inFlow = new Set(flow.links.flatMap((l) => [l.from_asset, l.to_asset]))
+  const drawn = new Set(layout.connections.filter((c) => !['signal', 'power'].includes(c.kind) && (inFlow.has(asset[c.from.item]) || inFlow.has(asset[c.to.item])) && c.from.item && c.to.item).map((c) => `${asset[c.from.item]} → ${asset[c.to.item]}`))
   const listed = new Set(flow.links.map((l) => `${l.from_asset} → ${l.to_asset}`))
   return [
     ...[...listed].filter((l) => !drawn.has(l) && !l.split(' → ').some((a) => elsewhere.has(a))).map((l) => ({ level: 'warning', text: `${l} is in the process flow and not on the layout` })),

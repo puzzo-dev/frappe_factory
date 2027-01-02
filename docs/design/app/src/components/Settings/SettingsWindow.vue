@@ -27,7 +27,8 @@ const go = (route) => {
 const sections = computed(() => panels.value.find((p) => p.key === settings.tab)?.sections ?? [])
 // The names a button can have in `does`, beside a panel and a form.
 const acts = {
-  tags: () => go({ name: 'PlantTags', params: { plant: settings.plant } }),
+  shiftTypes: () => Object.assign(settings, { plant: null, tab: 'shifts' }),
+  tags: () => go({ name: 'Tags', query: { plant: settings.plant } }),
   sent: () => toast.success('A test went to your own number'),
   tested: () => toast.promise(new Promise((done) => setTimeout(done, 900)), { loading: 'Testing', success: () => ((settings.state = 'live'), 'It answered in 0.4 s'), error: 'No answer' }),
   backup: () => ((settings.state = 'backup'), toast.success('Backed up just now')),

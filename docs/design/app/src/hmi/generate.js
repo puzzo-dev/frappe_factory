@@ -148,7 +148,7 @@ export function generateLayout(flow, { symbols, symbolOf, title = 'Draft from th
     }
   })
   return {
-    name: `${flow.plant}-draft`, plant: flow.plant, area: 'Process', title, description: 'Made from the process flow', version: 1, status: 'Draft',
+    name: `${flow.plant}-draft`, plant: flow.plant, title, description: 'Made from the process flow', version: 1, status: 'Draft',
     canvas: { width, height: Math.max(300, Math.ceil(y + 20 + (lanes[rows.length]?.length ?? 0) * lane)), grid: 10 },
     items: assets.map((a) => at[a]), connections,
   }

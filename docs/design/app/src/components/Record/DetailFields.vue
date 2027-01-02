@@ -22,13 +22,17 @@ const toggle = (label) => (closed.value = closed.value.includes(label) ? closed.
       @click="toggle(s.label)"
     />
     <dl v-if="!closed.includes(s.label)" class="mt-1">
-      <div v-for="f in s.fields" :key="f.label" class="flex min-h-8 items-start gap-3 py-1.5 text-base">
+      <div v-for="(f, i) in s.fields" :key="`${f.label} ${i}`" class="flex min-h-8 items-start gap-3 py-1.5 text-base">
         <dt class="w-28 shrink-0 text-ink-gray-5">{{ f.label }}</dt>
         <dd class="min-w-0 flex-1 text-ink-gray-8">
           <Badge v-if="f.badge" :theme="f.badge" :label="f.value" />
+          <span v-else-if="f.user" class="flex items-center gap-2">
+            <Avatar :label="f.value" size="sm" />
+            <RouterLink v-if="f.route" :to="f.route" class="underline decoration-outline-gray-3 underline-offset-2 hover:decoration-outline-gray-5">{{ f.value }}</RouterLink>
+            <template v-else>{{ f.value }}</template>
+          </span>
           <RouterLink v-else-if="f.route" :to="f.route" class="underline decoration-outline-gray-3 underline-offset-2 hover:decoration-outline-gray-5">{{ f.value }}</RouterLink>
           <Button v-else-if="f.site" variant="ghost" class="-my-1.5 -ms-2 !max-w-full" icon-right="lucide-external-link" :label="f.value" @click="openSite(f.value, f.site)" />
-          <span v-else-if="f.user" class="flex items-center gap-2"><Avatar :label="f.value" size="sm" />{{ f.value }}</span>
           <span v-else-if="f.progress != null" class="block space-y-1.5 pt-1">
             <Progress :value="f.progress" size="sm" :aria-label="f.label" />
             <span class="block text-sm text-ink-gray-5">{{ f.value }}</span>

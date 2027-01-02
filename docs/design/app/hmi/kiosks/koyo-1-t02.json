@@ -8,10 +8,14 @@
  "runs_on": "OpsKiosk",
  "login_again": "30 days",
  "sign_out": "5 min",
- "manages": [
-  {"position": "Filling operator", "people": ["Kemi E.", "Sani I.", "Yusuf B."], "devices": ["F1", "F2", "F3", "F4", "F5"]},
-  {"position": "Quality engineer", "people": ["Grace O."], "devices": ["UV-301", "AT-401", "T4", "F1", "F2", "F3", "F4", "F5"]},
-  {"position": "Shift supervisor", "people": ["Musa A."], "devices": ["AT-401", "XV-301", "T4", "P-401", "T5", "F1", "F2", "F3", "F4", "F5"]}
+ "areas": ["packing", "process"],
+ "positions": ["Filling operator", "Quality engineer", "Shift supervisor"],
+ "people": [
+  {"user": "Kemi E.", "position": "Filling operator"},
+  {"user": "Sani I.", "position": "Filling operator"},
+  {"user": "Yusuf B.", "position": "Filling operator"},
+  {"user": "Grace O.", "position": "Quality engineer"},
+  {"user": "Musa A.", "position": "Shift supervisor"}
  ],
  "blocks": [
   {"id": "message", "kind": "message", "title": "Plant message", "width": "full", "shown_to": [], "settings": {"show": "banner"}},
@@ -23,14 +27,8 @@
    "shown_to": [],
    "settings": {"devices": ["F1", "F2", "F3", "F4", "F5"], "state": "{device}.STATE", "main": {"label": "Sachets", "source": "{device}.good"}, "second": {"label": "An hour", "source": "{device}.rate"}}
   },
-  {
-   "id": "why",
-   "kind": "stops",
-   "title": "Why it stopped",
-   "width": "full",
-   "shown_to": [],
-   "settings": {}
-  },
+  {"id": "why", "kind": "stops", "title": "Why it stopped", "width": "full", "shown_to": [], "settings": {}},
+  {"id": "area", "kind": "layout", "title": "My areas", "width": "full", "shown_to": [], "settings": {"area": "mine"}},
   {"id": "rejects", "kind": "record", "title": "Log rejects", "width": "quarter", "shown_to": [], "settings": {"form": "rejects"}},
   {"id": "sample", "kind": "check", "title": "Record a sample", "width": "quarter", "shown_to": ["Quality engineer"], "settings": {"form": "sample"}},
   {"id": "fault", "kind": "record", "title": "Report a fault", "width": "quarter", "shown_to": [], "settings": {"form": "fault"}},

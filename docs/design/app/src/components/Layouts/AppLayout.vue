@@ -1,6 +1,6 @@
 <script setup>
 import { DesktopShell, MobileNav, MobileNavItem, MobileShell } from 'frappe-ui'
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { user } from '@/stores/session'
 import AppSidebar from './AppSidebar.vue'
@@ -9,7 +9,6 @@ import { isPhone } from '@/composables/screen'
 
 const route = useRoute()
 const account = ref(false)
-const plant = computed(() => user.value.plant)
 </script>
 
 <template>
@@ -20,25 +19,13 @@ const plant = computed(() => user.value.plant)
     <AccountSheet v-model:open="account" />
     <template #nav>
       <MobileNav>
-        <template v-if="user.level === 'management'">
-          <MobileNavItem label="Home" icon="lucide-gauge" :route="{ name: 'Dashboard' }" />
-          <MobileNavItem
-            label="Plants"
-            icon="lucide-factory"
-            :route="{ name: 'Plants' }"
-            :active="route.path.startsWith('/plants')"
-          />
-          <MobileNavItem label="Alarms" icon="lucide-bell" :route="{ name: 'Alarms' }" />
-        </template>
+        <MobileNavItem v-if="user.plant" label="Plant" icon="lucide-factory" :route="{ name: 'Plant', params: { plant: user.plant } }" />
         <template v-else>
-          <MobileNavItem label="Plant" icon="lucide-factory" :route="{ name: 'Plant', params: { plant } }" />
-          <MobileNavItem label="Alarms" icon="lucide-bell" :route="{ name: 'PlantAlarms', params: { plant } }" />
-          <MobileNavItem
-            label="Handover"
-            icon="lucide-clipboard-list"
-            :route="{ name: 'PlantHandover', params: { plant } }"
-          />
+          <MobileNavItem label="Home" icon="lucide-gauge" :route="{ name: 'Dashboard' }" />
+          <MobileNavItem label="Plants" icon="lucide-factory" :route="{ name: 'Plants' }" :active="route.path.startsWith('/plants')" />
         </template>
+        <MobileNavItem label="Alarms" icon="lucide-bell" :route="{ name: 'Alarms' }" />
+        <MobileNavItem v-if="user.plant" label="Runs" icon="lucide-play" :route="{ name: 'Production' }" />
         <MobileNavItem label="Menu" icon="lucide-menu" :active="account" @click="account = true" />
       </MobileNav>
     </template>

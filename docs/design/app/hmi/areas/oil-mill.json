@@ -1,0 +1,138 @@
+{
+ "pressing": {
+  "doctype": "Plant Area",
+  "area_code": "pressing",
+  "plant": "oil-mill",
+  "area_name": "Pressing",
+  "area_type": "Area",
+  "description": "Seed intake, cleaning, cooking and three expellers",
+  "assigned_to": "Press operator",
+  "also_here": ["Quality engineer", "Plant engineer", "Shift supervisor"],
+  "product_lines": ["refined"],
+  "layout_version": 1,
+  "layout": {
+   "canvas": {"width": 1360, "height": 210, "grid": 5},
+   "assets": [
+    {"device": "SS-1", "x": 32, "y": 67, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "E-1", "x": 137, "y": 67, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "CL-1", "x": 247, "y": 75.2, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "CK-1", "x": 362, "y": 67, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "EX-1", "x": 607, "y": 67, "w": 66, "h": 66, "label": {"at": "left"}},
+    {"device": "EX-2", "x": 847, "y": 67, "w": 66, "h": 66, "label": {"at": "left"}},
+    {"device": "EX-3", "x": 1087, "y": 67, "w": 66, "h": 66, "label": {"at": "left"}},
+    {"device": "SC-1", "x": 1257, "y": 137, "w": 66, "h": 66, "label": {"at": "top", "dy": 10}}
+   ],
+   "connections": [
+    {"id": "C01", "kind": "chute", "from": {"device": "SS-1", "port": "out"}, "to": {"device": "E-1", "port": "in"}, "state": {"follows": ["E-1"]}},
+    {"id": "C02", "kind": "chute", "from": {"device": "E-1", "port": "out"}, "to": {"device": "CL-1", "port": "in"}, "state": {"follows": ["E-1"]}},
+    {"id": "C03", "kind": "chute", "from": {"device": "CL-1", "port": "out"}, "to": {"device": "CK-1", "port": "in"}, "state": {"follows": ["CL-1"]}},
+    {
+     "id": "C04",
+     "kind": "chute",
+     "from": {"device": "CK-1", "port": "out"},
+     "to": {"device": "EX-1", "port": "top"},
+     "state": {"follows": ["CK-1"], "blocked_by": "EX-1"},
+     "route": [[470, 100], [470, 26], [623.5, 26]]
+    },
+    {
+     "id": "C05",
+     "kind": "belt",
+     "from": {"device": "EX-1", "port": "cake"},
+     "to": {"device": "SC-1", "port": "in"},
+     "state": {"follows": ["EX-1"]},
+     "route": [[666.1, 170]]
+    },
+    {
+     "id": "C06",
+     "kind": "chute",
+     "from": {"device": "CK-1", "port": "out"},
+     "to": {"device": "EX-2", "port": "top"},
+     "state": {"follows": ["CK-1"], "blocked_by": "EX-2"},
+     "route": [[470, 100], [470, 26], [863.5, 26]]
+    },
+    {
+     "id": "C07",
+     "kind": "belt",
+     "from": {"device": "EX-2", "port": "cake"},
+     "to": {"device": "SC-1", "port": "in"},
+     "state": {"follows": ["EX-2"]},
+     "route": [[906.1, 170]]
+    },
+    {
+     "id": "C08",
+     "kind": "chute",
+     "from": {"device": "CK-1", "port": "out"},
+     "to": {"device": "EX-3", "port": "top"},
+     "state": {"follows": ["CK-1"], "blocked_by": "EX-3"},
+     "route": [[470, 100], [470, 26], [1103.5, 26]]
+    },
+    {
+     "id": "C09",
+     "kind": "belt",
+     "from": {"device": "EX-3", "port": "cake"},
+     "to": {"device": "SC-1", "port": "in"},
+     "state": {"follows": ["EX-3"]},
+     "route": [[1146.1, 170]]
+    }
+   ]
+  }
+ },
+ "refining": {
+  "doctype": "Plant Area",
+  "area_code": "refining",
+  "plant": "oil-mill",
+  "area_name": "Refining",
+  "area_type": "Area",
+  "description": "Crude tank to refined tank",
+  "assigned_to": "Refinery operator",
+  "also_here": ["Quality engineer", "Plant engineer", "Shift supervisor"],
+  "product_lines": ["refined"],
+  "layout_version": 1,
+  "layout": {
+   "canvas": {"width": 870, "height": 152, "grid": 5},
+   "assets": [
+    {"device": "T-C", "x": 92, "y": 22, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "FP-1", "x": 205, "y": 22, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "NT-1", "x": 318, "y": 22, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "BL-1", "x": 431, "y": 22, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "HX-1", "x": 544, "y": 22, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "DO-1", "x": 657, "y": 22, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "T-R", "x": 770, "y": 22, "w": 66, "h": 66, "label": {"at": "bottom"}}
+   ],
+   "connections": [
+    {"id": "C01", "kind": "pipe", "from": {"device": "T-C", "port": "right"}, "to": {"device": "FP-1", "port": "in"}, "state": {"follows": ["FP-1"]}},
+    {"id": "C02", "kind": "pipe", "from": {"device": "FP-1", "port": "out"}, "to": {"device": "NT-1", "port": "in"}, "state": {"follows": ["FP-1"]}},
+    {"id": "C03", "kind": "pipe", "from": {"device": "NT-1", "port": "out"}, "to": {"device": "BL-1", "port": "in"}, "state": {"follows": ["NT-1"]}},
+    {"id": "C04", "kind": "pipe", "from": {"device": "BL-1", "port": "out"}, "to": {"device": "HX-1", "port": "in"}, "state": {"follows": ["BL-1"]}},
+    {"id": "C05", "kind": "pipe", "from": {"device": "HX-1", "port": "out"}, "to": {"device": "DO-1", "port": "in"}, "state": {"follows": ["BL-1"]}},
+    {"id": "C06", "kind": "pipe", "from": {"device": "DO-1", "port": "out"}, "to": {"device": "T-R", "port": "left"}, "state": {"follows": ["DO-1"]}}
+   ]
+  }
+ },
+ "bottling": {
+  "doctype": "Plant Area",
+  "area_code": "bottling",
+  "plant": "oil-mill",
+  "area_name": "Bottling",
+  "area_type": "Area",
+  "description": "Bottle filler to cartons",
+  "assigned_to": "Bottling operator",
+  "also_here": ["Quality engineer", "Plant engineer", "Shift supervisor"],
+  "product_lines": ["bottled"],
+  "layout_version": 1,
+  "layout": {
+   "canvas": {"width": 455, "height": 152, "grid": 5},
+   "assets": [
+    {"device": "BF-1", "x": 32, "y": 22, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "CP-1", "x": 140, "y": 22, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "LB-1", "x": 248, "y": 22, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "CT-1", "x": 356, "y": 22, "w": 66, "h": 66, "label": {"at": "bottom"}}
+   ],
+   "connections": [
+    {"id": "C01", "kind": "belt", "from": {"device": "BF-1", "port": "out"}, "to": {"device": "CP-1", "port": "in"}, "state": {"follows": ["BF-1"]}},
+    {"id": "C02", "kind": "belt", "from": {"device": "CP-1", "port": "out"}, "to": {"device": "LB-1", "port": "in"}, "state": {"follows": ["CP-1"]}},
+    {"id": "C03", "kind": "belt", "from": {"device": "LB-1", "port": "out"}, "to": {"device": "CT-1", "port": "in"}, "state": {"follows": ["LB-1"]}}
+   ]
+  }
+ }
+}

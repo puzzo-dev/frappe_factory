@@ -12,10 +12,10 @@ export function itemOf({ device: id, label, ...place }, device) {
   const words = label?.at === 'none' ? null : { text: device.label ?? id, ...label }
   return { id, asset: device.part_of ?? id, symbol: device.symbol, symbol_version: device.symbol_version, ...place, ...(words && { label: words }), ...device.shows }
 }
-export const resolve = ({ assets, ...drawing }, devices) => ({
-  ...drawing,
+export const resolve = ({ canvas, assets, connections }, devices) => ({
+  canvas,
   items: assets.map((a) => itemOf(a, devices[a.device])),
-  connections: drawing.connections.map((c) => ends(c, 'device', 'item')),
+  connections: connections.map((c) => ends(c, 'device', 'item')),
 })
 
 const places = ['x', 'y', 'w', 'h', 'rotation', 'flip']
@@ -23,9 +23,6 @@ export const toAsset = (item) => {
   const { text, ...label } = item.label ?? { at: 'none' }
   return { device: item.id, ...Object.fromEntries(places.filter((k) => item[k] != null).map((k) => [k, item[k]])), label }
 }
-const kept = ['name', 'area', 'line', 'title', 'description', 'canvas']
-export const toLayout = (drawing) => ({
-  ...Object.fromEntries(kept.filter((k) => drawing[k] != null).map((k) => [k, drawing[k]])),
-  assets: drawing.items.map(toAsset),
-  connections: drawing.connections.map((c) => ends(c, 'item', 'device')),
-})
+export const toConnection = (c) => ends(c, 'item', 'device')
+// The JSON field of one area: its canvas, its assets and its connections.
+export const toLayout = ({ canvas, items, connections }) => ({ canvas, assets: items.map(toAsset), connections: connections.map(toConnection) })

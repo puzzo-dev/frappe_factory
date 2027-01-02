@@ -6,13 +6,15 @@ import { useRouter } from 'vue-router'
 import DeviceLook from '@/components/Device/DeviceLook.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import FormDialog from '@/components/FormDialog.vue'
+import Connections from '@/components/Record/Connections.vue'
 import RecordPage from '@/components/Record/RecordPage.vue'
 import RowsTable from '@/components/Record/RowsTable.vue'
 import SymbolDrawing from '@/components/custom/SymbolDrawing.vue'
 import { saveDevice } from '@/data/devices'
 import { listForm } from '@/data/forms'
-import { devicesOfPlant, symbols, tagsOfPlant } from '@/data/hmi'
+import { devicesOfPlant, keyOf, symbols, tagsOfPlant } from '@/data/hmi'
 import { useMasterPage } from '@/data/masterPages'
+import { useDeviceConnections } from '@/data/connections'
 import { states } from '@/hmi/looks'
 import { lists } from '@/lists'
 import { hasERPNext, user } from '@/stores/session'
@@ -21,11 +23,12 @@ import { hasERPNext, user } from '@/stores/session'
 // readings arrive. How it is read is set up in the plant's edge tool, never here.
 const props = defineProps({ plant: { type: String, required: true }, device: { type: String, required: true } })
 const router = useRouter()
+const links = useDeviceConnections(props.plant, props.device)
 const record = useMasterPage('Device', props.device, props.plant)
 const found = computed(() => record.data?.found)
 const tabs = computed(() => [
   { key: 'tags', label: 'Tags', icon: 'lucide-tag', count: record.data?.tags.length },
-  ...(found.value ? [] : [{ key: 'look', label: 'Icon and state', icon: 'lucide-shapes' }, { key: 'layouts', label: 'Layouts', icon: 'lucide-map', count: record.data?.drawn.length }]),
+  ...(found.value ? [] : [{ key: 'connections', label: 'Connections', icon: 'lucide-link' }, { key: 'look', label: 'Icon and state', icon: 'lucide-shapes' }, { key: 'layouts', label: 'Layouts', icon: 'lucide-map', count: record.data?.drawn.length }]),
 ])
 const columns = ['title', 'name', 'reading', 'quality', 'unit'].map((key) => ({ ...lists.tags.columns.find((c) => c.key === key), phone: ['reading'].includes(key) }))
 const drawings = [{ key: 'title', label: 'Layout', width: 1.6 }, { key: 'description', label: 'Shows', width: 2 }]
@@ -63,7 +66,7 @@ const readable = computed(() => !!record.data?.row.box)
 </script>
 
 <template>
-  <RecordPage :resource="record" :plant="plant" :parent="{ label: 'Devices', route: { name: 'PlantDevices', params: { plant } } }" :tabs="tabs">
+  <RecordPage :resource="record" :parent="{ label: 'Devices', route: { name: 'Devices' } }" :tabs="tabs">
     <template #actions>
       <Button v-if="readable" label="Check readings" icon-left="lucide-activity" @click="check" />
       <Button v-if="user.edits" :variant="found ? 'solid' : 'subtle'" :label="found ? 'Add this device' : 'Edit'" :icon-left="found ? 'lucide-plus' : 'lucide-pencil'" @click="edit" />
@@ -105,9 +108,10 @@ const readable = computed(() => !!record.data?.row.box)
       </div>
     </template>
 
+    <template #connections><Connections :groups="links" :plant="plant" /></template>
     <template #layouts="{ doc }">
-      <RowsTable v-if="doc.drawn.length" :columns="drawings" :rows="doc.drawn" :route="(r) => ({ name: 'Layout', params: { plant, layout: r.name } })" />
-      <EmptyState v-else icon="lucide-map" title="It isn’t on a layout yet" text="Open the plant’s layout and place it from the list on the left." :action="{ label: 'Open the plant', onClick: () => router.push({ name: 'PlantRecord', params: { plant } }) }" />
+      <RowsTable v-if="doc.drawn.length" :columns="drawings" :rows="doc.drawn" :route="(r) => ({ name: 'Layout', params: { plant, layout: keyOf(r) } })" />
+      <EmptyState v-else icon="lucide-map" title="It isn’t on a layout yet" text="Open the plant’s layout and place it from the list on the left." :action="{ label: 'Open the plant', onClick: () => router.push({ name: 'Plant', params: { plant }, query: { tab: 'plant' } }) }" />
     </template>
   </RecordPage>
   <FormDialog v-model:open="open" :form="form" />

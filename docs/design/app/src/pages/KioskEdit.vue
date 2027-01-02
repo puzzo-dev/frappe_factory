@@ -10,7 +10,7 @@ import KioskScreen from '@/components/Kiosk/KioskScreen.vue'
 import AppHeader from '@/components/Layouts/AppHeader.vue'
 import { useKioskWork } from '@/composables/kioskWork'
 import { isPhone } from '@/composables/screen'
-import { blocksFor, kinds, kioskById, kioskLive, kiosks } from '@/data/kiosks'
+import { blocksFor, kinds, kioskById, kioskLive, kiosks, peopleAs } from '@/data/kiosks'
 import { plantById } from '@/data/plants'
 import { user } from '@/stores/session'
 
@@ -27,9 +27,8 @@ const dirty = computed(() => JSON.stringify(draft.value) !== JSON.stringify(save
 const picked = ref(draft.value?.blocks[1]?.id ?? null)
 const block = computed(() => draft.value.blocks.find((b) => b.id === picked.value))
 const preview = ref(false)
-const { form, open, ask, saved: done, press } = useKioskWork(draft, live, computed(() => position.value?.people[0] ?? as.value))
-const as = ref(draft.value?.manages[0].position)
-const position = computed(() => draft.value.manages.find((m) => m.position === as.value))
+const as = ref(draft.value?.positions[0])
+const { form, open, ask, saved: done, press, reason } = useKioskWork(draft, live, computed(() => peopleAs(draft.value, as.value)[0] ?? as.value), as, { preview: true })
 const roles = { 'Filling operator': 'Machine Operator', 'House attendant': 'Machine Operator', 'Bottling operator': 'Machine Operator', 'Oven operator': 'Machine Operator', 'Quality engineer': 'Quality Inspector', 'Shift supervisor': 'Floor Supervisor' }
 const role = computed(() => roles[as.value] ?? 'Maintenance Technician')
 const hidden = computed(() => {
@@ -40,7 +39,7 @@ const hidden = computed(() => {
 const add = (kind) => {
   const same = draft.value.blocks.filter((b) => b.kind === kind).length
   const id = `${kind}-${same + 1}-${draft.value.blocks.length}`
-  const start = { machines: { items: [] }, readings: { tags: [] }, count: { items: [], unit: '' }, round: { points: [] }, stops: { reasons: [] }, record: { form: 'fault' }, call: { calls: 'Shift supervisor' }, message: { show: 'list' } }
+  const start = { machines: { items: [] }, readings: { tags: [] }, count: { items: [], unit: '' }, round: { points: [] }, stops: { reasons: [] }, record: { form: 'fault' }, call: { calls: 'Shift supervisor' }, message: { show: 'list' }, layout: { area: 'mine' } }
   const one = { id, kind, title: kinds[kind].label, width: ['record', 'call'].includes(kind) ? 'quarter' : 'half', shown_to: [], settings: start[kind] ?? {} }
   // Buttons go last, the rest goes above them.
   const at = draft.value.blocks.findIndex((b) => b.width === 'quarter')
@@ -62,10 +61,10 @@ const more = computed(() => [
   { label: 'View JSON', icon: 'lucide-braces', onClick: () => (json.value = true) },
   { label: 'Discard changes', icon: 'lucide-undo-2', disabled: !dirty.value, onClick: () => (draft.value = copy(saved.value)) },
 ])
-const back = computed(() => (props.plant ? { name: 'KioskRecord', params: { plant: props.plant, kiosk: props.kiosk } } : { name: 'AddPlant', query: { type: 'blank', step: 'kiosks' } }))
+const back = computed(() => (props.plant ? { name: 'KioskRecord', params: { kiosk: props.kiosk } } : { name: 'AddPlant', query: { type: 'blank', step: 'kiosks' } }))
 const crumbs = computed(() => [
-  ...(!props.plant ? [{ label: 'New plant', route: back.value }] : user.value.level === 'management' ? [{ label: plantById[props.plant].name, route: { name: 'Plant', params: { plant: props.plant } } }] : []),
-  { label: 'Kiosks', route: props.plant ? { name: 'PlantKiosks', params: { plant: props.plant } } : back.value },
+  ...(props.plant ? [] : [{ label: 'New plant', route: back.value }]),
+  { label: 'Kiosks', route: props.plant ? { name: 'Kiosks' } : back.value },
   { label: saved.value?.title ?? props.kiosk, route: props.plant ? back.value : undefined },
   ...(props.plant ? [{ label: 'Screen' }] : []),
 ])
@@ -105,7 +104,7 @@ const crumbs = computed(() => [
               <h2 class="truncate text-base-medium text-ink-gray-8">{{ draft.title }}{{ preview ? `, ${as.toLowerCase()}` : '' }}</h2>
               <span class="text-base tabular-nums text-ink-gray-6">08:46</span>
             </div>
-            <KioskScreen :kiosk="draft" :live="live" :position="preview ? as : null" :selected="preview ? null : picked" still :inert="!preview" @act="ask" @press="press" />
+            <KioskScreen :kiosk="draft" :live="live" :position="preview ? as : null" :selected="preview ? null : picked" still :inert="!preview" @act="ask" @press="press" @reason="reason" />
           </div>
         </div>
       </ScrollArea>
@@ -113,11 +112,11 @@ const crumbs = computed(() => [
     <aside class="w-80 shrink-0 border-l border-outline-gray-1 max-lg:h-2/5 max-lg:w-full max-lg:border-l-0 max-lg:border-t">
       <ScrollArea class="h-full">
         <div v-if="preview" class="space-y-6 p-4">
-          <FormControl v-model="as" type="select" label="See it as" :options="draft.manages.map((m) => ({ label: m.position, value: m.position }))" />
+          <FormControl v-model="as" type="select" label="See it as" :options="draft.positions" />
           <section>
             <h3 class="text-base-medium text-ink-gray-8">People</h3>
-            <ul v-if="position.people.length" class="mt-3 space-y-2">
-              <li v-for="n in position.people" :key="n" class="flex items-center gap-2 text-base text-ink-gray-7"><Avatar :label="n" size="sm" />{{ n }}</li>
+            <ul v-if="peopleAs(draft, as).length" class="mt-3 space-y-2">
+              <li v-for="n in peopleAs(draft, as)" :key="n" class="flex items-center gap-2 text-base text-ink-gray-7"><Avatar :label="n" size="sm" />{{ n }}</li>
             </ul>
             <p v-else class="mt-2 text-p-base text-ink-gray-5">Added when you invite people</p>
           </section>
@@ -136,9 +135,9 @@ const crumbs = computed(() => [
           <section>
             <h3 class="text-base-medium text-ink-gray-8">Positions</h3>
             <dl class="mt-3 space-y-3">
-              <div v-for="p in draft.manages" :key="p.position">
-                <dt class="text-base text-ink-gray-8">{{ p.position }}</dt>
-                <dd class="mt-1 text-base text-ink-gray-5">{{ p.people.join(', ') || 'Added when you invite people' }}</dd>
+              <div v-for="p in draft.positions" :key="p">
+                <dt class="text-base text-ink-gray-8">{{ p }}</dt>
+                <dd class="mt-1 text-base text-ink-gray-5">{{ peopleAs(draft, p).join(', ') || 'Added when you invite people' }}</dd>
               </div>
             </dl>
           </section>

@@ -17,8 +17,9 @@ const change = (edit, field) => props.editor.change((l) => edit(l.items.find((i)
 const set = (key, value) => change((i) => (value ? (i[key] = value) : delete i[key]), key)
 const number = (key, value) => Number.isFinite(+value) && value !== '' && change((i) => (i[key] = +value), key)
 const label = (at) => change((i) => (at === 'none' ? delete i.label : (i.label = { text: devicesOfPlant(props.plant)[i.id]?.label ?? i.id, at })))
-// This one, or a device that isn't on the drawing yet.
-const others = computed(() => Object.keys(devicesOfPlant(props.plant)).filter((c) => c === item.value.id || !props.editor.layout.items.some((i) => i.id === c)).map((c) => ({ value: c, label: c, description: assetOf(props.plant, c)?.asset_name })))
+const area = computed(() => item.value.area ?? props.editor.layout.area)
+// This one, or a device of this area that isn't on the drawing yet.
+const others = computed(() => Object.keys(devicesOfPlant(props.plant)).filter((c) => c === item.value.id || (!props.editor.layout.items.some((i) => i.id === c) && [undefined, area.value].includes(devicesOfPlant(props.plant)[c].area))).map((c) => ({ value: c, label: c, description: assetOf(props.plant, c)?.asset_name })))
 const places = [['bottom', 'Below'], ['top', 'Above'], ['left', 'Left'], ['right', 'Right'], ['none', 'Hidden']].map(([value, text]) => ({ value, label: text }))
 </script>
 
@@ -46,6 +47,7 @@ const places = [['bottom', 'Below'], ['top', 'Above'], ['left', 'Left'], ['right
     </section>
     <section class="space-y-4">
       <h3 class="text-base-medium text-ink-gray-8">On this drawing</h3>
+      <FormControl v-if="editor.whole" type="select" label="Area" :model-value="item.area" :options="editor.layout.frames.map((f) => ({ label: f.title, value: f.area }))" @update:model-value="$event !== item.area && editor.toArea(item.id, $event)" />
       <div class="grid grid-cols-2 gap-3">
         <FormControl type="number" label="X" :model-value="item.x" @update:model-value="number('x', $event)" />
         <FormControl type="number" label="Y" :model-value="item.y" @update:model-value="number('y', $event)" />

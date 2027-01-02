@@ -8,7 +8,7 @@ import RowsTable from '@/components/Record/RowsTable.vue'
 import PlantDrawing from '@/components/custom/PlantDrawing.vue'
 import { isPhone } from '@/composables/screen'
 import { isEnd, openFlow, publishFlow, symbolOfAsset } from '@/data/flow'
-import { devicesOfPlant, publishedLayout, symbols } from '@/data/hmi'
+import { devicesOfPlant, symbols } from '@/data/hmi'
 import { plantById } from '@/data/plants'
 import { generateLayout } from '@/hmi/generate'
 import { along, deadEnds, validateFlow } from '@/hmi/validate'
@@ -108,12 +108,10 @@ const reject = ({ close }) => {
   close()
   toast.success(`Sent back to ${proposal.value.by}`)
 }
-const layoutRoute = computed(() => {
-  const l = publishedLayout(props.plant)
-  return l ? { name: 'Layout', params: { plant: props.plant, layout: l.name } } : { name: 'PlantRecord', params: { plant: props.plant } }
-})
+const layoutRoute = computed(() => ({ name: 'Layout', params: { plant: props.plant, layout: 'plant' } }))
 const crumbs = computed(() => [
-  ...(user.value.level === 'management' ? [{ label: plantById[props.plant].name, route: { name: 'Plant', params: { plant: props.plant } } }] : []),
+  { label: 'Plants', route: { name: 'Plants' } },
+  { label: plantById[props.plant].name, route: { name: 'Plant', params: { plant: props.plant } } },
   { label: 'Process flow' },
 ])
 </script>

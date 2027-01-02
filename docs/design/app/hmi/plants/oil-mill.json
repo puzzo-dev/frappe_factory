@@ -18,12 +18,18 @@
  "fg_warehouse": "Oil mill Finished Goods - KI",
  "scrap_warehouse": "Oil mill Scrap - KI",
  "pinned_tags": [
-  "Seed feed",
-  "Deodorizer vacuum",
-  "Deodorizer temperature",
-  "EX-1 motor",
-  "EX-2 motor",
-  "Refined oil tank"
+  "WT-2",
+  "TT-CK",
+  "TT-DO",
+  "PT-VAC",
+  "LT-7",
+  "BF-1.RATE"
+ ],
+ "shift_location": "Oil mill",
+ "shifts": [
+  "Morning",
+  "Afternoon",
+  "Night"
  ],
  "shift_numbers": [
   "Good output",
@@ -31,95 +37,36 @@
   "Open run",
   "Supervisor"
  ],
- "show_power": 1,
  "layout_version": 1,
  "layout": {
-  "drawings": [
+  "canvas": {"width": 1400, "height": 518, "grid": 5},
+  "areas": [{"area": "pressing", "x": 20, "y": 50}, {"area": "refining", "x": 20, "y": 346}, {"area": "bottling", "x": 925, "y": 346}],
+  "connections": [
    {
-    "name": "oil-mill-line",
-    "area": "Process",
-    "line": "refined",
-    "title": "Pressing and refining",
-    "description": "Seed intake to the storage tank",
-    "canvas": {"width": 900, "height": 390, "grid": 10},
-    "assets": [
-     {"device": "SS-1", "x": 20, "y": 34, "w": 60, "h": 60, "label": {"at": "bottom", "dy": 10}},
-     {"device": "E-1", "x": 105, "y": 34, "w": 60, "h": 60, "label": {"at": "bottom", "dy": 10}},
-     {"device": "CL-1", "x": 185, "y": 41.5, "w": 60, "h": 60, "label": {"at": "bottom", "dy": 2.5}},
-     {"device": "CK-1", "x": 270, "y": 44, "w": 60, "h": 60, "label": {"at": "bottom"}},
-     {"device": "EX-1", "x": 410, "y": 64, "w": 60, "h": 60, "label": {"at": "left"}},
-     {"device": "EX-2", "x": 530, "y": 64, "w": 60, "h": 60, "label": {"at": "left"}},
-     {"device": "EX-3", "x": 650, "y": 64, "w": 60, "h": 60, "label": {"at": "left"}},
-     {"device": "SC-1", "x": 770, "y": 122, "w": 60, "h": 60, "label": {"at": "bottom"}},
-     {"device": "T-C", "x": 30, "y": 270, "w": 60, "h": 60, "label": {"at": "bottom"}},
-     {"device": "FP-1", "x": 135, "y": 270, "w": 60, "h": 60, "label": {"at": "bottom"}},
-     {"device": "NT-1", "x": 240, "y": 270, "w": 60, "h": 60, "label": {"at": "bottom"}},
-     {"device": "BL-1", "x": 345, "y": 270, "w": 60, "h": 60, "label": {"at": "bottom"}},
-     {"device": "HX-1", "x": 450, "y": 270, "w": 60, "h": 60, "label": {"at": "bottom"}},
-     {"device": "DO-1", "x": 555, "y": 270, "w": 60, "h": 60, "label": {"at": "bottom"}},
-     {"device": "T-R", "x": 660, "y": 270, "w": 60, "h": 60, "label": {"at": "bottom"}}
-    ],
-    "connections": [
-     {"id": "C01", "kind": "chute", "from": {"device": "SS-1", "port": "out"}, "to": {"device": "E-1", "port": "in"}, "state": {"follows": ["E-1"]}},
-     {"id": "C02", "kind": "chute", "from": {"device": "E-1", "port": "out"}, "to": {"device": "CL-1", "port": "in"}, "state": {"follows": ["E-1"]}},
-     {"id": "C03", "kind": "chute", "from": {"device": "CL-1", "port": "out"}, "to": {"device": "CK-1", "port": "in"}, "state": {"follows": ["CL-1"]}},
-     {
-      "id": "C04",
-      "kind": "chute",
-      "from": {"device": "CK-1", "port": "out"},
-      "to": {"device": "EX-1", "port": "top"},
-      "route": [[356, 64], [356, 22], [425, 22]],
-      "state": {"follows": ["CK-1"], "blocked_by": "EX-1"}
-     },
-     {"id": "C05", "kind": "pipe", "from": {"device": "EX-1", "port": "oil"}, "to": {"device": "T-C", "port": "top"}, "route": [[435, 200], [60, 200]], "state": {"follows": ["EX-1"]}},
-     {"id": "C06", "kind": "belt", "from": {"device": "EX-1", "port": "cake"}, "to": {"device": "SC-1", "port": "in"}, "route": [[463.8, 152]], "state": {"follows": ["EX-1"]}},
-     {
-      "id": "C07",
-      "kind": "chute",
-      "from": {"device": "CK-1", "port": "out"},
-      "to": {"device": "EX-2", "port": "top"},
-      "route": [[356, 64], [356, 22], [545, 22]],
-      "state": {"follows": ["CK-1"], "blocked_by": "EX-2"}
-     },
-     {"id": "C08", "kind": "pipe", "from": {"device": "EX-2", "port": "oil"}, "to": {"device": "T-C", "port": "top"}, "route": [[555, 200], [60, 200]], "state": {"follows": ["EX-2"]}},
-     {"id": "C09", "kind": "belt", "from": {"device": "EX-2", "port": "cake"}, "to": {"device": "SC-1", "port": "in"}, "route": [[583.8, 152]], "state": {"follows": ["EX-2"]}},
-     {
-      "id": "C10",
-      "kind": "chute",
-      "from": {"device": "CK-1", "port": "out"},
-      "to": {"device": "EX-3", "port": "top"},
-      "route": [[356, 64], [356, 22], [665, 22]],
-      "state": {"follows": ["CK-1"], "blocked_by": "EX-3"}
-     },
-     {"id": "C11", "kind": "pipe", "from": {"device": "EX-3", "port": "oil"}, "to": {"device": "T-C", "port": "top"}, "route": [[675, 200], [60, 200]], "state": {"follows": ["EX-3"]}},
-     {"id": "C12", "kind": "belt", "from": {"device": "EX-3", "port": "cake"}, "to": {"device": "SC-1", "port": "in"}, "route": [[703.8, 152]], "state": {"follows": ["EX-3"]}},
-     {"id": "C13", "kind": "pipe", "from": {"device": "T-C", "port": "right"}, "to": {"device": "FP-1", "port": "in"}, "state": {"follows": ["FP-1"]}},
-     {"id": "C14", "kind": "pipe", "from": {"device": "FP-1", "port": "out"}, "to": {"device": "NT-1", "port": "in"}, "state": {"follows": ["FP-1"]}},
-     {"id": "C15", "kind": "pipe", "from": {"device": "NT-1", "port": "out"}, "to": {"device": "BL-1", "port": "in"}, "state": {"follows": ["NT-1"]}},
-     {"id": "C16", "kind": "pipe", "from": {"device": "BL-1", "port": "out"}, "to": {"device": "HX-1", "port": "in"}, "state": {"follows": ["BL-1"]}},
-     {"id": "C17", "kind": "pipe", "from": {"device": "HX-1", "port": "out"}, "to": {"device": "DO-1", "port": "in"}, "state": {"follows": ["BL-1"]}},
-     {"id": "C18", "kind": "pipe", "from": {"device": "DO-1", "port": "out"}, "to": {"device": "T-R", "port": "left"}, "state": {"follows": ["DO-1"]}}
-    ]
+    "id": "C01",
+    "kind": "pipe",
+    "from": {"device": "EX-1", "port": "oil"},
+    "to": {"device": "T-C", "port": "top"},
+    "state": {"follows": ["EX-1"]},
+    "route": [[654.5, 286], [145, 286]]
    },
    {
-    "name": "oil-mill-bottling",
-    "area": "Process",
-    "line": "bottled",
-    "title": "Bottling",
-    "description": "From the storage tank to cartons",
-    "canvas": {"width": 640, "height": 200, "grid": 10},
-    "assets": [
-     {"device": "BF-1", "x": 60, "y": 60, "w": 70, "h": 70, "label": {"at": "bottom"}},
-     {"device": "CP-1", "x": 210, "y": 60, "w": 70, "h": 70, "label": {"at": "bottom"}},
-     {"device": "LB-1", "x": 360, "y": 60, "w": 70, "h": 70, "label": {"at": "bottom"}},
-     {"device": "CT-1", "x": 510, "y": 60, "w": 70, "h": 70, "label": {"at": "bottom"}}
-    ],
-    "connections": [
-     {"id": "C01", "kind": "belt", "from": {"device": "BF-1", "port": "out"}, "to": {"device": "CP-1", "port": "in"}, "state": {"follows": ["BF-1"]}},
-     {"id": "C02", "kind": "belt", "from": {"device": "CP-1", "port": "out"}, "to": {"device": "LB-1", "port": "in"}, "state": {"follows": ["CP-1"]}},
-     {"id": "C03", "kind": "belt", "from": {"device": "LB-1", "port": "out"}, "to": {"device": "CT-1", "port": "in"}, "state": {"follows": ["LB-1"]}}
-    ]
-   }
+    "id": "C02",
+    "kind": "pipe",
+    "from": {"device": "EX-2", "port": "oil"},
+    "to": {"device": "T-C", "port": "top"},
+    "state": {"follows": ["EX-2"]},
+    "route": [[894.5, 286], [145, 286]]
+   },
+   {
+    "id": "C03",
+    "kind": "pipe",
+    "from": {"device": "EX-3", "port": "oil"},
+    "to": {"device": "T-C", "port": "top"},
+    "state": {"follows": ["EX-3"]},
+    "route": [[1134.5, 286], [145, 286]]
+   },
+   {"id": "C04", "kind": "pipe", "from": {"device": "T-R", "port": "right"}, "to": {"device": "BF-1", "port": "in"}}
   ]
  }
 }

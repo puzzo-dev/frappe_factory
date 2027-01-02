@@ -2,26 +2,27 @@
 import { Badge } from 'frappe-ui'
 import { statusTheme } from '@/data/plants'
 import { number, timeAgo } from '@/utils/format'
+import { pageOf } from '@/utils/pageOf'
 
 // A person scanning plants asks, in this order: is it all right, how much has
 // it made, how well, and does anything need me. So the status sits on the
 // name's line, output leads with OEE beside it, and the plant's open records
-// follow in columns that are the same on every card. Each opens that plant's
-// own list. A figure that is not known is a dash, never another figure.
+// follow in columns that are the same on every card. Each opens that
+// list with the plant in its filter. A figure that is not known is a dash, never another figure.
 defineProps({ rows: { type: Array, required: true } })
 const figures = [
-  { key: 'alarms', label: 'Alarms', to: 'PlantAlarms' },
-  { key: 'trips', label: 'Trips', to: 'PlantTrips' },
-  { key: 'holds', label: 'Holds', to: 'PlantHolds' },
-  { key: 'stops', label: 'Stops', to: 'PlantDowntime' },
+  { key: 'alarms', label: 'Alarms', to: 'Alarms' },
+  { key: 'trips', label: 'Trips', to: 'Trips' },
+  { key: 'holds', label: 'Holds', to: 'Holds' },
+  { key: 'stops', label: 'Stops', to: 'Downtime' },
 ]
-const to = (p, name) => ({ name, params: { plant: p.name } })
+const to = (p, name) => pageOf(name, p.name)
 </script>
 
 <template>
   <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
     <div v-for="p in rows" :key="p.name" class="rounded-6 border border-outline-gray-1 bg-surface-base">
-      <RouterLink :to="to(p, 'PlantRecord')" class="block rounded-t-6 p-4 hover:bg-surface-gray-1">
+      <RouterLink :to="to(p, 'Plant')" class="block rounded-t-6 p-4 hover:bg-surface-gray-1">
         <div class="flex h-5 items-center justify-between gap-3">
           <span class="truncate text-lg-medium text-ink-gray-9">{{ p.title }}</span>
           <Badge :theme="statusTheme[p.status]" :label="p.status" class="shrink-0" />

@@ -1,18 +1,21 @@
 // The page of any record that is not written out in recordPages.js, made from
 // its list row: { page: (row) => what the page shows }.
 import { duration, fullDate, number } from '@/utils/format'
+import { pageOf } from '@/utils/pageOf'
 import { today } from './dates'
 import { inERPNext, sampleLists } from './lists'
+import { crewAt, crewSection, shiftField } from './shiftParts'
 
 const F = (label, value, more) => ({ label, value, ...more })
 const A = (at, who, text, note = null, icon = null) => ({ at, who, text, note, icon })
-const at = (r, name, params) => ({ name, params: { plant: r.plant, ...params } })
+const at = (r, name, params) => pageOf(name, r.plant, params)
 const shift = (iso, min) => new Date(Date.parse(`${iso}Z`) + min * 60000).toISOString().slice(0, 19)
 const crew = {
   'koyo-1': ['Musa A.', 'Grace O.'], 'oil-mill': ['Kola A.', 'Hauwa D.'], 'plant-b': ['Nneka U.', 'Bisi A.'], 'rice-mill': ['Ladi M.', 'Aminu S.'], 'poultry-farm': ['Amaka F.', 'Uche N.'], 'plant-d': ['Musa A.', 'Grace O.'],
 }
-const supervisor = (r) => crew[r.plant][0]
-const inspector = (r) => crew[r.plant][1]
+const jobCardField = (r) => sampleLists.jobCards.filter((c) => c.order === r.order && c.workstation === r.line).slice(0, 1).map((c) => F('Job card', c.name, { route: at(r, 'JobCard', { card: c.name }) }))
+const supervisor = (r) => crewAt(r.plant, r.at ?? r.raised)[0]?.employee ?? crew[r.plant][0]
+const inspector = (r) => crewAt(r.plant, r.at ?? r.raised).find((c) => c.position === 'Quality engineer')?.employee ?? crew[r.plant][1]
 
 // One reading going over its limit at `when` and, if it cleared, back again.
 function reading(title, text, limit, when, minutes = 40) {
@@ -76,7 +79,7 @@ export const rowPages = {
       samples: [sampled(1, r.stopped * 0.4), sampled(2, r.stopped * 0.5)], next: 1,
       reading: lock && reading(lock.source, value, `trip at ${lock.limit}`, r.at, r.stopped),
       sections: [
-        { label: 'Details', fields: [F('Interlock', r.interlock), F('Reading', r.reading), F('Trips at', lock?.limit), F('It stops', lock?.action), F('Tripped', fullDate(r.at)), F('Stopped for', duration(r.stopped)), F('Cause', r.phase)] },
+        { label: 'Details', fields: [F('Interlock', r.interlock, lock ? { route: at(r, 'Interlock', { interlock: lock.name }) } : {}), F('Reading', r.reading), F('Trips at', lock?.limit), F('It stops', lock?.action), F('Tripped', fullDate(r.at)), F('Stopped for', duration(r.stopped)), F('Cause', r.phase)] },
         { label: 'Linked records', fields: [F('Quality hold', r.hold || 'None', r.hold ? { route: at(r, 'Hold', { hold: r.hold }) } : {})] },
       ],
       activity: [A(fullDate(r.restarted), supervisor(r), 'restarted the line', null, 'lucide-play'), A(fullDate(shift(r.at, Math.round(r.stopped * 0.6))), supervisor(r), 'recorded the cause', r.phase), A(fullDate(r.at), null, `The PLC tripped ${code}`, null, 'lucide-octagon-alert')],
@@ -109,15 +112,16 @@ export const rowPages = {
     const running = r.state === 'Running'
     const stops = sampleLists.downtime.filter((s) => s.plant === r.plant && s.at >= r.at && s.at < (r.ended || today('08:46')))
     return {
-      id: r.name, title: r.item, subtitle: `${r.site}, ${r.shift.toLowerCase()} shift`, icon: 'lucide-play', status: [r.state, { Running: 'green', Completed: 'gray', 'Not posted': 'amber', 'Stopped by trip': 'red' }[r.state] ?? 'gray'], canEnd: !over, retry: r.state === 'Not posted', row: r,
+      id: r.name, title: r.item, subtitle: `${r.site}, ${r.shift.toLowerCase()} shift`, icon: 'lucide-play', status: [r.state, { Running: 'blue', Completed: 'green', 'Not posted': 'amber', 'Stopped by trip': 'red' }[r.state] ?? 'gray'], canEnd: !over, retry: r.state === 'Not posted', row: r,
       cards: [{ title: 'Good output', value: r.good, target: r.planned, deltaCaption: r.unit.replace(/^\w/, (c) => c.toUpperCase()) }, { title: 'OEE', value: r.oee, suffix: '%', target: 80 }, { title: 'Rejects', value: r.rejects, suffix: '%' }, { title: 'Run time', value: duration(Math.round((Date.parse(r.ended || today('08:46')) - Date.parse(r.at)) / 60000)) }],
       output: Array.from({ length: hours }, (_, i) => ({ hour: `${String((+r.at.slice(11, 13) + i) % 24).padStart(2, '0')}:00`, good: part((1 + ((i * 3) % 4) / 20 - 0.075) / hours) })), plan: +(r.planned / 8).toFixed(small ? 1 : 0),
       oee: [{ part: 'Availability', value: Math.min(99, Math.round(r.oee * 1.12)) }, { part: 'Performance', value: Math.min(99, Math.round(r.oee / Math.min(0.99, r.oee * 0.0112) / (1 - r.rejects / 100))) }, { part: 'Quality', value: +(100 - r.rejects).toFixed(1) }],
-      fillers: bags && r.good ? Array.from({ length: r.plant === 'plant-d' ? 6 : 10 }, (_, i, n = r.plant === 'plant-d' ? 6 : 10) => ({ name: `F${i + 1}`, operator: i < n / 2 ? 'Kemi E.' : 'Sani I.', good: Math.round((r.good * 20 * (1 + (4 - i) / 90)) / n), rejects: Math.round((r.good * 20 * r.rejects) / 100 / n) + (i % 4), speed: running ? 32 : 0, state: running ? 'Running' : 'Stopped' })) : [],
-      stops, materials: [],
+      fillers: bags && r.good ? Array.from({ length: r.plant === 'plant-d' ? 6 : 10 }, (_, i, n = r.plant === 'plant-d' ? 6 : 10) => ({ name: `F${i + 1}`, operator: i < n / 2 ? 'Kemi E.' : 'Sani I.', good: Math.round((r.good * 20 * (1 + (4 - i) / 90)) / n), speed: running ? 32 : 0, state: running ? 'Running' : 'Stopped' })) : [],
+      stops, order: r.order,
       sections: [
-        { label: 'Details', fields: [F('Shift', r.shift), F('Started', fullDate(r.at)), F('Ended', r.ended ? fullDate(r.ended) : 'Still running'), F('Supervisor', r.supervisor ?? supervisor(r), { user: true })] },
-        { label: 'In ERPNext', fields: [F('Work order', r.order, { route: at(r, 'WorkOrder', { order: r.order }) }), F('Workstation', r.line), F('Takes from', inERPNext[r.plant].source), F('Posts to', inERPNext[r.plant].finished)] },
+        { label: 'Details', fields: [shiftField(r.at), F('Started', fullDate(r.at)), F('Ended', r.ended ? fullDate(r.ended) : 'Still running')] },
+        { label: 'In ERPNext', fields: [F('Work order', r.order, { route: at(r, 'WorkOrder', { order: r.order }) }), ...jobCardField(r), F('Workstation', r.line), F('Takes from', inERPNext[r.plant].source), F('Posts to', inERPNext[r.plant].finished)] },
+        crewSection(r.plant, r.at),
       ],
       activity: [...(r.ended ? [A(fullDate(r.ended), supervisor(r), `ended the run at ${number(r.good)} ${r.unit}`)] : []), A(fullDate(r.at), r.supervisor ?? supervisor(r), `started the run from ${r.order}`, null, 'lucide-play')],
     }
@@ -127,23 +131,9 @@ export const rowPages = {
     id: r.name, title: `${r.where}, ${r.lost ? duration(r.lost) : 'still stopped'}`, subtitle: `${r.site}, stopped ${fullDate(r.at)}`, icon: 'lucide-clock', status: [r.state, { Stopped: 'red', 'Needs a reason': 'amber', Over: 'gray' }[r.state]], given: r.reason, row: r,
     hint: r.state === 'Needs a reason' ? 'It stopped by itself, and nobody has said why yet.' : null,
     sections: [
-      { label: 'Details', fields: [F('Machine', r.where), F('Started', fullDate(r.at)), F('Ended', r.ended ? fullDate(r.ended) : 'Still stopped'), F('Type', r.type, { badge: r.type === 'Planned' ? 'gray' : 'amber' }), F('Reason', r.reason || 'Not given'), F('Logged by', r.by)] },
+      { label: 'Details', fields: [F('Started', fullDate(r.at)), F('Ended', r.ended ? fullDate(r.ended) : 'Still stopped'), F('Type', r.type, { badge: r.type === 'Planned' ? 'gray' : 'amber' }), F('Reason', r.reason || 'Not given'), F('Logged by', r.by)] },
     ],
     activity: [...(r.ended ? [A(fullDate(r.ended), null, `${r.where} restarted`, null, 'lucide-play')] : []), ...(r.reason ? [A(fullDate(shift(r.at, 2)), r.by, `gave the reason, ${r.reason.toLowerCase()}`)] : []), A(fullDate(r.at), null, `The PLC saw ${r.where} stop`, null, 'lucide-square')],
   }),
 
-  PlantHandover: (r) => {
-    const [out, into] = r.change.split(' to ')
-    const said = ['Fillers ran warm after 04:00, watch F6.', 'Film from batch FLM-2608 splices badly, it is marked.', 'Nothing unusual.', 'The generator took over twice when the grid dropped.'][r.items % 4]
-    const todo = ['Backwash the carbon filter', 'Refill antiscalant from the store', 'Test 40 sachets on F9', 'Clean the filling hall floor'].slice(0, r.items)
-    return {
-      id: r.name, title: r.change, subtitle: `${r.site}, ${fullDate(r.at)}`, icon: 'lucide-handshake', status: [r.state, { Signed: 'green', 'Signed late': 'amber' }[r.state] ?? 'gray'], draft: false,
-      cards: [{ title: 'Things handed over', value: todo.length }, { title: 'Open alarms', value: r.items % 3 }, { title: 'Checks done', value: 4, target: 4 }, { title: 'Signed after', value: duration(Math.round((Date.parse(r.signed) - Date.parse(r.at)) / 60000)) }],
-      items: todo.map((title, i) => ({ name: `H${i + 1}`, title, who: i % 2 ? 'Funmi T.' : r.to, by: fullDate(shift(r.at, 360)) })),
-      checks: ['Lead grab sample every 2 hours', 'Filler seal and date code check', 'Diesel dip reading logged', 'Filling hall cleaned'].map((label, i) => ({ label, done: true, by: `${shift(r.at, -20 - i * 25).slice(11, 16)}, ${i % 2 ? 'Kemi E.' : r.from}` })),
-      openItems: [], safety: said,
-      sections: [{ label: 'Details', fields: [F('Shift', `${out} to ${into}`), F('Date', fullDate(r.at.slice(0, 10))), F('Outgoing', r.from, { user: true }), F('Incoming', r.to, { user: true }), F('Signed', fullDate(r.signed))] }],
-      activity: [A(fullDate(r.signed), r.to, 'accepted the shift'), A(fullDate(shift(r.at, -6)), r.from, 'submitted the handover')],
-    }
-  },
 }

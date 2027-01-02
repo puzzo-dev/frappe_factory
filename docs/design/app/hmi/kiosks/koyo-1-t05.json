@@ -8,40 +8,9 @@
  "runs_on": "OpsKiosk",
  "login_again": "30 days",
  "sign_out": "5 min",
- "manages": [
-  {
-   "position": "Plant engineer",
-   "people": ["Ibrahim K.", "Bola N."],
-   "devices": [
-    "BH-1",
-    "P-101",
-    "MMF-101",
-    "CF-102",
-    "DS-1",
-    "CF-201",
-    "P-201",
-    "RO-1",
-    "P-301",
-    "DP-A",
-    "DP-B",
-    "DP-C",
-    "CF-301",
-    "UV-301",
-    "XV-301",
-    "P-401",
-    "P-501",
-    "IX-501",
-    "GRID",
-    "EM-1",
-    "ATS-1",
-    "DT-1",
-    "GEN-1",
-    "DB-RO",
-    "DB-FILL",
-    "DB-AUX"
-   ]
-  }
- ],
+ "areas": ["process", "packing", "power"],
+ "positions": ["Plant engineer", "Electrical engineer"],
+ "people": [{"user": "Ibrahim K.", "position": "Plant engineer"}, {"user": "Dele O.", "position": "Electrical engineer"}],
  "blocks": [
   {"id": "message", "kind": "message", "title": "Plant message", "width": "full", "shown_to": [], "settings": {"show": "banner"}},
   {
@@ -59,6 +28,7 @@
   },
   {"id": "jobs", "kind": "jobs", "title": "My jobs", "width": "half", "shown_to": [], "settings": {"assigned": "The person signed in"}},
   {"id": "alarms", "kind": "message", "title": "Machine alarms", "width": "half", "shown_to": [], "settings": {"show": "list", "only": "Machines on this kiosk"}},
+  {"id": "area", "kind": "layout", "title": "My areas", "width": "full", "shown_to": [], "settings": {"area": "mine"}},
   {"id": "fault", "kind": "record", "title": "Report a fault", "width": "quarter", "shown_to": [], "settings": {"form": "fault"}},
   {"id": "spare", "kind": "record", "title": "Request a spare part", "width": "quarter", "shown_to": [], "settings": {"form": "spare"}},
   {"id": "call", "kind": "call", "title": "Call supervisor", "width": "quarter", "shown_to": [], "settings": {"calls": "Shift supervisor"}}

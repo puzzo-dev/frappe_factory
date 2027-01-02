@@ -4,7 +4,7 @@ import { reactive } from 'vue'
 // live data: Running, Alert, Tripped or Offline. What a person can change is in
 // /hmi/plants, the Plant records themselves.
 export const plants = reactive([
-  { id: 'koyo-1', head: 'Ngozi E.', name: 'Koyo 1', code: 'K1', makes: 'Sachet water', site: 'Koyo', status: 'Tripped', oee: 70, made: 1743, planned: 2490, unit: 'bags', seen: '2026-11-22T08:45:58', box: 'OpsEdge K1, v0.4.2' },
+  { id: 'koyo-1', head: 'Ngozi E.', name: 'Koyo 1', code: 'K1', makes: 'Sachet water', site: 'Koyo', status: 'Tripped', oee: 70, made: 1743, planned: 7200, unit: 'bags', seen: '2026-11-22T08:45:58', box: 'OpsEdge K1, v0.4.2' },
   { id: 'oil-mill', head: 'Zainab U.', name: 'Oil mill', code: 'OM', makes: 'Edible oil', site: 'Ibadan', status: 'Alert', oee: 61, made: 6.1, planned: 8.4, unit: 't', seen: '2026-11-22T08:45:58', box: 'OpsEdge O1, v0.4.2' },
   { id: 'plant-b', head: 'Tunde B.', name: 'Plant B', code: 'PB', makes: 'Bottled water', site: 'Koyo', status: 'Alert', oee: 82, made: 14200, planned: 18000, unit: 'bottles', seen: '2026-11-22T08:45:55', box: 'ThingsBoard' },
   { id: 'rice-mill', head: 'Ibrahim S.', name: 'Rice mill', code: 'RM', makes: 'Milled rice', site: 'Kano', status: 'Running', oee: 88, made: 21.6, planned: 30, unit: 't', seen: '2026-11-22T08:45:58', box: 'OpsEdge R1, v0.4.1' },

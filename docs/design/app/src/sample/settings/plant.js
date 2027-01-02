@@ -3,10 +3,12 @@
 // Shift Type, Downtime Reason, Alarm Definition and ERPNext Connector.
 import { plantDocs, sourceOf, tagsOfPlant } from '@/data/hmi'
 import { kiosksOf } from '@/data/kiosks'
-import { hasERPNext } from '@/stores/session'
+import { hasERPNext, hasHRMS } from '@/stores/session'
 import { sampleLists } from '../lists'
 import { pageOf } from '../plantPage'
 import { plants } from '../plants'
+import { rejectReasonsOf } from '../links'
+import { hoursOf, shiftTypes } from '../shifts'
 import { connector } from './connector'
 import { alarmDefinitions, industryOf, workOf } from './industries'
 import { S, badge, button, pick, row, value } from './rows'
@@ -18,9 +20,8 @@ export function plantSettings(id) {
   const plant = plants.find((p) => p.id === id)
   const it = industryOf(id)
   const doc = plantDocs[id]
-  const pins = Object.values(pageOf(id).states)[0].pins.map((p) => [p.tag, [p.unit, p.limit].filter(Boolean).join(', ')])
-  const kiosksWith = (title) => kiosksOf(id).filter((k) => k.manages.some((m) => m.position === title)).map((k) => k.title).join(', ')
-  const shiftLeads = id === 'koyo-1' ? ['Musa A.', 'Bola N.', 'Ibrahim K.'] : it.people.filter((p) => p[2] === 'Floor Supervisor').map((p) => p[0])
+  const pins = doc.pinned_tags.filter((k) => tagsOfPlant(id)[k]).map((k) => [tagsOfPlant(id)[k].label, [k, tagsOfPlant(id)[k].unit].filter(Boolean).join(', ')])
+  const kiosksWith = (title) => kiosksOf(id).filter((k) => k.positions.includes(title)).map((k) => k.title).join(', ')
   const jobs = sampleLists.positions.filter((p) => p.plant === id).map((p) => ({ ...p, work: workOf(id, p.title) }))
   const erp = hasERPNext.value
   const [rates, packs, plans, held, posted] = it.shows
@@ -32,7 +33,7 @@ export function plantSettings(id) {
           key: 'page', label: 'Plant page', icon: 'lucide-layout-dashboard', title: 'Plant page', text: `What people see when they open ${plant.name}.`,
           sections: [
             { label: 'Pinned tags', table: { move: true, columns: [{ key: 'name', label: 'Tag', type: 'title', width: 1.2 }, { key: 'text', label: 'Shows', width: 1.6 }], rows: zip(['name', 'text'], pins) } },
-            { label: 'Parts of the page', table: { columns: [{ key: 'name', label: 'Part', type: 'title', width: 1.2 }, { key: 'text', label: 'Where', width: 1.6 }, { key: 'on', label: 'Show', type: 'switch', width: '3.5rem', align: 'right' }], rows: zip(['name', 'text', 'on', 'locked'], [['Pinned tags', 'At the top', true], ['Layout', id === 'poultry-farm' ? 'Feed mill, houses and eggs' : 'Under the pinned tags', true], ['This shift', 'Under the layout', true], ['Active alarms', 'Side panel. They always show', true, true], ['Power', 'Side panel', id !== 'poultry-farm'], ['Time left', 'Side panel', true], ['Work orders', erp ? 'From ERPNext' : 'Of this plant', true]]) } },
+            { label: 'Parts of the page', table: { columns: [{ key: 'name', label: 'Part', type: 'title', width: 1.2 }, { key: 'text', label: 'Where', width: 1.6 }, { key: 'on', label: 'Show', type: 'switch', width: '3.5rem', align: 'right' }], rows: zip(['name', 'text', 'on', 'locked'], [['Tags', 'Every reading', true, true], ['Plant', 'The drawings of the plant', true, true], ['This shift', 'Under the drawing', true], ['Alarms', 'They always show', true, true], ['Trends', 'Pinned tags and charts', true]]) } },
             { label: 'Numbers for the shift', rows: doc.shift_numbers.map((n, i) => row(`Number ${i + 1}`, '', pick(n, ...['Good output', 'Downtime', 'OEE', 'Rejects', 'Energy'].filter((o) => o !== n)))) },
           ],
         },
@@ -79,11 +80,15 @@ export function plantSettings(id) {
       label: 'Floor',
       panels: [
         {
-          key: 'shifts', label: 'Shifts', icon: 'lucide-calendar-clock', title: 'Shifts', text: 'Runs, downtime and handovers are counted by shift.', actions: [button('Add shift', 'lucide-plus', 'shift')],
+          key: 'shifts', label: 'Shifts', icon: 'lucide-calendar-clock', title: 'Shifts', text: hasHRMS.value ? 'Who works when is read from HRMS, by this plant’s shift location.' : 'Who works when is under Shift assignments.', actions: [button(hasHRMS.value ? 'Open in HRMS' : 'Shift types', hasHRMS.value ? 'lucide-external-link' : 'lucide-calendar-clock', hasHRMS.value ? 'desk' : 'shiftTypes')],
           sections: [
-            { table: { edit: 'shift', columns: [{ key: 'name', label: 'Shift', type: 'title', width: 1 }, { key: 'starts', label: 'Starts', width: 1 }, { key: 'ends', label: 'Ends', width: 1 }, { key: 'user', label: 'Supervisor this week', type: 'user', width: 1.4 }], rows: zip(['name', 'starts', 'ends', 'user'], [['Morning', '06:00', '14:00'], ['Afternoon', '14:00', '22:00'], ['Night', '22:00', '06:00']].map((r, i) => [...r, shiftLeads[i % shiftLeads.length] ?? ''])) } },
-            { label: 'Handover', rows: [row('Handover is required', 'A shift can’t close until the outgoing supervisor signs it.', S(true)), row('Overlap', 'How long both supervisors are on the floor.', pick('15 min', '0 min', '30 min')), row('Weekly rota', 'Supervisors change over every Monday at 06:00.', S(true))] },
+            ...(hasHRMS.value ? [{ rows: [row('Shift location', 'A shift assignment with this location is for this plant.', pick(doc.shift_location, ...plants.filter((p) => p.id !== id).map((p) => p.name)))] }] : []),
+            { label: 'Shifts this plant works', table: { columns: [{ key: 'name', label: 'Shift type', type: 'title', width: 1.4 }, { key: 'hours', label: 'Hours', width: 1.4 }, { key: 'on', label: 'Works', type: 'switch', width: '4rem', align: 'right' }], rows: shiftTypes.map((t) => ({ name: t.name, hours: hoursOf(t.name), on: doc.shifts.includes(t.name) })) } },
           ],
+        },
+        {
+          key: 'rejects', label: 'Reject reasons', icon: 'lucide-package-x', title: 'Reject reasons', text: 'The buttons on the kiosk when somebody logs rejects, in this order.', actions: [button('Add reason', 'lucide-plus', 'rejectReason')],
+          sections: [{ table: { edit: 'rejectReason', move: true, columns: [{ key: 'name', label: 'Reason', type: 'title', width: 1 }], rows: rejectReasonsOf(id).map((name) => ({ name })) } }],
         },
         {
           key: 'reasons', label: 'Downtime reasons', icon: 'lucide-clock', title: 'Downtime reasons', text: 'The buttons on the kiosk when a machine stops, in this order.', actions: [button('Add reason', 'lucide-plus', 'reason')],
@@ -104,13 +109,13 @@ export function plantSettings(id) {
         {
           key: 'notifications', label: 'Notifications', icon: 'lucide-bell-ring', title: 'Notifications', text: 'Who is told, and how. An alarm stays open until somebody acknowledges it.',
           sections: [
-            { table: { columns: [{ key: 'name', label: 'About', type: 'title', width: 1.2 }, { key: 'who', label: 'Sent to', width: 2 }, { key: 'bell', label: 'In app', type: 'switch', width: '4rem' }, { key: 'wa', label: 'WhatsApp', type: 'switch', width: '4.5rem' }, { key: 'mail', label: 'Email', type: 'switch', width: '3.5rem' }], rows: zip(['name', 'who', 'bell', 'wa', 'mail'], [['P1 alarms', 'Supervisor on shift, plant head', true, true, true], ['P2 alarms', 'Supervisor on shift', true, true, false], ['P3 alarms', 'Supervisor on shift', true, false, false], ['Quality holds', 'Quality engineer, supervisor on shift', true, true, false], ['Maintenance jobs', 'Plant engineer', true, true, false], ['Stock below reorder point', 'Storekeeper', true, false, true]]) } },
+            { table: { columns: [{ key: 'name', label: 'About', type: 'title', width: 1.2 }, { key: 'who', label: 'Sent to', width: 2 }, { key: 'bell', label: 'In app', type: 'switch', width: '4rem' }, { key: 'wa', label: 'WhatsApp', type: 'switch', width: '4.5rem' }, { key: 'mail', label: 'Email', type: 'switch', width: '3.5rem' }], rows: zip(['name', 'who', 'bell', 'wa', 'mail'], [['P1 alarms', 'Supervisor on shift, plant head', true, true, true], ['P2 alarms', 'Supervisor on shift', true, true, false], ['P3 alarms', 'Supervisor on shift', true, false, false], ['Quality holds', 'Quality engineer, supervisor on shift', true, true, false], ['Maintenance jobs', 'Plant engineer', true, true, false]]) } },
             { rows: [row('Escalate when nobody answers', 'To the shift supervisor, then the plant head, after each alarm’s response time.', S(true)), row('Quiet hours', 'P3 waits for the next shift. P1 and P2 always go.', S(true))] },
           ],
         },
         {
           key: 'whatsapp', label: 'WhatsApp', icon: 'lucide-message-circle', title: 'WhatsApp', text: 'This plant’s groups. The account itself is in the company’s settings.',
-          sections: [{ rows: [row(`${plant.name} floor group`, 'P1 and P2 alarms, trips and quality holds.', S(true)), row('Maintenance group', 'Faults and spare part requests from the kiosks.', S(true)), row('Supervisor on shift', 'Picked from the rota when the message goes out.', S(true)), row('Acknowledge by reply', 'Replying ACK acknowledges the alarm, if the number is on their Frappe user.', S(true))] }],
+          sections: [{ rows: [row(`${plant.name} floor group`, 'P1 and P2 alarms, trips and quality holds.', S(true)), row('Maintenance group', 'Faults and spare part requests from the kiosks.', S(true)), row('Supervisor on shift', 'Taken from the shift assignments when the message goes out.', S(true)), row('Acknowledge by reply', 'Replying ACK acknowledges the alarm, if the number is on their Frappe user.', S(true))] }],
         },
       ],
     },

@@ -1,0 +1,73 @@
+{
+ "treatment": {
+  "doctype": "Plant Area",
+  "area_code": "treatment",
+  "plant": "plant-b",
+  "area_name": "Treatment",
+  "area_type": "Area",
+  "description": "Raw water tank to the product pump",
+  "assigned_to": "Quality engineer",
+  "also_here": ["Plant engineer", "Shift supervisor"],
+  "layout_version": 4,
+  "layout": {
+   "canvas": {"width": 1150, "height": 195, "grid": 5},
+   "assets": [
+    {"device": "T1", "x": 37, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "P-101", "x": 162, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "MMF-101", "x": 287, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "CF-201", "x": 407, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "P-201", "x": 527, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "T2", "x": 837, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "UV-301", "x": 952, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "P-301", "x": 1062, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "RO-1", "x": 647, "y": 18, "w": 136, "h": 68, "label": {"at": "bottom"}},
+    {"device": "DR-1", "x": 842, "y": 132, "w": 56, "h": 56, "label": {"at": "right"}}
+   ],
+   "connections": [
+    {"id": "C01", "kind": "pipe", "from": {"device": "T1", "port": "right"}, "to": {"device": "P-101", "port": "in"}, "state": {"follows": ["P-101"]}},
+    {"id": "C02", "kind": "pipe", "from": {"device": "P-101", "port": "out"}, "to": {"device": "MMF-101", "port": "in"}, "state": {"follows": ["P-101"]}},
+    {"id": "C03", "kind": "pipe", "from": {"device": "MMF-101", "port": "out"}, "to": {"device": "CF-201", "port": "in"}, "state": {"follows": ["P-101"]}},
+    {"id": "C04", "kind": "pipe", "from": {"device": "CF-201", "port": "out"}, "to": {"device": "P-201", "port": "in"}, "state": {"follows": ["P-201"]}},
+    {"id": "C05", "kind": "pipe", "from": {"device": "P-201", "port": "out"}, "to": {"device": "RO-1", "port": "in"}, "state": {"follows": ["P-201"]}},
+    {"id": "C06", "kind": "pipe", "from": {"device": "RO-1", "port": "out"}, "to": {"device": "T2", "port": "left"}, "state": {"follows": ["P-201"]}},
+    {"id": "C07", "kind": "pipe", "from": {"device": "T2", "port": "right"}, "to": {"device": "UV-301", "port": "in"}, "state": {"follows": ["P-301"]}},
+    {"id": "C08", "kind": "pipe", "from": {"device": "UV-301", "port": "out"}, "to": {"device": "P-301", "port": "in"}, "state": {"follows": ["P-301"]}},
+    {
+     "id": "C09",
+     "kind": "pipe",
+     "from": {"device": "RO-1", "port": "bottom"},
+     "to": {"device": "DR-1", "port": "in"},
+     "state": {"follows": ["P-201"]},
+     "route": [[766, 160]]
+    }
+   ]
+  }
+ },
+ "bottling": {
+  "doctype": "Plant Area",
+  "area_code": "bottling",
+  "plant": "plant-b",
+  "area_name": "Bottling",
+  "area_type": "Area",
+  "description": "Bottle filler to the pack store",
+  "assigned_to": "Filler operator",
+  "also_here": ["Quality engineer", "Plant engineer", "Shift supervisor"],
+  "layout_version": 1,
+  "layout": {
+   "canvas": {"width": 1150, "height": 130, "grid": 5},
+   "assets": [
+    {"device": "BF-1", "x": 82, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "CV-1", "x": 312, "y": 17.6, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "LB-1", "x": 542, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "SW-1", "x": 772, "y": 23.1, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "ST-1", "x": 1002, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}}
+   ],
+   "connections": [
+    {"id": "C01", "kind": "belt", "from": {"device": "BF-1", "port": "out"}, "to": {"device": "CV-1", "port": "in"}, "state": {"follows": ["BF-1"]}},
+    {"id": "C02", "kind": "belt", "from": {"device": "CV-1", "port": "out"}, "to": {"device": "LB-1", "port": "in"}, "state": {"follows": ["CV-1"]}},
+    {"id": "C03", "kind": "belt", "from": {"device": "LB-1", "port": "out"}, "to": {"device": "SW-1", "port": "in"}, "state": {"follows": ["LB-1"]}},
+    {"id": "C04", "kind": "belt", "from": {"device": "SW-1", "port": "out"}, "to": {"device": "ST-1", "port": "in"}, "state": {"follows": ["SW-1"]}}
+   ]
+  }
+ }
+}

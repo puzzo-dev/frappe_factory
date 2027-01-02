@@ -4,4 +4,4 @@ import { listForms, recordForms } from '@/sample/forms'
 
 export const listForm = (name, plant, row) => listForms[name]?.(plant, row) ?? null
 // The Edit form of a Plant or a Kiosk, and what is added to one.
-export const recordForm = (name, doc, row) => recordForms[name](doc, row)
+export const recordForm = (name, doc, row, title) => recordForms[name](doc, row, title)

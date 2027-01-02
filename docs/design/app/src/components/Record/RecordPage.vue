@@ -5,9 +5,6 @@ import { useRoute, useRouter } from 'vue-router'
 import EmptyState from '@/components/EmptyState.vue'
 import AppHeader from '@/components/Layouts/AppHeader.vue'
 import { belowLg, isPhone } from '@/composables/screen'
-import { notes } from '@/data/records'
-import { plantById } from '@/data/plants'
-import { user } from '@/stores/session'
 import ActivityFeed from './ActivityFeed.vue'
 import DetailFields from './DetailFields.vue'
 
@@ -15,7 +12,6 @@ import DetailFields from './DetailFields.vue'
 // the record's fields, then tabs with counts. Below `lg` the panel is the last tab.
 const props = defineProps({
   resource: { type: Object, required: true },
-  plant: { type: String, default: null },
   // The list this record belongs to: { label, route }
   parent: { type: Object, required: true },
   tabs: { type: Array, required: true },
@@ -25,13 +21,12 @@ const router = useRouter()
 const route = useRoute()
 const doc = computed(() => props.resource.data)
 const crumbs = computed(() => [
-  ...(props.plant && user.value.level === 'management' ? [{ label: plantById[props.plant].name, route: { name: 'Plant', params: { plant: props.plant } } }] : []),
   props.parent,
   { label: doc.value?.id ?? '' },
 ])
 const shown = computed(() => [
   ...props.tabs,
-  ...(doc.value?.activity ? [{ key: 'activity', label: 'Activity', icon: 'lucide-activity', count: doc.value.activity.length + (notes[route.path]?.length ?? 0) }] : []),
+  ...(doc.value?.activity ? [{ key: 'activity', label: 'Activity', icon: 'lucide-activity' }] : []),
   ...(belowLg.value ? [{ key: 'details', label: 'Details', icon: 'lucide-info' }] : []),
 ])
 const open = ref(null)

@@ -1,0 +1,116 @@
+{
+ "feed": {
+  "doctype": "Plant Area",
+  "area_code": "feed",
+  "plant": "poultry-farm",
+  "area_name": "Feed mill",
+  "area_type": "Area",
+  "description": "Maize silo to the feed bin",
+  "assigned_to": "Feed mill operator",
+  "also_here": ["Farm technician", "Farm supervisor"],
+  "layout_version": 1,
+  "layout": {
+   "canvas": {"width": 750, "height": 125, "grid": 5},
+   "assets": [
+    {"device": "MS-1", "x": 42, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "E-1", "x": 192, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "HM-1", "x": 342, "y": 16.2, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "MX-1", "x": 492, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "FB-1", "x": 642, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}}
+   ],
+   "connections": [
+    {"id": "C01", "kind": "chute", "from": {"device": "MS-1", "port": "out"}, "to": {"device": "E-1", "port": "in"}, "state": {"follows": ["E-1"]}},
+    {"id": "C02", "kind": "chute", "from": {"device": "E-1", "port": "out"}, "to": {"device": "HM-1", "port": "in"}, "state": {"follows": ["HM-1"]}},
+    {"id": "C03", "kind": "chute", "from": {"device": "HM-1", "port": "out"}, "to": {"device": "MX-1", "port": "in"}, "state": {"follows": ["HM-1"]}},
+    {"id": "C04", "kind": "chute", "from": {"device": "MX-1", "port": "out"}, "to": {"device": "FB-1", "port": "in"}, "state": {"follows": ["MX-1"]}}
+   ]
+  }
+ },
+ "water": {
+  "doctype": "Plant Area",
+  "area_code": "water",
+  "plant": "poultry-farm",
+  "area_name": "Water",
+  "area_type": "Area",
+  "description": "Water tank, dosing and pump",
+  "assigned_to": "Farm technician",
+  "also_here": ["Quality engineer", "Farm supervisor"],
+  "layout_version": 1,
+  "layout": {
+   "canvas": {"width": 560, "height": 125, "grid": 5},
+   "assets": [
+    {"device": "WT-1", "x": 52, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "MD-1", "x": 242, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "P-1", "x": 432, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}}
+   ],
+   "connections": [
+    {"id": "C01", "kind": "pipe", "from": {"device": "WT-1", "port": "right"}, "to": {"device": "MD-1", "port": "in"}, "state": {"follows": ["P-1"]}},
+    {"id": "C02", "kind": "pipe", "from": {"device": "MD-1", "port": "out"}, "to": {"device": "P-1", "port": "in"}, "state": {"follows": ["P-1"]}}
+   ]
+  }
+ },
+ "houses": {
+  "doctype": "Plant Area",
+  "area_code": "houses",
+  "plant": "poultry-farm",
+  "area_name": "Layer houses",
+  "area_type": "Area",
+  "description": "Four houses, H1 to H4",
+  "assigned_to": "House attendant",
+  "also_here": ["Quality engineer", "Farm technician", "Farm supervisor"],
+  "layout_version": 1,
+  "layout": {
+   "canvas": {"width": 1350, "height": 206, "grid": 5},
+   "assets": [
+    {"device": "H1", "x": 15, "y": 24, "w": 300, "h": 158, "label": {"at": "none"}},
+    {"device": "H1-PAD", "x": 31, "y": 72, "w": 44, "h": 44, "label": {"at": "none"}},
+    {"device": "H1-FEED", "x": 103, "y": 58, "w": 115, "h": 41, "label": {"at": "none"}},
+    {"device": "H1-WATER", "x": 103, "y": 96, "w": 115, "h": 38, "label": {"at": "none"}},
+    {"device": "H1-FAN1", "x": 265, "y": 64, "w": 29, "h": 29, "label": {"at": "none"}},
+    {"device": "H1-FAN2", "x": 265, "y": 100, "w": 29, "h": 29, "label": {"at": "none"}},
+    {"device": "H2", "x": 355, "y": 24, "w": 300, "h": 158, "label": {"at": "none"}},
+    {"device": "H2-PAD", "x": 371, "y": 72, "w": 44, "h": 44, "label": {"at": "none"}},
+    {"device": "H2-FEED", "x": 443, "y": 58, "w": 115, "h": 41, "label": {"at": "none"}},
+    {"device": "H2-WATER", "x": 443, "y": 96, "w": 115, "h": 38, "label": {"at": "none"}},
+    {"device": "H2-FAN1", "x": 605, "y": 64, "w": 29, "h": 29, "label": {"at": "none"}},
+    {"device": "H2-FAN2", "x": 605, "y": 100, "w": 29, "h": 29, "label": {"at": "none"}},
+    {"device": "H3", "x": 695, "y": 24, "w": 300, "h": 158, "label": {"at": "none"}},
+    {"device": "H3-PAD", "x": 711, "y": 72, "w": 44, "h": 44, "label": {"at": "none"}},
+    {"device": "H3-FEED", "x": 783, "y": 58, "w": 115, "h": 41, "label": {"at": "none"}},
+    {"device": "H3-WATER", "x": 783, "y": 96, "w": 115, "h": 38, "label": {"at": "none"}},
+    {"device": "H3-FAN1", "x": 945, "y": 64, "w": 29, "h": 29, "label": {"at": "none"}},
+    {"device": "H3-FAN2", "x": 945, "y": 100, "w": 29, "h": 29, "label": {"at": "none"}},
+    {"device": "H4", "x": 1035, "y": 24, "w": 300, "h": 158, "label": {"at": "none"}},
+    {"device": "H4-PAD", "x": 1051, "y": 72, "w": 44, "h": 44, "label": {"at": "none"}},
+    {"device": "H4-FEED", "x": 1123, "y": 58, "w": 115, "h": 41, "label": {"at": "none"}},
+    {"device": "H4-WATER", "x": 1123, "y": 96, "w": 115, "h": 38, "label": {"at": "none"}},
+    {"device": "H4-FAN1", "x": 1285, "y": 64, "w": 29, "h": 29, "label": {"at": "none"}},
+    {"device": "H4-FAN2", "x": 1285, "y": 100, "w": 29, "h": 29, "label": {"at": "none"}}
+   ],
+   "connections": []
+  }
+ },
+ "eggs": {
+  "doctype": "Plant Area",
+  "area_code": "eggs",
+  "plant": "poultry-farm",
+  "area_name": "Egg room",
+  "area_type": "Area",
+  "description": "Grading, packing and the cold room",
+  "assigned_to": "Quality engineer",
+  "also_here": ["Farm technician", "Farm supervisor"],
+  "layout_version": 1,
+  "layout": {
+   "canvas": {"width": 475, "height": 125, "grid": 5},
+   "assets": [
+    {"device": "EG-1", "x": 52, "y": 23.1, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "PK-1", "x": 207, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "CR-1", "x": 362, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}}
+   ],
+   "connections": [
+    {"id": "C01", "kind": "belt", "from": {"device": "EG-1", "port": "out"}, "to": {"device": "PK-1", "port": "in"}, "state": {"follows": ["EG-1"]}},
+    {"id": "C02", "kind": "belt", "from": {"device": "PK-1", "port": "out"}, "to": {"device": "CR-1", "port": "in"}, "state": {"follows": ["PK-1"]}}
+   ]
+  }
+ }
+}

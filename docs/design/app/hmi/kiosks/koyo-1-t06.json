@@ -8,14 +8,15 @@
  "runs_on": "OpsKiosk",
  "login_again": "30 days",
  "sign_out": "5 min",
- "manages": [
-  {"position": "Quality engineer", "people": ["Grace O.", "Funmi T."], "devices": ["UV-301", "AT-401", "XV-301", "T4", "T5", "IX-501"]}
- ],
+ "areas": ["process", "packing"],
+ "positions": ["Quality engineer"],
+ "people": [{"user": "Grace O.", "position": "Quality engineer"}, {"user": "Funmi T.", "position": "Quality engineer"}],
  "blocks": [
   {"id": "message", "kind": "message", "title": "Plant message", "width": "full", "shown_to": [], "settings": {"show": "banner"}},
   {"id": "analysers", "kind": "readings", "title": "Water analysers", "width": "full", "shown_to": [], "settings": {"tags": ["AT-401.LEAD", "AT-302.COND", "AT-303.TURB", "UV-301.INT"]}},
   {"id": "held", "kind": "holds", "title": "Held product", "width": "half", "shown_to": [], "settings": {"hold": "Open holds of this plant"}},
   {"id": "checks", "kind": "check", "title": "Routine checks", "width": "half", "shown_to": [], "settings": {"form": "sample", "checks": "All checks of the position"}},
+  {"id": "area", "kind": "layout", "title": "My areas", "width": "full", "shown_to": [], "settings": {"area": "mine"}},
   {"id": "sample", "kind": "check", "title": "Record a sample", "width": "quarter", "shown_to": [], "settings": {"form": "sample"}},
   {"id": "complaint", "kind": "record", "title": "Log a complaint", "width": "quarter", "shown_to": [], "settings": {"form": "complaint"}},
   {"id": "fault", "kind": "record", "title": "Report a fault", "width": "quarter", "shown_to": [], "settings": {"form": "fault"}},

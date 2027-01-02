@@ -1,6 +1,7 @@
 // The Settings window for the whole company. In the app each panel is a single
 // DocType or a list: Factory Settings, User, Process Template,
 // ERPNext Connector, Webhook, WhatsApp Settings.
+import { shiftTypes } from '../shifts'
 import { sourceOf, toolOf } from '@/data/hmi'
 import { plants } from '../plants'
 import { S, badge, button, pick, row, value } from './rows'
@@ -19,19 +20,24 @@ export const appSettings = [
     label: 'Company',
     panels: [
       {
-        key: 'general', label: 'General', icon: 'lucide-settings', title: 'General', text: 'Defaults for every plant. A plant can change its own shifts and time zone.',
+        key: 'general', label: 'General', icon: 'lucide-settings', title: 'General', text: 'Defaults for every plant. A plant can change its own time zone.',
         sections: [
           { rows: [
             row('Company name', '', { type: 'text', value: 'Koyo Industries' }),
             { ...row('ERPNext company', 'Used for stock, work orders and quality records.', pick('Koyo Industries Ltd', 'Koyo Farms Ltd')), erp: true },
             row('Default time zone', '', pick('Africa/Lagos', 'Africa/Accra', 'Europe/London')),
-            row('Default shift pattern', 'New plants start with this.', pick('3 shifts of 8 h', '2 shifts of 12 h')),
-            row('Shift handover is required', 'A shift can’t close until the outgoing supervisor signs the handover.', S(true)),
             row('Show the machine unit next to packs', 'For example 1,743 bags, 34,860 sachets. A plant can turn it off.', S(true)),
           ] },
           { label: 'Data', rows: [
             row('Keep summaries', 'Hourly and shift summaries, trips, holds and stops. Readings stay in each plant’s edge tool.', pick('5 years', '2 years', '10 years')),
           ] },
+        ],
+      },
+      {
+        key: 'shifts', label: 'Shift types', icon: 'lucide-calendar-clock', title: 'Shift types', text: 'The hours a shift has. A run, a stop, a fault and a reject take their shift from the time.', actions: [{ ...button('Open in HRMS', 'lucide-external-link', 'desk'), hrms: true }, { ...button('Add shift type', 'lucide-plus', 'shift'), hrms: false }],
+        sections: [
+          { hrms: true, rows: [row('Read from', 'Shift types and shift assignments are made in HRMS. Nothing about them is changed here.', value('Frappe HRMS on this site'))] },
+          { table: { edit: 'shift', rows: shiftTypes, columns: [{ key: 'name', label: 'Shift type', type: 'title', width: 1.4 }, { key: 'start_time', label: 'Start time', width: 1 }, { key: 'end_time', label: 'End time', width: 1 }] } },
         ],
       },
       {
@@ -63,7 +69,7 @@ export const appSettings = [
         key: 'roles', label: 'Roles and levels', icon: 'lucide-shield-check', title: 'Roles and levels', text: 'The role decides what a person may do. The plants they are given decide where they open: one plant opens that plant, more than one opens the dashboard with those plants.',
         sections: [
           { label: 'Management', table: { ...roles, rows: [R('Production Manager', 'Dashboard, or their one plant', 'In a company with several product lines, runs and sets up the plants they are given, their pages and kiosks'), R('Operations Manager', 'Dashboard, or their one plant', 'The same, in a company with one product line. With several lines, even in one plant, they plan in ERPNext and need no role here'), R('Operations Executive', 'Dashboard', 'The same as a Production Manager, for every plant')] } },
-          { label: 'Plant', table: { ...roles, rows: [R('Factory Manager', 'Their plant', 'Runs and sets up the plant, approves changes and deviations'), R('Floor Supervisor', 'Their plant, no setup', 'Alarms, trips, runs, stops and handover'), R('Storekeeper', 'Resources at their plant', 'Refills, stock and material requests')] } },
+          { label: 'Plant', table: { ...roles, rows: [R('Factory Manager', 'Their plant', 'Runs and sets up the plant, approves changes and deviations'), R('Floor Supervisor', 'Their plant, no setup', 'Alarms, trips, runs, stops')] } },
           { label: 'Kiosk', table: { ...roles, rows: [R('Maintenance Technician', 'Their kiosks', 'Equipment, readings, jobs and spare parts'), R('Quality Inspector', 'Their kiosks', 'Checks, held product and QA release'), R('Machine Operator', 'Their kiosks', 'Counts, stops and records')] } },
           { label: 'In Frappe', rows: [
             row('Change what a role may do', 'Rights come from Frappe, not from here.', button('Role Permissions Manager', 'lucide-external-link', 'desk')),
@@ -141,7 +147,7 @@ export const appSettings = [
           { rows: [row('Status', 'Last message at 08:14, about TRIP-0007.', badge('Connected', 'green')), row('Quiet hours', 'P1 alarms and trips always go.', pick('22:00 to 06:00', 'None')), row('Acknowledge by reply', 'Replying ACK acknowledges the alarm as that person.', S(true))] },
           { label: 'Who gets what', table: {
             columns: [{ key: 'name', label: 'When', type: 'title', width: 1.4 }, { key: 'who', label: 'Roles at that plant', width: 2 }, { key: 'on', label: '', type: 'switch', width: '3rem', align: 'right' }],
-            rows: [['P1 alarm or interlock trip', 'Floor Supervisor, Quality Inspector, Factory Manager', true], ['Quality hold opened or decided', 'Quality Inspector, Factory Manager', true], ['Spare part request', 'Storekeeper', true], ['A supply runs out within 24 h', 'Floor Supervisor, Storekeeper', true], ['Shift summary', 'Factory Manager', true], ['P3 alarm', 'Nobody, in the app only', false]].map(([name, who, on]) => ({ name, who, on })),
+            rows: [['P1 alarm or interlock trip', 'Floor Supervisor, Quality Inspector, Factory Manager', true], ['Quality hold opened or decided', 'Quality Inspector, Factory Manager', true], ['Spare part request', 'Floor Supervisor', true], ['Shift summary', 'Factory Manager', true], ['P3 alarm', 'Nobody, in the app only', false]].map(([name, who, on]) => ({ name, who, on })),
           } },
         ],
       },

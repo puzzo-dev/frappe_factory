@@ -1,0 +1,64 @@
+{
+ "treatment": {
+  "doctype": "Plant Area",
+  "area_code": "treatment",
+  "plant": "plant-d",
+  "area_name": "Treatment",
+  "area_type": "Area",
+  "description": "Raw water to the treated tank",
+  "assigned_to": "Quality engineer",
+  "also_here": ["Plant engineer", "Shift supervisor"],
+  "layout_version": 2,
+  "layout": {
+   "canvas": {"width": 1150, "height": 125, "grid": 5},
+   "assets": [
+    {"device": "T1", "x": 37, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "P-101", "x": 172, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "MMF-101", "x": 307, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "CF-201", "x": 437, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "UV-301", "x": 892, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "T2", "x": 1037, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "RO-1", "x": 552, "y": 18, "w": 136, "h": 68, "label": {"at": "bottom"}},
+    {"device": "AT-401", "x": 756, "y": 23, "w": 58, "h": 58, "label": {"at": "bottom", "dy": 4}}
+   ],
+   "connections": [
+    {"id": "C01", "kind": "pipe", "from": {"device": "T1", "port": "right"}, "to": {"device": "P-101", "port": "in"}, "state": {"follows": ["P-101"]}},
+    {"id": "C02", "kind": "pipe", "from": {"device": "P-101", "port": "out"}, "to": {"device": "MMF-101", "port": "in"}, "state": {"follows": ["P-101"]}},
+    {"id": "C03", "kind": "pipe", "from": {"device": "MMF-101", "port": "out"}, "to": {"device": "CF-201", "port": "in"}, "state": {"follows": ["P-101"]}},
+    {"id": "C04", "kind": "pipe", "from": {"device": "CF-201", "port": "out"}, "to": {"device": "RO-1", "port": "in"}, "state": {"follows": ["P-101"]}},
+    {"id": "C05", "kind": "pipe", "from": {"device": "RO-1", "port": "out"}, "to": {"device": "AT-401", "port": "left"}, "state": {"follows": ["P-101"]}},
+    {
+     "id": "C06",
+     "kind": "pipe",
+     "from": {"device": "AT-401", "port": "right"},
+     "to": {"device": "UV-301", "port": "in"},
+     "state": {"follows": ["P-101"]}
+    },
+    {"id": "C07", "kind": "pipe", "from": {"device": "UV-301", "port": "out"}, "to": {"device": "T2", "port": "left"}, "state": {"follows": ["P-101"]}}
+   ]
+  }
+ },
+ "filling": {
+  "doctype": "Plant Area",
+  "area_code": "filling",
+  "plant": "plant-d",
+  "area_name": "Filling",
+  "area_type": "Area",
+  "description": "Six sachet fillers",
+  "assigned_to": "Filling operator",
+  "also_here": ["Quality engineer", "Plant engineer", "Shift supervisor"],
+  "layout_version": 1,
+  "layout": {
+   "canvas": {"width": 1150, "height": 125, "grid": 5},
+   "assets": [
+    {"device": "F1", "x": 92, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "F2", "x": 272, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "F3", "x": 452, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "F4", "x": 632, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "F5", "x": 812, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}},
+    {"device": "F6", "x": 992, "y": 19, "w": 66, "h": 66, "label": {"at": "bottom"}}
+   ],
+   "connections": []
+  }
+ }
+}

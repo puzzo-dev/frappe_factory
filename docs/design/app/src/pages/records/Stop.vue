@@ -21,7 +21,7 @@ const save = () => {
 </script>
 
 <template>
-  <RecordPage :resource="record" :plant="plant" :parent="{ label: 'Downtime', route: { name: 'PlantDowntime', params: { plant } } }" :tabs="[{ key: 'reason', label: 'Reason', icon: 'lucide-tag' }]">
+  <RecordPage :resource="record" :parent="{ label: 'Downtime', route: { name: 'Downtime' } }" :tabs="[{ key: 'reason', label: 'Reason', icon: 'lucide-tag' }]">
     <template #actions>
       <Button variant="solid" label="Save reason" :disabled="!picked" @click="save" />
     </template>

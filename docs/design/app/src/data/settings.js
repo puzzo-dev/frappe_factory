@@ -11,9 +11,11 @@ import { saveDevice } from '@/data/devices'
 import { devicesOfPlant, plantDocs, toolOf } from '@/data/hmi'
 import { runsOn, savePlant } from '@/data/plantRecords'
 import { plantById } from '@/data/plants'
-import { hasERPNext } from '@/stores/session'
+import { hasERPNext, hasHRMS } from '@/stores/session'
 
 const company = reactive(appSettings)
+// Shift types belong to HRMS where it is installed, so there is nothing to add or edit.
+const shifts = (g) => ({ ...g, panels: g.panels.map((p) => (p.key !== 'shifts' ? p : { ...p, actions: p.actions.filter((a) => a.hrms === hasHRMS.value), sections: p.sections.filter((s) => !s.hrms || hasHRMS.value).map((s) => (s.table && hasHRMS.value ? { ...s, table: { ...s.table, edit: undefined } } : s)) })) })
 // Without ERPNext the same window has no field that needs it.
 const withoutERPNext = computed(() => company.map((g) => ({ ...g, panels: g.panels.map((p) => ({ ...p, actions: p.key === 'erpnext' ? [] : p.actions, sections: p.sections.filter((s) => !s.erp).map((s) => (s.rows ? { ...s, rows: s.rows.filter((r) => !r.erp).map((r) => (r.alone ? { ...r, ...r.alone } : r)) } : s)) })) })))
 const opened = new Map()
@@ -21,7 +23,7 @@ const once = (key, make) => opened.get(key) ?? opened.set(key, reactive(make()))
 const places = reactive({}) // where a plant runs, once somebody picks another setup
 
 export function settingsGroups(plant, state = 'live') {
-  if (!plant) return hasERPNext.value ? company : withoutERPNext.value
+  if (!plant) return (hasERPNext.value ? company : withoutERPNext.value).map(shifts)
   const picked = places[plant]
   const link = once(`${plant}/${picked ? JSON.stringify(picked) : `${state}/${toolOf(plant)}/${plantDocs[plant].runs_on}`}/${hasERPNext.value}`, () => connector(plantById[plant], state, picked))
   return once(`${plant}/${hasERPNext.value}/${toolOf(plant)}`, () => plantSettings(plant)).map((g) => ({ ...g, panels: g.panels.map((p) => (p.key === 'connector' ? { ...p, ...link } : p)) }))

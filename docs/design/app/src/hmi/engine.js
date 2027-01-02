@@ -1,7 +1,7 @@
 // Turns a layout and the tag values of this moment into what the drawing shows:
 // every item's state, level, figures and alarm, and every connection's flow.
 // Plain functions with no Vue in them, so checks and the editor use them too.
-import { arrows, bars, line, pathOf } from './geometry.js'
+import { arrows, bars, line, pathOf, within } from './geometry.js'
 import { byQuality, states } from './looks.js'
 
 const compare = {
@@ -54,11 +54,14 @@ function figureOf(figure, shown, tags, live) {
 export function evaluate(layout, { symbols, tags, live }) {
   const items = {}
   const symbolOf = (code) => symbols[code]
-  for (const item of layout.items) {
+  // The drawing of one area also knows the state of the assets beyond it, because a
+  // part here may follow one of them.
+  const all = [...(layout.beyond ?? []), ...layout.items]
+  for (const item of all) {
     const own = stateOf(item, live)
     items[item.id] = { ...own }
   }
-  for (const item of layout.items) if (item.state?.follows) items[item.id] = { state: following(item.state.follows, items) }
+  for (const item of all) if (item.state?.follows) items[item.id] = { state: following(item.state.follows, items) }
   for (const item of layout.items) {
     const shown = items[item.id]
     const symbol = symbolOf(item.symbol)
@@ -74,24 +77,38 @@ export function evaluate(layout, { symbols, tags, live }) {
       const bad = (item.figures ?? []).filter((f) => f.tag).map((f) => quality(live, f.tag)).find((q) => q !== 'Good')
       if (bad) shown.state = byQuality[bad]
     }
-    shown.figures = (item.figures ?? []).map((f) => ({ slot: f.slot, ...figureOf(f, shown, tags, live) }))
+    // The whole plant shows the first thing to know of a machine; its area shows the rest.
+    const seen = (item.figures ?? []).filter((f) => !f.detail || !layout.frames)
+    shown.figures = seen.map((f) => ({ slot: f.slot, ...figureOf(f, shown, tags, live) }))
+    // Why it stands still: the reason of its open stop.
+    if (live.reasons?.[item.id] && !layout.frames && shown.state !== 'running') shown.figures.splice(1, 0, { text: live.reasons[item.id], tone: 'plain' })
     shown.alarm = live.alarms?.[item.id] ?? null
   }
   const itemOf = (id) => layout.items.find((i) => i.id === id)
-  const connections = layout.connections.map((c) => {
-    const points = pathOf(c, itemOf, symbolOf)
+  const flowOf = (c) => {
     const follows = c.state?.follows ?? [c.from.item].filter(Boolean)
     // A line with a loose end carries nothing.
     const by = c.from.item && c.to.item ? following(follows, items) : 'stopped'
     const when = c.state?.when ?? []
     const known = when.every((w) => quality(live, w.tag) === 'Good')
-    const flow =
-      unknown.has(by) || !known ? 'nodata'
+    return unknown.has(by) || !known ? 'nodata'
       : by !== 'running' || !when.every((w) => holds(w, live)) ? 'off'
       : c.state?.blocked_by && items[c.state.blocked_by]?.state === 'fault' ? 'blocked' : 'running'
+  }
+  const connections = layout.connections.map((c) => {
+    const points = pathOf(c, itemOf, symbolOf)
+    const flow = flowOf(c)
     return { ...c, flow, points, d: points && line(points), arrows: points && arrows(points), bars: points && bars(points) }
   })
-  return { items, connections }
+  // What goes on into another area is drawn as far as the edge of this one.
+  const anywhere = (id) => all.find((i) => i.id === id)
+  const exits = (layout.exits ?? []).flatMap((e) => {
+    const whole = pathOf(e, anywhere, symbolOf)
+    if (!whole) return []
+    const { points, edge } = within(whole, layout.canvas)
+    return [{ ...e, id: `exit ${e.id}`, flow: flowOf(e), points, edge, d: line(points), arrows: arrows(points), bars: bars(points) }]
+  })
+  return { items, connections, exits }
 }
 
 // Every tag a layout reads: what the page subscribes to.

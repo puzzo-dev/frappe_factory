@@ -2,106 +2,25 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "plant-layout",
  "title": "Plant.layout",
- "description": "The JSON field `layout` of a Plant: every drawing of that plant. A drawing holds two things, assets and connections. The version and the draft are fields of the Plant beside it.",
+ "description": "The JSON field `layout` of a Plant: the whole plant. It says where each area stands and which connections run from one area to another. What is inside an area is on that Plant Area's own `layout` and never here, so nothing is drawn twice.",
  "type": "object",
  "additionalProperties": false,
- "required": ["drawings"],
- "properties": {"drawings": {"type": "array", "items": {"$ref": "#/$defs/drawing"}}},
- "$defs": {
-  "drawing": {
-   "description": "One drawing of the plant: assets and the connections between them, and nothing else. Positions and sizes are in layout units, y down.",
-   "type": "object",
-   "additionalProperties": false,
-   "required": ["name", "area", "title", "description", "canvas", "assets", "connections"],
-   "properties": {
-    "name": {"type": "string", "pattern": "^[a-z0-9-]+$"},
-    "area": {"description": "Process is what the plant page shows, Utilities what Resources shows.", "enum": ["Process", "Utilities"]},
-    "line": {"description": "The product line it shows, a Plant Area of this plant. Empty for the whole plant or what all lines share.", "type": "string"},
-    "title": {"type": "string"},
-    "description": {"type": "string"},
-    "canvas": {
-     "type": "object",
-     "additionalProperties": false,
-     "required": ["width", "height", "grid"],
-     "properties": {"width": {"type": "number", "minimum": 200}, "height": {"type": "number", "minimum": 200}, "grid": {"type": "number", "minimum": 1}}
-    },
-    "assets": {"type": "array", "items": {"$ref": "#/$defs/asset"}},
-    "connections": {"type": "array", "items": {"$ref": "#/$defs/connection"}}
-   }
-  },
-  "asset": {
-   "description": "An asset of the plant and where it stands, through its Device. Its icon, state and values are on the Device, its name and location on the ERPNext Asset.",
-   "type": "object",
-   "additionalProperties": false,
-   "required": ["device", "x", "y", "w", "h", "label"],
-   "properties": {
-    "device": {"description": "`Device.device_code` of the same plant.", "type": "string", "pattern": "^[A-Za-z0-9-]+$"},
-    "x": {"type": "number"},
-    "y": {"type": "number"},
-    "w": {"type": "number", "exclusiveMinimum": 0},
-    "h": {"type": "number", "exclusiveMinimum": 0},
-    "rotation": {"enum": [0, 90, 180, 270]},
-    "flip": {"description": "Mirrored left to right.", "type": "boolean"},
-    "label": {
-     "type": "object",
-     "additionalProperties": false,
-     "required": ["at"],
-     "properties": {
-      "at": {"description": "Where its short name stands.", "enum": ["bottom", "top", "left", "right", "none"]},
-      "dx": {"type": "number"},
-      "dy": {"type": "number"}
-     }
+ "required": ["canvas", "areas", "connections"],
+ "properties": {
+  "canvas": {"$ref": "area-layout#/$defs/canvas"},
+  "areas": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["area", "x", "y"],
+    "properties": {
+     "area": {"description": "`Plant Area.area_code` of the same plant.", "type": "string", "pattern": "^[a-z0-9-]+$"},
+     "x": {"description": "The top left corner of the area's canvas. Its size is the size of that canvas.", "type": "number"},
+     "y": {"type": "number"}
     }
    }
   },
-  "connection": {
-   "description": "A line between two assets, from `from` to `to`: what kind it is, what it joins and its state. Never what runs through it: the product comes from the Work Order. The route holds only the corners between them.",
-   "type": "object",
-   "additionalProperties": false,
-   "required": ["id", "kind", "from", "to"],
-   "properties": {
-    "id": {"$ref": "#/$defs/id"},
-    "kind": {"enum": ["pipe", "chute", "belt", "duct", "power", "signal"]},
-    "from": {"$ref": "#/$defs/end"},
-    "to": {"$ref": "#/$defs/end"},
-    "route": {"type": "array", "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}},
-    "is_return": {"type": "boolean"},
-    "state": {
-     "description": "Running while all of `follows` run and every `when` holds. Blocked while `blocked_by` is in fault. Without `follows` it follows the asset it starts from.",
-     "type": "object",
-     "additionalProperties": false,
-     "properties": {
-      "follows": {"type": "array", "items": {"$ref": "#/$defs/id"}},
-      "when": {"type": "array", "items": {"$ref": "#/$defs/condition"}},
-      "blocked_by": {"$ref": "#/$defs/id"}
-     }
-    }
-   }
-  },
-  "end": {
-   "description": "A port of an asset's icon. In a draft an end can still hang loose at a point; that can't be published.",
-   "oneOf": [
-    {
-     "type": "object",
-     "additionalProperties": false,
-     "required": ["device", "port"],
-     "properties": {"device": {"$ref": "#/$defs/id"}, "port": {"description": "`HMI Symbol Port.port_id`", "type": "string"}}
-    },
-    {"type": "object", "additionalProperties": false, "required": ["x", "y"], "properties": {"x": {"type": "number"}, "y": {"type": "number"}}}
-   ]
-  },
-  "condition": {
-   "description": "True when the tag's value compares so. With no good value the quality decides the state instead.",
-   "type": "object",
-   "additionalProperties": false,
-   "required": ["tag", "value"],
-   "properties": {
-    "tag": {"$ref": "#/$defs/tag"},
-    "op": {"enum": ["=", "!=", ">", ">=", "<", "<="], "default": "="},
-    "value": {"type": ["boolean", "number", "string"]}
-   }
-  },
-  "id": {"type": "string", "pattern": "^[A-Za-z0-9-]+$"},
-  "tag": {"description": "`Tag.name` of the same plant.", "type": "string", "pattern": "^[A-Za-z0-9.-]+$"}
+  "connections": {"description": "Connections from an asset of one area to an asset of another. The corners are in the plant's own units.", "type": "array", "items": {"$ref": "area-layout#/$defs/connection"}}
  }
 }

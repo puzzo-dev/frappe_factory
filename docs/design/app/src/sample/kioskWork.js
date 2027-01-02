@@ -18,7 +18,8 @@ export function kioskPress(live, row, who) {
   return mark(row, row.badge, `${row.note.replace(/\.$/, '')}. Acknowledged by ${who}`), 'Alarm acknowledged'
 }
 // A saved form. It gives the name of the form that opens next, if there is one.
-export function kioskSaved(live, name, row, v, who) {
+// `made` is what it was saved as, see data/kiosks.js.
+export function kioskSaved(live, name, row, v, who, made) {
   const line = rowsIn(live).find((r) => r.title === row || r.title.startsWith(`${row},`))
   if (name === 'finish') mark(line, ['Done', 'green'], `Done 08:47 by ${who}. ${v['What was done']}`)
   if (name === 'measure') mark(line, v['Date code'] ? ['At the lab', 'blue'] : passes(row, v) ? ['Passed', 'green'] : ['Failed', 'red'], `08:47, ${who}`)
@@ -47,7 +48,7 @@ export function kioskSaved(live, name, row, v, who) {
     const h = live.houses?.find((x) => x.name === v.House)
     if (h) h.second = lower(h.second, +v['How many'])
   }
-  if (name === 'fault' && live.jobs) live.jobs.push({ name: 'new', title: `${v.Machine}, ${v['What is wrong'].toLowerCase()}`, note: `MNT-0096, reported 08:47 by ${who}`, badge: ['Open', 'gray'], action: { label: 'Start job' } })
+  if (name === 'fault' && live.jobs) live.jobs.push({ name: 'new', title: `${v.Machine}, ${v['What is wrong'].toLowerCase()}`, note: `${made?.job ?? 'MNT-0096'}, reported 08:47 by ${who}`, badge: ['Open', 'gray'], action: { label: 'Start job' } })
   return null
 }
 export { kioskForms }

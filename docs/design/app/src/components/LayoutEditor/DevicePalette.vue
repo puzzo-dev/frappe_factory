@@ -2,7 +2,7 @@
 import { Button, ScrollArea, TextInput } from 'frappe-ui'
 import { computed, ref } from 'vue'
 import SymbolDrawing from '@/components/custom/SymbolDrawing.vue'
-import { assetOf, devicesOfPlant } from '@/data/hmi'
+import { areaMap, assetOf, devicesOfPlant } from '@/data/hmi'
 import { kinds } from '@/hmi/looks'
 
 // The two things a layout holds: connections, which are the same on every layout,
@@ -17,8 +17,15 @@ const lines = computed(() => Object.entries(kinds).filter(([, k]) => match(k.lab
 const groups = computed(() => {
   const on = new Set(props.editor.layout.items.map((i) => i.id))
   const all = Object.values(devicesOfPlant(props.plant)).map((d) => ({ ...d, title: assetOf(props.plant, d.device_code)?.asset_name ?? '' })).filter((d) => match(d.device_code, d.title))
+  const { area, frames } = props.editor.layout
+  const title = (code) => areaMap(props.plant)[code]?.area_name
+  const left = all.filter((d) => !on.has(d.device_code))
+  // An area places its own devices and the ones that are in no area yet.
   return [
-    { label: 'Assets to place', rows: all.filter((d) => !on.has(d.device_code)) },
+    ...(area
+      ? [{ label: `In ${title(area)}`, rows: left.filter((d) => d.area === area) }]
+      : frames.map((f) => ({ label: `In ${f.title}`, rows: left.filter((d) => d.area === f.area) }))),
+    { label: 'In no area yet', rows: left.filter((d) => !d.area) },
     { label: 'On this drawing', rows: all.filter((d) => on.has(d.device_code)) },
   ].filter((g) => g.rows.length)
 })

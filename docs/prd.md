@@ -4,7 +4,7 @@ Nov 22, 2026 · I-Varse Technologies NG
 
 ## Overview and goals
 
-Frappe Factory gives a factory one live view of its plant, its production and its resources, connected to ERPNext. The first release proves this at the pilot site: the 10-head Koyo sachet water plant in Nigeria.
+Frappe Factory gives a factory one live view of its plant, its production and its machines, connected to ERPNext. The first release proves this at the pilot site: the 10-head Koyo sachet water plant in Nigeria.
 
 **Problem.** Small and mid-size factories run on paper logs, WhatsApp messages and memory. Supervisors find out about a stop, a low tank or a quality problem late. Downtime has no recorded reason. Fuel and water use is guessed. ERPNext knows the Work Order, but not what the machines actually did.
 
@@ -18,7 +18,7 @@ Frappe Factory gives a factory one live view of its plant, its production and it
 | No lost data | Readings lost during a 24-hour internet cut | 0 |
 | Every stop explained | Downtime Entries with a reason within the same shift | ≥ 95% |
 | Trips handled correctly | Lead trips with a completed recovery record before restart | 100% |
-| Resources known | Fuel and water levels visible without a manual check | 100% of tanks and meters |
+| Levels known | Fuel and water levels visible without a manual check | 100% of tanks and meters |
 | Shift paperwork gone | Shift summaries produced automatically | Every shift |
 
 ## Users
@@ -30,7 +30,7 @@ Five people use the app every day at the pilot. Each one has one main job in it.
 | **Operator** (filler line) | Tablet at the line | Start a run, record rejects, give a stop reason, acknowledge line alarms | Being blamed for a stop they did not cause |
 | **Floor Supervisor** | Control-room screen, phone | Watch the plant, handle alarms and trips, close the shift | Finding out about a problem after the shift |
 | **Quality Inspector** | Lab bench, tablet | Record water tests, release or hold a batch, sign off trip recovery | Bad water leaving the plant |
-| **Storekeeper** | Store, phone | Record fuel and chemical deliveries, watch levels | Running out of diesel at night |
+| **Storekeeper** | ERPNext | Keep items, stock and material requests right | Running out of film in the middle of an order |
 | **Factory Manager / Owner** | Phone, laptop, from anywhere | Daily output, uptime, trips, costs; approve restarts | Paying for losses they cannot see |
 
 Supporting roles: **Maintenance Technician** (equipment alarms, asset history) and **System Manager** (setup, connector, users).
@@ -85,25 +85,26 @@ Stories are grouped by epic. IDs are used in the TRD, the tests and the screen d
 | ID | Story | Acceptance criteria |
 | --- | --- | --- |
 | US-301 | As an Operator, I want to start a run from a Work Order so that output is counted against it | Pick from open Work Orders for my line. Start time from the machine state when available |
-| US-302 | As an Operator, I want counts to come from the machine and record rejects by hand so that the numbers are right | Good count from the counter tag. Rejects entered with a reason. Totals update the Work Order on run close |
+| US-302 | As an Operator, I want counts to come from the machine and record rejects by hand so that the numbers are right | Good count from the counter tag. Each reject is a record with its device and reason, and the run shows their sum. Totals update the Work Order on run close |
 | US-303 | As an Operator, I want to give a reason when the line stops so that stops are explained | A stop longer than 2 min opens a Machine Stop. Reason picked from a tree in 2 taps |
 | US-304 | As a Supervisor, I want to review and correct downtime so that the records are right | Edit reason, split or merge stops before shift close. Submitted entries are read-only |
 
-**E4 · Resources**
+**E4 · Materials**
+
+US-401 to US-403 (tank levels, refills, use per shift as pages of their own) were dropped on 30 Dec 2026. A tank is a device with a level tag and a low alarm. Deliveries and stock are ERPNext's.
 
 | ID | Story | Acceptance criteria |
 | --- | --- | --- |
-| US-401 | As a Storekeeper, I want to see diesel and water levels so that we never run out | Each tank shows level, volume, hours left at current use. Low alarm at a set level |
-| US-402 | As a Storekeeper, I want to record a fuel delivery so that stock and cost are right | Refill Entry with quantity and supplier. Level rise is checked against the entry. Optional Stock Entry in ERPNext |
-| US-403 | As a Manager, I want water, fuel and power use per shift so that I know my cost per bag | Shift summary shows litres produced, litres of water in, diesel used, kWh, and use per 1,000 bags |
+| US-404 | As a Supervisor, I want to see the materials of a run so that I know the batch has what it needs | The run shows its Work Order's rows, read only: needed, transferred, consumed |
+| US-405 | As a company without ERPNext, I want to keep items and what a product takes so that a work order lists its materials | Items and BOMs show in the menu only without ERPNext. A new work order takes its rows from the BOM |
 
 **E5 · Shift and reports**
 
 | ID | Story | Acceptance criteria |
 | --- | --- | --- |
-| US-501 | As a Supervisor, I want the shift to close with a summary so that the handover is quick | At shift end, a summary is drafted: output, uptime, stops, alarms, trips, resources. Supervisor adds notes and submits |
-| US-502 | As the next Supervisor, I want to read the handover so that I know open issues | Open alarms, shelved alarms, open trips and notes shown first when I start |
-| US-503 | As a Manager, I want a daily dashboard so that I see the plant in one minute | OEE, output, uptime, top 5 stop reasons, trips, resources. Works on phone |
+| US-501 | As a Supervisor, I want the shift to close with a summary so that the figures are kept | At shift end, a summary is drafted: output, uptime, stops, alarms, trips, water, fuel and power. Supervisor adds notes and submits |
+| US-502 | As a Supervisor, I want to see who is on shift so that I know who to call | A run and a kiosk show the people assigned to this shift, from HRMS Shift Assignment, or from the app's own assignments without HRMS |
+| US-503 | As a Manager, I want a daily dashboard so that I see the plant in one minute | OEE, output, uptime, top 5 stop reasons, trips. Works on phone |
 
 **E6 · Setup and operations**
 
@@ -118,9 +119,9 @@ Stories are grouped by epic. IDs are used in the TRD, the tests and the screen d
 | ID | Story | Acceptance criteria |
 | --- | --- | --- |
 | US-701 | As a Factory Manager, I want to assign people to a kiosk so that only they can use that station | A Kiosk Profile lists its plant, machines, allowed actions and assigned users. Sign-in lists only assigned users. A user needs the action's role as well as the assignment |
-| US-702 | As a Floor Supervisor, I want to open the kiosk for my shift so that the line tablet is ready and locked | Opening works only on the registered tablet, for kiosks the supervisor is assigned to, and goes full screen. Leaving needs a Floor Supervisor to log in. Closing writes the session to the shift handover |
+| US-702 | As a Floor Supervisor, I want to open the kiosk for my shift so that the line tablet is ready and locked | Opening works only on the registered tablet, for kiosks the supervisor is assigned to, and goes full screen. Leaving needs a Floor Supervisor to log in. Closing ends the session |
 | US-703 | As an operator, I want to sign in on the kiosk with my Frappe login and my own PIN so that what I enter carries my name and nobody else can use it | Frappe login on that kiosk the first time and every 7 days (needs the internet); after that, tap your name + 6-digit PIN, also offline. PIN chosen on the tablet after the Frappe login or in Frappe Factory. 5 wrong PINs lock for 15 min. Signs out after 10 min idle. Kiosk Profile picks OpsKiosk (works offline) or Cloud (needs internet) |
-| US-704 | As a company without ERPNext, I want Frappe Factory to work on its own so that I get a full IoT and SCADA platform | Installs on plain Frappe. Plants, devices, live screens, alarms, trips, stops, trends, resources, handover, kiosk and API all work. Anything that needs ERPNext is hidden, not broken |
+| US-704 | As a company without ERPNext, I want Frappe Factory to work on its own so that I get a full IoT and SCADA platform | Installs on plain Frappe. Plants, devices, live screens, alarms, trips, stops, faults, trends, shifts, kiosk and API all work. Anything that needs ERPNext is hidden, not broken |
 | US-705 | As a company on ERPNext, I want to link it on the same site or another site so that production follows our work orders | Settings → ERPNext: same site, or site URL with API key and secret plus Verify connection. Each link (work orders, stock, downtime, workstation status, quality, material requests, HRMS) is its own switch. Failures are listed under Logs |
 | US-706 | As a company on another ERP, I want to connect through the API so that our ERP keeps its role | Frappe user API keys (each key has its user's roles and plants); documented REST methods; Frappe Webhooks for shift summaries, stops, trips and alarms; plan targets can be posted in |
 | US-707 | As a Factory Manager, I want one dashboard for factory and manufacturing so that I see the whole operation | Factory metrics always; Manufacturing metrics (work orders, completions, shortages, quality, plan) appear when ERPNext is linked |
@@ -163,13 +164,13 @@ Covers US-201 and US-202.
 
 An alarm that clears by itself still waits for an acknowledgement, so nobody misses a short event. Shelving needs a reason and comes back after at most 8 hours. Suppression is set by design, for example during a planned stop, never by hand during a shift.
 
-## Workflow: shift close, handover and sync
+## Workflow: shift close and sync
 
 Covers US-501, US-502, US-503 and US-602.
 
 ![Shift close and sync](images/workflow-shift-close.png)
 
-The handover works on the edge without internet. The summary waits in the outbox and reaches OpsCloud when the link is back, in order.
+The picture is from 22 Nov 2026 and still shows a handover, which is gone. The shift summary is made on the edge without internet. It waits in the outbox and reaches OpsCloud when the link is back, in order.
 
 ## Non-functional requirements
 

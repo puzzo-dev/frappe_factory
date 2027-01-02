@@ -1,19 +1,22 @@
 <script setup>
 import { Button, Checkbox, Dialog, TextInput, toast } from 'frappe-ui'
 import { computed, ref, watch } from 'vue'
+import { tagsOfPlant } from '@/data/hmi'
+import { MAX_PINS, pinsOf, setPins } from '@/data/pins'
 
-// Pick and order the tags at the top of a plant page.
-const MAX = 6
+// Pick and order the pinned tags of a plant.
+const MAX = MAX_PINS
 const open = defineModel('open', { type: Boolean })
-const pinned = defineModel('pinned', { type: Array, required: true })
-const props = defineProps({ tags: { type: Array, required: true } })
+const props = defineProps({ plant: { type: String, required: true } })
+const titleOf = (key) => tagsOfPlant(props.plant)[key]?.label ?? key
 
 const draft = ref([])
 const query = ref('')
-watch(open, (now) => now && ((draft.value = [...pinned.value]), (query.value = '')), { immediate: true })
+watch(open, (now) => now && ((draft.value = [...pinsOf(props.plant)]), (query.value = '')), { immediate: true })
 
 const others = computed(() =>
-  props.tags.filter((t) => !draft.value.includes(t.tag) && t.tag.toLowerCase().includes(query.value.trim().toLowerCase())),
+  // Only a tag with a number has a card and a trend.
+  Object.entries(tagsOfPlant(props.plant)).filter(([key, t]) => t.unit && !draft.value.includes(key) && `${key} ${t.label}`.toLowerCase().includes(query.value.trim().toLowerCase())).slice(0, 30).map(([tag, t]) => ({ tag, title: t.label })),
 )
 const move = (i, by) => {
   const next = [...draft.value]
@@ -21,7 +24,7 @@ const move = (i, by) => {
   draft.value = next
 }
 const save = ({ close }) => {
-  pinned.value = draft.value
+  setPins(props.plant, draft.value)
   close()
   toast.success('Pinned tags saved')
 }
@@ -40,10 +43,10 @@ const save = ({ close }) => {
         </div>
         <div class="mt-1 divide-y divide-outline-gray-1">
           <div v-for="(tag, i) in draft" :key="tag" class="flex h-10 items-center gap-1">
-            <span class="min-w-0 flex-1 truncate text-base text-ink-gray-8">{{ tag }}</span>
-            <Button variant="ghost" icon="lucide-chevron-up" :label="`Move ${tag} up`" :disabled="i === 0" @click="move(i, -1)" />
-            <Button variant="ghost" icon="lucide-chevron-down" :label="`Move ${tag} down`" :disabled="i === draft.length - 1" @click="move(i, 1)" />
-            <Button variant="ghost" icon="lucide-x" :label="`Unpin ${tag}`" @click="draft = draft.filter((t) => t !== tag)" />
+            <span class="min-w-0 flex-1 truncate text-base text-ink-gray-8">{{ titleOf(tag) }}</span>
+            <Button variant="ghost" icon="lucide-chevron-up" :label="`Move ${titleOf(tag)} up`" :disabled="i === 0" @click="move(i, -1)" />
+            <Button variant="ghost" icon="lucide-chevron-down" :label="`Move ${titleOf(tag)} down`" :disabled="i === draft.length - 1" @click="move(i, 1)" />
+            <Button variant="ghost" icon="lucide-x" :label="`Unpin ${titleOf(tag)}`" @click="draft = draft.filter((t) => t !== tag)" />
           </div>
         </div>
       </section>
@@ -56,7 +59,7 @@ const save = ({ close }) => {
             v-for="t in others"
             :key="t.tag"
             padded
-            :label="t.tag"
+            :label="`${t.title}, ${t.tag}`"
             :model-value="false"
             :disabled="draft.length >= MAX"
             @update:model-value="draft = [...draft, t.tag]"

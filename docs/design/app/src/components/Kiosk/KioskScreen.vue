@@ -1,7 +1,7 @@
 <script setup>
 import { Alert, Button, toast } from 'frappe-ui'
 import { computed, ref } from 'vue'
-import { blocksFor, isAction, kinds } from '@/data/kiosks'
+import { areasOn, blocksFor, isAction, kinds } from '@/data/kiosks'
 import KioskBlock from './KioskBlock.vue'
 
 // The one renderer of a kiosk: the tablet, the builder and its preview all use
@@ -14,7 +14,7 @@ const props = defineProps({
   still: Boolean,
   selected: { type: String, default: null },
 })
-const emit = defineEmits(['act', 'press'])
+const emit = defineEmits(['act', 'press', 'reason'])
 const blocks = computed(() => blocksFor(props.kiosk, props.position))
 const main = computed(() => blocks.value.filter((b) => !isAction(b)))
 const actions = computed(() => blocks.value.filter(isAction))
@@ -43,7 +43,7 @@ const ask = (a) => (a.form ? emit('act', a.form, a.row) : (seen.value = message.
           :dismissible="false"
           :primary-action="message.action && seen !== message.title && { label: message.action.label, onClick: () => ask(message.action) }"
         />
-        <KioskBlock v-else-if="!(b.kind === 'message' && b.settings.show === 'banner')" :class="[span[b.width], mark(b)]" :block="b" :data="live[b.id]" :live="live" :plant="kiosk.plant" :still="still" @act="(form, row) => emit('act', form, row)" @press="emit('press', $event)" />
+        <KioskBlock v-else-if="!(b.kind === 'message' && b.settings.show === 'banner')" :class="[span[b.width], mark(b)]" :block="b" :data="live[b.id]" :live="live" :plant="kiosk.plant" :areas="b.settings?.area && b.settings.area !== 'mine' ? [b.settings.area] : areasOn(kiosk, position)" :still="still" @act="(form, row) => emit('act', form, row)" @press="emit('press', $event)" @reason="emit('reason', $event)" />
       </template>
     </div>
     <div v-if="actions.length" class="flex shrink-0 flex-wrap gap-3 border-t border-outline-gray-1" :class="still ? 'p-4' : 'p-5'">

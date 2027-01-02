@@ -8,9 +8,9 @@
  "runs_on": "Cloud site",
  "login_again": "30 days",
  "sign_out": "5 min",
- "manages": [
-  {"position": "Bottling operator", "people": ["Rekiya S.", "Danladi M."], "devices": ["T-R", "BF-1", "CP-1", "LB-1", "CT-1"]}
- ],
+ "areas": ["bottling"],
+ "positions": ["Bottling operator"],
+ "people": [{"user": "Rekiya S.", "position": "Bottling operator"}, {"user": "Danladi M.", "position": "Bottling operator"}],
  "blocks": [
   {"id": "message", "kind": "message", "title": "Plant message", "width": "full", "shown_to": [], "settings": {"show": "banner"}},
   {
@@ -21,14 +21,8 @@
    "shown_to": [],
    "settings": {"devices": ["BF-1", "CP-1", "LB-1", "CT-1"], "state": "{device}.RUN", "main": {"label": "Bottles", "source": "{device}.good"}, "second": {"label": "A minute", "source": "{device}.rate"}}
   },
-  {
-   "id": "why",
-   "kind": "stops",
-   "title": "Why it stopped",
-   "width": "full",
-   "shown_to": [],
-   "settings": {}
-  },
+  {"id": "why", "kind": "stops", "title": "Why it stopped", "width": "full", "shown_to": [], "settings": {}},
+  {"id": "area", "kind": "layout", "title": "My area", "width": "full", "shown_to": [], "settings": {"area": "mine"}},
   {"id": "rejects", "kind": "record", "title": "Log rejects", "width": "quarter", "shown_to": [], "settings": {"form": "rejects"}},
   {"id": "fault", "kind": "record", "title": "Report a fault", "width": "quarter", "shown_to": [], "settings": {"form": "fault"}},
   {"id": "call", "kind": "call", "title": "Call supervisor", "width": "quarter", "shown_to": [], "settings": {"calls": "Shift supervisor"}}

@@ -1,11 +1,11 @@
 <script setup>
-import { Badge, Button, Checkbox, TextInput, toast } from 'frappe-ui'
+import { Badge, Button, Checkbox, TabButtons, TextInput, toast } from 'frappe-ui'
 import { NumberCard } from 'frappe-ui/charts'
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import PickOne from '@/components/PickOne.vue'
 import PlantDrawing from '@/components/custom/PlantDrawing.vue'
 import { reasonsOf } from '@/data/records'
-import { layoutByName, symbols, tagsOfPlant, valuesOf } from '@/data/hmi'
+import { layoutsOf, symbols, tagsOfPlant, valuesOf } from '@/data/hmi'
 
 // One block of a kiosk, drawn by its kind. The settings come from the kiosk's
 // JSON and the values from the plant's box.
@@ -14,9 +14,11 @@ const props = defineProps({
   data: { type: [Array, Object], default: null },
   live: { type: Object, required: true },
   plant: { type: String, required: true },
+  // The areas this person works in, for the drawing.
+  areas: { type: Array, default: () => [] },
   still: Boolean,
 })
-const emit = defineEmits(['act', 'press'])
+const emit = defineEmits(['act', 'press', 'reason'])
 const size = props.still ? 'sm' : 'lg'
 
 const reason = ref(null)
@@ -39,7 +41,9 @@ const tick = (i, on) => {
   ticks.value[i] = on
   if (props.data) props.data[i] = on
 }
-const layout = layoutByName(props.block.settings?.layout)
+const drawings = computed(() => layoutsOf(props.plant).filter((l) => props.areas.includes(l.area) && l.items.length))
+const area = ref(null)
+const layout = computed(() => drawings.value.find((l) => l.area === area.value) ?? drawings.value[0])
 </script>
 
 <template>
@@ -68,7 +72,7 @@ const layout = layoutByName(props.block.settings?.layout)
           <PickOne v-model="reason" class="mt-4" :options="reasonsOf(plant)" :size="size" />
           <div class="mt-4 flex justify-end gap-2">
             <Button label="Skip for now" :size="size" variant="ghost" @click="data.done = true" />
-            <Button label="Save reason" :size="size" variant="solid" :disabled="!reason" @click="((data.done = true), toast.success(`Saved: ${reason}`))" />
+            <Button label="Save reason" :size="size" variant="solid" :disabled="!reason" @click="((data.done = true), emit('reason', reason))" />
           </div>
         </template>
         <p v-else class="mt-2 text-p-base text-ink-gray-5">Every stop has a reason</p>
@@ -96,7 +100,10 @@ const layout = layoutByName(props.block.settings?.layout)
         <li v-for="(p, i) in block.settings.points" :key="p" :class="still ? 'py-2' : 'py-4'"><Checkbox :model-value="ticks[i]" @update:model-value="tick(i, $event)" :label="p" :size="still ? 'sm' : 'md'" /></li>
       </ul>
 
-      <PlantDrawing v-else-if="block.kind === 'layout' && layout" class="mt-3" :layout="layout" :symbols="symbols" :tags="tagsOfPlant(layout.plant)" :live="valuesOf(live.values)" bare />
+      <template v-else-if="block.kind === 'layout' && layout">
+        <TabButtons v-if="drawings.length > 1" class="mt-3" :size="size" :model-value="layout.area" :options="drawings.map((l) => ({ label: l.title, value: l.area }))" aria-label="Area" @update:model-value="area = $event" />
+        <div class="mt-3 overflow-x-auto"><PlantDrawing :layout="layout" :symbols="symbols" :tags="tagsOfPlant(plant)" :live="valuesOf(live.values)" bare :style="{ maxHeight: 'none', minWidth: `${Math.round(layout.canvas.width * 0.6)}px` }" /></div>
+      </template>
 
       <ul v-else-if="data?.length" class="mt-2 divide-y divide-outline-gray-1">
         <li v-for="r in data" :key="r.title" class="flex items-center gap-3" :class="still ? 'flex-wrap gap-y-2 py-2.5' : 'py-3.5'">

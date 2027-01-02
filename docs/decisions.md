@@ -97,3 +97,25 @@ These are flags, not legal advice.
 | Two deployment types, to be trialled | 1: edge box + cloud site (OpsKiosk at the plant, no records there). 2: edge box + plant site + cloud site (plant site holds only that plant's floor records). Chosen per plant in Plant settings → Connector. In both, each record has one owner site, plant-made records get a plant-prefixed name and `msg_id`, and nothing is edited in two places | Settle on the most efficient after running both; owner-per-record removes duplicates and merges in either |
 | Plant box holds only floor data | Only that plant, only floor roles, no ERPNext, costs, reports, other plants or API keys; logins checked by the cloud; LAN only; disk encrypted; backups in the cloud | Someone with access to the plant server cannot reach company data |
 | Exactly-once delivery from the plant | Transactional outbox at the plant with `msg_id` and gap-free `seq`; send in order until confirmed; cloud saves record + `Sync Receipt` (unique `msg_id`) in one transaction and re-confirms repeats; gaps held and re-requested; rejections kept and resent; daily count + hash check; alerts on age, gaps, rejections, mismatches | At-least-once sending plus a receiver that ignores repeats gives no duplicates and no silent losses, whichever side drops the connection |
+
+## 30 Dec 2026 · one structure for the whole app
+
+Decided by the user while operating the screens. Where a row above says otherwise, this is the newer one.
+
+| Decision | Choice | Why |
+| --- | --- | --- |
+| Lists and menu | One global menu, one global list for each DocType, filters in the list. No plant switcher and no menu inside a plant. A person given one plant sees only its records | It is how Frappe and ERPNext work: Task has one list, filtered by project |
+| Plant | An ordinary record that holds its areas, lines, drawings and live page. Its Connections open the global lists | Plants and kiosks are DocTypes like any other |
+| Resources | Gone, with Resource Meter, Resource Reading and Refill Entry. Everything is an Item, the BOM lists the materials, and the Work Order's rows hold needed, transferred and consumed | ERPNext already does this, and a batch carries the materials measured for it |
+| Production | A run links to its Work Order and plant, and shows that order's materials read only | One set of materials, on the order |
+| Rejects | A DocType of its own, linked to the run. The run's count is their sum | What a kiosk logs is saved as a record |
+| Quality holds | Linked to the run, which gives the plant | The question is always which production is held |
+| Faults | A DocType of its own, linked to a device. Its Maintenance Job is made from it | Nobody reports the same thing twice |
+| Downtime, alarms, trips, maintenance | Linked to a device, which gives plant and area. Downtime also names the run it stopped | One place to look for everything about a machine |
+| Areas and kiosks | An area is part of a plant, has its own drawing and is assigned to positions. A kiosk links to the areas its people look after | The electrical engineer looks after power, quality after process, the operator after filling |
+| Shifts | As in Frappe HRMS: Shift Type, Shift Assignment, Shift Location. No shift handover | "theres nothing like shift handover, HRMS has shifts thats how the shift should work" |
+| Without ERPNext or HRMS | Factory Item, BOM and Work Order; Factory Shift Type and Shift Assignment | Both stay optional |
+
+Made by the design to carry these out, and open to change: Plant links to HRMS through **Shift Location** and not Branch, because the location stands on the assignment and one person can cover two plants. A stop of a whole line names several devices.
+
+**Not decided:** whether a Batch is made when the work order starts or with each Manufacture entry, and what happens to open Factory Work Orders when ERPNext is added later.

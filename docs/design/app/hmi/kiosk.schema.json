@@ -2,10 +2,10 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "kiosk",
  "title": "Kiosk",
- "description": "A record of the DocType `Kiosk`: one tablet at one plant. `manages` and `blocks` are JSON fields. A block or a part of the plant never gives a right: that comes from the person’s Frappe role.",
+ "description": "A record of the DocType `Kiosk`: one tablet at one plant. `blocks` is a JSON field. A block or an area never gives a right: that comes from the person’s Frappe role.",
  "type": "object",
  "additionalProperties": false,
- "required": ["doctype", "kiosk_code", "plant", "title", "tablet", "manages", "blocks"],
+ "required": ["doctype", "kiosk_code", "plant", "title", "tablet", "areas", "positions", "people", "blocks"],
  "properties": {
   "doctype": {"const": "Kiosk"},
   "kiosk_code": {"type": "string", "pattern": "^[a-z0-9-]+$"},
@@ -16,19 +16,21 @@
   "runs_on": {"enum": ["OpsKiosk", "Cloud site"]},
   "login_again": {"type": "string", "description": "How long a Frappe login on the kiosk lasts before it is asked for again."},
   "sign_out": {"type": "string", "description": "After no taps."},
-  "manages": {
-   "description": "JSON field: who uses the kiosk, and the part of the plant each position manages. `devices` are `Device.device_code`s of the same plant.",
+  "areas": {
+   "description": "Table MultiSelect of Plant Area: the areas of the same plant that this tablet covers. A person on it sees the ones their position works in.",
    "type": "array",
-   "minItems": 1,
+   "uniqueItems": true,
+   "items": {"type": "string", "pattern": "^[a-z0-9-]+$"}
+  },
+  "positions": {"description": "Table MultiSelect of Position: the jobs it is for.", "type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+  "people": {
+   "description": "Child table: who can sign in on it, and as what.",
+   "type": "array",
    "items": {
     "type": "object",
     "additionalProperties": false,
-    "required": ["position", "people", "devices"],
-    "properties": {
-     "position": {"type": "string", "description": "Link to Position."},
-     "people": {"type": "array", "items": {"type": "string"}},
-     "devices": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Za-z0-9-]+$"}}
-    }
+    "required": ["user", "position"],
+    "properties": {"user": {"type": "string", "description": "Link to User."}, "position": {"type": "string", "description": "One of the positions of this kiosk."}}
    }
   },
   "blocks": {

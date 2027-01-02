@@ -8,9 +8,9 @@
  "runs_on": "OpsKiosk",
  "login_again": "30 days",
  "sign_out": "5 min",
- "manages": [
-  {"position": "Quality engineer", "people": ["Uche N."], "devices": ["MX-1", "FB-1", "WT-1", "H1", "H2", "H3", "H4", "EG-1", "CR-1"]}
- ],
+ "areas": ["feed", "houses", "eggs"],
+ "positions": ["Quality engineer"],
+ "people": [{"user": "Uche N.", "position": "Quality engineer"}],
  "blocks": [
   {"id": "message", "kind": "message", "title": "Plant message", "width": "full", "shown_to": [], "settings": {"show": "banner"}},
   {
@@ -19,16 +19,12 @@
    "title": "Flock health",
    "width": "full",
    "shown_to": [],
-   "settings": {
-    "devices": ["H1", "H2", "H3", "H4"],
-    "state": "{device}.health",
-    "main": {"label": "Dead today", "source": "{device}.dead"},
-    "second": {"label": "Lay rate and feed", "source": "{device}.lay"}
-   }
+   "settings": {"devices": ["H1", "H2", "H3", "H4"], "state": "{device}.health", "main": {"label": "Dead today", "source": "{device}.dead"}, "second": {"label": "Lay rate and feed", "source": "{device}.lay"}}
   },
   {"id": "checks", "kind": "check", "title": "Checks today", "width": "half", "shown_to": [], "settings": {"form": "eggs", "checks": "All checks of the position"}},
   {"id": "held", "kind": "holds", "title": "Held eggs", "width": "half", "shown_to": [], "settings": {"hold": "Open holds of this plant"}},
   {"id": "vaccines", "kind": "jobs", "title": "Vaccines due", "width": "half", "shown_to": [], "settings": {"assigned": "From the flock plan"}},
+  {"id": "area", "kind": "layout", "title": "My areas", "width": "full", "shown_to": [], "settings": {"area": "mine"}},
   {"id": "examine", "kind": "record", "title": "Examine a dead bird", "width": "quarter", "shown_to": [], "settings": {"form": "examine"}},
   {"id": "vaccinate", "kind": "record", "title": "Log a vaccination", "width": "quarter", "shown_to": [], "settings": {"form": "vaccine"}},
   {"id": "fault", "kind": "record", "title": "Report a fault", "width": "quarter", "shown_to": [], "settings": {"form": "fault"}},

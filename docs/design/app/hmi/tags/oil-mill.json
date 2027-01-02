@@ -19,7 +19,7 @@
  "BF-1.RUN": {"device": "BF-1", "label": "Bottling running", "unit": "", "decimals": 0},
  "LT-SEED": {"device": "SS-1", "label": "Silo 1 level", "unit": "%", "decimals": 0, "lo": 20},
  "TT-CK": {"device": "CK-1", "label": "Cooker", "unit": "°C", "decimals": 0, "lo": 100, "hi": 110},
- "WT-2": {"device": "SC-1", "label": "Conveyor throughput", "unit": "t/h", "decimals": 1, "lo": 3.5},
+ "WT-2": {"device": "SC-1", "label": "Cake flow", "unit": "t/h", "decimals": 1, "lo": 11},
  "LT-CR": {"device": "T-C", "label": "Settling tank level", "unit": "%", "decimals": 0},
  "TT-HX": {"device": "HX-1", "label": "Heater", "unit": "°C", "decimals": 0},
  "TT-DO": {"device": "DO-1", "label": "Deodorizer", "unit": "°C", "decimals": 0, "lo": 235, "hi": 245},

@@ -1,4 +1,5 @@
 <script setup>
+import { pageOf } from '@/utils/pageOf'
 import { Alert, Button, ScrollArea, toast } from 'frappe-ui'
 import { Stepper } from 'frappe-ui/experimental'
 import { computed, watch } from 'vue'
@@ -8,10 +9,9 @@ import AppHeader from '@/components/Layouts/AppHeader.vue'
 import RowsTable from '@/components/Record/RowsTable.vue'
 import PlantDrawing from '@/components/custom/PlantDrawing.vue'
 import { isPhone } from '@/composables/screen'
-import { devicesOfPlant, plantDocs, sourceOf, symbols } from '@/data/hmi'
+import { areasOf, devicesOfPlant, plantDocs, sourceOf, symbols } from '@/data/hmi'
 import { kiosksOf } from '@/data/kiosks'
-import { createPlant, draftDevices, draftLayout, draftLines, newPlant, startAgain, templates, wrongCodes } from '@/data/newPlant'
-import { resolve } from '@/hmi/assets'
+import { createPlant, draftDrawing, draftLines, newPlant, startAgain, templates, wrongCodes } from '@/data/newPlant'
 import { hasERPNext } from '@/stores/session'
 import { isMissing } from '@/utils/form'
 
@@ -48,7 +48,7 @@ const wrong = computed(() => (step.value?.value === 'devices' ? wrongCodes(draft
 const missing = computed(() => isMissing(step.value?.sections, values.value ?? {}) || !!wrong.value)
 const drawing = computed(() => {
   if (step.value?.value !== 'layout' || chosen.value !== 'place') return null
-  return resolve(draftLayout(draft.value), draftDevices(draft.value))
+  return draftDrawing(draft.value)
 })
 
 watch([step, draft], () => (draft.value.step = step.value?.value ?? null), { immediate: true })
@@ -81,10 +81,12 @@ const columns = [{ key: 'name', label: 'Part', width: '10rem', phone: true }, { 
 const has = computed(() => {
   const from = templates.find((t) => t.id === draft.value.values.industry['part 0']) ?? { sets: [] }
   const setBy = (part) => from.sets.find((s) => s.name === part)?.value
-  const placed = made.value.layout.drawings.reduce((n, d) => n + d.assets.length, 0)
+  const areas = areasOf(draft.value.id)
+  const placed = areas.reduce((n, a) => n + a.layout.assets.length, 0)
   return [
     ...(lines.value.length > 1 ? [['Product lines', lines.value.map((l) => l.title).join(', ')]] : []),
     ['Devices', `${Object.keys(devicesOfPlant(draft.value.id)).length}${hasERPNext.value ? ', each on an ERPNext asset' : ''}`],
+    ['Areas', `${areas.map((a) => a.area_name).join(', ')}, each with its own drawing`],
     ['Layout', placed ? `${placed} devices placed, no connections yet` : 'Nothing drawn yet'],
     ['Tags', `None yet. They come from ${sourceOf(draft.value.id)}`],
     ...(draft.value.blank
@@ -93,17 +95,18 @@ const has = computed(() => {
     ['Kiosks', kiosksOf(draft.value.id).length],
   ].map(([part, value]) => ({ name: part, value }))
 })
-const to = (page, params) => ({ name: page, params: { plant: draft.value.id, ...params } })
+const to = (name, params, query) => pageOf(name, draft.value.id, params, query)
 const nexts = computed(() => [
-  { title: `Connect ${sourceOf(draft.value.id)}`, text: 'Its readings start then.', label: 'Open connector', route: { ...to('PlantSettings'), query: { tab: 'connector' } } },
-  { title: 'Link what reads each device', text: `Pick on each one what ${sourceOf(draft.value.id)} calls it, then the tags you want.`, label: 'Open devices', route: to('PlantDevices') },
+  { title: `Connect ${sourceOf(draft.value.id)}`, text: 'Its readings start then.', label: 'Open connector', route: to('PlantSettings', null, { tab: 'connector' }) },
+  { title: 'Link what reads each device', text: `Pick on each one what ${sourceOf(draft.value.id)} calls it, then the tags you want.`, label: 'Open devices', route: to('Devices') },
   ...(draft.value.values.layout['part 0'] === 'flow'
     ? [{ title: 'Draw the process flow', text: 'Say which device feeds which. The layout is drawn from it.', label: 'Open the flow', route: to('PlantFlow') }]
-    : [{ title: 'Match the layout to the floor', text: 'Move the devices to where they stand and connect them.', label: 'Edit layout', route: to('Layout', { layout: made.value?.layout.drawings[0]?.name }) }]),
-  { title: 'Invite people', text: 'Give each person a position and a kiosk.', label: 'Open people', route: { ...to('PlantSettings'), query: { tab: 'people' } } },
+    : [{ title: 'Match the layout to the floor', text: 'Move the devices to where they stand and connect them.', label: 'Edit layout', route: to('Layout', { layout: 'plant' }) }]),
+  { title: 'Give each area to somebody', text: 'Pick the position that looks after it. Its alarms and faults go there first.', label: 'Open the plant', route: to('Plant', null, { tab: 'areas' }) },
+  { title: 'Invite people', text: 'Give each person a position and a kiosk.', label: 'Open people', route: to('PlantSettings', null, { tab: 'people' }) },
 ])
 const open = () => {
-  const route = to('PlantRecord')
+  const route = to('Plant', null, { tab: 'details' })
   startAgain(type.value)
   router.push(route)
 }

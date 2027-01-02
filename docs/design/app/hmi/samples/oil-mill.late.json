@@ -20,7 +20,7 @@
   "BF-1.RUN": {"value": true, "quality": "Stale", "at": "2026-11-22T08:41:00"}, "CP-1.RUN": {"value": true, "quality": "Stale", "at": "2026-11-22T08:41:00"}, "LB-1.RUN": {"value": true, "quality": "Stale", "at": "2026-11-22T08:41:00"}, "CT-1.RUN": {"value": true, "quality": "Stale", "at": "2026-11-22T08:41:00"},
   "LT-SEED": {"value": 70, "quality": "Stale", "at": "2026-11-22T08:41:00"},
   "TT-CK": {"value": 105, "quality": "Stale", "at": "2026-11-22T08:41:00"},
-  "WT-2": {"value": 1.9, "quality": "Stale", "at": "2026-11-22T08:41:00"},
+  "WT-2": {"value": 8.4, "quality": "Stale", "at": "2026-11-22T08:41:00"},
   "LT-CR": {"value": 45, "quality": "Stale", "at": "2026-11-22T08:41:00"},
   "TT-HX": {"value": 238, "quality": "Stale", "at": "2026-11-22T08:41:00"},
   "TT-DO": {"value": 240, "quality": "Stale", "at": "2026-11-22T08:41:00"},

@@ -1,7 +1,7 @@
 <script setup>
 import { Badge, Button, Checkbox, FormControl, MultiSelect } from 'frappe-ui'
 import { computed } from 'vue'
-import { assetOf, devicesOfPlant, layoutsOf, tagsOfPlant } from '@/data/hmi'
+import { areaTitle, assetOf, devicesOfPlant, tagsOfPlant } from '@/data/hmi'
 import { kinds } from '@/data/kiosks'
 
 // The picked block. Every field is a key of the kiosk's JSON; which ones show
@@ -22,7 +22,7 @@ const fields = computed(() => ({
   jobs: [{ key: 'assigned', label: 'Shows jobs', type: 'select', options: pick({ label: 'Of the person signed in', value: 'The person signed in' }, 'From the flock plan', { label: 'Of every machine on this kiosk', value: 'Machines on this kiosk' }) }],
   stops: [], // the plant's own Downtime Reasons, in their order
   holds: [{ key: 'hold', label: 'Shows', type: 'select', options: pick('Open holds of this plant') }],
-  layout: [{ key: 'layout', label: 'Layout', type: 'select', options: layoutsOf(props.kiosk.plant).map((l) => ({ label: l.title, value: l.name })) }],
+  layout: [{ key: 'area', label: 'Shows', type: 'select', options: [{ label: 'The areas the person works in', value: 'mine' }, ...props.kiosk.areas.map((a) => ({ label: areaTitle(props.kiosk.plant, a), value: a }))] }],
   call: [{ key: 'calls', label: 'Calls', type: 'select', options: pick('Shift supervisor', 'Plant engineer', 'Everyone, with the siren') }],
 }[props.block.kind]))
 const tags = computed(() => Object.entries(tagsOfPlant(props.kiosk.plant)).map(([value, t]) => ({ value, label: value, description: t.label })))
@@ -34,7 +34,7 @@ const source = (key, part, value) => (settings.value[key] = { label: '', source:
 // Empty means everyone, so all ticked is kept as empty.
 const sees = (title) => !props.block.shown_to.length || props.block.shown_to.includes(title)
 const show = (title, on) => {
-  const all = props.kiosk.manages.map((m) => m.position)
+  const all = props.kiosk.positions
   const next = all.filter((t) => (t === title ? on : sees(t)))
   props.block.shown_to = next.length === all.length ? [] : next
 }
@@ -63,10 +63,10 @@ const show = (title, on) => {
     </template>
     <FormControl v-model="block.width" label="Width" type="select" :options="widths" />
   </div>
-  <section v-if="kiosk.manages.length > 1" class="border-t border-outline-gray-1 p-4">
+  <section v-if="kiosk.positions.length > 1" class="border-t border-outline-gray-1 p-4">
     <h3 class="text-base-medium text-ink-gray-8">Shown to</h3>
     <div class="mt-3 flex flex-col items-start gap-3">
-      <Checkbox v-for="{ position: p } in kiosk.manages" :key="p" :label="p" :model-value="sees(p)" @update:model-value="show(p, $event)" />
+      <Checkbox v-for="p in kiosk.positions" :key="p" :label="p" :model-value="sees(p)" @update:model-value="show(p, $event)" />
     </div>
   </section>
 </template>

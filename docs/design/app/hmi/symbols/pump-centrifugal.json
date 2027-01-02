@@ -9,7 +9,7 @@
  ],
  "width": 48,
  "height": 48,
- "svg": "<circle class=\"ff-body ff-edge\" cx=\"24\" cy=\"24\" r=\"13\" stroke-width=\"1.5\"/><g class=\"ff-spin\"><path class=\"ff-part-line\" d=\"M16 24 h16 M24 16 v16\" stroke-width=\"2\" stroke-linecap=\"round\"/></g><path class=\"ff-edge\" d=\"M14 41 h20 M18 36 l-3 5 M30 36 l3 5\" stroke-width=\"1.5\"/>",
+ "svg": "<path class=\"ff-edge\" d=\"M15 42 h18 M19 36 l-2 6 M29 36 l2 6\" stroke-width=\"1.5\"/><circle class=\"ff-body ff-edge\" cx=\"24\" cy=\"24\" r=\"13\" stroke-width=\"1.5\"/><path class=\"ff-part\" d=\"M17.5 14.5 L36 24 L17.5 33.5 Z\"/>",
  "ports": [
   {
    "port_id": "in",
@@ -44,19 +44,13 @@
    "required": false
   },
   {
-   "property": "Rotation",
-   "element": "ff-spin",
-   "effect": "Animate",
-   "required": false
-  },
-  {
    "property": "Alarm",
    "element": "ff-alarm",
    "effect": "Show/hide",
    "required": false,
    "at": [
-    44,
-    4
+    35,
+    13
    ]
   }
  ],

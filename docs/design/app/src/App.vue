@@ -8,7 +8,7 @@ import SettingsWindow from '@/components/Settings/SettingsWindow.vue'
 <template>
   <FrappeUIProvider>
     <AppLayout>
-      <RouterView :key="$route.params.plant" />
+      <RouterView :key="$route.meta.record ? $route.path : $route.name" />
     </AppLayout>
     <SettingsWindow />
     <AccountDialogs />

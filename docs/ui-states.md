@@ -1,5 +1,7 @@
 # UI states
 
+> **From the first drawings, of November 2026, kept for the record.** The boards of today are listed in [design/app/SCREENS.md](design/app/SCREENS.md). Since 30 Dec 2026 there is no plant switcher, no Shift handover and no Resources, so those states no longer apply.
+
 The states each flow can be in, beyond the main screens. Each one is a board on the design canvas (`docs/design/boards/<Name>.dc.html`), built by `docs/design/build` from its base screen, and on the canvas it sits to the right of that screen. From the 23 Nov 2026 UI review (Frappe `ui-design` and `review-ui-states`).
 
 ## Levels and log in

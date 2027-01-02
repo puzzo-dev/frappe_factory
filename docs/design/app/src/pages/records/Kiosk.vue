@@ -1,7 +1,8 @@
 <script setup>
-import { Button, Checkbox, Dialog, Dropdown, TabButtons, toast } from 'frappe-ui'
-import { computed, ref, watch } from 'vue'
+import { Button, Dialog, Dropdown, TabButtons, toast } from 'frappe-ui'
+import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import DrawingTabs from '@/components/DrawingTabs.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import FormDialog from '@/components/FormDialog.vue'
 import KioskScreen from '@/components/Kiosk/KioskScreen.vue'
@@ -10,46 +11,39 @@ import RecordPage from '@/components/Record/RecordPage.vue'
 import RowsTable from '@/components/Record/RowsTable.vue'
 import PlantDrawing from '@/components/custom/PlantDrawing.vue'
 import { recordForm } from '@/data/forms'
-import { assetOf, layoutsOf, symbols, tagsOfPlant, valuesOf } from '@/data/hmi'
-import { kioskLive } from '@/data/kiosks'
+import { areaMap, devicesIn, layoutsOf, symbols, tagsOfPlant, valuesOf } from '@/data/hmi'
+import { areasOn, kioskLive } from '@/data/kiosks'
 import { usePlantPage } from '@/data/plantPage'
 import { removeKiosk, saveKiosk, useKioskRecord } from '@/data/plantRecords'
 import { user } from '@/stores/session'
 
-// The record of one Kiosk. Its JSON field `manages` holds, for each position on
-// the kiosk, the people and the devices of the plant that they manage.
+// The record of one Kiosk. It links to the Plant Areas that the tablet covers, and
+// each person on it sees the ones their position works in. The drawing is the area's own.
 const props = defineProps({ plant: { type: String, required: true }, kiosk: { type: String, required: true } })
 const router = useRouter()
 const record = useKioskRecord(props.kiosk)
 const now = usePlantPage(props.plant)
 const live = computed(() => valuesOf(now.data?.values))
-const drawings = computed(() => layoutsOf(props.plant).filter((l) => l.items.length))
 const tabs = computed(() => [
-  { key: 'part', label: 'Part of the plant', icon: 'lucide-map' },
+  { key: 'areas', label: 'Areas', icon: 'lucide-map', count: record.data?.doc.areas.length },
   { key: 'screen', label: 'Screen', icon: 'lucide-tablet', count: record.data?.blocks.length },
   { key: 'people', label: 'People', icon: 'lucide-users', count: record.data?.people.length },
 ])
 
-// Part of the plant
-const manages = computed(() => record.data?.doc.manages ?? [])
+// Areas
 const as = ref('drawing')
-const position = ref(null)
-watch(manages, (m) => { if (!m.some((x) => x.position === position.value)) position.value = m[0]?.position }, { immediate: true })
-const saved = computed(() => manages.value.find((m) => m.position === position.value)?.devices ?? [])
-const draft = ref(null) // the ids while someone changes them
-const ids = computed(() => draft.value ?? saved.value)
-watch(position, () => (draft.value = null))
-const toggle = (id) => draft.value && (draft.value = draft.value.includes(id) ? draft.value.filter((x) => x !== id) : [...draft.value, id])
-const nameOf = (item) => [item.id, assetOf(props.plant, item.id)?.asset_name].filter(Boolean).join(', ')
-const shown = computed(() => (draft.value ? drawings.value : drawings.value.filter((d) => d.items.some((i) => ids.value.includes(i.id)))))
-const save = () => {
-  saveKiosk(props.kiosk, { manages: manages.value.map((m) => (m.position === position.value ? { ...m, devices: draft.value } : m)) }, `changed what the ${position.value.toLowerCase()} manages`)
-  draft.value = null
-  toast.success('Part of the plant saved')
-}
+const picked = ref(null)
+const areas = computed(() => (record.data?.doc.areas ?? []).map((c) => areaMap(props.plant)[c]).filter(Boolean))
+const drawings = computed(() => layoutsOf(props.plant).filter((l) => areas.value.some((a) => a.area_code === l.area)))
+const drawing = computed(() => drawings.value.find((d) => d.area === picked.value) ?? drawings.value[0])
+const rows = computed(() => areas.value.map((a) => ({
+  name: a.area_code, title: a.area_name, devices: devicesIn(props.plant, a.area_code).length,
+  sees: record.data.doc.positions.filter((p) => areasOn(record.data.doc, p).includes(a.area_code)).join(', '),
+})))
 
 const columns = {
   screen: [{ key: 'title', label: 'Block', width: 1.4 }, { key: 'kind', label: 'Kind', width: 1, phone: true }, { key: 'width', label: 'Width', width: '5rem' }, { key: 'shown', label: 'Shown to', width: 1.4 }],
+  areas: [{ key: 'title', label: 'Area', width: 1 }, { key: 'sees', label: 'Seen by', width: 2, phone: true, blank: 'Nobody yet' }, { key: 'devices', label: 'Devices', align: 'right', width: '6rem' }],
   people: [{ key: 'name', label: 'Person', type: 'user', width: 1.3 }, { key: 'position', label: 'Position', width: 1.2, phone: true }, { key: 'login', label: 'Frappe login', width: 1 }, { key: 'pin', label: 'PIN', type: 'badge', theme: { Set: 'green', 'Not set': 'amber' }, width: '6rem' }],
 }
 const form = ref(null)
@@ -62,11 +56,11 @@ const done = (f, v) => {
   if (f.key === 'copy') return
   if (f.key === 'kiosk') return saveKiosk(props.kiosk, f.read(v))
   const { Person, Position } = v
-  const has = manages.value.some((m) => m.position === Position)
-  saveKiosk(props.kiosk, { manages: has ? manages.value.map((m) => (m.position === Position ? { ...m, people: [...new Set([...m.people, Person])] } : m)) : [...manages.value, { position: Position, people: [Person], devices: [] }] }, `added ${Person}`)
+  const { people, positions } = record.data.doc
+  saveKiosk(props.kiosk, { positions: [...new Set([...positions, Position])], people: people.some((p) => p.user === Person && p.position === Position) ? people : [...people, { user: Person, position: Position }] }, `added ${Person}`)
 }
-const builder = { name: 'KioskBuilder', params: { plant: props.plant, kiosk: props.kiosk } }
-const list = { name: 'PlantKiosks', params: { plant: props.plant } }
+const builder = { name: 'KioskBuilder', params: { kiosk: props.kiosk } }
+const list = { name: 'Kiosks' }
 const menu = computed(() => [
   { label: 'Add a person', icon: 'lucide-user-plus', onClick: () => ask('kioskPerson') },
   { label: 'Duplicate', icon: 'lucide-copy', onClick: () => ask('kioskCopy') },
@@ -82,7 +76,7 @@ const openKiosk = { name: 'Kiosk', params: { kiosk: props.kiosk } }
 </script>
 
 <template>
-  <RecordPage :resource="record" :plant="plant" :parent="{ label: 'Kiosks', route: list }" :tabs="tabs">
+  <RecordPage :resource="record" :parent="{ label: 'Kiosks', route: list }" :tabs="tabs">
     <template #actions>
       <Dropdown v-if="user.edits" :options="menu" align="end"><Button variant="ghost" icon="lucide-ellipsis" label="More" /></Dropdown>
       <Button v-if="user.edits" label="Edit" icon-left="lucide-pencil" @click="ask('kiosk')" />
@@ -92,33 +86,20 @@ const openKiosk = { name: 'Kiosk', params: { kiosk: props.kiosk } }
       <Dropdown align="end" :options="[{ label: 'Open the kiosk', icon: 'lucide-external-link', onClick: () => router.push(openKiosk) }, ...(user.edits ? [{ label: 'Edit', icon: 'lucide-pencil', onClick: () => ask('kiosk') }, ...menu] : [])]"><Button variant="ghost" icon="lucide-ellipsis" label="More" /></Dropdown>
     </template>
 
-    <template #part="{ doc }">
+    <template #areas="{ doc }">
       <div class="flex flex-wrap items-center gap-2">
         <TabButtons v-model="as" :options="[{ label: 'Drawing', value: 'drawing' }, { label: 'JSON', value: 'json' }]" />
-        <TabButtons v-if="as === 'drawing' && manages.length > 1" v-model="position" :options="manages.map((m) => ({ label: m.position, value: m.position }))" />
+        <DrawingTabs v-if="as === 'drawing'" :model-value="drawing?.area" :drawings="drawings" @update:model-value="picked = $event" />
         <span class="flex-1" />
-        <template v-if="as === 'drawing' && user.edits">
-          <template v-if="draft">
-            <Button label="Cancel" @click="draft = null" />
-            <Button variant="solid" label="Save" @click="save" />
-          </template>
-          <Button v-else label="Change" icon-left="lucide-pencil" :disabled="!drawings.length" @click="draft = [...saved]" />
-        </template>
+        <Button v-if="user.edits" label="Change areas" icon-left="lucide-pencil" @click="ask('kiosk')" />
       </div>
-      <JsonField v-if="as === 'json'" class="mt-4" label="Manages JSON" :value="doc.doc.manages" />
-      <template v-else>
-        <p class="mt-4 text-p-base text-ink-gray-6">
-          {{ draft ? 'Select the devices on the drawing, or in the list under it.' : ids.length ? `${position} manages ${ids.length} ${ids.length === 1 ? 'device' : 'devices'} of this plant from this kiosk.` : `Nothing is picked for the ${position?.toLowerCase()} yet.` }}
-        </p>
-        <section v-for="d in shown" :key="d.name" class="mt-4">
-          <h2 v-if="drawings.length > 1" class="mb-3 text-base-medium text-ink-gray-8">{{ d.title }}</h2>
-          <PlantDrawing :layout="d" :symbols="symbols" :tags="tagsOfPlant(plant)" :live="live" :marked="ids" :class="draft && '[&_[data-item]]:cursor-pointer'" @item="toggle" />
-          <div class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 md:grid-cols-3 xl:grid-cols-4">
-            <template v-if="draft"><Checkbox v-for="i in d.items" :key="i.id" :label="nameOf(i)" :model-value="ids.includes(i.id)" @update:model-value="toggle(i.id)" /></template>
-            <span v-for="i in d.items.filter((x) => ids.includes(x.id))" v-else :key="i.id" class="truncate text-base text-ink-gray-7">{{ nameOf(i) }}</span>
-          </div>
-        </section>
+      <JsonField v-if="as === 'json'" class="mt-4" label="Kiosk JSON" :value="{ kiosk_code: doc.doc.kiosk_code, plant: doc.doc.plant, areas: doc.doc.areas, positions: doc.doc.positions, people: doc.doc.people }" />
+      <template v-else-if="areas.length">
+        <PlantDrawing v-if="drawing.items.length" class="mt-4" :layout="drawing" :symbols="symbols" :tags="tagsOfPlant(plant)" :live="live" />
+        <p v-else class="mt-4 rounded-4 border border-outline-gray-1 py-12 text-center text-base text-ink-gray-5">Nothing is drawn in {{ drawing.title }} yet</p>
+        <RowsTable class="mt-8" :columns="columns.areas" :rows="rows" :route="(r) => ({ name: 'Plant', params: { plant }, query: { tab: 'plant', drawing: r.name } })" />
       </template>
+      <EmptyState v-else icon="lucide-map" title="It covers no area yet" text="Pick the areas of the plant that this tablet is for." :action="user.edits ? { label: 'Pick areas', onClick: () => ask('kiosk') } : null" />
     </template>
 
     <template #screen="{ doc }">

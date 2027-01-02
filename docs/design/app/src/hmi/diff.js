@@ -1,19 +1,26 @@
 // What changed between two versions of a layout, in words for the publish and
 // conflict dialogs, and a merge of two drafts that started from the same one.
+import { inAreas } from './areas.js'
 import { kinds } from './looks.js'
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 const by = (rows) => Object.fromEntries(rows.map((r) => [r.id, r]))
 const place = ({ x, y, w, h, rotation, flip }) => [x, y, w, h, rotation ?? 0, !!flip]
-const rest = ({ x, y, w, h, rotation, flip, ...r }) => r
+const rest = ({ x, y, w, h, rotation, flip, area, ...r }) => r
 export const nameOf = (c) => `${kinds[c.kind]?.label ?? c.kind} ${c.from.item ?? 'loose end'} to ${c.to.item ?? 'loose end'}`
 
-export function diffLayouts(before, after) {
+export function diffLayouts(one, two) {
+  const [before, after] = [inAreas(one), inAreas(two)]
+  const [f, g] = [before, after].map((l) => Object.fromEntries((l.frames ?? []).map((r) => [r.area, r])))
+  const areas = (test) => Object.values(g).filter((r) => test(f[r.area], r)).map((r) => r.title)
   const [a, b] = [by(before.items), by(after.items)]
   const [c, d] = [by(before.connections), by(after.connections)]
   const both = Object.keys(b).filter((id) => a[id])
   const lines = Object.keys(d).filter((id) => c[id])
   return [
+    { label: 'New areas', names: areas((o) => !o) },
+    { label: 'Areas moved', names: areas((o, r) => o && (o.x !== r.x || o.y !== r.y)) },
+    { label: 'Areas resized', names: areas((o, r) => o && (o.w !== r.w || o.h !== r.h)) },
     { label: 'Added', names: Object.keys(b).filter((id) => !a[id]) },
     { label: 'Removed', names: Object.keys(a).filter((id) => !b[id]) },
     { label: 'Moved', names: both.filter((id) => !same(place(a[id]), place(b[id]))) },
@@ -39,5 +46,5 @@ export function mergeLayouts(base, theirs, mine) {
       })
       .filter(Boolean)
   }
-  return { layout: { ...theirs, items: rows('items'), connections: rows('connections'), canvas: same(base.canvas, mine.canvas) ? theirs.canvas : mine.canvas }, both }
+  return { layout: { ...theirs, items: rows('items'), connections: rows('connections'), canvas: same(base.canvas, mine.canvas) ? theirs.canvas : mine.canvas, ...(mine.frames && { frames: mine.frames }) }, both }
 }

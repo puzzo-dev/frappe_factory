@@ -18,12 +18,18 @@
  "fg_warehouse": "Rice mill Finished Goods - KI",
  "scrap_warehouse": "Rice mill Scrap - KI",
  "pinned_tags": [
-  "Paddy feed",
-  "Whitener current",
-  "Broken grains",
-  "Paddy moisture",
-  "Silo S-2",
-  "Bags an hour"
+  "WT-1",
+  "MT-1",
+  "W-2.LOAD",
+  "LT-S2",
+  "CS-1.REJ",
+  "B-1.RATE"
+ ],
+ "shift_location": "Rice mill",
+ "shifts": [
+  "Morning",
+  "Afternoon",
+  "Night"
  ],
  "shift_numbers": [
   "Good output",
@@ -31,68 +37,20 @@
   "Open run",
   "Supervisor"
  ],
- "show_power": 1,
  "layout_version": 2,
  "layout": {
-  "drawings": [
+  "canvas": {"width": 1400, "height": 570, "grid": 5},
+  "areas": [{"area": "intake", "x": 20, "y": 50}, {"area": "milling", "x": 20, "y": 250}, {"area": "bagging", "x": 1100, "y": 250}],
+  "connections": [
    {
-    "name": "rice-mill-line",
-    "area": "Process",
-    "title": "Milling line",
-    "description": "Intake pit to bag store",
-    "canvas": {"width": 900, "height": 430, "grid": 10},
-    "assets": [
-     {"device": "PIT", "x": 20, "y": 34, "w": 60, "h": 60, "label": {"at": "bottom", "dy": 6.2}},
-     {"device": "E-1", "x": 105, "y": 30.2, "w": 60, "h": 60, "label": {"at": "bottom", "dy": 10}},
-     {"device": "PC-1", "x": 190, "y": 37.7, "w": 60, "h": 60, "label": {"at": "bottom", "dy": 2.5}},
-     {"device": "D-1", "x": 290, "y": 40.2, "w": 60, "h": 60, "label": {"at": "bottom"}},
-     {"device": "S-1", "x": 385, "y": 40.2, "w": 60, "h": 60, "label": {"at": "bottom"}},
-     {"device": "S-2", "x": 465, "y": 40.2, "w": 60, "h": 60, "label": {"at": "bottom"}},
-     {"device": "E-2", "x": 550, "y": 40.2, "w": 60, "h": 60, "label": {"at": "bottom"}},
-     {"device": "DS-1", "x": 640, "y": 29, "w": 60, "h": 60, "label": {"at": "bottom", "dy": 11.2}},
-     {"device": "H-1", "x": 745, "y": 22.8, "w": 60, "h": 60, "label": {"at": "right"}},
-     {"device": "AS-1", "x": 745, "y": 260, "w": 60, "h": 60, "label": {"at": "bottom", "dy": 3.8}},
-     {"device": "PS-1", "x": 645, "y": 260, "w": 60, "h": 60, "flip": true, "label": {"at": "top"}},
-     {"device": "W-1", "x": 545, "y": 260, "w": 60, "h": 60, "flip": true, "label": {"at": "top"}},
-     {"device": "W-2", "x": 445, "y": 260, "w": 60, "h": 60, "flip": true, "label": {"at": "top"}},
-     {"device": "GR-1", "x": 345, "y": 262.5, "w": 60, "h": 60, "flip": true, "label": {"at": "bottom", "dy": 1.3}},
-     {"device": "CS-1", "x": 245, "y": 260, "w": 60, "h": 60, "flip": true, "label": {"at": "bottom", "dy": 3.8}},
-     {"device": "B-1", "x": 145, "y": 263.8, "w": 60, "h": 60, "flip": true, "label": {"at": "bottom"}},
-     {"device": "ST-1", "x": 30, "y": 260, "w": 60, "h": 60, "label": {"at": "bottom", "dy": 3.8}},
-     {"device": "BB-1", "x": 499, "y": 358, "w": 52, "h": 52, "label": {"at": "bottom"}},
-     {"device": "BO-1", "x": 820, "y": 246.5, "w": 52, "h": 52, "label": {"at": "bottom"}}
-    ],
-    "connections": [
-     {"id": "C01", "kind": "chute", "from": {"device": "PIT", "port": "out"}, "to": {"device": "E-1", "port": "in"}, "state": {"follows": ["E-1"]}},
-     {"id": "C02", "kind": "chute", "from": {"device": "E-1", "port": "out"}, "to": {"device": "PC-1", "port": "in"}, "state": {"follows": ["E-1"]}},
-     {"id": "C03", "kind": "chute", "from": {"device": "PC-1", "port": "out"}, "to": {"device": "D-1", "port": "in"}, "state": {"follows": ["E-1"]}},
-     {"id": "C04", "kind": "chute", "from": {"device": "D-1", "port": "out"}, "to": {"device": "S-1", "port": "in"}, "state": {"follows": ["D-1"]}},
-     {"id": "C05", "kind": "chute", "from": {"device": "S-1", "port": "out"}, "to": {"device": "S-2", "port": "in"}, "state": {"follows": ["D-1"]}},
-     {"id": "C06", "kind": "chute", "from": {"device": "S-2", "port": "out"}, "to": {"device": "E-2", "port": "in"}, "state": {"follows": ["E-2"]}},
-     {"id": "C07", "kind": "chute", "from": {"device": "E-2", "port": "out"}, "to": {"device": "DS-1", "port": "in"}, "state": {"follows": ["E-2"]}},
-     {"id": "C08", "kind": "chute", "from": {"device": "DS-1", "port": "out"}, "to": {"device": "H-1", "port": "in"}, "state": {"follows": ["DS-1"]}},
-     {"id": "C09", "kind": "chute", "from": {"device": "H-1", "port": "bottom"}, "to": {"device": "AS-1", "port": "top"}, "state": {"follows": ["H-1"]}},
-     {"id": "C10", "kind": "chute", "from": {"device": "AS-1", "port": "left"}, "to": {"device": "PS-1", "port": "in"}, "state": {"follows": ["H-1"]}},
-     {"id": "C11", "kind": "chute", "from": {"device": "PS-1", "port": "out"}, "to": {"device": "W-1", "port": "in"}, "state": {"follows": ["PS-1"]}},
-     {"id": "C12", "kind": "chute", "from": {"device": "W-1", "port": "out"}, "to": {"device": "W-2", "port": "in"}, "state": {"follows": ["W-1"]}},
-     {"id": "C13", "kind": "chute", "from": {"device": "W-2", "port": "out"}, "to": {"device": "GR-1", "port": "in"}, "state": {"follows": ["W-2"]}},
-     {"id": "C14", "kind": "chute", "from": {"device": "GR-1", "port": "out"}, "to": {"device": "CS-1", "port": "in"}, "state": {"follows": ["GR-1"]}},
-     {"id": "C15", "kind": "chute", "from": {"device": "CS-1", "port": "out"}, "to": {"device": "B-1", "port": "in"}, "state": {"follows": ["CS-1"]}},
-     {"id": "C16", "kind": "belt", "from": {"device": "B-1", "port": "out"}, "to": {"device": "ST-1", "port": "out"}, "state": {"follows": ["B-1"]}},
-     {"id": "C17", "kind": "duct", "from": {"device": "AS-1", "port": "out"}, "to": {"device": "BO-1", "port": "in"}, "state": {"follows": ["H-1"]}},
-     {"id": "C18", "kind": "duct", "from": {"device": "W-2", "port": "bottom"}, "to": {"device": "BB-1", "port": "in"}, "route": [[475, 384]], "state": {"follows": ["W-2"]}},
-     {"id": "C19", "kind": "duct", "from": {"device": "W-1", "port": "bottom"}, "to": {"device": "BB-1", "port": "out"}, "route": [[575, 384]], "state": {"follows": ["W-1"]}},
-     {
-      "id": "C20",
-      "kind": "chute",
-      "from": {"device": "PS-1", "port": "return"},
-      "to": {"device": "H-1", "port": "top"},
-      "route": [[656, 410], [885, 410], [885, 16], [775, 16]],
-      "is_return": true,
-      "state": {"follows": ["PS-1"]}
-     }
-    ]
-   }
+    "id": "C01",
+    "kind": "chute",
+    "from": {"device": "E-2", "port": "out"},
+    "to": {"device": "DS-1", "port": "top"},
+    "state": {"follows": ["E-2"]},
+    "route": [[1350, 102], [1350, 202], [115, 202]]
+   },
+   {"id": "C02", "kind": "chute", "from": {"device": "CS-1", "port": "out"}, "to": {"device": "B-1", "port": "in"}, "state": {"follows": ["CS-1"]}}
   ]
  }
 }

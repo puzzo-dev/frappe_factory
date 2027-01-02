@@ -1,0 +1,96 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "area-layout",
+ "title": "Plant Area.layout",
+ "description": "The JSON field `layout` of a Plant Area: the drawing of that area. It holds two things, the area's own assets and the connections between them, and nothing else. Positions and sizes are in layout units from the area's top left corner, y down. A connection to another area is on the plant's own layout.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["canvas", "assets", "connections"],
+ "properties": {
+  "canvas": {"$ref": "#/$defs/canvas"},
+  "assets": {"type": "array", "items": {"$ref": "#/$defs/asset"}},
+  "connections": {"type": "array", "items": {"$ref": "#/$defs/connection"}}
+ },
+ "$defs": {
+  "canvas": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["width", "height", "grid"],
+   "properties": {"width": {"type": "number", "minimum": 100}, "height": {"type": "number", "minimum": 100}, "grid": {"type": "number", "minimum": 1}}
+  },
+  "asset": {
+   "description": "An asset of the area and where it stands, through its Device. Its icon, state and values are on the Device, its name and location on the ERPNext Asset.",
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["device", "x", "y", "w", "h", "label"],
+   "properties": {
+    "device": {"description": "`Device.device_code` of a Device whose `area` is this one.", "type": "string", "pattern": "^[A-Za-z0-9-]+$"},
+    "x": {"type": "number"},
+    "y": {"type": "number"},
+    "w": {"type": "number", "exclusiveMinimum": 0},
+    "h": {"type": "number", "exclusiveMinimum": 0},
+    "rotation": {"enum": [0, 90, 180, 270]},
+    "flip": {"description": "Mirrored left to right.", "type": "boolean"},
+    "label": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": ["at"],
+     "properties": {
+      "at": {"description": "Where its short name stands.", "enum": ["bottom", "top", "left", "right", "none"]},
+      "dx": {"type": "number"},
+      "dy": {"type": "number"}
+     }
+    }
+   }
+  },
+  "connection": {
+   "description": "A line between two assets, from `from` to `to`: what kind it is, what it joins and its state. Never what runs through it: the product comes from the Work Order. The route holds only the corners between them.",
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["id", "kind", "from", "to"],
+   "properties": {
+    "id": {"$ref": "#/$defs/id"},
+    "kind": {"enum": ["pipe", "chute", "belt", "duct", "power", "signal"]},
+    "from": {"$ref": "#/$defs/end"},
+    "to": {"$ref": "#/$defs/end"},
+    "route": {"type": "array", "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}},
+    "is_return": {"type": "boolean"},
+    "state": {
+     "description": "Running while all of `follows` run and every `when` holds. Blocked while `blocked_by` is in fault. Without `follows` it follows the asset it starts from.",
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "follows": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+      "when": {"type": "array", "items": {"$ref": "#/$defs/condition"}},
+      "blocked_by": {"$ref": "#/$defs/id"}
+     }
+    }
+   }
+  },
+  "end": {
+   "description": "A port of an asset's icon. In a draft an end can still hang loose at a point; that can't be published.",
+   "oneOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": ["device", "port"],
+     "properties": {"device": {"$ref": "#/$defs/id"}, "port": {"description": "`HMI Symbol Port.port_id`", "type": "string"}}
+    },
+    {"type": "object", "additionalProperties": false, "required": ["x", "y"], "properties": {"x": {"type": "number"}, "y": {"type": "number"}}}
+   ]
+  },
+  "condition": {
+   "description": "True when the tag's value compares so. With no good value the quality decides the state instead.",
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["tag", "value"],
+   "properties": {
+    "tag": {"$ref": "#/$defs/tag"},
+    "op": {"enum": ["=", "!=", ">", ">=", "<", "<="], "default": "="},
+    "value": {"type": ["boolean", "number", "string"]}
+   }
+  },
+  "id": {"type": "string", "pattern": "^[A-Za-z0-9-]+$"},
+  "tag": {"description": "`Tag.name` of the same plant.", "type": "string", "pattern": "^[A-Za-z0-9.-]+$"}
+ }
+}

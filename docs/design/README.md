@@ -8,6 +8,10 @@
 
 `CONTROLS.md` lists every button, menu, tab, filter and form of the app and what each does.
 
+## One structure for the whole app
+
+**Decided by the user, 30 Dec 2026.** One global menu; one global list for each DocType with its filters in the list; Plant is an ordinary record. Rejects and quality holds link to a production run. Faults, alarms, trips, maintenance and downtime link to a device. There is no Resources page and no shift handover: materials are rows of the Work Order as in ERPNext, and shifts are Frappe HRMS's. [How records belong together](app/README.md#how-records-belong-together) has the table, and [erd.md](../erd.md) the fields.
+
 ## Where a plant runs
 
 The screens follow the deployment decision of 29 Dec 2026 on `v15-dev`: Frappe Factory runs on the plant's own box and ERPNext stays on another site. There is one kind of ERPNext link, set by an address and an API key.
@@ -67,7 +71,7 @@ Everything else is the same page: devices, tags, layouts, alarms, trends, kiosks
 - **ERPNext finds it through the workstations.** A line has a list of Workstations. A Work Order belongs to the line its operations' workstations are in, and a Job Card to its own workstation's line. A workstation is in one line only.
 - **A machine can serve several lines.** Device has a list of lines; empty means all of them, such as the borehole or the generator.
 - **One line shows nothing extra.** The Line field, column and filter appear only in a plant with two or more, so Koyo 1 looks as it did. The Oil mill has two, Refined oil and Bottled oil.
-- With several lines the live page has a switch for the line, each with its own layout and figures. Lists get a Product line filter. A Kanban is still one plant.
+- With several lines the live page has a switch for the line, for the figures of the shift. Lists get a Product line filter. A Kanban is still one plant.
 
 ## With ERPNext, and without it
 
@@ -75,17 +79,17 @@ Everything else is the same page: devices, tags, layouts, alarms, trends, kiosks
 
 | With ERPNext | Without it |
 | --- | --- |
-| Work Order, made in ERPNext, read here | **Factory Work Order** (new DocType): product, quantity, plant, line, planned start and end, ordered for, status. Made here with New work order; its Kanban cards can be moved. The name differs from ERPNext's, because one site can't have two DocTypes of the same name |
+| Work Order, made in ERPNext, read here | **Factory Work Order** (new DocType): product, quantity, plant, line, planned start and end, ordered for, status. Made here with New work order; its Kanban cards can be moved. Its materials come from the BOM. The name differs from ERPNext's, because one site can't have two DocTypes of the same name |
 | Job Card | None. The run holds the counts and times |
-| Item | The plant's own list of products, in Plant settings → Units |
-| BOM | None, and no list of materials on a run. What a run uses isn't tracked |
+| Item | **Factory Item** (new DocType): code, name, raw material or product, unit |
+| BOM | **Factory BOM** (new DocType): a product, a quantity and each material with its quantity. A work order takes its rows from it and keeps them, so a later BOM doesn't change an old order |
 | Asset | Name, category, location, maker and serial number are fields on the Device |
 | Workstation | The device, or the line |
-| Warehouse, Bin | None. Tank and store levels are Resource Meters |
+| Warehouse, Bin | None, so there is no "transferred" quantity and no stock. A tank level is a tag |
 | Employee | Frappe's User |
 | Quality Inspection | Quality Sample and Quality Hold, which are ours |
 | Company, Plant Floor | None |
-| Shift Type | The plant's own shifts |
+| Shift Type, Shift Assignment | These are HRMS's, not ERPNext's. Without HRMS: **Factory Shift Type** and **Factory Shift Assignment** (new DocTypes) |
 | Material Request, Production Plan | Hidden |
 
 A company that installs ERPNext later keeps its finished runs. Moving open work orders over is not drawn. **To decide.**
@@ -122,7 +126,7 @@ Who has the Factory app follows the company, in the user's words of 30 Dec 2026:
 | 1 Management | Operations Executive (new) | `Dashboard`, every plant | The same as a Production Manager |
 | 2 Plant | Factory Manager, who is the plant head | `Main`, their assigned plant | That plant's page, kiosks, layouts, flow, units and people |
 | 2 Plant | Floor Supervisor | `MainSupervisor`, the same plant | Runs the shift. No Setup; proposes flow and layout changes through a Workflow |
-| 2 Plant | Storekeeper | Resources at their plant | Refills, stock and material requests |
+| None | Storekeeper | ERPNext | Items, stock and material requests are there. The role has no page in the Factory app |
 | 3 Kiosk | Maintenance Technician, e.g. plant engineer, farm technician | `KioskMaint`, `KioskEngineer` | Records their work |
 | 3 Kiosk | Quality Inspector, e.g. quality engineer | `KioskQA`, `KioskQAPoultry` | Checks, held lots, QA release |
 | 3 Kiosk | Machine Operator, e.g. filling operator, house attendant | `KioskLine`, `KioskPoultry` | Counts, stop reasons, records |
@@ -135,12 +139,12 @@ The role is the same at every plant. The job title is a position, which each pla
   - A release with deviation is approved by the plant head or management, and never by whoever proposed it (`HoldDeviation`). `architecture.md` names only the Factory Manager; management is added because it can do whatever a plant head can.
   - Only a Quality Inspector releases a line after a trip, on the quality kiosk with their PIN (`KioskRelease`). The plant page shows who it waits for and has no button to sign (`TripAwaitingRelease`). Whoever releases can't also restart the line, even with both roles.
 - **The plants come from User Permissions on Plant.** Frappe then applies them to every list, count and link by itself. With none, a person sees every plant. A plant head who is given a second plant opens on the dashboard with both.
-- **A plant head has no list of plants and no switcher.** Management opens the same plant page with All plants and the switcher added (`MainManager`), so there is one plant page to build, not two.
+- **Everybody has the same menu.** A plant head opens on their plant and their lists hold only its records, with no Plant filter to choose. Nobody has a plant switcher.
 - **A kiosk never leads out of itself**, and no menu outside it opens one. A kiosk role that logs in from a browser is sent to its tablet (`LoginKiosk`). Tablets are registered under Kiosks in settings. Only a supervisor has a Kiosk PIN in the menu, because they open and close the session.
 - **Someone with a plant role and no plant** gets `LoginNoPlant`, which says who can assign one.
 - **System Manager is not a level.** It stays Frappe's role for keys and system settings.
 
-On the phone, management has Home, Plants, Alarms and You; the plant level has Plant, Alarms, Handover and You. In the boards, Tweaks → Signed in as shows a screen as another person.
+On the phone, management has Home, Plants, Alarms and Menu; the plant level has Plant, Alarms, Runs and Menu. In the boards, Tweaks → Signed in as shows a screen as another person.
 
 ## Page width
 
@@ -218,11 +222,11 @@ A new Doctype for each type of factory was ruled out: every new customer would n
 | Message | which priorities | Alarms, trips and holds that wait for this position |
 | Machines and areas | which, main number, second number | Asset state and tags |
 | Readings | tags, how many | Live tags with their limits |
-| Count | what, by whom (machine or person), unit | Production count |
+| Count | what, by whom (machine or person), unit | Production count, Reject |
 | Check | which checks, what to show first | Floor Entry |
 | Record | which record | Floor Entry |
 | Round | which round | Floor Entry |
-| Jobs | which sources | Maintenance Job, plans |
+| Jobs | which sources | Maintenance Job, Fault, plans |
 | Stop reasons | which machines, how many | Downtime Event |
 | Held product | which holds | Hold Lot |
 | Layout | which layout | Published layout, read only |
@@ -320,11 +324,11 @@ The Factory app draws no reports. The user, 30 Dec 2026: "reports in erpnext rea
 
 | What a report needs | On the same site | ERPNext on another site | Open |
 | --- | --- | --- | --- |
-| Runs, good and reject counts | Production Run: `good_qty`, `reject_qty`, `rejects`. Its good quantity is a Stock Entry of type Manufacture, which updates Work Order `produced_qty`; its counts and times are on the Job Card | The Stock Entry, the Work Order and the Job Card time log. The box pushes the run when it is submitted (`architecture.md` 202, `decisions.md` 112) | The reject **reasons** have no ERPNext field. Workstation process loss holds one number |
+| Runs, good and reject counts | Production Run: `good_qty`, `reject_qty`; Reject for each one with its reason and device. Its good quantity is a Stock Entry of type Manufacture, which updates Work Order `produced_qty`; its counts and times are on the Job Card | The Stock Entry, the Work Order and the Job Card time log. The box pushes the run when it is submitted (`architecture.md` 202, `decisions.md` 112) | The reject **reasons** have no ERPNext field. Workstation process loss holds one number |
 | Stops with reasons | Machine Stop with its Downtime Reason | Downtime Entry: `workstation`, `from_time`, `to_time`, `stop_reason` | ERPNext's `stop_reason` is a fixed list, so the plant's own reason goes in `remarks` (`trd.md` 303) |
 | Quality results | Quality Sample | Quality Inspection, type In Process, against the Job Card (`trd.md` 324) | Only for a check that tests an item. Drinking water, swabs and dead birds stay in Frappe Factory |
 | Holds and what was decided | Quality Hold, Hold Lot | Batch `disabled`, Non Conformance, and a Material Issue for scrap (`trd.md` 324) | Lots, their quantities and "released with deviation" have no ERPNext record |
-| Materials used | Stock Entry of the run | The same Stock Entry | Fuel and chemicals: Refill Entry to Stock Entry is optional in `architecture.md` 148, so use without a refill entry is not in stock |
+| Materials used | Stock Entry of the run | The same Stock Entry | Diesel and other things no batch uses up are issued in ERPNext |
 | Trips | Interlock Trip | Pushed (`architecture.md` 202) | **Gap:** no doc says which ERPNext record a trip becomes. ERPNext has none for it. The stop it caused is a Downtime Entry |
 | Output by shift | Shift Production Summary: `good_qty`, `reject_qty`, `uptime_min`, `downtime_min`, `oee` | Not in the list of what is pushed | **Gap.** Job Card time logs carry an employee and times and no shift |
 
@@ -332,7 +336,20 @@ With Frappe Factory installed on the ERPNext site too, the box sends its own rec
 
 ## Where the docs need changing
 
-The user's decisions of 30 Dec 2026 go against these lines of `v15-dev`. They are for the coding session: nothing outside `docs/design` was changed.
+**Changed on `design/ui-review` for the new structure, 30 Dec 2026:**
+
+| Doc | What changed |
+| --- | --- |
+| `architecture.md` | How records belong together is new. Plant is a DocType of its own and Plant Area is no tree. Reject, Fault and Maintenance Job added. The Resources module is replaced by materials and shifts. Navigation says one global menu; it said every screen is scoped to the open plant. Access is by Plant. The Storekeeper works in ERPNext. The screen list has Items and BOMs, and Shift assignments, in place of Resources and Shift handover |
+| `erd.md` | Plant, Reject, Reject Reason, Fault, Maintenance Job and the five Factory DocTypes added. Resource Meter, Resource Reading and Refill Entry removed. Production Run, Machine Stop, Alarm, Interlock Trip, Quality Hold, Kiosk Profile and the summaries have their new links |
+| `decisions.md` | A section for 30 Dec 2026 with the user's decisions, and what is not decided |
+| `prd.md` | US-401 to US-403 dropped, US-404 and US-405 added, US-501 and US-502 without a handover |
+| `trd.md` | `rejects.log` and `faults.report` added, `runs.close` without rejects, access by Plant, no Resource Meter notification, no runway |
+| `screens.md`, `ui-states.md` | A note on top: they show the first drawings, and Resources and Shift handover no longer exist |
+
+The pictures in those docs were not redrawn: the ERD and the shift workflow still show the old records, and say so.
+
+**Not changed there.** The user's other decisions of 30 Dec 2026, on the edge box, devices and commands, go against these lines of `v15-dev`. They are for the coding session.
 
 | Line | Says | Should say |
 | --- | --- | --- |
@@ -364,7 +381,9 @@ The user's decisions of 30 Dec 2026 go against these lines of `v15-dev`. They ar
 - The Production Manager, Operations Manager and Operations Executive roles, and landing by the plants a person is given after login. `architecture.md` lists the roles without them.
 - Process Template: a child table for several products with their counter, machine unit, pack and planning unit.
 - Layout data: kind and what its state follows, for each connection.
-- Factory Work Order and the plant's own products, for a site without ERPNext.
+- Factory Item, Factory BOM and Factory Work Order, for a site without ERPNext; Factory Shift Type and Factory Shift Assignment, for one without HRMS.
+- Reject, Fault and Maintenance Job, with the plant and area filled in from the run or the device.
+- Plant: `shift_location` and the shift types it works. **Ours:** Shift Location over Branch, because it stands on the assignment and one person can cover two plants.
 - Plant: `edge_tool`. Plant Area of type Line: its workstations. Device: `lines`.
 - OpsEdge: switching a machine, the command list, the start order and the rights.
 - Positions, checks and kiosk blocks, as listed under [Records](#records). In `erd.md` Kiosk Profile has only three fixed views and Quality Sample covers only trips and holds.

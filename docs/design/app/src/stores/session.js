@@ -15,6 +15,9 @@ export const user = computed(() => {
 // orders, products and machine details, and shows nothing that needs ERPNext. In
 // the app: the ERPNext Connector's `enabled`, from the page's boot data.
 export const hasERPNext = computed(() => people[preview.person].erpnext !== false)
+// Whether Frappe HRMS is on that ERPNext site. With it, shifts are read from there.
+// Without it the app keeps its own shift types and shift assignments.
+export const hasHRMS = computed(() => hasERPNext.value && people[preview.person].hrms !== false)
 export const sees = (plant) => !plant || !user.value.plants || user.value.plants.includes(plant)
 
 export const homeFor = (who = user.value) =>

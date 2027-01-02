@@ -12,7 +12,7 @@ const customParts = {
   'components/custom/PlantDrawing.vue': 'the one renderer of plant layouts: frappe-ui has no process diagram',
 }
 // Frappe's own packages beside frappe-ui, and one that Frappe CRM uses too.
-const alsoUsed = { vuedraggable: 'the Kanban’s drag and drop, as in Frappe CRM', 'frappe-gantt/timeline': 'the Gantt view, Frappe’s own package, the one behind Desk’s Gantt' }
+const alsoUsed = { vuedraggable: 'the Kanban’s drag and drop, as in Frappe CRM', 'frappe-gantt': 'the Gantt view, Frappe’s own package' }
 const controls = new Set(['a', 'button', 'input', 'select', 'option', 'textarea', 'table', 'thead', 'tbody', 'tr', 'td', 'th', 'dialog', 'details', 'summary', 'progress', 'meter', 'label'])
 const drawing = new Set(['svg', 'path', 'canvas', 'polyline', 'rect', 'circle', 'line'])
 const layout = new Set(['div', 'span', 'section', 'aside', 'header', 'main', 'p', 'h1', 'h2', 'h3', 'dl', 'form', 'dt', 'dd', 'ul', 'li'])

@@ -9,7 +9,7 @@
  ],
  "width": 48,
  "height": 48,
- "svg": "<circle class=\"ff-body ff-edge\" cx=\"24\" cy=\"24\" r=\"15\" stroke-width=\"1.5\"/><text class=\"ff-value ff-code\" x=\"24\" y=\"28\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\">A</text>",
+ "svg": "<circle class=\"ff-shell ff-edge\" cx=\"24\" cy=\"24\" r=\"15\" stroke-width=\"1.5\"/><text class=\"ff-value ff-ink\" x=\"24\" y=\"28.2\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\">AT</text>",
  "ports": [
   {
    "port_id": "bottom",
@@ -39,7 +39,7 @@
  "bindings": [
   {
    "property": "State",
-   "element": "ff-body",
+   "element": "ff-edge",
    "effect": "Fill by state",
    "required": false
   },
@@ -55,8 +55,8 @@
    "effect": "Show/hide",
    "required": false,
    "at": [
-    44,
-    4
+    41,
+    38
    ]
   }
  ],

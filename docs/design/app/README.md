@@ -32,21 +32,46 @@ The same split as Frappe CRM's `frontend/src`.
 
 A composable in `data/` returns what `useList` and `useCall` return: `{ data, loading, error, reload }`, with `data` null until it has loaded. No page or component imports `sample/`; the check fails if one does. Three things still need a line changed when `sample/` goes: `stores/session.js` (the user), `components/Layouts/accountMenu.js` (the Preview group) and the names and options in `data/plants.js`.
 
+## How records belong together
+
+Agreed with the user on 30 Dec 2026, after ERPNext and Frappe HRMS. Every DocType has one global list, and Plant is an ordinary record. There is no plant switcher and no menu inside a plant.
+
+| Record | Links to | Plant and area come from |
+| --- | --- | --- |
+| Device, Kiosk, Position | Plant | Its own field |
+| Tag | Device | The device |
+| Production Run | Work Order, workstation, line | Its own field, set from the order |
+| Reject, Quality Hold | Production Run | The run |
+| Fault, Alarm, Interlock Trip, Maintenance Job, Machine Stop | Device. A stop and a trip also name the run they stopped | The device |
+| Shift Assignment | Shift Type, Shift Location | The plant with that Shift Location |
+
+- `sample/links.js` joins them for the sample data. In the app these are `fetch_from` fields or are set in `validate`, stored on the record, so a list can filter on them and User Permission on Plant works by itself.
+- A plant, device or run shows what links to it, on its Connections tab or in tabs of its own. Each opens the global list with that record in the filter: `/alarms?plant=koyo-1&device=F9`.
+- **Materials.** Everything used up is an Item. The rows are on the Work Order (`sample/boms.js`), and a run shows them read only.
+- **Rejects.** The run's count and percentage are the sum of its Reject records, wherever they show. Nobody types them.
+- **Faults.** Saving one makes its Maintenance Job and joins the stop that is open on that device (`logFault` in `sample/logged.js`). Its status is read from the job.
+- **Kiosks.** What is logged there is saved through the same three functions as in the app, with the kiosk's name on the record.
+- **Shifts.** They are HRMS's, read only: Shift Type and Shift Assignment, with the plant's Shift Location. A record gets its shift and date from its time. Without HRMS the app has its own two (`hasHRMS` in `stores/session.js`). There is no shift handover.
+
+The whole table, and the DocTypes behind it, are in [`../../erd.md`](../../erd.md).
+
 ## The page header changes the view, the list holds the filters
 
-A rule from the user, for every page, phone and kiosk included. The header reads Production / List, Production / Kanban or Production / Gantt, with the plant's name in front inside a plant. A filter never sits in that menu.
+A rule from the user, for every page, phone and kiosk included. The header reads Production / List, Production / Kanban or Production / Gantt. A filter never sits in that menu.
 
 - **List** for every list. **Kanban** only for records with several statuses, one column a status. **Gantt** only for records that end or are valid for a time: an end date, an end time or both. A record that is still open runs to now. A list with only List shows no menu.
 - Anything that filters (active, shelved, needs a reason, one plant) is a quick filter or a row in Filter. A list may open with a filter set, such as alarms that are not closed. It shows in Filter and can be cleared. A link can bring a filter: `/downtime?state=Needs a reason`.
 - Another DocType is another list, with its own menu entry or route: runs and work orders, trips and interlocks, devices and tags.
 - The view is in the path, as in CRM: `/production/view/kanban`. Filters and sort stay the same across the views.
-- **One board, one plant.** The user, 30 Dec 2026: a Kanban works like the Task board of a project in ERPNext, and never shows another plant's work. Across plants the list's own Plant filter says which plant. It is the same filter as in the list, so it carries over and back. With no plant chosen the board shows nothing and asks for one; none is picked by default. Inside a plant the board opens straight away and there is no Plant filter. No drop moves a record to another plant.
-- Across plants a Gantt has one group a plant.
+- **One board, one plant.** The user, 30 Dec 2026: a Kanban works like the Task board of a project in ERPNext, and never shows another plant's work. The list's own Plant filter says which plant. It is the same filter as in the list, so it carries over and back. With no plant chosen the board shows nothing and asks for one; none is picked by default. A person who is given one plant has no Plant filter, and the board opens straight away. No drop moves a record to another plant.
+- **The Kanban is built like Frappe CRM's.** A column has a dot, its name and its menu. A card has a title, then values without labels, then the record it belongs to. So a number on a card says what it counts: `{ key, label, text }` in `kanban.fields`. The plus stands only on the column a new record starts in (`kanban.add`). The list's Columns button shows and hides statuses.
+- **The Gantt is frappe-gantt as it comes:** its bars, its popup, its Today button and its menu of scales. One row a record, in the list's own order and pages. `gantt` in each list says what starts and ends the bar, its name, what the popup says and the scale it opens on. The colour is the status, or `gantt.color` where the status says little, as on shift assignments.
 - A card may only be dropped where nothing else is needed. Ending a run, releasing a hold or closing a trip needs its own page, so the card goes back and says so. The rule is `move` in each list's `kanban`.
+- **To try in a real browser:** dragging a Kanban card, and dragging a Gantt bar. Both were built without one. Moving a card from its own menu, and a Gantt bar moved by made-up mouse events, worked on a simulated page.
 
 [VIEWS.md](VIEWS.md) has the table of every list, its statuses, its start and end, and its views. `npm run check` writes it and fails on a filter in a page header, a view without the fields for it, or a list with several statuses and no Kanban or reason.
 
-**Packages for this:** `frappe-gantt` 1.4.2, Frappe's own. Its `timeline` entry is the one behind Desk's Gantt view, and it already uses Frappe's design tokens. `vuedraggable`, as in Frappe CRM's Kanban.
+**Packages for this:** `frappe-gantt` 1.4.2, Frappe's own. Its classic `Gantt` class is used, coloured through its own `--g-*` variables. `vuedraggable`, as in Frappe CRM's Kanban.
 
 ## Every page follows the window
 
@@ -79,17 +104,17 @@ Read in ERPNext version 15's source on 30 Dec 2026. ERPNext has no Plant field o
 | Line | Workstation: `plant_floor`, `workstation_type`, `status` | Its `plant_floor` |
 | Work orders | Work Order: `production_item`, `bom_no`, `qty`, `produced_qty`, `planned_start_date`, `planned_end_date`, `status`, `source_warehouse`, `wip_warehouse`, `fg_warehouse`, `scrap_warehouse`, `company` | `fg_warehouse` is the plant's finished goods warehouse. List and count with that filter |
 | Job cards | Job Card: `work_order`, `operation`, `workstation`, `for_quantity`, `total_completed_qty`, `expected_start_date`, `expected_end_date`, `status` | Its workstation's `plant_floor` |
-| Production Run | Ours. One Work Order, one workstation, one shift | The plant it was started in. Its counts and times go to the Job Card, its good quantity to a Stock Entry of type Manufacture |
+| Production Run | Ours. One Work Order, one workstation | Its own `plant` field, set from the order. Its counts and times go to the Job Card, its good quantity to a Stock Entry of type Manufacture |
 
-- Statuses are ERPNext's own words. Work Order: Draft, Submitted, Not Started, In Process, Completed, Stopped, Closed, Cancelled. Job Card: Open, Work In Progress, Partially Transferred, Material Transferred, On Hold, Submitted, Completed, Cancelled. A Kanban starts with the rare ones hidden; Add column brings them back.
+- Statuses are ERPNext's own words. Work Order: Draft, Submitted, Not Started, In Process, Completed, Stopped, Closed, Cancelled. Job Card: Open, Work In Progress, Partially Transferred, Material Transferred, On Hold, Submitted, Completed, Cancelled. A Kanban starts with the rare ones hidden; the Columns button brings them back.
 - Nobody drags a work order or a job card. ERPNext sets both from job cards, time logs and stock entries.
 - **With ERPNext, planning is ERPNext's.** The user, 30 Dec 2026: the BOM, the production plan and the work order are made there, and the Factory app shows a plant's work orders and starts runs from them. No page here makes one. A run has the plant's warehouses filled in.
-- **Without ERPNext the app makes its own work orders.** `hasERPNext` in `stores/session.js` is the one switch; [the design README](../README.md#with-erpnext-and-without-it) says what replaces each ERPNext record. Preview → Rice mill, no ERPNext shows it.
+- **Without ERPNext the app has its own Items, BOMs and work orders.** `hasERPNext` in `stores/session.js` is the one switch; [the design README](../README.md#with-erpnext-and-without-it) says what replaces each ERPNext record. Preview → Rice mill, no ERPNext shows it.
 - Whoever plans needs two ERPNext roles, Manufacturing User and Manufacturing Manager: in version 15 only Manufacturing User may create and submit a Work Order and a Production Plan (read by the coordinating session in ERPNext's own files, 30 Dec 2026).
 - Several plants may share a finished goods warehouse in ERPNext. Then a Work Order can't tell them apart, so Plant settings has to refuse a warehouse that another plant already uses. **To build.**
 - **Product lines** are Plant Area records of type Line. `data/productLines.js` is where a page asks for them, and it hides the field, the column and the filter in a plant with one.
 
-The Dashboard shows output, OEE, alarms, trips, holds, downtime, maintenance and work orders a row a plant, and each figure opens that plant's own list. Its five cards count plants, never records added up across plants.
+The Dashboard shows output, OEE, alarms, trips, holds, downtime, maintenance and work orders a row a plant, and each figure opens the list with that plant in the filter. Its five cards count plants, never records added up across plants.
 
 ## Settings
 
@@ -110,12 +135,22 @@ DocTypes and methods are the ones in `../../erd.md` and `../../trd.md` unless ma
 | Plant | Pinned tags | `plant.get_snapshot(area)`, Tag: `label`, `unit`, `lo`, `hi`, `lo_lo`, `hi_hi`; the last 60 minutes from `plant.get_series`. Which tags are pinned, and their order, is a **new** record per plant |
 | | Alert at the top | The open Interlock Trip, else the worst Alarm, else `last_seen` |
 | | Layout | The plant's `layout`, its Devices and HMI Symbol |
-| | This shift | Production Run: `good_qty`, `reject_qty`; Machine Stop; the plan from Work Order |
+| | This shift | Production Run: `good_qty`; the sum of its Rejects; Machine Stop; the plan from Work Order |
 | | Charts | `plant.get_series` with the tag's limits as reference lines; good output an hour from the counter tag |
 | | Active alarms, Acknowledge | Alarm with its Alarm Definition; `alarms.acknowledge(alarm, comment)` |
-| | Power, time left | Resource Meter: `low_level`, `capacity`; Resource Reading. Time left is worked out on the server |
-| Resources | Tanks, power, consumables | Resource Meter, Bin and Item in ERPNext; the Utilities layout for power. Request makes a Material Request, a refill a Stock Entry |
-| Trends | Charts, sets | `plant.get_series(tags, from, to)`; a saved set is **new** |
+| | Tags | Every Tag of the plant's devices, with its last value and quality |
+| | Trends | `plant.get_series(tags, from, to)`; a saved set is **new** |
+| | Connections | `frappe.client.get_count` on each DocType, with the plant in the filter |
+| Production run | Materials | Work Order Item of its order, read only |
+| | Rejects, holds, stops | Reject, Quality Hold and Machine Stop, with the run in the filter |
+| | On shift | Shift Assignment at the plant's Shift Location, on the run's date and Shift Type |
+| Reject, Fault | Fields, form | Reject and Fault, both **new**. `after_insert` of Fault makes the Maintenance Job |
+| Shift assignments | List, record | HRMS: Shift Assignment. Factory Shift Assignment without it |
+| Items, BOMs | List, record | Factory Item and Factory BOM. Only without ERPNext; with it they are hidden |
+| Work order | Materials, job cards, runs | Work Order with its Work Order Items; Job Card and Production Run with the order in the filter. No overview tab: it would repeat the others |
+| Job card | Time logs, runs, materials, scrap | Job Card: its time logs, `items` and `scrap_items`, and the Production Run of its workstation and order. ERPNext fills `items` only when materials are moved against the job card. Read only |
+| Interlock | Rule, trips | The Alarm Definitions that trip, and the Interlock Trips that link to each |
+| Config version | What changed | `Edge Config`, one numbered version a save (`trd.md`) |
 | Maintenance job | Steps, parts | Maintenance Job with its steps; parts are a Stock Entry of type Material Issue |
 | Device, tag, symbol | Details, used by | Device, Tag, HMI Symbol, and the Asset through the ERPNext link. "Used by" is **new**: `layout.where_used` |
 | Position | Checks, records, people | Factory Position, Floor Check |
@@ -268,5 +303,7 @@ frappe-ui's recipes cap a dashboard's width. Every page here fills the space bes
 - a page that reads sample data directly
 - a page or a block with a width of its own, see [Every page follows the window](#every-page-follows-the-window)
 - a board whose route has no page
+
+`checks/views.mjs` also holds that every list is global with Plant among its first filters. `checks/screens.mjs` holds that every board starts on a page that exists.
 
 It proves where components come from. It does not prove that a page looks right; that takes looking.

@@ -48,7 +48,7 @@ const toldColumns = [
 </script>
 
 <template>
-  <RecordPage :resource="record" :plant="plant" :parent="{ label: 'Alarms', route: { name: 'PlantAlarms', params: { plant } } }" :tabs="tabs">
+  <RecordPage :resource="record" :parent="{ label: 'Alarms', route: { name: 'Alarms' } }" :tabs="tabs">
     <template #actions>
       <Tooltip v-if="other" text="A P1 alarm can’t be shelved" :disabled="!other.disabled"><Button :label="other.label" :icon-left="other.icon" :disabled="other.disabled" @click="other.onClick" /></Tooltip>
       <Button v-if="canAck" variant="solid" label="Acknowledge" icon-left="lucide-check" @click="acknowledge" />

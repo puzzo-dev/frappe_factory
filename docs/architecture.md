@@ -6,7 +6,7 @@ Nov 22, 2026 · I-Varse Technologies NG
 
 ## Summary and principles
 
-Frappe Factory becomes a full factory operations app (MES layer) on top of ERPNext. It runs a live plant mimic, production runs, downtime, quality, resources (water, fuel, power) and alarms. It ships its own IoT layer (the OpsEdge Agent) and keeps ThingsBoard as an optional connector. It runs on Frappe v15 and v16, with a frappe-ui frontend for operators and managers and Desk for admins.
+Frappe Factory becomes a full factory operations app (MES layer) on top of ERPNext. It runs a live plant mimic, production runs, downtime, quality, faults and alarms. It ships its own IoT layer (the OpsEdge Agent) and keeps ThingsBoard as an optional connector. It runs on Frappe v15 and v16, with a frappe-ui frontend for operators and managers and Desk for admins.
 
 The starting point is repo `puzzo-dev/frappe_factory` v4.1.0: 8 DocTypes, ThingsBoard webhooks, an edge sync API, 5 roles and a basic jQuery floor page. We keep what works and restructure the rest.
 
@@ -83,13 +83,22 @@ Frappe gets rows at human speed. Machines write at machine speed into a time-ser
 
 ## Domain model
 
-DocTypes are grouped into five Frappe modules. ERPNext DocTypes (Item, BOM, Work Order, Job Card, Workstation, Quality Inspection, Employee, Shift Type, Stock Entry) are linked, never copied. Field-level detail is in [erd.md](erd.md).
+DocTypes are grouped into four Frappe modules. ERPNext DocTypes (Item, BOM, Work Order, Job Card, Workstation, Quality Inspection, Employee, Stock Entry) and HRMS DocTypes (Shift Type, Shift Assignment, Shift Location) are linked, never copied. Field-level detail is in [erd.md](erd.md).
+
+**How records belong together** (agreed with the user, 30 Dec 2026). Every DocType has one global list, filtered in the list. Plant is an ordinary record.
+
+- Devices, tags and kiosks link to a plant.
+- A run links to its Work Order and its plant.
+- A reject or a quality hold links to its run, which gives the plant.
+- A fault, alarm, trip or maintenance job links to a device, which gives the plant and the area. A stop does too, and also names the run it stopped.
+- Plant and area are stored on each record when it is made, so lists can filter on them and User Permission works.
 
 **Plant** (the physical model)
 
 | DocType | Kind | Purpose |
 | --- | --- | --- |
-| Plant Area | Tree | Site → area → line → cell hierarchy |
+| Plant | Regular | One factory: company, plant floor, warehouses, plant head, Shift Location, the shift types it works, and the drawing of the whole plant as JSON |
+| Plant Area | Regular | An area or a product line of a plant (`area_type`), with the positions that work there. An area has a drawing of its own as JSON |
 | Plant Asset | Regular | A machine, tank, pump, generator or meter; links Workstation and the ERPNext Asset where they exist |
 | IoT Device Registry | Regular (kept) | Device, connector, `external_id`, protocol, linked Plant Asset, credentials |
 | Tag | Regular | One measured point: device, key, unit, scale, limits (low/high, low-low/high-high), sampling rate, role (level, flow, quality, energy…) |
@@ -100,11 +109,14 @@ DocTypes are grouped into five Frappe modules. ERPNext DocTypes (Item, BOM, Work
 
 | DocType | Kind | Purpose |
 | --- | --- | --- |
-| Production Run | Submittable | One run of a Work Order on a line: start/stop, counts good/reject, linked batch |
+| Production Run | Submittable | One run of a Work Order on a line: start and stop, good count, linked batch. It shows the materials of its Work Order and keeps none of its own |
+| Reject | Regular | What was rejected in a run: device, reason, quantity. The run's rejected count is the sum of these |
 | Factory Event | Log (replaces Production Floor Event) | Machine-made state changes and trips, high volume, not submittable |
-| Machine Stop | Submittable | A stop that a supervisor gives a reason to; links its Factory Events |
+| Machine Stop | Submittable | A stop that somebody gives a reason to: its devices, the run it stopped, the fault or trip behind it, its Factory Events |
+| Fault | Regular | What somebody reports about a device. Saving one makes its Maintenance Job, and its status is read from that job |
+| Maintenance Job | Regular | Work on a device, from a fault, an alarm or a plan, with steps and parts |
 | Downtime Reason | Tree | Planned / unplanned → category → reason |
-| Shift Production Summary | Regular | Closed per shift: output, OEE parts, downtime, resources used |
+| Shift Production Summary | Regular | Closed per shift: output, OEE parts, downtime, and water, fuel and power read from the tags |
 | Daily Plant Summary | Regular | Same per day per site |
 
 **Alarms**
@@ -115,13 +127,10 @@ DocTypes are grouped into five Frappe modules. ERPNext DocTypes (Item, BOM, Work
 | Alarm | Regular | One occurrence and its life: raised, acknowledged, cleared, shelved; who and when |
 | Interlock Trip | Submittable | A safety trip and its recovery: cause, readings, actions (for example re-purify the slug), sign-off |
 
-**Resources**
+**Materials and shifts**
 
-| DocType | Kind | Purpose |
-| --- | --- | --- |
-| Resource Meter | Regular | A tank, fuel level, water meter or power meter, bound to a Tag |
-| Resource Reading | Log | Hourly snapshots from rollups for stock-style views (fuel in tank, water in reservoir) |
-| Refill Entry | Submittable | Fuel or chemical delivery; can create an ERPNext Stock Entry |
+- **Materials.** Everything used up is an Item. The BOM says how much a quantity of product takes, and the Work Order's rows hold what is needed, transferred and consumed. There is no Resources module: a tank is a device with a level tag, and stock is ERPNext's. Without ERPNext, Factory Item, Factory BOM and Factory Work Order stand in.
+- **Shifts.** They are Frappe HRMS's own, and the app only reads them. The Plant links to a Shift Location. A record gets its Shift Type and date from its time, and who is on shift comes from Shift Assignment. There is no shift handover. Without HRMS, Factory Shift Type and Factory Shift Assignment stand in.
 
 **Platform**
 
@@ -175,7 +184,7 @@ Each factory runs a full edge Frappe site on its OpsEdge box. That site is the p
 | --- | --- | --- |
 | Masters (Item, BOM, Workstation, Employee, Alarm Definition, Downtime Reason, HMI Symbol) | Cloud → edge | Pulled on a schedule, cloud wins |
 | Work Orders | Cloud → edge | Pulled; status updates go back |
-| Production Runs, Machine Stops, Interlock Trips, Quality Inspections, Refill Entries | Edge → cloud | Pushed when submitted, edge is the owner |
+| Production Runs, Machine Stops, Interlock Trips, Rejects, Faults, Maintenance Jobs, Quality Inspections | Edge → cloud | Pushed when submitted, edge is the owner |
 | Factory Events, Alarms | Edge → cloud | Pushed in batches; cloud keeps a shorter retention |
 | Shift and Daily Summaries | Edge → cloud | Pushed when closed |
 | Plant status (state, one-line note, output, open alarms, last seen) | Edge → cloud | Sent on change, at least every 15 s; fills the Plants cards. No message for 60 s marks the plant Offline with its last known values |
@@ -212,13 +221,13 @@ A Vue 3 + frappe-ui single-page app at `/factory`, built into the app's assets l
 - Two deployment types, trialled before one is chosen: 1, edge box + cloud site with OpsKiosk at the plant; 2, edge box + plant site + cloud site. Each record has one owner site, and the plant box holds only that plant's floor data (TRD, Deployment types).
 - Kiosks come in two types on the same Kiosk Profile: at the plant (OpsKiosk in deployment 1, the plant site in deployment 2), which keeps working offline, or Cloud, `/factory/kiosk` on the Frappe Factory site. Sign-in is the user's Frappe login (every 7 days) plus their PIN (every time). There is one site of record in the cloud; OpsKiosk keeps only a cache and a queue (TRD, Kiosk).
 
-**Navigation.** The app opens on Plants: one card per plant the user may see, problems first. A card opens that plant, and every other screen (alarms, runs, setup) is scoped to the open plant; the sidebar's first item goes back to Plants. The sidebar is fixed at full screen height and scrolls only if its own items outgrow the screen. The page body scrolls under a fixed header, as in frappe-ui's DesktopShell.
+**Navigation.** One sidebar for everybody, and the same one on every page: Dashboard, Plants, then Production, Machines and Setup. There is no plant switcher and no menu inside a plant. Every list is global, and its Plant filter narrows it. A plant's page has its live drawing, tags, alarms, trends and areas, and its Connections open the global lists with that plant in the filter. Somebody who is given one plant opens on that plant and sees only its records, through User Permission. The page header changes the view (List, Kanban, Gantt); a Kanban needs one plant in the filter. The sidebar is fixed at full screen height and scrolls only if its own items outgrow the screen. The page body scrolls under a fixed header, as in frappe-ui's DesktopShell.
 
 **Desk.** A `Frappe Factory` workspace with shortcuts and number cards for admins. The jQuery `plant_floor_designer` page is retired after the SPA designer ships.
 
 ## Roles and permissions
 
-The five existing roles stay, plus one for maintenance and one for integrations. Access to a Plant Area limits what a user sees, through User Permissions on Plant Area and a `permission_query_conditions` hook on area-scoped DocTypes.
+The five existing roles stay, plus one for maintenance and one for integrations. The plants a user is given limit what they see, through User Permissions on Plant and the `plant` field on each record.
 
 | Role | Can do | Cannot do |
 | --- | --- | --- |
@@ -226,7 +235,7 @@ The five existing roles stay, plus one for maintenance and one for integrations.
 | Floor Supervisor | Start/stop runs, give downtime reasons, acknowledge and shelve alarms, sign off trip recovery; propose layout and flow changes through a Workflow, if one is set | Change Alarm Definitions; change layouts or flows directly |
 | Machine Operator | See their line, record counts and rejects, acknowledge alarms on their line; report faults; propose changes to process flows and layouts through a Workflow, only when one is set (otherwise read only) | Shelve alarms, submit Machine Stops |
 | Quality Inspector | Quality Inspections, lab values in trip recovery, hold a batch | Production or alarm settings |
-| Storekeeper | Refill Entries, resource readings, stock links | Production and alarms |
+| Storekeeper | Works in ERPNext: items, stock, material requests | Has no page in the Factory app |
 | Maintenance Technician (new) | Asset history, work on downtime, acknowledge equipment alarms; uses the Maintenance kiosk view (jobs, faults, spare parts) | Production counts |
 
 **Rules for the code** (from frappe/skills `frappe-app-dev`):
@@ -265,7 +274,7 @@ One branch, `develop`, runs on Frappe and ERPNext `version-15` and `version-16`.
 
 ```
 frappe_factory/
-  plant/ operations/ alarms/ resources/ platform/   # Frappe modules
+  plant/ operations/ alarms/ platform/   # Frappe modules
   iot/connectors/{base,direct,thingsboard}/
   timeseries/      # repository over TimescaleDB
   sync/            # outbox + sync API
@@ -288,7 +297,7 @@ The app is built in five phases. A phase closes only when its gate passes on rea
 1. **Foundation.** Modules restructured. Connector interface with both adapters (ThingsBoard adapter = current code moved). Time-series repository and virtual `Machine Telemetry`. Log retention through Log Settings. `compat.py`. CI on v15 and v16 with `IntegrationTestCase` tests. Semgrep clean on changed files.
 2. **Edge data path.** OpsEdge Agent reads the pilot PLC, buffers through a 24-hour link cut and backfills in order. Mosquitto, bridge and TimescaleDB run from one docker compose file on the OpsEdge box. Device and tag setup from Desk.
 3. **Alarms and trips.** Alarm Definitions, lifecycle, flood control. Interlock Trip with recovery checklist and sign-off. Notifications. Alarm console and trip screens. Trip drill: a simulated trip at the panel shows in the app within 5 seconds, and restart is impossible without sign-off.
-4. **Operations.** Production Run, Machine Stop and reasons, resource meters and refills, shift and daily summaries, outbox sync to OpsCloud. Run and downtime screens on the floor kiosk.
+4. **Operations.** Production Run, Reject, Machine Stop and reasons, Fault and Maintenance Job, shifts, shift and daily summaries, outbox sync to OpsCloud. Run and downtime screens on the floor kiosk.
 5. **Full UI and fleet.** All 15 screens with their states, floor layout designer in the SPA, fleet view on OpsCloud. `deep-app-audit` with no open high findings. Docs written with `technical-writing`.
 
 Durations are left open until the pilot site's PLC and protocol are confirmed.
@@ -299,7 +308,7 @@ Frappe Factory installs on plain Frappe and does on its own everything ThingsBoa
 
 | Mode | What you get | How it connects |
 | --- | --- | --- |
-| Standalone | The full IoT and SCADA platform: plants, devices and tags, live plant screens, alarms, interlock trips, machine stops with reasons, trends, resources, shift handover, kiosks, notifications, API | — |
+| Standalone | The full IoT and SCADA platform: plants, devices and tags, live plant screens, alarms, interlock trips, machine stops with reasons, faults and maintenance, trends, shifts, kiosks, notifications, API | — |
 | ERPNext on the same site | Adds production runs from Work Orders, Job Card counts, Manufacture stock entries, Downtime Entries, Workstation status, Quality Inspections, Material Requests and the Manufacturing dashboard | Python calls inside one site. Turning the link on adds Custom Fields such as `erpnext_work_order` |
 | ERPNext on another site | The same as same-site | ERPNext REST API with the API key and secret of a user holding Manufacturing User, Stock User and Quality Manager, as Frappe CRM does. Names kept in Data fields; failed calls wait in the outbox and show under Logs |
 | Another publisher's ERP | Standalone, plus plan targets coming in for OEE | Their system calls the Frappe REST API with the API key of a Frappe user, which carries that user's roles and plants and receives events from Frappe Webhook records, signed with HMAC-SHA256 |
@@ -310,7 +319,7 @@ Frappe Factory installs on plain Frappe and does on its own everything ThingsBoa
 | --- | --- |
 | Devices, device profiles, provisioning | IoT Device Registry, Tag, asset types and tag templates from Process Templates |
 | Telemetry and attributes | TimescaleDB hypertable, 1-minute aggregates, retention per plant |
-| Assets and relations | Plant Area tree, Plant Asset, Workstation link when ERPNext is on |
+| Assets and relations | Plant, Plant Area, Plant Asset, Workstation link when ERPNext is on |
 | Alarms | Alarm Definition and Alarm, ISA-18.2 life cycle, shelving, escalation |
 | SCADA and dashboards | Layouts with the symbol library, plant screens, Trends, the company Dashboard |
 | Rule engine | Alarm Definitions, Frappe Notifications, Server Scripts and webhooks. A visual rule builder is not in release 1 |
@@ -326,16 +335,15 @@ Every link below is a switch in Settings → ERPNext, so a company turns on only
 
 | Frappe Factory | ERPNext DocType | Direction | What happens |
 | --- | --- | --- | --- |
-| Plant Area (site) | Company, Warehouse, Plant Floor | Link | Each plant picks its Company, finished-goods Warehouse and ERPNext Plant Floor |
+| Plant | Company, Warehouse, Plant Floor | Link | Each plant picks its Company, its warehouses and its ERPNext Plant Floor. No two plants share a finished goods warehouse, because a Work Order finds its plant through it |
 | Plant Asset | Workstation, Workstation Type | Link, status out | Machine state sets Workstation status (Production, Idle, Problem, Maintenance, Off), so ERPNext's Plant Floor view matches the machines |
 | Production Run | Work Order, Job Card | In at start, counts out | A run starts from a Work Order; counts and time logs post to its Job Card |
 | Production Run, at the end | Stock Entry (Manufacture) | Out | Good quantity to finished goods, rejects as scrap; draft or submit is a setting |
 | Machine Stop | Downtime Entry | Out | Each closed stop: workstation, operator, from and to time, reason mapped to ERPNext's stop reasons, remarks |
 | Trip samples, shift checks | Quality Inspection | Out | Against the item and batch; a rejected sample holds the run's stock entry |
-| Resources | Bin, Material Request | Stock in, requests out | Runway reads Bin actual quantity; Request creates a Material Request |
-| Refill Entry | Stock Entry (Material Receipt) | Out | Diesel and chemical deliveries |
+| Materials on a run | Work Order Item | In | Needed, transferred and consumed, read from the Work Order |
 | Production plan attainment | Production Plan | In | Plan figures for the Dashboard |
-| Shift handover crew | Employee, Shift Type, Employee Checkin | In | Only when HRMS is installed |
+| Who is on shift | HRMS: Shift Type, Shift Assignment, Shift Location | In | Read only, when HRMS is installed |
 | Kiosk users | Employee | In | Operator on a Downtime Entry or Job Card is the Employee linked to the kiosk user |
 
 ## Kiosk access
@@ -347,7 +355,7 @@ A kiosk is a full-screen station, on OpsKiosk at the plant or as a cloud kiosk, 
 | Machine Operator | Machine Operator | Line view: give stop reasons, log rejects, report a fault | Does the work at the line and needs nothing else on a shared screen |
 | Quality Inspector | Quality Inspector | Quality view: live analysers, held lots, routine checks, samples, QA release | Samples become quality records, so only trained people enter them |
 | Maintenance Technician | Maintenance Technician | Maintenance view: equipment status, own jobs, equipment alarms, fault reports, spare-part requests | Responds to equipment faults from the floor; never resets an interlock |
-| Floor Supervisor | Floor Supervisor | Open and close the session, start and end runs, leave full screen by logging in | Owns the shift; closing writes the session to the shift handover |
+| Floor Supervisor | Floor Supervisor | Open and close the session, start and end runs, leave full screen by logging in | Owns the shift |
 | Factory Manager | Factory Manager | Not on the kiosk. Creates Kiosk Profiles, assigns users, registers tablets in Settings → Kiosks | Setup stays off the shared tablet |
 
 Why both a role and an assignment: the role gives permission on the DocTypes, and the assignment on the Kiosk Profile limits it to one station and its machines, as POS Profile users do in ERPNext. A role alone would let any operator open any kiosk in any plant. Sign-in is the user's own Frappe login on the tablet, and only users assigned to that Kiosk Profile can open it, so everything entered is recorded against a real Frappe user and tied to the shift. There is no separate kiosk PIN. Device registration stops the kiosk opening on a personal phone; full screen keeps Desk, setup and other plants out of reach; the screen returns to the name list after 10 minutes without a tap. PINs are stored hashed in a Password field. Five wrong PINs lock that user on every kiosk for 15 minutes.
@@ -387,15 +395,15 @@ The screens are designed in frappe-ui (Sidebar + PageHeader shell, List rows, Ta
 | # | Screen | What it holds | Main user |
 | --- | --- | --- | --- |
 | 0 | Plants (home) | One card per plant: state, one-line reason, output, last seen; Add plant | Manager, owner |
-| 1 | Plant | Live mimic from the plant's layout, pinned tags, active alarms, runway, shift figures | Supervisor |
+| 1 | Plant | Live mimic from the plant's layout, tags, active alarms, trends, shift figures | Supervisor |
 | 2 | Alarms | Active, Shelved, History; ISA-18.2 states; side panel with trend, cause, action, notifications | Supervisor, Operator |
 | 3 | Interlock trip recovery | Trip banner, trend, six steps (two automatic from tags), lab samples, cause, key reset at the panel, sign-off | Supervisor, Quality Inspector |
 | 4 | Production runs | Weekly KPIs and the run list with output against plan, rejects, OEE | Supervisor, Manager |
-| 5 | Run detail | OEE breakdown, output per hour, per-filler counts, downtime in the run, materials to ERPNext | Supervisor |
+| 5 | Run detail | OEE breakdown, output per hour, per-filler counts, stops, rejects and holds of the run, the materials of its Work Order | Supervisor |
 | 6 | Downtime | Filler timeline, lost time by reason, stops table with a reason picker for PLC-opened stops | Operator, Supervisor |
-| 7 | Resources | Tank levels, diesel and generator, consumables runway, ERPNext material request | Manager, Storekeeper |
+| 7 | Items and BOMs | Only without ERPNext: raw materials, products and what a product takes. (Was Resources, removed 30 Dec 2026) | Manager |
 | 8 | Trends | Tag picker, stacked charts on one time axis, events, min / average / max | Supervisor, Maintenance |
-| 9 | Shift handover | Auto summary, items for the next shift (become ToDos), notes, shift checks, two sign-offs | Supervisor |
+| 9 | Shift assignments | Who works which shift, from HRMS. (Was Shift handover, removed 30 Dec 2026) | Supervisor |
 | 10 | Devices and tags | Devices with health; tags with address, poll, deadband, live value, quality, write lock | Maintenance |
 | 11 | Layout editor | Symbol palette, canvas, inspector binding tags to symbol states, problems list, publish | Manager |
 | 12 | Symbol library | Built-in and company symbols, states, ports, versions, where used | Manager |
@@ -410,7 +418,7 @@ The screens are designed in frappe-ui (Sidebar + PageHeader shell, List rows, Ta
 | 26 | Kiosk · open session | Like ERPNext POS opening: pick an assigned kiosk, shift and run, then full screen | Floor Supervisor |
 | 27 | Quality hold | Held lots split by time, tests from the template, sample results, QA decision per lot, closed by a logged-in Quality Inspector | Quality Inspector, Factory Manager |
 | 28–29 | Kiosk · maintenance, quality | Maintenance: equipment tiles, my jobs, equipment alarms. Quality: live analysers, held lots, routine checks, QA release | Maintenance Technician, Quality Inspector |
-| 30–56 | Company lists, settings, kiosk actions, plant lists, layout editors | Alarms, trips, production, downtime, holds, maintenance and reports across all plants; General, Users and roles, Process templates, WhatsApp, ThingsBoard; kiosk record a sample, log rejects, report a fault, request a spare part, decide a lot; plant trip and hold lists, past handovers, pinned tags; hold template editor; a layout editor for every plant | All roles |
+| 30–56 | Company lists, settings, kiosk actions, plant lists, layout editors | Alarms, trips, production, downtime, holds, maintenance and reports across all plants; General, Users and roles, Process templates, WhatsApp, ThingsBoard; kiosk record a sample, log rejects, report a fault, request a spare part, decide a lot; rejects, faults; hold template editor; a layout editor for every plant | All roles |
 | 57 | Process flow | Each asset's Feeds into as a graph and a list, checks for loops and dead ends, Generate layout | Factory Manager; other roles through a Workflow |
 
 **Decisions (22 Nov 2026)**

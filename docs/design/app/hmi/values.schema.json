@@ -19,6 +19,7 @@
     "properties": {"value": {"type": ["number", "boolean", "string", "null"]}, "quality": {"enum": ["Good", "Stale", "Offline"]}, "at": {"type": "string"}}
    }
   },
-  "alarms": {"type": "object", "additionalProperties": {"enum": [1, 2, 3]}}
+  "alarms": {"type": "object", "additionalProperties": {"enum": [1, 2, 3]}},
+  "reasons": {"description": "Why a machine stands still: the reason on its open stop.", "type": "object", "additionalProperties": {"type": "string"}}
  }
 }

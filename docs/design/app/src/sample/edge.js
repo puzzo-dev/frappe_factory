@@ -138,7 +138,7 @@ export const drops = [['22 Nov, 05:12', '4 min', 'Frappe Factory was restarting.
 // What differs on the Oil mill's box. The rest above is the same page.
 export const ofBox = {
   'oil-mill': {
-    logs: reactive([L('08:46:11', 'Info', 'Link', 'Frappe Factory read 188 values'), L('07:42:00', 'Info', 'Local alarms', 'Seed feed below plan'), L('07:41:20', 'Info', 'Local alarms', 'EX-3 motor overload, stack light on'), L('05:58:40', 'Info', 'Agent', 'PLC-2 answers again after 12 s'), L('03:00:00', 'Info', 'TimescaleDB', 'Data older than 3 days compressed, 1.9 to 0.2 GB')]),
+    logs: reactive([L('08:46:11', 'Info', 'Link', 'Frappe Factory read 188 values'), L('07:42:00', 'Info', 'Local alarms', 'Cake flow low'), L('07:41:20', 'Info', 'Local alarms', 'EX-3 motor overload, stack light on'), L('05:58:40', 'Info', 'Agent', 'PLC-2 answers again after 12 s'), L('03:00:00', 'Info', 'TimescaleDB', 'Data older than 3 days compressed, 1.9 to 0.2 GB')]),
     found: reactive([{ name: '192.168.20.20', address: '192.168.20.20:502', what: 'Modbus TCP', looks: 'PLC-1', state: 'Known' }, { name: '192.168.20.21', address: '192.168.20.21:502', what: 'Modbus TCP', looks: 'PLC-2', state: 'Known' }]),
     pairing: [F('Plant', 'Oil mill'), F('Frappe Factory', 'erp.ivarse.ng'), F('Reads', 'Values, tag names and whether a device answers'), F('Paired', '6 Nov 2026 by Zainab U.'), F('Certificate', 'Renews by itself, next on 6 Feb 2027')],
     drops: [{ name: '20 Nov, 14:10', at: '20 Nov, 14:10', length: '6 min', why: 'The internet at the plant was down' }],

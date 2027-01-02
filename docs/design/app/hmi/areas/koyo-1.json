@@ -1,0 +1,206 @@
+{
+ "process": {
+  "doctype": "Plant Area",
+  "area_code": "process",
+  "plant": "koyo-1",
+  "area_name": "Process",
+  "area_type": "Area",
+  "description": "Borehole to the filling pump, with the quarantine loop",
+  "assigned_to": "Quality engineer",
+  "also_here": ["Plant engineer", "Shift supervisor"],
+  "layout_version": 4,
+  "layout": {
+   "canvas": {"width": 1095, "height": 590, "grid": 5},
+   "assets": [
+    {"device": "BH-1", "x": 47, "y": 119, "w": 56, "h": 56, "label": {"at": "bottom"}},
+    {"device": "T1", "x": 120, "y": 75, "w": 110, "h": 130, "label": {"at": "bottom", "dy": -9}},
+    {"device": "P-101", "x": 250, "y": 110, "w": 60, "h": 60, "label": {"at": "bottom"}},
+    {"device": "MMF-101", "x": 337, "y": 96, "w": 76, "h": 88, "label": {"at": "bottom"}},
+    {"device": "CF-102", "x": 440, "y": 96, "w": 76, "h": 88, "label": {"at": "bottom"}},
+    {"device": "DS-1", "x": 512, "y": 37, "w": 42, "h": 42, "label": {"at": "right", "dx": -6}},
+    {"device": "CF-201", "x": 560, "y": 110, "w": 60, "h": 60, "label": {"at": "bottom"}},
+    {"device": "P-201", "x": 643, "y": 108, "w": 64, "h": 64, "label": {"at": "bottom"}},
+    {"device": "RO-1", "x": 743, "y": 90, "w": 190, "h": 100, "label": {"at": "bottom", "dy": 2}},
+    {"device": "RJ-1", "x": 976, "y": 30, "w": 72, "h": 56, "label": {"at": "bottom", "dy": -6}},
+    {"device": "T2", "x": 30, "y": 320, "w": 110, "h": 130, "label": {"at": "bottom", "dy": -9}},
+    {"device": "P-301", "x": 155, "y": 355, "w": 60, "h": 60, "label": {"at": "bottom"}},
+    {"device": "DP-A", "x": 225, "y": 298, "w": 40, "h": 40, "label": {"at": "top", "dy": 6}},
+    {"device": "DP-B", "x": 300, "y": 298, "w": 40, "h": 40, "label": {"at": "top", "dy": 6}},
+    {"device": "DP-C", "x": 377, "y": 298, "w": 40, "h": 40, "label": {"at": "top", "dy": 6}},
+    {"device": "CF-301", "x": 420, "y": 355, "w": 60, "h": 60, "label": {"at": "bottom"}},
+    {"device": "UV-301", "x": 482, "y": 349, "w": 72, "h": 72, "label": {"at": "bottom", "dy": -14}},
+    {"device": "AT-401", "x": 823, "y": 293, "w": 50, "h": 50, "label": {"at": "top", "dy": 6}},
+    {"device": "XV-301", "x": 820, "y": 357, "w": 56, "h": 56, "label": {"at": "left", "dx": 8, "dy": 26}},
+    {"device": "T4", "x": 893, "y": 320, "w": 110, "h": 130, "label": {"at": "top", "dy": 9}},
+    {"device": "P-401", "x": 997, "y": 355, "w": 60, "h": 60, "label": {"at": "bottom"}},
+    {"device": "XV-402", "x": 925, "y": 448, "w": 46, "h": 46, "rotation": 90, "label": {"at": "right"}},
+    {"device": "T5", "x": 802, "y": 460, "w": 92, "h": 104, "label": {"at": "bottom", "dy": -6}},
+    {"device": "P-501", "x": 672, "y": 510, "w": 56, "h": 56, "flip": true, "label": {"at": "bottom"}},
+    {"device": "IX-501", "x": 528, "y": 502, "w": 64, "h": 72, "flip": true, "label": {"at": "top"}},
+    {"device": "AT-301", "x": 549, "y": 293, "w": 50, "h": 50, "label": {"at": "top", "dy": 6}},
+    {"device": "AT-302", "x": 629, "y": 293, "w": 50, "h": 50, "label": {"at": "top", "dy": 6}},
+    {"device": "AT-303", "x": 724, "y": 293, "w": 50, "h": 50, "label": {"at": "top", "dy": 6}}
+   ],
+   "connections": [
+    {"id": "C01", "kind": "pipe", "from": {"device": "BH-1", "port": "out"}, "to": {"device": "T1", "port": "left"}},
+    {"id": "C02", "kind": "pipe", "from": {"device": "T1", "port": "right"}, "to": {"device": "P-101", "port": "in"}, "state": {"follows": ["P-101"]}},
+    {"id": "C03", "kind": "pipe", "from": {"device": "P-101", "port": "out"}, "to": {"device": "MMF-101", "port": "in"}, "state": {"follows": ["P-101"]}},
+    {"id": "C04", "kind": "pipe", "from": {"device": "MMF-101", "port": "out"}, "to": {"device": "CF-102", "port": "in"}, "state": {"follows": ["P-101"]}},
+    {"id": "C05", "kind": "pipe", "from": {"device": "CF-102", "port": "out"}, "to": {"device": "CF-201", "port": "in"}, "state": {"follows": ["P-101"]}},
+    {"id": "C06", "kind": "signal", "from": {"device": "DS-1", "port": "bottom"}, "to": {"device": "CF-201", "port": "in"}, "route": [[533, 140]]},
+    {"id": "C07", "kind": "pipe", "from": {"device": "CF-201", "port": "out"}, "to": {"device": "P-201", "port": "in"}, "state": {"follows": ["P-201"]}},
+    {"id": "C08", "kind": "pipe", "from": {"device": "P-201", "port": "out"}, "to": {"device": "RO-1", "port": "in"}, "state": {"follows": ["P-201"]}},
+    {
+     "id": "C09",
+     "kind": "pipe",
+     "from": {"device": "RO-1", "port": "out"},
+     "to": {"device": "T2", "port": "top"},
+     "state": {"follows": ["P-201"]},
+     "route": [[985, 140], [985, 241], [85, 241]]
+    },
+    {"id": "C10", "kind": "pipe", "from": {"device": "RO-1", "port": "reject"}, "to": {"device": "RJ-1", "port": "in"}, "state": {"follows": ["P-201"]}},
+    {"id": "C11", "kind": "pipe", "from": {"device": "T2", "port": "right"}, "to": {"device": "P-301", "port": "in"}, "state": {"follows": ["P-301"]}},
+    {"id": "C12", "kind": "pipe", "from": {"device": "P-301", "port": "out"}, "to": {"device": "CF-301", "port": "in"}, "state": {"follows": ["P-301"]}},
+    {"id": "C13", "kind": "pipe", "from": {"device": "CF-301", "port": "out"}, "to": {"device": "UV-301", "port": "in"}, "state": {"follows": ["P-301"]}},
+    {"id": "C14", "kind": "pipe", "from": {"device": "UV-301", "port": "out"}, "to": {"device": "XV-301", "port": "in"}, "state": {"follows": ["P-301"]}},
+    {"id": "C15", "kind": "signal", "from": {"device": "DP-A", "port": "bottom"}, "to": {"device": "P-301", "port": "out"}, "route": [[245, 385]]},
+    {"id": "C16", "kind": "signal", "from": {"device": "DP-B", "port": "bottom"}, "to": {"device": "P-301", "port": "out"}, "route": [[320, 385]]},
+    {"id": "C17", "kind": "signal", "from": {"device": "DP-C", "port": "bottom"}, "to": {"device": "P-301", "port": "out"}, "route": [[397, 385]]},
+    {"id": "C18", "kind": "signal", "from": {"device": "AT-401", "port": "bottom"}, "to": {"device": "XV-301", "port": "top"}},
+    {
+     "id": "C19",
+     "kind": "pipe",
+     "from": {"device": "XV-301", "port": "out"},
+     "to": {"device": "T4", "port": "left"},
+     "state": {"follows": ["P-301", "XV-301"]}
+    },
+    {"id": "C20", "kind": "pipe", "from": {"device": "T4", "port": "right"}, "to": {"device": "P-401", "port": "in"}, "state": {"follows": ["P-401"]}},
+    {
+     "id": "C21",
+     "kind": "pipe",
+     "from": {"device": "XV-301", "port": "divert"},
+     "to": {"device": "T5", "port": "top"},
+     "state": {"follows": ["P-301"], "when": [{"tag": "XV-301.ZSD", "op": "=", "value": true}]}
+    },
+    {"id": "C22", "kind": "pipe", "from": {"device": "T4", "port": "bottom"}, "to": {"device": "XV-402", "port": "in"}, "state": {"follows": ["XV-402"]}},
+    {
+     "id": "C23",
+     "kind": "pipe",
+     "from": {"device": "XV-402", "port": "out"},
+     "to": {"device": "T5", "port": "left"},
+     "state": {"follows": ["XV-402"]},
+     "route": [[948, 512]]
+    },
+    {"id": "C24", "kind": "pipe", "from": {"device": "T5", "port": "out"}, "to": {"device": "P-501", "port": "in"}, "state": {"follows": ["P-501"]}},
+    {"id": "C25", "kind": "pipe", "from": {"device": "P-501", "port": "out"}, "to": {"device": "IX-501", "port": "in"}, "state": {"follows": ["P-501"]}},
+    {
+     "id": "C26",
+     "kind": "pipe",
+     "from": {"device": "IX-501", "port": "out"},
+     "to": {"device": "T1", "port": "top"},
+     "is_return": true,
+     "state": {"follows": ["P-501"]},
+     "route": [[20, 538], [20, 25], [175, 25]]
+    },
+    {"id": "C27", "kind": "signal", "from": {"device": "AT-301", "port": "bottom"}, "to": {"device": "UV-301", "port": "out"}, "route": [[574, 385]]},
+    {"id": "C28", "kind": "signal", "from": {"device": "AT-302", "port": "bottom"}, "to": {"device": "UV-301", "port": "out"}, "route": [[654, 385]]},
+    {"id": "C29", "kind": "signal", "from": {"device": "AT-303", "port": "bottom"}, "to": {"device": "UV-301", "port": "out"}, "route": [[749, 385]]}
+   ]
+  }
+ },
+ "packing": {
+  "doctype": "Plant Area",
+  "area_code": "packing",
+  "plant": "koyo-1",
+  "area_name": "Packing",
+  "area_type": "Area",
+  "description": "Ten sachet fillers",
+  "assigned_to": "Filling operator",
+  "also_here": ["Quality engineer", "Plant engineer", "Shift supervisor"],
+  "layout_version": 1,
+  "layout": {
+   "canvas": {"width": 540, "height": 340, "grid": 5},
+   "assets": [
+    {"device": "F1", "x": 108, "y": 51, "w": 58, "h": 58, "label": {"at": "bottom"}},
+    {"device": "F2", "x": 196, "y": 51, "w": 58, "h": 58, "label": {"at": "bottom"}},
+    {"device": "F3", "x": 284, "y": 51, "w": 58, "h": 58, "label": {"at": "bottom"}},
+    {"device": "F4", "x": 372, "y": 51, "w": 58, "h": 58, "label": {"at": "bottom"}},
+    {"device": "F5", "x": 460, "y": 51, "w": 58, "h": 58, "label": {"at": "bottom"}},
+    {"device": "F6", "x": 108, "y": 206, "w": 58, "h": 58, "label": {"at": "bottom"}},
+    {"device": "F7", "x": 196, "y": 206, "w": 58, "h": 58, "label": {"at": "bottom"}},
+    {"device": "F8", "x": 284, "y": 206, "w": 58, "h": 58, "label": {"at": "bottom"}},
+    {"device": "F9", "x": 372, "y": 206, "w": 58, "h": 58, "label": {"at": "bottom"}},
+    {"device": "F10", "x": 460, "y": 206, "w": 58, "h": 58, "label": {"at": "bottom"}}
+   ],
+   "connections": []
+  }
+ },
+ "power": {
+  "doctype": "Plant Area",
+  "area_code": "power",
+  "plant": "koyo-1",
+  "area_name": "Power",
+  "area_type": "Area",
+  "description": "Grid, generator, changeover switch and boards",
+  "assigned_to": "Electrical engineer",
+  "also_here": ["Plant engineer", "Shift supervisor"],
+  "layout_version": 1,
+  "layout": {
+   "canvas": {"width": 540, "height": 205, "grid": 5},
+   "assets": [
+    {"device": "GRID", "x": 18, "y": 20, "w": 56, "h": 56, "label": {"at": "bottom"}},
+    {"device": "EM-1", "x": 113, "y": 20, "w": 56, "h": 56, "label": {"at": "bottom"}},
+    {"device": "DT-1", "x": 13, "y": 105, "w": 70, "h": 70, "label": {"at": "bottom", "dy": -10}},
+    {"device": "GEN-1", "x": 109, "y": 108, "w": 64, "h": 64, "label": {"at": "bottom", "dy": -6}},
+    {"device": "ATS-1", "x": 208, "y": 52, "w": 84, "h": 84, "label": {"at": "bottom"}},
+    {"device": "DB-RO", "x": 332, "y": 9, "w": 52, "h": 52, "label": {"at": "right", "dx": -6}},
+    {"device": "DB-FILL", "x": 332, "y": 68, "w": 52, "h": 52, "label": {"at": "right", "dx": -6}},
+    {"device": "DB-AUX", "x": 332, "y": 127, "w": 52, "h": 52, "label": {"at": "right", "dx": -6}}
+   ],
+   "connections": [
+    {"id": "C01", "kind": "power", "from": {"device": "GRID", "port": "out"}, "to": {"device": "EM-1", "port": "in"}, "state": {"follows": ["GRID"]}},
+    {
+     "id": "C02",
+     "kind": "power",
+     "from": {"device": "EM-1", "port": "out"},
+     "to": {"device": "ATS-1", "port": "grid"},
+     "state": {"follows": ["EM-1"]},
+     "route": [[191, 48], [191, 76.5]]
+    },
+    {"id": "C03", "kind": "pipe", "from": {"device": "DT-1", "port": "out"}, "to": {"device": "GEN-1", "port": "in"}, "state": {"follows": ["GEN-1"]}},
+    {
+     "id": "C04",
+     "kind": "power",
+     "from": {"device": "GEN-1", "port": "out"},
+     "to": {"device": "ATS-1", "port": "generator"},
+     "state": {"follows": ["GEN-1"]},
+     "route": [[191, 140], [191, 111.5]]
+    },
+    {
+     "id": "C05",
+     "kind": "power",
+     "from": {"device": "ATS-1", "port": "out"},
+     "to": {"device": "DB-RO", "port": "left"},
+     "state": {"follows": ["DB-RO"]},
+     "route": [[321, 94], [321, 35]]
+    },
+    {
+     "id": "C06",
+     "kind": "power",
+     "from": {"device": "ATS-1", "port": "out"},
+     "to": {"device": "DB-FILL", "port": "left"},
+     "state": {"follows": ["DB-FILL"]},
+     "route": [[321, 94], [321, 94]]
+    },
+    {
+     "id": "C07",
+     "kind": "power",
+     "from": {"device": "ATS-1", "port": "out"},
+     "to": {"device": "DB-AUX", "port": "left"},
+     "state": {"follows": ["DB-AUX"]},
+     "route": [[321, 94], [321, 153]]
+    }
+   ]
+  }
+ }
+}

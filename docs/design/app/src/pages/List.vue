@@ -19,35 +19,42 @@ import PlantCards from '@/components/PlantCards.vue'
 import StoppedPlants from '@/components/StoppedPlants.vue'
 import { belowLg, belowXl, isPhone } from '@/composables/screen'
 import { listForm } from '@/data/forms'
+import { areaTitles } from '@/data/areas'
 import { anyLines, hasLines, titlesOf } from '@/data/productLines'
-import { passes, useListRows } from '@/data/lists'
+import { devicesIn, passes, useListRows } from '@/data/lists'
 import { plantById, plantOptions } from '@/data/plants'
-import { lists } from '@/lists'
-import { hasERPNext, user } from '@/stores/session'
+import { listOf } from '@/lists'
+import { hasERPNext, sees, user } from '@/stores/session'
 import { lastType } from '@/stores/views'
 import { exportCsv } from '@/utils/exportCsv'
 import { timeAgo } from '@/utils/format'
 
 // Every list in the portal is this page. What a list shows is its entry in
 // `lists/`, the way CRM's GenericList reads a DocType.
-const props = defineProps({ plant: { type: String, default: null }, viewType: { type: String, default: '' } })
+// With `embed` it is the body of that list inside another page, such as a tab of
+// the live page, with no header and only as a list.
+const props = defineProps({ plant: { type: String, default: null }, viewType: { type: String, default: '' }, embed: { type: String, default: null } })
 const route = useRoute()
 const router = useRouter()
+// Somebody who is given one plant sees that plant's records only, and nothing asks
+// them which: in the app Frappe's User Permission does it for every list.
+const only = computed(() => props.plant ?? user.value.plant)
 
 // The page header changes the view, the list holds the filters. So a type is
 // only a way to look at the same records: List, Kanban or Gantt.
-const list = computed(() => {
-  const { own, ...entry } = lists[route.meta.list]
-  return own && !hasERPNext.value ? { ...entry, ...own } : entry
-})
-const type = computed(() => [props.viewType, lastType[list.value.key]].find((t) => list.value.types.includes(t)) ?? list.value.types[0])
-watch([type, list], () => (lastType[list.value.key] = type.value), { immediate: true })
+const list = computed(() => listOf(props.embed ?? route.meta.list))
+const type = computed(() => props.embed ? 'list' : [props.viewType, lastType[list.value.key]].find((t) => list.value.types.includes(t)) ?? list.value.types[0])
+watch([type, list], () => !props.embed && (lastType[list.value.key] = type.value), { immediate: true })
 const openType = (viewType) => router.push({ name: route.name, params: { ...route.params, viewType } })
 
 const quick = ref({})
+// The one plant whose records show, if it is one: from the person or from the filter.
+const at = computed(() => only.value ?? (quick.value.plant || null))
 // Line shows only where a plant has more than one, and across plants it starts hidden.
-const lined = computed(() => (props.plant ? hasLines(props.plant) : anyLines()))
-const fields = computed(() => list.value.columns.filter((c) => !(props.plant && c.type === 'plant') && !(c.type === 'line' && !lined.value) && !(c.erp && !hasERPNext.value)).map((c) => (c.type === 'line' ? { ...c, hidden: !props.plant, options: titlesOf(props.plant ?? quick.value.plant) } : c.alone && !hasERPNext.value ? { ...c, label: c.alone } : c)))
+const lined = computed(() => (at.value ? hasLines(at.value) : anyLines()))
+// The devices the records of this list are about, at the plant in the filter.
+const deviceCodes = computed(() => devicesIn(list.value.key, at.value))
+const fields = computed(() => list.value.columns.filter((c) => !(only.value && c.type === 'plant') && !(c.type === 'line' && !lined.value) && !(c.erp && !hasERPNext.value)).map((c) => (c.key === 'device' && c.type !== 'link' ? { ...c, options: deviceCodes.value } : c.type === 'area' ? { ...c, options: areaTitles(at.value) } : c.type === 'line' ? { ...c, hidden: !at.value, options: titlesOf(at.value) } : c.alone && !hasERPNext.value ? { ...c, label: c.alone } : c)))
 const filterFields = computed(() => fields.value.filter((f) => !(onePlant.value && f.key === 'plant')))
 const sortable = computed(() => fields.value.filter((f) => f.type !== 'symbol'))
 const byKey = (key) => fields.value.find((f) => f.key === key)
@@ -65,6 +72,11 @@ const fitting = () => {
   const rest = all.filter((c) => !first.includes(c) && (left -= rem(c)) >= 0)
   return all.filter((c) => first.includes(c) || rest.includes(c)).map((c) => c.key)
 }
+// On a Kanban the columns are the statuses.
+const hiddenStatuses = ref([])
+watch(list, () => (hiddenStatuses.value = [...(list.value.kanban?.hidden ?? [])]), { immediate: true })
+const statuses = computed(() => Object.keys(byKey(list.value.status)?.theme ?? {}).map((key) => ({ key, label: key })))
+const shownStatuses = computed({ get: () => statuses.value.map((s) => s.key).filter((k) => !hiddenStatuses.value.includes(k)), set: (keys) => (hiddenStatuses.value = statuses.value.map((s) => s.key).filter((k) => !keys.includes(k))) })
 const shown = computed({ get: () => chosen.value ?? fitting(), set: (keys) => (chosen.value = keys) })
 
 const filters = ref([])
@@ -77,10 +89,11 @@ const reset = () => {
   const isQuick = (key) => quickFields.value.some((f) => f.key === key)
   quick.value = Object.fromEntries(link.filter(([key]) => isQuick(key)))
   filters.value = link.length ? link.filter(([key]) => !isQuick(key)).map(([key, value]) => ({ key, op: 'is', value })) : (list.value.filters ?? []).map((f) => ({ ...f }))
-  sort.value = [...(list.value.sort ?? [])]
+  // A link that asks for more than what is open gets the newest first.
+  sort.value = [...((link.length && list.value.sortAll) || list.value.sort || [])]
   chosen.value = null
 }
-watch([list, () => props.plant], reset, { immediate: true })
+watch([list, only], reset, { immediate: true })
 watch(() => route.query, () => fromLink().length && reset())
 const current = () => ({ type: type.value, quick: { ...quick.value }, filters: [...filters.value], sort: [...sort.value], shown: chosen.value && [...chosen.value] })
 const apply = (saved) => {
@@ -93,13 +106,13 @@ const apply = (saved) => {
 
 const applied = computed(() => [
   ...filters.value,
-  ...Object.entries(quick.value).filter(([, v]) => v).map(([key, value]) => ({ key, value, op: byKey(key)?.type && byKey(key).type !== 'title' ? 'is' : 'contains' })),
+  ...Object.entries(quick.value).filter(([, v]) => v).map(([key, value]) => ({ key, value, op: key === 'device' || byKey(key)?.type && byKey(key).type !== 'title' ? 'is' : 'contains' })),
 ])
 // Across plants a Kanban is one plant's board, and the list's own Plant filter
 // says which. It carries over from the list and back. With no plant chosen the
 // board shows nothing and asks for one; none is picked by default.
-const onePlant = computed(() => type.value === 'kanban' && !props.plant)
-const board = computed(() => props.plant ?? (quick.value.plant || null))
+const onePlant = computed(() => type.value === 'kanban' && !only.value)
+const board = computed(() => at.value)
 watch(onePlant, (now) => {
   if (!now) return
   const set = filters.value.find((f) => f.key === 'plant' && f.op === 'is')
@@ -112,15 +125,15 @@ const clear = () => {
   filters.value = []
 }
 
-const rows = useListRows({ list, plant: computed(() => props.plant), filters: applied, sort, all: computed(() => type.value === 'kanban' || type.value === 'gantt') })
+const rows = useListRows({ list, plant: only, filters: applied, sort, all: computed(() => type.value === 'kanban') })
 const allows = (key, value) => applied.value.filter((f) => f.key === key).every((f) => passes({ [key]: value }, f))
 const canMove = (row, to) => list.value.kanban.move(row, to, user.value)
 const moved = (row, values, to) => {
-  rows.update([row.name], values)
+  rows.update([row.key], values)
   toast.success(`${row[fields.value[0].key]} is now ${to}`)
 }
 const planned = (row, dates) => {
-  rows.update([row.name], dates)
+  rows.update([row.key], dates)
   toast.success(`${row[fields.value[0].key]} has new dates`)
 }
 const columns = computed(() => shown.value.map(byKey).filter(Boolean).map((c) => ({ ...c, align: c.align ?? 'left', width: c.width ?? 1 })))
@@ -133,41 +146,47 @@ const toggleSort = (c) => {
 const directionOf = (key) => sort.value.find((s) => s.key === key)?.direction
 
 const openRow = (row) => list.value.route?.(row)
-const crumbs = computed(() => {
-  const own = { label: list.value.title, route: { name: route.name, params: route.params } }
-  return props.plant
-    ? [{ label: plantById[props.plant].name, route: { name: 'Plant', params: { plant: props.plant } } }, own]
-    : [own]
-})
+const crumbs = computed(() => [{ label: list.value.title, route: { name: route.name, params: route.params } }])
 
 const create = computed(() => {
   const c = list.value.create
-  return c && (user.value.edits || c.everyone) && (!c.only || props.plant || (onePlant.value && board.value)) ? c : null
+  return c && (user.value.edits || c.everyone) ? c : null
 })
 const form = shallowRef(null)
+const formName = ref(null)
 const formOpen = ref(false)
-const createNow = () => (create.value.route ? router.push(create.value.route(props.plant)) : ((form.value = listForm(create.value.form, props.plant ?? (onePlant.value ? board.value : null))), (formOpen.value = true)))
-const download = (only) => {
-  const picked = rows.data.filter((r) => !only || only.includes(r.name))
+// A new record belongs to a plant: the one of the filter, or the one picked in the form.
+const formPlant = ref(null)
+const createNow = () => {
+  if (create.value.route) return router.push(create.value.route())
+  formPlant.value = at.value
+  formName.value = create.value.form
+  formOpen.value = true
+}
+watch([formName, formPlant, formOpen], ([name, plant, open]) => {
+  if (open) form.value = plant || create.value.noPlant ? listForm(name, plant) : { title: create.value.label, save: 'Create', sections: [] }
+})
+const download = (picks) => {
+  const picked = rows.data.filter((r) => !picks || picks.includes(r.key))
   exportCsv(`${list.value.key}.csv`, [columns.value.map((c) => c.label), ...picked.map((r) => columns.value.map((c) => (c.type === 'plant' ? plantById[r.plant]?.name : r[c.key]) ?? ''))])
 }
 const more = computed(() => [
   { label: 'Export', icon: 'lucide-download', onClick: () => download() },
-  ...(list.value.links ?? []).map(({ route: to, ...link }) => ({ ...link, onClick: () => router.push(to(props.plant)) })),
+  ...(list.value.links ?? []).map(({ route: to, ...link }) => ({ ...link, onClick: () => router.push(to(at.value)) })),
 ])
 const bulk = computed(() => (list.value.bulk ?? []).filter((b) => user.value.edits || b.everyone))
-const run = (action, names, clearPicked) => {
-  const fit = action.only ? rows.data.filter((r) => names.includes(r.name) && action.only(r)).map((r) => r.name) : names
+const run = (action, keys, clearPicked) => {
+  const fit = action.only ? rows.data.filter((r) => keys.includes(r.key) && action.only(r)).map((r) => r.key) : keys
   const count = (n) => `${n} ${n === 1 ? list.value.noun[0] : list.value.noun[1]}`
   if (action.values) rows.update(fit, action.values(user.value))
   // Some picked rows can't take it: a P1 alarm is never shelved.
-  if (fit.length < names.length) toast.info(`${action.done} ${count(fit.length)}`, { description: `Not possible for ${count(names.length - fit.length)}` })
+  if (fit.length < keys.length) toast.info(`${action.done} ${count(fit.length)}`, { description: `Not possible for ${count(keys.length - fit.length)}` })
   else toast.success(`${action.done} ${count(fit.length)}`)
   clearPicked()
 }
 const textOf = (row) => {
   const { text } = list.value.phone(row)
-  return !props.plant && list.value.quick[0] === 'plant' ? `${plantById[row.plant].name}, ${text}` : text
+  return !only.value && list.value.quick[0] === 'plant' ? `${plantById[row.plant].name}, ${text}` : text
 }
 const endOf = (row) => {
   const { end } = list.value.phone(row)
@@ -176,7 +195,7 @@ const endOf = (row) => {
 </script>
 
 <template>
-  <AppHeader :items="crumbs" :back="plant ? { name: 'Plant', params: { plant } } : null">
+  <AppHeader v-if="!embed" :items="crumbs" >
     <template v-if="list.types.length > 1" #view>
       <ViewSwitcher :list-key="list.key" :types="list.types" :type="type" :current="current" @open="openType" @apply="apply" />
     </template>
@@ -190,7 +209,7 @@ const endOf = (row) => {
     <StoppedPlants v-if="list.key === 'plants'" class="mx-3 mt-4 sm:mx-5" />
     <div class="flex items-start justify-between gap-2 px-3 pb-3 pt-4 sm:px-5">
       <template v-if="isPhone">
-        <ViewSwitcher v-if="list.types.length > 1 && list.phone" plain :list-key="list.key" :types="list.types" :type="type" :current="current" @open="openType" @apply="apply" />
+        <ViewSwitcher v-if="!embed && list.types.length > 1 && list.phone" plain :list-key="list.key" :types="list.types" :type="type" :current="current" @open="openType" @apply="apply" />
         <QuickFilters v-model="quick" :fields="[onePlant ? byKey('plant') : fields[0]]" class="flex-1" />
         <FilterButton v-model="filters" :fields="filterFields" />
       </template>
@@ -201,6 +220,7 @@ const endOf = (row) => {
           <FilterButton v-model="filters" :fields="filterFields" />
           <SortButton v-model="sort" :fields="sortable" />
           <ColumnsButton v-if="type === 'list'" v-model="shown" :fields="fields" @reset="chosen = null" />
+          <ColumnsButton v-else-if="type === 'kanban'" v-model="shownStatuses" :fields="statuses" free @reset="hiddenStatuses = [...(list.kanban.hidden ?? [])]" />
           <Dropdown :options="more" align="end">
             <Button icon="lucide-ellipsis" label="More" />
           </Dropdown>
@@ -251,10 +271,11 @@ const endOf = (row) => {
       :allows="allows"
       :move="canMove"
       :create="create"
+      v-model:hidden="hiddenStatuses"
       @update="moved"
       @create="createNow"
     />
-    <GanttView v-else-if="type === 'gantt'" :list="list" :rows="rows.data" :plant="plant" :edits="user.edits" @update="planned" />
+    <GanttView v-else-if="type === 'gantt'" :list="list" :rows="rows.data" :plant="at" :edits="user.edits" @update="planned" />
 
     <List v-else-if="isPhone" class="list-row-px-3" :columns="['minmax(0,1fr)', 'auto']">
       <FeedRows v-slot="{ item }" :items="rows.data">
@@ -280,7 +301,7 @@ const endOf = (row) => {
       :style="{ width: '100%', minWidth }"
       :columns="columns"
       :rows="rows.data"
-      row-key="name"
+      row-key="key"
       :options="{
         getRowRoute: list.route ? openRow : null,
         selectable: true,
@@ -304,7 +325,7 @@ const endOf = (row) => {
         </ListHeaderItem>
       </ListHeader>
       <ListRows class="flex-1">
-        <ListRow v-for="row in rows.data" :key="row.name" v-slot="{ column }" :row="row" class="mx-3 sm:mx-5">
+        <ListRow v-for="row in rows.data" :key="row.key" v-slot="{ column }" :row="row" class="mx-3 sm:mx-5">
           <ListRowItem :column="column" :row="row" :item="row[column.key]" :align="column.align">
             <ListValue :column="column" :row="row" />
           </ListRowItem>
@@ -321,12 +342,12 @@ const endOf = (row) => {
     </ListView>
 
     <ListFooter
-      v-if="rows.data?.length && (type === 'list' || type === 'cards')"
+      v-if="rows.data?.length && type !== 'kanban'"
       v-model="rows.pageLength"
       class="border-t border-outline-gray-1 px-3 py-2 sm:px-5"
       :options="{ rowCount: rows.data.length, totalCount: rows.total, pageLengthOptions: [20, 50, 100] }"
       @load-more="rows.loadMore()"
     />
   </div>
-  <FormDialog v-model:open="formOpen" :form="form" />
+  <FormDialog v-model:open="formOpen" v-model:plant="formPlant" :form="form" :plants="only || create?.noPlant ? null : plantOptions" />
 </template>

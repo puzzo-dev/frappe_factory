@@ -7,7 +7,7 @@ import { hasERPNext } from '@/stores/session'
 const f = (label, type, value, more = {}) => ({ label, type, value, ...more })
 const sel = (label, value, others = [], more = {}) => f(label, 'select', value, { options: [...new Set([value, ...others].filter(Boolean))], ...more })
 const need = { required: true }
-const roles = ['Machine Operator', 'Quality Inspector', 'Maintenance Technician', 'Floor Supervisor', 'Storekeeper']
+const roles = ['Machine Operator', 'Quality Inspector', 'Maintenance Technician', 'Floor Supervisor']
 const T = (columns, rows, more) => ({ columns, rows: rows.map((r) => ({ name: r[0], ...Object.fromEntries(columns.map((c, i) => [c.key, r[i]])), options: Object.fromEntries(columns.filter((c) => c.options).map((c) => [c.key, c.options])) })), ...more })
 
 const plants = {
@@ -16,24 +16,24 @@ const plants = {
 }
 // The ERPNext assets at each plant’s location. Every one can become a device: the
 // code on its plate and the icon that fits it are filled in, for a person to check.
-const A = (at, year, from, list) => list.map(([asset_name, asset_category, code, symbol], i) => ({ name: `ACC-ASS-${year}-${String(from + i).padStart(5, '0')}`, asset_name, asset_category, item_code: asset_name.replace(/ \d+$/, '').toUpperCase().replace(/ /g, '-'), location: at, status: 'Submitted', code, symbol }))
+const A = (at, year, from, list) => list.map(([asset_name, asset_category, code, symbol, area], i) => ({ name: `ACC-ASS-${year}-${String(from + i).padStart(5, '0')}`, asset_name, asset_category, item_code: asset_name.replace(/ \d+$/, '').toUpperCase().replace(/ /g, '-'), location: at, status: 'Submitted', code, symbol, area }))
 const assets = {
-  template: A('Abuja rice mill', 2026, 211, [['Intake pit', 'Tank', 'PIT', 'hopper'], ['Bucket elevator 1', 'Conveyor', 'E-1', 'bucket-elevator'], ['Pre-cleaner', 'Machine', 'PC-1', 'pre-cleaner'], ['Paddy silo 1', 'Tank', 'S-1', 'silo'], ['Destoner', 'Machine', 'DS-1', 'destoner'], ['Husker', 'Machine', 'H-1', 'husker'], ['Paddy separator', 'Machine', 'PS-1', 'paddy-separator'], ['Whitener 1', 'Machine', 'W-1', 'whitener'], ['Length grader', 'Machine', 'GR-1', 'grader'], ['Bagger', 'Machine', 'B-1', 'bagger'], ['Generator', 'Power', 'GEN-1', 'generator']]),
-  blank: A('Lagos bakery', 2026, 236, [['Flour silo', 'Tank', 'S-1', 'silo'], ['Spiral mixer 1', 'Machine', 'M1', 'machine-generic'], ['Spiral mixer 2', 'Machine', 'M2', 'machine-generic'], ['Deck oven 1', 'Machine', 'O1', 'machine-generic'], ['Deck oven 2', 'Machine', 'O2', 'machine-generic'], ['Deck oven 3', 'Machine', 'O3', 'machine-generic'], ['Cooling conveyor', 'Conveyor', 'CV-1', 'conveyor-belt'], ['Slicer and bagger', 'Machine', 'SL-1', 'bagger'], ['Metal detector', 'Machine', 'MD-1', 'machine-generic'], ['Generator', 'Power', 'GEN-1', 'generator']]),
+  template: A('Abuja rice mill', 2026, 211, [['Intake pit', 'Tank', 'PIT', 'hopper', 'Intake'], ['Bucket elevator 1', 'Conveyor', 'E-1', 'bucket-elevator', 'Intake'], ['Pre-cleaner', 'Machine', 'PC-1', 'pre-cleaner', 'Intake'], ['Paddy silo 1', 'Tank', 'S-1', 'silo', 'Intake'], ['Destoner', 'Machine', 'DS-1', 'destoner', 'Milling'], ['Husker', 'Machine', 'H-1', 'husker', 'Milling'], ['Paddy separator', 'Machine', 'PS-1', 'paddy-separator', 'Milling'], ['Whitener 1', 'Machine', 'W-1', 'whitener', 'Milling'], ['Length grader', 'Machine', 'GR-1', 'grader', 'Milling'], ['Bagger', 'Machine', 'B-1', 'bagger', 'Bagging'], ['Generator', 'Power', 'GEN-1', 'generator', 'Power']]),
+  blank: A('Lagos bakery', 2026, 236, [['Flour silo', 'Tank', 'S-1', 'silo', 'Dough room'], ['Spiral mixer 1', 'Machine', 'M1', 'machine-generic', 'Dough room'], ['Spiral mixer 2', 'Machine', 'M2', 'machine-generic', 'Dough room'], ['Deck oven 1', 'Machine', 'O1', 'machine-generic', 'Ovens'], ['Deck oven 2', 'Machine', 'O2', 'machine-generic', 'Ovens'], ['Deck oven 3', 'Machine', 'O3', 'machine-generic', 'Ovens'], ['Cooling conveyor', 'Conveyor', 'CV-1', 'conveyor-belt', 'Packing'], ['Slicer and bagger', 'Machine', 'SL-1', 'bagger', 'Packing'], ['Metal detector', 'Machine', 'MD-1', 'machine-generic', 'Packing'], ['Generator', 'Power', 'GEN-1', 'generator', 'Power']]),
 }
 const icons = Object.values(symbols).filter((x) => x.status === 'Published' && x.symbol_code !== 'junction').map((x) => ({ label: x.symbol_name, value: x.symbol_code })).sort((a, b) => a.label.localeCompare(b.label))
 // Without ERPNext nobody has listed the machines yet, so rows are typed in.
 const machineTable = () => ({
-  columns: [{ key: 'title', label: 'Machine or sensor', type: 'input', width: 1.6, phone: true }, { key: 'code', label: 'Code', type: 'input', width: 1, phone: true }, { key: 'place', label: 'Location', type: 'input', width: 1.2 }, { key: 'symbol', label: 'Icon', type: 'select', options: icons, width: 1.3 }],
+  columns: [{ key: 'title', label: 'Machine or sensor', type: 'input', width: 1.6, phone: true }, { key: 'code', label: 'Code', type: 'input', width: 1, phone: true }, { key: 'area', label: 'Area', type: 'input', width: 1.1 }, { key: 'place', label: 'Location', type: 'input', width: 1.2 }, { key: 'symbol', label: 'Icon', type: 'select', options: icons, width: 1.3 }],
   remove: true,
-  rows: [['Main machine', 'M-1', '', 'machine-generic']].map(([title, code, place, symbol]) => ({ name: code, title, code, place, symbol, options: { symbol: icons } })),
+  rows: [['Main machine', 'M-1', 'Process', '', 'machine-generic']].map(([title, code, area, place, symbol]) => ({ name: code, title, code, area, place, symbol, options: { symbol: icons } })),
 })
 const deviceTable = (list) => ({
   // A device is one ERPNext asset, so a row can be taken out here but not made up.
   add: false,
-  columns: [{ key: 'title', label: 'Asset in ERPNext', type: 'symbol', width: 1.6, phone: true }, { key: 'name', label: 'Asset ID', width: 1.2 }, { key: 'code', label: 'Code', type: 'input', width: 1, phone: true }, { key: 'symbol', label: 'Icon', type: 'select', width: 1.3 }],
+  columns: [{ key: 'title', label: 'Asset in ERPNext', type: 'symbol', width: 1.6, phone: true }, { key: 'name', label: 'Asset ID', width: 1.2 }, { key: 'code', label: 'Code', type: 'input', width: 1, phone: true }, { key: 'area', label: 'Area', type: 'input', width: 1.1 }, { key: 'symbol', label: 'Icon', type: 'select', width: 1.3 }],
   remove: true,
-  rows: list.map((a) => ({ name: a.name, title: a.asset_name, code: a.code, symbol: a.symbol, asset: a, options: { symbol: icons } })),
+  rows: list.map((a) => ({ name: a.name, title: a.asset_name, code: a.code, area: a.area, symbol: a.symbol, asset: a, options: { symbol: icons } })),
 })
 
 const positions = T(
@@ -42,11 +42,11 @@ const positions = T(
   { move: true },
 )
 const people = ['Oven operator', 'Quality engineer', 'Mixer operator', 'Packer', 'Plant engineer', 'Shift supervisor']
-const fails = ['Batch held', 'Supervisor called', 'Packing held', 'Goes to the handover', 'Nothing more']
+const fails = ['Batch held', 'Supervisor called', 'Packing held', 'Opens a job', 'Nothing more']
 const kinds = ['Measure', 'Weigh or count', 'Look and judge', 'Record', 'Round']
 const checks = T(
   [{ key: 'title', label: 'Name', type: 'input', width: 1.2 }, { key: 'kind', label: 'Kind', type: 'select', options: kinds, width: 1 }, { key: 'limits', label: 'Passes when', type: 'input', width: 1.2 }, { key: 'often', label: 'How often', type: 'input', width: 1.2 }, { key: 'who', label: 'Position', type: 'select', options: people, width: 1.1 }, { key: 'fail', label: 'If it fails', type: 'select', options: fails, width: 1.1 }],
-  [['Core temperature', 'Measure', '93 to 98 °C', '3 loaves each batch', 'Oven operator', 'Batch held'], ['Loaf weight', 'Weigh or count', '490 to 520 g', '10 loaves each batch', 'Quality engineer', 'Batch held'], ['Crust and shape', 'Look and judge', 'Even color, no split', '3 loaves each batch', 'Oven operator', 'Supervisor called'], ['Metal detector', 'Look and judge', 'Test piece rejected', 'Every 2 h', 'Quality engineer', 'Packing held'], ['Burnt loaves', 'Record', 'Oven, cause, count', 'When it happens', 'Oven operator', 'Nothing more'], ['Clean-down', 'Round', '9 points', 'End of each shift', 'Mixer operator', 'Goes to the handover']],
+  [['Core temperature', 'Measure', '93 to 98 °C', '3 loaves each batch', 'Oven operator', 'Batch held'], ['Loaf weight', 'Weigh or count', '490 to 520 g', '10 loaves each batch', 'Quality engineer', 'Batch held'], ['Crust and shape', 'Look and judge', 'Even color, no split', '3 loaves each batch', 'Oven operator', 'Supervisor called'], ['Metal detector', 'Look and judge', 'Test piece rejected', 'Every 2 h', 'Quality engineer', 'Packing held'], ['Burnt loaves', 'Record', 'Oven, cause, count', 'When it happens', 'Oven operator', 'Nothing more'], ['Clean-down', 'Round', '9 points', 'End of each shift', 'Mixer operator', 'Opens a job']],
 )
 const kiosks = [
   { name: 'ovens', title: 'Ovens', positions: 'Oven operator, Shift supervisor', blocks: ['Ovens O1, O2, O3', 'Loaves baked', 'Checks', 'Log burnt loaves', 'Report a fault', 'Call supervisor'] },
@@ -100,10 +100,10 @@ export function sampleNewPlant(type) {
       : []),
     { value: 'box', label: 'Edge tool', title: 'What reads the machines?', text: 'Both give Frappe Factory the same devices, tags and alarms. You can change it later under Plant settings, Connector.', sections: [{ label: 'Edge tool', choices: { value: 'OpsEdge', options: edgeTools } }, { label: 'Where Frappe Factory runs', choices: { value: 'box', options: places() } }] },
     { value: 'devices', label: 'Devices', title: 'What stands there?', ...(erp
-      ? { text: 'These are the assets ERPNext has at this location. Each one you keep becomes a device, with a code and an icon. What reads it is linked later, on the device.', sections: [{ label: 'Devices', table: deviceTable(assets[type]) }] }
-      : { text: 'Add each machine and sensor, with the code on its plate and an icon. Maker and serial number go on the device later, and so does what reads it.', sections: [{ label: 'Devices', add: 'Add a machine', table: machineTable() }] }) },
-    { value: 'layout', label: 'Layout', title: 'Start the layout', text: 'A layout holds the plant’s own devices and the connections between them. You can change it any time.', sections: [{ choices: { value: 'place', options: [
-      { value: 'place', label: 'Place every device', description: 'All of them on one drawing, in the order of the last step. You move them and join them with connections.' },
+      ? { text: 'These are the assets ERPNext has at this location. Each one you keep becomes a device, with a code, an icon and the area it stands in. Each area gets a drawing of its own and somebody who looks after it. What reads a device is linked later.', sections: [{ label: 'Devices', table: deviceTable(assets[type]) }] }
+      : { text: 'Add each machine and sensor, with the code on its plate, the area it stands in and an icon. Maker and serial number go on the device later, and so does what reads it.', sections: [{ label: 'Devices', add: 'Add a machine', table: machineTable() }] }) },
+    { value: 'layout', label: 'Layout', title: 'Start the layout', text: 'Each area has a drawing with its own devices and the connections between them, and the whole plant shows them together. You can change it any time.', sections: [{ choices: { value: 'place', options: [
+      { value: 'place', label: 'Place every device', description: 'Each one on the drawing of its area, in the order of the last step. You move them and join them with connections.' },
       { value: 'flow', label: 'Draw it from the process flow', description: 'First say which device feeds which. The layout is then drawn from that.' },
       { value: 'blank', label: 'Start blank', description: 'Draw it later by hand.' },
     ] } }] },

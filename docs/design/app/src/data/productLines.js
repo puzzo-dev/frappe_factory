@@ -39,7 +39,7 @@ export const servesLine = (plant, code, text) => {
   const titles = byDevice(plant, text)
   return !titles.length || titles.includes(linesOf(plant).find((l) => l.code === code)?.title)
 }
-const first = { production: (r) => byWorkstation(r.plant, r.line), jobCards: (r) => byWorkstation(r.plant, r.workstation), downtime: (r) => byDevice(r.plant, r.where), alarms: (r) => byDevice(r.plant, r.source), interlocks: (r) => byDevice(r.plant, r.source), maintenance: (r) => byDevice(r.plant, r.machine), devices: (r) => byDevice(r.plant, r.name), tags: (r) => byDevice(r.plant, r.device), trips: (r) => byDevice(r.plant, sampleLists.interlocks.find((i) => r.interlock.startsWith(i.name))?.source) }
+const first = { production: (r) => byWorkstation(r.plant, r.line), jobCards: (r) => byWorkstation(r.plant, r.workstation), rejects: (r) => byDevice(r.plant, r.device), faults: (r) => byDevice(r.plant, r.device), downtime: (r) => byDevice(r.plant, r.where), alarms: (r) => byDevice(r.plant, r.source), interlocks: (r) => byDevice(r.plant, r.source), maintenance: (r) => byDevice(r.plant, r.machine), devices: (r) => byDevice(r.plant, r.name), tags: (r) => byDevice(r.plant, r.device), trips: (r) => byDevice(r.plant, sampleLists.interlocks.find((i) => r.interlock.startsWith(i.name))?.source) }
 export function lineOf(list, row) {
   if (!hasLines(row.plant)) return ''
   if (row.product_line) return row.product_line

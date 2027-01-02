@@ -46,11 +46,30 @@ export function pathOf(connection, itemOf, symbolOf) {
   return points.map(({ x, y }) => [x, y])
 }
 
+// The part of a path inside a drawing of this size, from its end that is in it, and
+// where it leaves. A path that stays inside is returned whole.
+export function within(points, { width, height }) {
+  const inside = ([x, y]) => x >= 0 && x <= width && y >= 0 && y <= height
+  const back = !inside(points[0])
+  const from = back ? [...points].reverse() : points
+  const kept = [from[0]]
+  let edge = null
+  for (const p of from.slice(1)) {
+    if (inside(p)) { kept.push(p); continue }
+    const [a, b] = kept.at(-1)
+    const [x, y] = [Math.max(0, Math.min(p[0], width)), Math.max(0, Math.min(p[1], height))]
+    edge = { x, y, side: p[0] < 0 ? 'left' : p[0] > width ? 'right' : p[1] < 0 ? 'top' : 'bottom' }
+    if (a !== x || b !== y) kept.push([x, y])
+    break
+  }
+  return { points: back ? kept.reverse() : kept, edge }
+}
+
 export const line = (points) => 'M' + points.map(([x, y]) => `${x} ${y}`).join(' L')
 const legs = (points) => points.slice(1).map((b, i) => [points[i], b, Math.abs(points[i][0] - b[0]) + Math.abs(points[i][1] - b[1])])
 const at = ([a, b, size]) => ({ x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, u: (b[0] - a[0]) / (size || 1), v: (b[1] - a[1]) / (size || 1) })
 // An arrow halfway the longest leg, and one more where a long way ends.
-export function arrows(points, s = 4.5) {
+export function arrows(points, s = 6) {
   const all = legs(points)
   const longest = [...all].sort((p, q) => q[2] - p[2])[0]
   if (!longest || longest[2] < 14) return ''

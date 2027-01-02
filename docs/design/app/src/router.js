@@ -1,90 +1,93 @@
 import { createMemoryHistory, createRouter, createWebHistory } from 'vue-router'
 import { homeFor } from '@/stores/session'
 import { openBox } from '@/data/edge'
+import { plantOf } from '@/data/records'
 import { openSettings } from '@/stores/settings'
 import { offline } from '@/utils/preview'
 
 // Every list is the same page; `list` names its entry in `lists/`. The view
-// type is in the path, as in CRM: /plants/koyo-1/production/view/kanban.
-const list = (path, name, list, scope) => ({
+// type is in the path, as in CRM: /production/view/kanban. A DocType has one list,
+// for every plant: a plant's own records are that list with its Plant filter set.
+const list = (path, name, list) => ({
   path: `${path}/view/:viewType?`,
   alias: path,
   name,
   component: () => import('@/pages/List.vue'),
   props: true,
-  meta: { list, scope, scroll: false },
+  meta: { list, scroll: false },
 })
 
-// A record's page. The panel and the tabs scroll by themselves.
-const record = (path, name, component, title, parent) => ({ path, name, component, props: true, meta: { title, parent, scope: 'plant', scroll: false } })
-// The same for a record that belongs to the company and not to one plant.
-const company = (...args) => ({ ...record(...args), meta: { ...record(...args).meta, scope: undefined } })
+// A record's page. The panel and the tabs scroll by themselves. `parent` is its list.
+const record = (path, name, component, title, parent) => ({ path, name, component, props: true, meta: { title, parent, record: true, scroll: false } })
+// One whose name is enough to find it. The plant is a field of the record.
+const named = (path, id, name, component, title, parent, from) => ({ ...record(path, name, component, title, parent), props: ({ params }) => ({ ...params, plant: plantOf(from, params[id]) }) })
+// A Device and a Plant Tag are named {plant}-{code}, since two plants can both have a P-101.
+// A plant's name is in small letters and a code starts with a capital one.
+const own = ':plant([a-z0-9-]+?)-'
 
 const routes = [
   { path: '/', redirect: () => homeFor() },
   { path: '/dashboard', name: 'Dashboard', component: () => import('@/pages/Dashboard.vue'), meta: { title: 'Dashboard' } },
+
   list('/plants', 'Plants', 'plants'),
-  { path: '/plants/new', name: 'AddPlant', component: () => import('@/pages/NewPlant.vue'), meta: { title: 'New plant', scroll: false } },
+  { path: '/plants/new', name: 'AddPlant', component: () => import('@/pages/NewPlant.vue'), meta: { title: 'New plant', parent: 'Plants', scroll: false } },
   { path: '/plants/new/kiosks/:kiosk', name: 'NewPlantKiosk', component: () => import('@/pages/KioskEdit.vue'), props: true, meta: { title: 'Kiosk builder', parent: 'Plants', scroll: false } },
-  {
-    path: '/plants/:plant',
-    name: 'Plant',
-    component: () => import('@/pages/Plant.vue'),
-    props: true,
-    meta: { title: 'Plant', scope: 'plant', scroll: false },
-  },
-  // The record behind it: the fields of the Plant, its layout among them.
-  record('/plants/:plant/details', 'PlantRecord', () => import('@/pages/records/Plant.vue'), 'Plant details'),
-  list('/alarms', 'Alarms', 'alarms'),
-  list('/trips', 'Trips', 'trips'),
-  list('/production', 'Production', 'production'),
-  list('/work-orders', 'WorkOrders', 'workOrders'),
-  list('/downtime', 'Downtime', 'downtime'),
-  list('/holds', 'Holds', 'holds'),
-  list('/maintenance', 'Maintenance', 'maintenance'),
-  list('/kiosks', 'Kiosks', 'kiosks'),
-  list('/positions', 'Positions', 'positions'),
-  list('/interlocks', 'Interlocks', 'interlocks'),
-  list('/symbols', 'Symbols', 'symbols'),
-  { path: '/settings', name: 'Settings', component: { render: () => null } },
-  list('/plants/:plant/alarms', 'PlantAlarms', 'alarms', 'plant'),
-  list('/plants/:plant/trips', 'PlantTrips', 'trips', 'plant'),
-  record('/plants/:plant/trips/:trip', 'Trip', () => import('@/pages/records/Trip.vue'), 'Interlock trip', 'PlantTrips'),
-  list('/plants/:plant/handovers', 'PlantHandovers', 'handovers', 'plant'),
-  record('/plants/:plant/alarms/:alarm', 'Alarm', () => import('@/pages/records/Alarm.vue'), 'Alarm', 'PlantAlarms'),
-  record('/plants/:plant/holds/:hold', 'Hold', () => import('@/pages/records/Hold.vue'), 'Quality hold', 'PlantHolds'),
-  record('/plants/:plant/production/:run', 'Run', () => import('@/pages/records/Run.vue'), 'Production run', 'PlantProduction'),
-  record('/plants/:plant/downtime/:stop', 'Stop', () => import('@/pages/records/Stop.vue'), 'Machine stop', 'PlantDowntime'),
-  record('/plants/:plant/jobs/:job', 'Job', () => import('@/pages/records/Job.vue'), 'Maintenance job', 'PlantMaintenance'),
-  record('/plants/:plant/devices/:device', 'Device', () => import('@/pages/records/Device.vue'), 'Device', 'PlantDevices'),
-  record('/plants/:plant/tags/:tag', 'Tag', () => import('@/pages/records/Tag.vue'), 'Tag', 'PlantTags'),
-  company('/positions/:position', 'Position', () => import('@/pages/records/Position.vue'), 'Position', 'Positions'),
-  company('/positions/compare/:title', 'PositionCompare', () => import('@/pages/PositionCompare.vue'), 'Compare plants', 'Positions'),
-  company('/symbols/:symbol', 'Symbol', () => import('@/pages/records/Symbol.vue'), 'Symbol', 'Symbols'),
-  list('/plants/:plant/holds', 'PlantHolds', 'holds', 'plant'),
-  list('/plants/:plant/production', 'PlantProduction', 'production', 'plant'),
-  list('/plants/:plant/work-orders', 'PlantWorkOrders', 'workOrders', 'plant'),
-  record('/plants/:plant/work-orders/:order', 'WorkOrder', () => import('@/pages/records/WorkOrder.vue'), 'Work order', 'PlantWorkOrders'),
-  list('/plants/:plant/job-cards', 'PlantJobCards', 'jobCards', 'plant'),
-  list('/plants/:plant/downtime', 'PlantDowntime', 'downtime', 'plant'),
-  list('/plants/:plant/maintenance', 'PlantMaintenance', 'maintenance', 'plant'),
-  record('/plants/:plant/resources', 'PlantResources', () => import('@/pages/Resources.vue'), 'Resources'),
-  record('/plants/:plant/resources/:item', 'Resource', () => import('@/pages/records/Resource.vue'), 'Stock item', 'PlantResources'),
-  record('/plants/:plant/trends', 'PlantTrends', () => import('@/pages/Trends.vue'), 'Trends'),
-  record('/plants/:plant/handover/:handover?', 'PlantHandover', () => import('@/pages/records/Handover.vue'), 'Shift handover'),
-  list('/plants/:plant/devices', 'PlantDevices', 'devices', 'plant'),
-  list('/plants/:plant/tags', 'PlantTags', 'tags', 'plant'),
-  list('/plants/:plant/interlocks', 'PlantInterlocks', 'interlocks', 'plant'),
-  list('/plants/:plant/config-versions', 'PlantVersions', 'versions', 'plant'),
-  record('/plants/:plant/flow', 'PlantFlow', () => import('@/pages/Flow.vue'), 'Process flow'),
-  // The editor of the Plant's JSON field `layout`, opened on one drawing.
-  record('/plants/:plant/layout/:layout', 'Layout', () => import('@/pages/LayoutEditor.vue'), 'Layout', 'PlantRecord'),
-  list('/plants/:plant/symbols', 'PlantSymbols', 'symbols', 'plant'),
+  // The Plant: its live tabs, its areas, its fields and what links to it. The two
+  // under it edit the plant's own JSON fields, `layout` and the flow behind it.
+  record('/plants/:plant', 'Plant', () => import('@/pages/Plant.vue'), 'Plant', 'Plants'),
+  record('/plants/:plant/layout/:layout', 'Layout', () => import('@/pages/LayoutEditor.vue'), 'Layout', 'Plants'),
+  record('/plants/:plant/flow', 'PlantFlow', () => import('@/pages/Flow.vue'), 'Process flow', 'Plants'),
   { path: '/plants/:plant/settings', name: 'PlantSettings', component: { render: () => null } },
-  list('/plants/:plant/kiosks', 'PlantKiosks', 'kiosks', 'plant'),
-  record('/plants/:plant/kiosks/:kiosk', 'KioskRecord', () => import('@/pages/records/Kiosk.vue'), 'Kiosk', 'PlantKiosks'),
+
+  list('/work-orders', 'WorkOrders', 'workOrders'),
+  named('/work-orders/:order', 'order', 'WorkOrder', () => import('@/pages/records/WorkOrder.vue'), 'Work order', 'WorkOrders', 'workOrders'),
+  // Items and BOMs are ERPNext's. The app has its own only where ERPNext isn't linked.
+  list('/items', 'Items', 'items'),
+  record('/items/:item', 'Item', () => import('@/pages/records/Item.vue'), 'Item', 'Items'),
+  list('/boms', 'Boms', 'boms'),
+  record('/boms/:bom', 'Bom', () => import('@/pages/records/Bom.vue'), 'BOM', 'Boms'),
+  list('/job-cards', 'JobCards', 'jobCards'),
+  named('/job-cards/:card', 'card', 'JobCard', () => import('@/pages/records/JobCard.vue'), 'Job card', 'JobCards', 'jobCards'),
+  list('/production', 'Production', 'production'),
+  named('/production/:run', 'run', 'Run', () => import('@/pages/records/Run.vue'), 'Production run', 'Production', 'production'),
+  list('/rejects', 'Rejects', 'rejects'),
+  named('/rejects/:reject', 'reject', 'Reject', () => import('@/pages/records/Reject.vue'), 'Reject', 'Rejects', 'rejects'),
+  list('/holds', 'Holds', 'holds'),
+  named('/holds/:hold', 'hold', 'Hold', () => import('@/pages/records/Hold.vue'), 'Quality hold', 'Holds', 'holds'),
+  list('/shift-assignments', 'ShiftAssignments', 'shifts'),
+  record('/shift-assignments/:assignment', 'ShiftAssignment', () => import('@/pages/records/ShiftAssignment.vue'), 'Shift assignment', 'ShiftAssignments'),
+
+  list('/alarms', 'Alarms', 'alarms'),
+  named('/alarms/:alarm', 'alarm', 'Alarm', () => import('@/pages/records/Alarm.vue'), 'Alarm', 'Alarms', 'alarms'),
+  list('/trips', 'Trips', 'trips'),
+  named('/trips/:trip', 'trip', 'Trip', () => import('@/pages/records/Trip.vue'), 'Interlock trip', 'Trips', 'trips'),
+  list('/faults', 'Faults', 'faults'),
+  named('/faults/:fault', 'fault', 'Fault', () => import('@/pages/records/Fault.vue'), 'Fault', 'Faults', 'faults'),
+  list('/downtime', 'Downtime', 'downtime'),
+  named('/downtime/:stop', 'stop', 'Stop', () => import('@/pages/records/Stop.vue'), 'Machine stop', 'Downtime', 'downtime'),
+  list('/maintenance', 'Maintenance', 'maintenance'),
+  named('/maintenance/:job', 'job', 'Job', () => import('@/pages/records/Job.vue'), 'Maintenance job', 'Maintenance', 'maintenance'),
+
+  list('/devices', 'Devices', 'devices'),
+  { ...record(`/devices/${own}:device([A-Z].*)`, 'Device', () => import('@/pages/records/Device.vue'), 'Device', 'Devices'), sensitive: true },
+  list('/tags', 'Tags', 'tags'),
+  { ...record(`/tags/${own}:tag([A-Z].*)`, 'Tag', () => import('@/pages/records/Tag.vue'), 'Tag', 'Tags'), sensitive: true },
+  list('/kiosks', 'Kiosks', 'kiosks'),
+  named('/kiosks/:kiosk', 'kiosk', 'KioskRecord', () => import('@/pages/records/Kiosk.vue'), 'Kiosk', 'Kiosks', 'kiosks'),
   // The builder of the Kiosk's JSON field `blocks`.
-  record('/plants/:plant/kiosks/:kiosk/screen', 'KioskBuilder', () => import('@/pages/KioskEdit.vue'), 'Kiosk screen', 'PlantKiosks'),
+  named('/kiosks/:kiosk/screen', 'kiosk', 'KioskBuilder', () => import('@/pages/KioskEdit.vue'), 'Kiosk screen', 'Kiosks', 'kiosks'),
+  list('/positions', 'Positions', 'positions'),
+  record('/positions/:position', 'Position', () => import('@/pages/records/Position.vue'), 'Position', 'Positions'),
+  record('/positions/compare/:title', 'PositionCompare', () => import('@/pages/PositionCompare.vue'), 'Compare plants', 'Positions'),
+  list('/interlocks', 'Interlocks', 'interlocks'),
+  // An interlock is an Alarm Definition that trips.
+  named('/interlocks/:interlock', 'interlock', 'Interlock', () => import('@/pages/records/Interlock.vue'), 'Interlock', 'Interlocks', 'interlocks'),
+  list('/config-versions', 'Versions', 'versions'),
+  record(`/config-versions/${own}:version(v\\d+)`, 'Version', () => import('@/pages/records/Version.vue'), 'Config version', 'Versions'),
+  list('/symbols', 'Symbols', 'symbols'),
+  record('/symbols/:symbol', 'Symbol', () => import('@/pages/records/Symbol.vue'), 'Symbol', 'Symbols'),
+  { path: '/settings', name: 'Settings', component: { render: () => null } },
+
   { path: '/login', name: 'Login', component: () => import('@/pages/Login.vue'), meta: { title: 'Log in', shell: false } },
   { path: '/kiosk', name: 'KioskOpen', component: () => import('@/pages/KioskOpen.vue'), meta: { title: 'Open a kiosk', shell: false } },
   { path: '/kiosk/:kiosk', name: 'Kiosk', component: () => import('@/pages/Kiosk.vue'), props: true, meta: { title: 'Kiosk', shell: false } },
@@ -100,6 +103,7 @@ const routes = [
   { path: '/edge/readings', name: 'EdgeStorage', component: () => import('@/pages/edge/Storage.vue'), meta: { title: 'OpsEdge', shell: false } },
   { path: '/edge/pairing', name: 'EdgePair', component: () => import('@/pages/edge/Pair.vue'), meta: { title: 'OpsEdge', shell: false } },
   { path: '/edge/logs', name: 'EdgeLogs', component: () => import('@/pages/edge/Logs.vue'), meta: { title: 'OpsEdge', shell: false } },
+  { path: '/:path(.*)*', name: 'NotFound', component: () => import('@/pages/NotFound.vue'), meta: { title: 'Page not found' } },
 ]
 
 export const router = createRouter({

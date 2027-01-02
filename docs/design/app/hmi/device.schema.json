@@ -17,6 +17,7 @@
     "symbol_version": {"type": "integer", "minimum": 1},
     "label": {"description": "A short name for drawings. Its code when empty.", "type": "string"},
     "part_of": {"type": "string", "pattern": "^[A-Za-z0-9-]+$", "description": "The device it stands inside, such as the house of a fan."},
+    "area": {"type": "string", "pattern": "^[a-z0-9-]+$", "description": "Link to Plant Area: the area it stands in, whether it is drawn or not. Its tags, alarms, faults and stops belong to that area. Empty until somebody says."},
     "lines": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "The product lines it works for, on a plant with more than one. Empty when it serves them all, like a boiler or a generator."},
     "edge_device": {
      "description": "The device on the plant's edge box that gives its values. Its protocol, address and registers are set up there, in OpsEdge, never here. Empty when it has no signal.",
@@ -75,6 +76,7 @@
          "text": {"type": "string"},
          "show_state": {"description": "Shows the state in words.", "const": true},
          "slot": {"description": "`center`, `right` or a slot of the symbol. Without one it stands under the label.", "type": "string"},
+         "detail": {"description": "Shown on the drawing of its area, not on the whole plant.", "const": true},
          "prefix": {"type": "string"},
          "unit": {"type": "string"},
          "decimals": {"type": "integer", "minimum": 0, "maximum": 4},

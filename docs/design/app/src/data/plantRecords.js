@@ -5,8 +5,9 @@
 // Process Template; nothing links it to the template after that.
 import { addDevice } from '@/data/devices'
 import { withParts } from '@/data/recordParts'
-import { assetsOfPlant, devicesOfPlant, plantDocs, tagsOfPlant } from '@/data/hmi'
+import { areaMap, areasFor, assetsOfPlant, devicesOfPlant, plantDocs, tagsOfPlant } from '@/data/hmi'
 import { kiosks } from '@/data/kiosks'
+import { addArea } from '@/data/layouts'
 import { linesOf, setLines } from '@/data/productLines'
 import { plantById, plants } from '@/sample/plants'
 import { kioskRow, sampleLists } from '@/sample/lists'
@@ -27,18 +28,20 @@ const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
 // ERPNext assets at its location, `devices` the ones a person gave a code and an
 // icon, and `layout` is the JSON field.
 export const runsOn = (where, erp = true) => (erp ? { box: 'Own box, ERPNext on another site', both: 'Own box, with ERPNext on it', site: 'On the ERPNext site' } : { box: 'Own box', site: 'On your own Frappe site' })[where]
-export function addPlant(doc, { assets = [], devices = [], lines = [] } = {}) {
+export function addPlant(doc, { assets = [], devices = [], lines = [], areas = [] } = {}) {
   let id = slug(doc.plant_name)
   for (let n = 2; plantDocs[id]; n++) id = `${slug(doc.plant_name)}-${n}`
   const status = 'Connecting'
-  const drawings = (doc.layout?.drawings ?? []).map((d) => ({ ...d, name: `${id}-${slug(d.title)}` }))
-  plantDocs[id] = { doctype: 'Plant', pinned_tags: [], shift_numbers: ['Good output', 'Downtime', 'Open run', 'Supervisor'], show_power: 1, is_active: 1, edge_tool: 'OpsEdge', edge_box: '', layout_version: 0, ...doc, name: id, layout: { drawings } }
+  plantDocs[id] = { doctype: 'Plant', pinned_tags: [], shift_location: doc.plant_name, shifts: ['Morning', 'Afternoon', 'Night'], shift_numbers: ['Good output', 'Downtime', 'Open run', 'Supervisor'], is_active: 1, edge_tool: 'OpsEdge', edge_box: '', layout_version: 0, ...doc, name: id, layout: { canvas: { width: 940, height: 60, grid: 10 }, areas: [], connections: [], ...doc.layout } }
   const plant = { id, head: doc.plant_head, name: doc.plant_name, code: doc.plant_code, makes: doc.industry, site: doc.address?.split(',').at(-1).trim() ?? '', status, oee: null, made: null, planned: null, unit: '', seen: '', box: doc.edge_tool === 'ThingsBoard' ? 'ThingsBoard' : doc.edge_box ? `${doc.edge_box}, not paired` : 'OpsEdge, no box yet' }
   plants.push(plant)
   plantById[id] = plants.at(-1)
   sampleLists.plants.push({ ...plant, name: id, title: doc.plant_name, plant: id, urgency: 1, industry: doc.industry, company: doc.company, runs: doc.runs_on, kiosks: 0, alarms: null, trips: 0, holds: 0, stops: null, link: 'Never connected', added: true })
   for (const a of assets) assetsOfPlant(id)[a.name] = a
   setLines(id, lines.length ? lines : [{ title: 'Line 1' }])
+  // Its areas, each with its own drawing. A copied layout has their places already.
+  const placed = plantDocs[id].layout.areas.length
+  for (const a of areas) placed ? (areaMap(id)[a.area_code] = { ...a, plant: id }) : addArea(id, a)
   const codeOf = Object.fromEntries(linesOf(id).map((l) => [l.title, l.code]))
   for (const { line, ...d } of devices) addDevice(id, { ...d, ...(codeOf[line] && { lines: [codeOf[line]] }) })
   // Who adds a plant may see it: in the app a User Permission is added with it.
@@ -60,26 +63,27 @@ export function saveKiosk(code, values, what = 'changed the kiosk') {
 // named, so nothing on a new kiosk points at another plant's devices.
 export function copyKiosk(doc, plant) {
   const same = plant === doc.plant
-  const [devices, tags, layouts] = [devicesOfPlant(plant), tagsOfPlant(plant), plantDocs[plant].layout.drawings.map((d) => d.name)]
+  const [devices, tags, areas] = [devicesOfPlant(plant), tagsOfPlant(plant), areaMap(plant)]
   const positions = new Set(sampleLists.positions.filter((p) => p.plant === plant).map((p) => p.title))
   const out = new Set()
   const keep = (list, has) => list.filter((x) => (has(x) ? true : (out.add(x), false)))
-  if (same) return JSON.parse(JSON.stringify({ manages: doc.manages, blocks: doc.blocks, leftOut: [] }))
-  const manages = doc.manages.filter((m) => keep([m.position], (x) => positions.has(x)).length).map((m) => ({ position: m.position, people: [], devices: keep(m.devices, (d) => devices[d]) }))
+  if (same) return JSON.parse(JSON.stringify({ areas: doc.areas, positions: doc.positions, people: doc.people, blocks: doc.blocks, leftOut: [] }))
+  const jobs = keep(doc.positions, (x) => positions.has(x))
+  const theirs = keep(doc.areas, (a) => areas[a])
   const blocks = doc.blocks.map((b) => {
-    const { layout, ...settings } = JSON.parse(JSON.stringify(b.settings ?? {}))
+    const settings = JSON.parse(JSON.stringify(b.settings ?? {}))
     if (settings.devices) settings.devices = keep(settings.devices, (d) => devices[d])
     if (settings.tags) settings.tags = keep(settings.tags, (t) => tags[t])
-    if (layout && keep([layout], (l) => layouts.includes(l)).length) settings.layout = layout
+    if (settings.area && settings.area !== 'mine' && !areas[settings.area]) settings.area = 'mine'
     return { ...b, shown_to: b.shown_to.filter((t) => positions.has(t)), settings }
   })
-  return { manages: manages.length ? manages : [{ position: [...positions][0] ?? 'Plant engineer', people: [], devices: [] }], blocks, leftOut: [...out] }
+  return { areas: theirs, positions: jobs.length ? jobs : [[...positions][0] ?? 'Plant engineer'], people: [], blocks, leftOut: [...out] }
 }
-export function addKiosk({ plant, title, place, tablet, runs_on, position, manages, login_again = '30 days', sign_out = '5 min' }, blocks) {
+export function addKiosk({ plant, title, place, tablet, runs_on, position, areas, positions = [position], people: who = [], login_again = '30 days', sign_out = '5 min' }, blocks) {
   const base = `${plant}-${(tablet || title).toLowerCase().replace(/^t-(?=\d)/, 't').replace(/[^a-z0-9]+/g, '-')}`
   let code = base
   for (let n = 2; kiosks[code]; n++) code = `${base}-${n}`
-  kiosks[code] = { doctype: 'Kiosk', kiosk_code: code, plant, title, place, tablet, runs_on, login_again, sign_out, manages: manages ?? [{ position, people: [], devices: [] }], blocks }
+  kiosks[code] = { doctype: 'Kiosk', kiosk_code: code, plant, title, place, tablet, runs_on, login_again, sign_out, areas: areas ?? areasFor(plant, position).map((a) => a.area_code), positions, people: who, blocks }
   sampleLists.kiosks.unshift({ ...kioskRow(kiosks[code]), added: true })
   logged(rowOf('kiosks', code), 'added the kiosk')
   return code

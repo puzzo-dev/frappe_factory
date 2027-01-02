@@ -9,7 +9,7 @@
  ],
  "width": 48,
  "height": 48,
- "svg": "<rect class=\"ff-body ff-edge\" x=\"12\" y=\"12\" width=\"24\" height=\"24\" rx=\"3\" stroke-width=\"1.5\"/><path class=\"ff-part-line\" d=\"M18 24 h12 M24 18 v12\" stroke-width=\"1.5\"/>",
+ "svg": "<rect class=\"ff-body ff-edge\" x=\"12\" y=\"12\" width=\"24\" height=\"24\" rx=\"3\" stroke-width=\"1.5\"/><path class=\"ff-part\" d=\"M16.5 17 H31.5 L24 32.5 Z\"/>",
  "ports": [
   {
    "port_id": "bottom",
@@ -43,8 +43,8 @@
    "effect": "Show/hide",
    "required": false,
    "at": [
-    44,
-    4
+    37,
+    12
    ]
   }
  ],

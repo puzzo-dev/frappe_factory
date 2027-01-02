@@ -51,7 +51,7 @@ All MQTT messages are JSON, UTF-8, with times in UTC as ISO 8601 with millisecon
 | `factory/{site}/{device}/status` | Agent | 1 | Yes | `DeviceStatus` (also the MQTT last-will message: offline) |
 | `factory/{site}/{device}/cmd` | Bridge | 1 | No | `CommandRequest` — reserved, unused in release 1 |
 | `factory/{site}/{device}/cmd/ack` | Agent | 1 | No | `CommandResult` — reserved, unused in release 1 |
-| `factory/{site}/summary` | Bridge | 1 | Yes | `PlantStatus`: state, one-line note, output this shift, open alarms by priority, lowest runway. On change, at least every 15 s; the sync service forwards it to OpsCloud |
+| `factory/{site}/summary` | Bridge | 1 | Yes | `PlantStatus`: state, one-line note, output this shift, open alarms by priority. On change, at least every 15 s; the sync service forwards it to OpsCloud |
 
 **Payloads**
 
@@ -135,7 +135,8 @@ All methods are `@frappe.whitelist(methods=[...])` with type hints on every para
 | `alarms.shelve(alarm: str, minutes: int, reason: str)` | POST | SPA | Supervisor and up | Shelve, max 480 min |
 | `trips.complete_step(trip: str, step: str, value: str \| None)` | POST | SPA | per step | Recovery checklist |
 | `trips.sign_off(trip: str)` | POST | SPA | Supervisor, Manager | Allow restart |
-| `runs.start(work_order: str, line: str)` / `runs.close(run: str, rejects: list[dict])` | POST | SPA | Operator and up | Production runs |
+| `runs.start(work_order: str, line: str)` / `runs.close(run: str)` | POST | SPA | Operator and up | Production runs. The rejected count is the sum of the run's Reject records |
+| `rejects.log(run: str, asset: str, reason: str, quantity: float)` / `faults.report(asset: str, what: str, stopped: bool, note: str)` | POST | SPA, kiosk | Operator and up | Saved as Reject and Fault. A fault makes its Maintenance Job and joins the stop that is open on the device |
 | `downtime.set_reason(entry: str, reason: str)` | POST | SPA | Operator and up | Stop reason |
 | `shift.close(summary: str, notes: str)` | POST | SPA | Supervisor | Submit shift summary |
 | `sync.push(batch: list[dict])` / `sync.pull(since: str)` | POST / GET | Sync service | User API key | Edge ↔ cloud |
@@ -157,7 +158,7 @@ All methods are `@frappe.whitelist(methods=[...])` with type hints on every para
 
 Live tag values reach the bridge over MQTT and are pushed to the SPA without being saved in MariaDB.
 
-**Several plants in one app.** Each plant is a site-level Plant Area tied to one edge box, and access is per plant: a User Permission on that Plant Area plus a `permission_query_conditions` hook on every plant-scoped DocType. `Plant Status` (a regular DocType, one row per plant, overwritten, never a log) holds the latest PlantStatus message. No message for 60 s sets it to Offline and keeps the last figures with their time. The SPA subscribes to `factory:plants` on the Plants home and to `factory:<site>:*` only for the open plant. Opening a plant from OpsCloud starts `plant.watch`; the edge then relays that plant's telemetry through the sync channel at the plant's live interval (2 s by default) until the watch lapses.
+**Several plants in one app.** Each plant is a Plant record tied to one edge box, and access is per plant: a User Permission on that Plant. Every record carries `plant`, filled in from its device or its run, so Frappe filters each global list by itself. `Plant Status` (a regular DocType, one row per plant, overwritten, never a log) holds the latest PlantStatus message. No message for 60 s sets it to Offline and keeps the last figures with their time. The SPA subscribes to `factory:plants` on the Plants home and to `factory:<site>:*` only for the open plant. Opening a plant from OpsCloud starts `plant.watch`; the edge then relays that plant's telemetry through the sync channel at the plant's live interval (2 s by default) until the watch lapses.
 
 ## Command groundwork
 
@@ -265,9 +266,9 @@ The app knows whether a plant runs on grid or generator only from a signal; it n
 2. **Generator controller.** DeepSea, ComAp or similar over Modbus through the edge: running, generator breaker closed, load, run hours, coolant, oil pressure, and the controller's fuel level input.
 3. **Energy meters on each incomer.** Voltage present on the grid meter, or current on the generator feeder.
 
-With none of these, the Resources page shows the source as "Not measured" and a Floor Supervisor can log changes by hand; those entries are marked manual. Every change of source writes a `Power Source Change` row (plant, from, to, at, detected_by). A change whose gap exceeds the fillers' ride-through also writes a Machine Stop with reason Power dip.
+With none of these, the drawing of the Power area shows the source as "Not measured" and a Floor Supervisor can log changes by hand; those entries are marked manual. Every change of source writes a `Power Source Change` row (plant, from, to, at, detected_by). A change whose gap exceeds the fillers' ride-through also writes a Machine Stop with reason Power dip.
 
-Diesel is a `Utility Tank` on a level tag (Koyo 1: `LT-901` on day tank DT-1). Runway is litres ÷ burn rate over the last 24 h of generator running; refuels are logged against an ERPNext Delivery Note or Stock Entry. Power has its own Plant Floor Layout (Utilities · power) built from the power symbols: grid incomer, energy meter, breaker, ATS, generator, distribution board and day tank. Utilities stay out of the Process Flow.
+Diesel is a `Utility Tank` on a level tag (Koyo 1: `LT-901` on day tank DT-1). Deliveries are ERPNext stock entries. Power is an area of the plant with its own drawing built from the power symbols: grid incomer, energy meter, breaker, ATS, generator, distribution board and day tank. Utilities stay out of the Process Flow.
 
 ## Where things run
 
@@ -389,7 +390,7 @@ Run one plant on each for at least a month and compare:
 | --- | --- |
 | Duplicates and losses | Repeats ignored by `Sync Receipt`, open gaps, rejections and daily-check mismatches; the target for saved duplicates and lost records is zero |
 | Floor uptime | Minutes the kiosks could not save during internet outages |
-| What the floor could still do offline | Live screens, runs and handover in deployment 2 against kiosks only in deployment 1 |
+| What the floor could still do offline | Live screens and runs in deployment 2 against kiosks only in deployment 1 |
 | Time to reach the cloud | Delay from a kiosk entry to the record in the cloud, normally and after an outage |
 | Data at the plant | What a person with the plant server in hand could read |
 | Running cost | Updates, backups and support time for a second Frappe site against OpsKiosk alone |
@@ -452,7 +453,7 @@ All notifications use Frappe's own `Notification` DocType for in-app, email and 
 
 **How it is wired**
 
-- Frappe Factory ships `Notification` records as fixtures on `Alarm`, `Interlock Trip`, `Machine Stop`, `Resource Meter` and `Shift Production Summary`. Admins edit recipients and text in Desk.
+- Frappe Factory ships `Notification` records as fixtures on `Alarm`, `Interlock Trip`, `Machine Stop`, `Fault` and `Shift Production Summary`. Admins edit recipients and text in Desk.
 - WhatsApp is a soft dependency. When `frappe_whatsapp` is installed, Frappe Factory also ships `WhatsApp Notification` records for the same events. The dual gateway routes them. When it is not installed, those fixtures are skipped.
 - Recipients come from roles and from a per-area `Notification Group` field on Plant Area (for example the Koyo line supervisors).
 - Meta Cloud API needs approved templates for business-initiated messages. The fixtures use templates; the OpenWA path can send the same text.
@@ -465,7 +466,7 @@ All notifications use Frappe's own `Notification` DocType for in-app, email and 
 | Critical alarm raised | Yes | No | Yes | Supervisors of the area |
 | Critical alarm not acknowledged after 5 min | Yes | Yes | Yes | Factory Manager (escalation) |
 | High / medium alarm | Yes | No | No | Area operators and supervisors |
-| Tank below low level (fuel, water) | Yes | No | Yes | Storekeeper, Supervisor |
+| Tank below low level (fuel, water) | Yes | No | Yes | Supervisor |
 | Device offline > 10 min | Yes | Yes | No | Maintenance, System Manager |
 | Shift summary submitted | Yes | Yes | No | Factory Manager |
 | Sync backlog > 1 hour | Yes | Yes | No | System Manager |
