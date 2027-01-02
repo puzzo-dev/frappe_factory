@@ -1,29 +1,16 @@
 # Every control, and what it does
 
-**From before the structure of 30 December: menus, Resources, handover and the plant pages have changed since. The new list follows in the next commit.**
+8360 controls on 125 pages, pressed one by one on 2 January 2027.
 
-6332 controls on 96 pages, pressed one by one on 30 December 2026.
-
-How it was done: each page was opened from its board at 1440 pixels, in a simulated page (jsdom with a layout engine), not in a real browser. Every control a page shows was pressed or filled in once, and so was everything in each menu, window and list of options it opened, up to four deep; long lists of options stop at the fourth. Every menu and window was also closed with Escape. Things that only make sense by hand were tried apart: a kiosk from PIN to a saved check, a stop reason and a release, turning machines on and off with refusals, no answer, Halt and approval, and making a plant, a work order and a run from start to end.
+How it was done: each page was opened from its board at 1440 pixels, in a simulated page (jsdom with a layout engine), not in a real browser. Every control a page shows was pressed or filled in once, and so was everything in each menu, window and list of options it opened, up to four deep; long lists of options stop at the fourth. Every menu and window was also closed with Escape. Things that only make sense by hand were tried apart, on 30 December 2026: a kiosk from PIN to a saved check, a stop reason and a release, turning machines on and off with refusals, no answer, Halt and approval, and making a plant, a work order and a run from start to end.
 
 - What changes, changes on sample data and stays until the page is loaded again.
 - The sidebar and the account menu are listed once for the company and once for a plant. The buttons every list has (Refresh, Filter, Sort, Columns, the page sizes) are listed under Production.
 - "Goes to" is the route in the app. "Says" is the message shown.
 - A link out of the app, such as Desk or a record in ERPNext, says where it goes, because there is no site behind the design.
+- A few options of a filter or a sort could not be reached again after an earlier choice changed the window. They are left out here; the same filter and sort work on the other lists.
 - What a chart hides and what the file picker sends could not be seen in the simulated page.
-- **Not tried:** dragging a Kanban card, a Gantt bar or an asset in the layout editor. The simulated page can't drag, so try those in a real browser.
-
-## Logging in, and the account menu
-
-### Frappe Factory: Log in
-
-`/login`, board `Login`
-
-| Control | Kind | What it does |
-| --- | --- | --- |
-| Email | field | can be filled in |
-| Password | field | can be filled in |
-| Show password | button | changes what is shown |
+- **Not tried:** dragging a Kanban card, or an asset in the layout editor. A Gantt bar was moved once by made-up mouse events, on maintenance, and its popup was opened on each Gantt the same way. Try all dragging in a real browser.
 
 ## Dashboard
 
@@ -38,6 +25,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Account menu › Apps › Desk | menu item | says “Desk opens in the app, not in this preview” |
 | Account menu › Settings | menu item | opens a window |
 | Account menu › Settings › General | tab | is the one shown |
+| Account menu › Settings › Shift types | tab | changes what is shown |
 | Account menu › Settings › Users | tab | changes what is shown |
 | Account menu › Settings › Roles and levels | tab | changes what is shown |
 | Account menu › Settings › Process templates | tab | changes what is shown |
@@ -49,8 +37,6 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Account menu › Settings › Company name | field | can be filled in |
 | Account menu › Settings › ERPNext company | select | opens its options: Koyo Industries Ltd; Koyo Farms Ltd |
 | Account menu › Settings › Default time zone | select | opens its options: Africa/Lagos; Africa/Accra; Europe/London |
-| Account menu › Settings › Default shift pattern | select | opens its options: 3 shifts of 8 h; 2 shifts of 12 h |
-| Account menu › Settings › Shift handover is required | switch | says “Saved” |
 | Account menu › Settings › Show the machine unit next to packs | switch | says “Saved” |
 | Account menu › Settings › Keep summaries | select | opens its options: 5 years; 2 years; 10 years |
 | Account menu › Dark theme | menu item | works, and closes |
@@ -60,14 +46,20 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Account menu › Sign in as › Production Manager, water plants only | menu item | works, and closes |
 | Dashboard | link | is the one shown |
 | Plants | link | goes to `/plants/view` |
-| Kiosks | link | goes to `/kiosks/view` |
+| Work orders | link | goes to `/work-orders/view` |
+| Job cards | link | goes to `/job-cards/view` |
+| Production runs | link | goes to `/production/view` |
+| Rejects | link | goes to `/rejects/view` |
+| Quality holds | link | goes to `/holds/view` |
+| Shift assignments | link | goes to `/shift-assignments/view` |
 | Alarms | link | goes to `/alarms/view` |
 | Interlock trips | link | goes to `/trips/view` |
-| Production | link | goes to `/production/view` |
-| Work orders | link | goes to `/work-orders/view` |
+| Faults | link | goes to `/faults/view` |
 | Downtime | link | goes to `/downtime/view` |
-| Quality holds | link | goes to `/holds/view` |
 | Maintenance | link | goes to `/maintenance/view` |
+| Devices | link | goes to `/devices/view` |
+| Tags | link | goes to `/tags/view` |
+| Kiosks | link | goes to `/kiosks/view` |
 | Positions | link | goes to `/positions/view` |
 | Interlocks | link | goes to `/interlocks/view` |
 | Symbol library | link | goes to `/symbols/view` |
@@ -79,55 +71,20 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | This week | choice | changes what is shown |
 | This month | choice | changes what is shown |
 | Plant | select | opens its options: All plants; Koyo 1; Plant B; Plant D |
-| Open trip | button | goes to `/plants/koyo-1/trips/TRIP-0007` |
+| Open trip | button | goes to `/trips/TRIP-0007` |
 | Koyo 1 | link | goes to `/plants/koyo-1` |
-| Koyo 1, production | link | goes to `/plants/koyo-1/production/view` |
-| Koyo 1, alarms | link | goes to `/plants/koyo-1/alarms/view` |
-| Koyo 1, trips | link | goes to `/plants/koyo-1/trips/view` |
-| Koyo 1, holds | link | goes to `/plants/koyo-1/holds/view` |
-| Koyo 1, downtime | link | goes to `/plants/koyo-1/downtime/view` |
-| Koyo 1, maintenance | link | goes to `/plants/koyo-1/maintenance/view` |
-| Koyo 1, work orders | link | goes to `/plants/koyo-1/work-orders/view` |
+| Koyo 1, production (one of 6) | link | goes to `/production/view?plant=koyo-1` |
+| Koyo 1, alarms (one of 6) | link | goes to `/alarms/view?plant=koyo-1` |
+| Koyo 1, trips (one of 6) | link | goes to `/trips/view?plant=koyo-1` |
+| Koyo 1, holds (one of 6) | link | goes to `/holds/view?plant=koyo-1` |
+| Koyo 1, downtime (one of 6) | link | goes to `/downtime/view?plant=koyo-1` |
+| Koyo 1, maintenance (one of 6) | link | goes to `/maintenance/view?plant=koyo-1` |
+| Koyo 1, work orders (one of 6) | link | goes to `/work-orders/view?plant=koyo-1` |
 | Oil mill | link | goes to `/plants/oil-mill` |
-| Oil mill, production | link | goes to `/plants/oil-mill/production/view` |
-| Oil mill, alarms | link | goes to `/plants/oil-mill/alarms/view` |
-| Oil mill, trips | link | goes to `/plants/oil-mill/trips/view` |
-| Oil mill, holds | link | goes to `/plants/oil-mill/holds/view` |
-| Oil mill, downtime | link | goes to `/plants/oil-mill/downtime/view` |
-| Oil mill, maintenance | link | goes to `/plants/oil-mill/maintenance/view` |
-| Oil mill, work orders | link | goes to `/plants/oil-mill/work-orders/view` |
 | Plant B | link | goes to `/plants/plant-b` |
-| Plant B, production | link | goes to `/plants/plant-b/production/view` |
-| Plant B, alarms | link | goes to `/plants/plant-b/alarms/view` |
-| Plant B, trips | link | goes to `/plants/plant-b/trips/view` |
-| Plant B, holds | link | goes to `/plants/plant-b/holds/view` |
-| Plant B, downtime | link | goes to `/plants/plant-b/downtime/view` |
-| Plant B, maintenance | link | goes to `/plants/plant-b/maintenance/view` |
-| Plant B, work orders | link | goes to `/plants/plant-b/work-orders/view` |
 | Rice mill | link | goes to `/plants/rice-mill` |
-| Rice mill, production | link | goes to `/plants/rice-mill/production/view` |
-| Rice mill, alarms | link | goes to `/plants/rice-mill/alarms/view` |
-| Rice mill, trips | link | goes to `/plants/rice-mill/trips/view` |
-| Rice mill, holds | link | goes to `/plants/rice-mill/holds/view` |
-| Rice mill, downtime | link | goes to `/plants/rice-mill/downtime/view` |
-| Rice mill, maintenance | link | goes to `/plants/rice-mill/maintenance/view` |
-| Rice mill, work orders | link | goes to `/plants/rice-mill/work-orders/view` |
 | Poultry farm | link | goes to `/plants/poultry-farm` |
-| Poultry farm, production | link | goes to `/plants/poultry-farm/production/view` |
-| Poultry farm, alarms | link | goes to `/plants/poultry-farm/alarms/view` |
-| Poultry farm, trips | link | goes to `/plants/poultry-farm/trips/view` |
-| Poultry farm, holds | link | goes to `/plants/poultry-farm/holds/view` |
-| Poultry farm, downtime | link | goes to `/plants/poultry-farm/downtime/view` |
-| Poultry farm, maintenance | link | goes to `/plants/poultry-farm/maintenance/view` |
-| Poultry farm, work orders | link | goes to `/plants/poultry-farm/work-orders/view` |
 | Plant D | link | goes to `/plants/plant-d` |
-| Plant D, production | link | goes to `/plants/plant-d/production/view` |
-| Plant D, alarms | link | goes to `/plants/plant-d/alarms/view` |
-| Plant D, trips | link | goes to `/plants/plant-d/trips/view` |
-| Plant D, holds | link | goes to `/plants/plant-d/holds/view` |
-| Plant D, downtime | link | goes to `/plants/plant-d/downtime/view` |
-| Plant D, maintenance | link | goes to `/plants/plant-d/maintenance/view` |
-| Plant D, work orders | link | goes to `/plants/plant-d/work-orders/view` |
 | View plants | link | goes to `/plants/view` |
 | Hide Koyo 1 | button | changes what is shown |
 | Hide Oil mill | button | changes what is shown |
@@ -135,25 +92,26 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Hide Rice mill | button | changes what is shown |
 | Hide Poultry farm | button | hides or shows it in the chart |
 | View all | link | goes to `/work-orders/view` |
-| Open list (one of 6) | link | goes to `/plants/koyo-1/work-orders/view` |
-| Pure water, 50 cl sachetWO-04121,743 bags7,200 b | row | goes to `/plants/koyo-1/work-orders/WO-0412` |
-| Pure water, 50 cl sachetWO-04130 bags7,200 bags0 | row | goes to `/plants/koyo-1/work-orders/WO-0413` |
-| Pure water, 50 cl sachetWO-04140 bags7,200 bags0 | row | goes to `/plants/koyo-1/work-orders/WO-0414` |
-| Refined soybean oil, bulkWO-01186.1 t8.4 t73%In  | row | goes to `/plants/oil-mill/work-orders/WO-0118` |
-| Refined soybean oil, 1 LWO-0121582 cartons1,800  | row | goes to `/plants/oil-mill/work-orders/WO-0121` |
-| Refined soybean oil, bulkWO-01190 t8.4 t0%Not St | row | goes to `/plants/oil-mill/work-orders/WO-0119` |
-| Refined soybean oil, 5 LWO-01220 cartons900 cart | row | goes to `/plants/oil-mill/work-orders/WO-0122` |
-| Bottled water, 75 clWO-079014,200 bottles18,000  | row | goes to `/plants/plant-b/work-orders/WO-0790` |
-| Bottled water, 75 clWO-07910 bottles18,000 bottl | row | goes to `/plants/plant-b/work-orders/WO-0791` |
-| Parboiled long grain, 50 kgWO-0233432 bags600 ba | row | goes to `/plants/rice-mill/work-orders/WO-0233` |
-| Parboiled long grain, 25 kgWO-02340 bags800 bags | row | goes to `/plants/rice-mill/work-orders/WO-0234` |
-| Table eggs, tray of 30WO-0051329 trays440 trays7 | row | goes to `/plants/poultry-farm/work-orders/WO-0051` |
-| Layer mash, bulkWO-00521.2 t2 t60%In Processtoda | row | goes to `/plants/poultry-farm/work-orders/WO-0052` |
-| Table eggs, tray of 30WO-00530 trays440 trays0%N | row | goes to `/plants/poultry-farm/work-orders/WO-0053` |
-| Pure water, 50 cl sachetWO-03098,820 bags10,000  | row | goes to `/plants/plant-d/work-orders/WO-0309` |
-| Pure water, 50 cl sachetWO-03100 bags10,000 bags | row | goes to `/plants/plant-d/work-orders/WO-0310` |
+| Open list (one of 6) | link | goes to `/work-orders/view?plant=koyo-1` |
+| Pure water, 50 cl sachetWO-04070 bags6,700 bags0 | row | goes to `/work-orders/WO-0407` |
+| Pure water, 50 cl sachetWO-04121,743 bags7,200 b | row | goes to `/work-orders/WO-0412` |
+| Pure water, 50 cl sachetWO-04130 bags7,200 bags0 | row | goes to `/work-orders/WO-0413` |
+| Pure water, 50 cl sachetWO-04140 bags7,200 bags0 | row | goes to `/work-orders/WO-0414` |
+| Refined soybean oil, bulkWO-01186.1 t8.4 t73%In  | row | goes to `/work-orders/WO-0118` |
+| Refined soybean oil, 1 LWO-0121582 cartons1,800  | row | goes to `/work-orders/WO-0121` |
+| Refined soybean oil, bulkWO-01190 t8.4 t0%Not St | row | goes to `/work-orders/WO-0119` |
+| Refined soybean oil, 5 LWO-01220 cartons900 cart | row | goes to `/work-orders/WO-0122` |
+| Bottled water, 75 clWO-079014,200 bottles18,000  | row | goes to `/work-orders/WO-0790` |
+| Bottled water, 75 clWO-07910 bottles18,000 bottl | row | goes to `/work-orders/WO-0791` |
+| Parboiled long grain, 50 kgWO-0233432 bags600 ba | row | goes to `/work-orders/WO-0233` |
+| Parboiled long grain, 25 kgWO-02340 bags800 bags | row | goes to `/work-orders/WO-0234` |
+| Table eggs, tray of 30WO-0051329 trays440 trays7 | row | goes to `/work-orders/WO-0051` |
+| Layer mash, bulkWO-00521.2 t2 t60%In Processtoda | row | goes to `/work-orders/WO-0052` |
+| Table eggs, tray of 30WO-00530 trays440 trays0%N | row | goes to `/work-orders/WO-0053` |
+| Pure water, 50 cl sachetWO-03098,820 bags10,000  | row | goes to `/work-orders/WO-0309` |
+| Pure water, 50 cl sachetWO-03100 bags10,000 bags | row | goes to `/work-orders/WO-0310` |
 
-## Plants: the list and the record
+## Plants: the list, and the plant’s record
 
 ### Frappe Factory: Plants / List
 
@@ -161,82 +119,16 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Account menu | button | opens a menu |
-| Account menu › Apps | menu item | opens a menu |
-| Account menu › Apps › Desk | menu item | says “Desk opens in the app, not in this preview” |
-| Account menu › Settings | menu item | opens a window |
-| Account menu › Settings › General | tab | is the one shown |
-| Account menu › Settings › Users | tab | changes what is shown |
-| Account menu › Settings › Roles and levels | tab | changes what is shown |
-| Account menu › Settings › Process templates | tab | changes what is shown |
-| Account menu › Settings › Hold templates | tab | changes what is shown |
-| Account menu › Settings › ERPNext | tab | changes what is shown |
-| Account menu › Settings › API and webhooks | tab | changes what is shown |
-| Account menu › Settings › WhatsApp | tab | changes what is shown |
-| Account menu › Settings › ThingsBoard | tab | changes what is shown |
-| Account menu › Settings › Company name | field | can be filled in |
-| Account menu › Settings › ERPNext company | select | opens its options: Koyo Industries Ltd; Koyo Farms Ltd |
-| Account menu › Settings › Default time zone | select | opens its options: Africa/Lagos; Africa/Accra; Europe/London |
-| Account menu › Settings › Default shift pattern | select | opens its options: 3 shifts of 8 h; 2 shifts of 12 h |
-| Account menu › Settings › Shift handover is required | switch | says “Saved” |
-| Account menu › Settings › Show the machine unit next to packs | switch | says “Saved” |
-| Account menu › Settings › Keep summaries | select | opens its options: 5 years; 2 years; 10 years |
-| Account menu › Dark theme | menu item | works, and closes |
-| Account menu › Log out | menu item | goes to `/login` |
-| Account menu › Sign in as | menu item | opens a menu |
-| Account menu › Sign in as › Production Manager | menu item | goes to `/dashboard` |
-| Account menu › Sign in as › Production Manager, water plants only | menu item | goes to `/dashboard` |
-| Dashboard | link | goes to `/dashboard` |
-| Plants (one of 2) | link | goes to `/plants/view` |
-| Kiosks | link | goes to `/kiosks/view` |
-| Alarms | link | goes to `/alarms/view` |
-| Interlock trips | link | goes to `/trips/view` |
-| Production | link | goes to `/production/view` |
-| Work orders | link | goes to `/work-orders/view` |
-| Downtime | link | goes to `/downtime/view` |
-| Quality holds | link | goes to `/holds/view` |
-| Maintenance | link | goes to `/maintenance/view` |
-| Positions | link | goes to `/positions/view` |
-| Interlocks | link | goes to `/interlocks/view` |
-| Symbol library | link | goes to `/symbols/view` |
-| Collapse | button | changes what is shown |
 | List | button | opens a menu |
 | List › List | menu item | works, and closes |
 | List › Cards | menu item | goes to `/plants/view/cards` |
 | List › Save this view | menu item | opens a window |
 | List › Save this view › Name | field | can be filled in |
 | Add plant | button | goes to `/plants/new` |
-| Open trip | button | goes to `/plants/koyo-1/trips/TRIP-0007` |
+| Open trip | button | goes to `/trips/TRIP-0007` |
 | Plant | field | can be filled in |
 | Status | select | opens its options: Any status; Tripped; Offline; Alert; Running; Connecting |
 | Industry | field | can be filled in |
-| Refresh | button | reads the records again |
-| Filter | button | opens a window |
-| Filter › Add filter | button | changes what is shown |
-| Sort | button | opens a window |
-| Sort › Sort by | select | opens its options: Plant |
-| Columns | button | opens a window |
-| Columns › Status | tick box | changes what is shown |
-| Columns › Code | tick box | changes what is shown |
-| Columns › Industry | tick box | changes what is shown |
-| Columns › Plant head | tick box | changes what is shown |
-| Columns › Kiosks | tick box | changes what is shown |
-| Columns › Output today | tick box | changes what is shown |
-| Columns › OEE | tick box | changes what is shown |
-| Columns › Alarms | tick box | changes what is shown |
-| Columns › Last data | tick box | changes what is shown |
-| Columns › Trips | tick box | changes what is shown |
-| Columns › Holds | tick box | changes what is shown |
-| Columns › Stops today | tick box | changes what is shown |
-| Columns › Makes | tick box | changes what is shown |
-| Columns › Site | tick box | changes what is shown |
-| Columns › Company | tick box | changes what is shown |
-| Columns › Runs on | tick box | changes what is shown |
-| Columns › Read by | tick box | changes what is shown |
-| Columns › Connection | tick box | changes what is shown |
-| Columns › Reset columns | button | changes what is shown |
-| More | button | opens a menu |
-| More › Export | menu item | says “plants.csv: the rows shown. The file downloads in the app.” |
 | no name (one of 7) | tick box | changes what is shown |
 | Plant | button | changes what is shown |
 | Status | button | changes what is shown |
@@ -248,15 +140,12 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | OEE | button | changes what is shown |
 | Alarms | button | changes what is shown |
 | Last data | button | changes what is shown |
-| Koyo 1TrippedK1Sachet and bottled waterNNgozi E. | link | goes to `/plants/koyo-1/details` |
-| Plant DOfflinePDSachet and bottled waterKKunle A | link | goes to `/plants/plant-d/details` |
-| Oil millAlertOMEdible oilZZainab U.26.1 t61%22 s | link | goes to `/plants/oil-mill/details` |
-| Plant BAlertPBSachet and bottled waterTTunde B.1 | link | goes to `/plants/plant-b/details` |
-| Poultry farmAlertPFPoultry farmIIfeoma D.29,870  | link | goes to `/plants/poultry-farm/details` |
-| Rice millRunningRMRice millingIIbrahim S.021.6 t | link | goes to `/plants/rice-mill/details` |
-| 20 | choice | is the one shown |
-| 50 | choice | changes what is shown |
-| 100 | choice | changes what is shown |
+| Koyo 1TrippedK1Sachet and bottled waterNNgozi E. | link | goes to `/plants/koyo-1` |
+| Plant DOfflinePDSachet and bottled waterKKunle A | link | goes to `/plants/plant-d` |
+| Oil millAlertOMEdible oilZZainab U.26.1 t61%22 s | link | goes to `/plants/oil-mill` |
+| Plant BAlertPBSachet and bottled waterTTunde B.1 | link | goes to `/plants/plant-b` |
+| Poultry farmAlertPFPoultry farmIIfeoma D.29,870  | link | goes to `/plants/poultry-farm` |
+| Rice millRunningRMRice millingIIbrahim S.021.6 t | link | goes to `/plants/rice-mill` |
 
 ### Frappe Factory: Plants / Cards
 
@@ -264,87 +153,38 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Account menu | button | opens a menu |
-| Account menu › Apps | menu item | opens a menu |
-| Account menu › Apps › Desk | menu item | says “Desk opens in the app, not in this preview” |
-| Account menu › Settings | menu item | opens a window |
-| Account menu › Settings › General | tab | is the one shown |
-| Account menu › Settings › Users | tab | changes what is shown |
-| Account menu › Settings › Roles and levels | tab | changes what is shown |
-| Account menu › Settings › Process templates | tab | changes what is shown |
-| Account menu › Settings › Hold templates | tab | changes what is shown |
-| Account menu › Settings › ERPNext | tab | changes what is shown |
-| Account menu › Settings › API and webhooks | tab | changes what is shown |
-| Account menu › Settings › WhatsApp | tab | changes what is shown |
-| Account menu › Settings › ThingsBoard | tab | changes what is shown |
-| Account menu › Settings › Company name | field | can be filled in |
-| Account menu › Settings › ERPNext company | select | opens its options: Koyo Industries Ltd; Koyo Farms Ltd |
-| Account menu › Settings › Default time zone | select | opens its options: Africa/Lagos; Africa/Accra; Europe/London |
-| Account menu › Settings › Default shift pattern | select | opens its options: 3 shifts of 8 h; 2 shifts of 12 h |
-| Account menu › Settings › Shift handover is required | switch | says “Saved” |
-| Account menu › Settings › Show the machine unit next to packs | switch | says “Saved” |
-| Account menu › Settings › Keep summaries | select | opens its options: 5 years; 2 years; 10 years |
-| Account menu › Dark theme | menu item | works, and closes |
-| Account menu › Log out | menu item | goes to `/login` |
-| Account menu › Sign in as | menu item | opens a menu |
-| Account menu › Sign in as › Production Manager | menu item | goes to `/dashboard` |
-| Account menu › Sign in as › Production Manager, water plants only | menu item | goes to `/dashboard` |
-| Dashboard | link | goes to `/dashboard` |
-| Plants (one of 2) | link | goes to `/plants/view` |
-| Kiosks | link | goes to `/kiosks/view` |
-| Alarms | link | goes to `/alarms/view` |
-| Interlock trips | link | goes to `/trips/view` |
-| Production | link | goes to `/production/view` |
-| Work orders | link | goes to `/work-orders/view` |
-| Downtime | link | goes to `/downtime/view` |
-| Quality holds | link | goes to `/holds/view` |
-| Maintenance | link | goes to `/maintenance/view` |
-| Positions | link | goes to `/positions/view` |
-| Interlocks | link | goes to `/interlocks/view` |
-| Symbol library | link | goes to `/symbols/view` |
-| Collapse | button | changes what is shown |
 | Cards | button | opens a menu |
 | Cards › List | menu item | goes to `/plants/view/list` |
 | Cards › Cards | menu item | works, and closes |
 | Cards › Save this view | menu item | opens a window |
 | Cards › Save this view › Name | field | can be filled in |
 | Add plant | button | goes to `/plants/new` |
-| Open trip | button | goes to `/plants/koyo-1/trips/TRIP-0007` |
+| Open trip | button | goes to `/trips/TRIP-0007` |
 | Plant | field | can be filled in |
 | Status | select | opens its options: Any status; Tripped; Offline; Alert; Running; Connecting |
 | Industry | field | can be filled in |
-| Refresh | button | reads the records again |
-| Filter | button | opens a window |
-| Filter › Add filter | button | changes what is shown |
-| Sort | button | opens a window |
-| Sort › Sort by | select | opens its options: Plant |
-| More | button | opens a menu |
-| More › Export | menu item | says “plants.csv: the rows shown. The file downloads in the app.” |
-| Koyo 1TrippedSachet water, KoyoLast data 2 s ago | link | goes to `/plants/koyo-1/details` |
-| Alarms4 | link | goes to `/plants/koyo-1/alarms/view` |
-| Trips1 | link | goes to `/plants/koyo-1/trips/view` |
-| Holds1 (one of 2) | link | goes to `/plants/koyo-1/holds/view` |
-| Stops8 | link | goes to `/plants/koyo-1/downtime/view` |
-| Plant DOfflineSachet water, KoyoLast data 3 h ag | link | goes to `/plants/plant-d/details` |
-| Alarms— | link | goes to `/plants/plant-d/alarms/view` |
-| Trips0 (one of 5) | link | goes to `/plants/plant-d/trips/view` |
-| Holds0 (one of 4) | link | goes to `/plants/plant-d/holds/view` |
-| Stops— | link | goes to `/plants/plant-d/downtime/view` |
-| Oil millAlertEdible oil, IbadanLast data 2 s ago | link | goes to `/plants/oil-mill/details` |
-| Alarms2 (one of 3) | link | goes to `/plants/oil-mill/alarms/view` |
-| Stops1 (one of 3) | link | goes to `/plants/oil-mill/downtime/view` |
-| Plant BAlertBottled water, KoyoLast data 5 s ago | link | goes to `/plants/plant-b/details` |
-| Alarms1 | link | goes to `/plants/plant-b/alarms/view` |
-| Poultry farmAlertEggs, OgunLast data 10 s agoOut | link | goes to `/plants/poultry-farm/details` |
-| Rice millRunningMilled rice, KanoLast data 2 s a | link | goes to `/plants/rice-mill/details` |
-| Stops2 | link | goes to `/plants/rice-mill/downtime/view` |
-| 20 | choice | is the one shown |
-| 50 | choice | changes what is shown |
-| 100 | choice | changes what is shown |
+| Koyo 1TrippedSachet water, KoyoLast data 2 s ago | link | goes to `/plants/koyo-1` |
+| Alarms4 | link | goes to `/alarms/view?plant=koyo-1` |
+| Trips1 | link | goes to `/trips/view?plant=koyo-1` |
+| Holds1 (one of 2) | link | goes to `/holds/view?plant=koyo-1` |
+| Stops8 | link | goes to `/downtime/view?plant=koyo-1` |
+| Plant DOfflineSachet water, KoyoLast data 3 h ag | link | goes to `/plants/plant-d` |
+| Alarms— | link | goes to `/alarms/view?plant=plant-d` |
+| Trips0 (one of 5) | link | goes to `/trips/view?plant=plant-d` |
+| Holds0 (one of 4) | link | goes to `/holds/view?plant=plant-d` |
+| Stops— | link | goes to `/downtime/view?plant=plant-d` |
+| Oil millAlertEdible oil, IbadanLast data 2 s ago | link | goes to `/plants/oil-mill` |
+| Alarms2 (one of 3) | link | goes to `/alarms/view?plant=oil-mill` |
+| Stops1 (one of 3) | link | goes to `/downtime/view?plant=oil-mill` |
+| Plant BAlertBottled water, KoyoLast data 5 s ago | link | goes to `/plants/plant-b` |
+| Alarms1 | link | goes to `/alarms/view?plant=plant-b` |
+| Poultry farmAlertEggs, OgunLast data 10 s agoOut | link | goes to `/plants/poultry-farm` |
+| Rice millRunningMilled rice, KanoLast data 2 s a | link | goes to `/plants/rice-mill` |
+| Stops2 | link | goes to `/downtime/view?plant=rice-mill` |
 
-### Frappe Factory: Plant: its fields, and its layout as drawings
+### Frappe Factory: Plant: its connections, each opens a list with the plant in the filter
 
-`/plants/koyo-1/details`, board `PlantRecord`
+`/plants/koyo-1`, board `PlantConnections`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
@@ -357,54 +197,40 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | More › Plant settings › Checks and records | tab | changes what is shown |
 | More › Plant settings › People | tab | changes what is shown |
 | More › Plant settings › Shifts | tab | changes what is shown |
+| More › Plant settings › Reject reasons | tab | changes what is shown |
 | More › Plant settings › Downtime reasons | tab | changes what is shown |
 | More › Plant settings › Alarm definitions | tab | changes what is shown |
 | More › Plant settings › Notifications | tab | changes what is shown |
 | More › Plant settings › WhatsApp | tab | changes what is shown |
 | More › Plant settings › Connector | tab | changes what is shown |
 | More › Plant settings › Data retention | tab | changes what is shown |
-| More › Plant settings › Pinned tags, Show | switch | changes what is shown |
-| More › Plant settings › Layout, Show | switch | changes what is shown |
-| More › Plant settings › This shift, Show | switch | changes what is shown |
-| More › Plant settings › Active alarms, Show | switch | changes what is shown |
-| More › Plant settings › Power, Show | switch | changes what is shown |
-| More › Plant settings › Time left, Show | switch | changes what is shown |
-| More › Plant settings › Work orders, Show | switch | changes what is shown |
+| More › Plant settings › This shift, Show (one of 2) | switch | changes what is shown |
 | More › Plant settings › Number 1 | select | opens its options: Good output; Downtime; OEE; Rejects; Energy |
 | More › Plant settings › Number 2 | select | opens its options: Downtime; Good output; OEE; Rejects; Energy |
 | More › Plant settings › Number 3 | select | opens its options: Open run; Good output; Downtime; OEE; Rejects; Energy |
 | More › Plant settings › Number 4 | select | opens its options: Supervisor; Good output; Downtime; OEE; Rejects; Energy |
-| More › Plant settings › AT-401 Lead, options | button | opens a menu |
-| More › Plant settings › AT-401 Lead, options › Move up | menu item | opens a window |
-| More › Plant settings › AT-401 Lead, options › Move down | menu item | works, and closes |
-| More › Plant settings › AT-401 Lead, options › Remove | menu item | says “Removed” |
-| More › Plant settings › AT-301 pH, options | button | opens a menu |
-| More › Plant settings › AT-301 pH, options › Move up | menu item | opens a window |
-| More › Plant settings › AT-301 pH, options › Move down | menu item | works, and closes |
-| More › Plant settings › AT-301 pH, options › Remove | menu item | says “Removed” |
-| More › Plant settings › AT-302 Conductivity, options | button | opens a menu |
-| More › Plant settings › AT-302 Conductivity, options › Move up | menu item | opens a window |
-| More › Plant settings › AT-302 Conductivity, options › Move down | menu item | works, and closes |
-| More › Plant settings › AT-302 Conductivity, options › Remove | menu item | says “Removed” |
-| More › Plant settings › AT-303 Turbidity, options | button | opens a menu |
-| More › Plant settings › AT-303 Turbidity, options › Move up | menu item | opens a window |
-| More › Plant settings › AT-303 Turbidity, options › Move down | menu item | works, and closes |
-| More › Plant settings › AT-303 Turbidity, options › Remove | menu item | says “Removed” |
-| More › Plant settings › UV-301 Intensity, options | button | opens a menu |
-| More › Plant settings › UV-301 Intensity, options › Move up | menu item | opens a window |
-| More › Plant settings › UV-301 Intensity, options › Move down | menu item | works, and closes |
-| More › Plant settings › UV-301 Intensity, options › Remove | menu item | says “Removed” |
-| More › Plant settings › FT-201 Permeate, options | button | opens a menu |
-| More › Plant settings › FT-201 Permeate, options › Move up | menu item | opens a window |
-| More › Plant settings › FT-201 Permeate, options › Move down | menu item | works, and closes |
-| More › Plant settings › FT-201 Permeate, options › Remove | menu item | says “Removed” |
+| More › Plant settings › Lead, options (one of 6) | button | opens a menu |
+| More › Plant settings › Lead, options › Move up | menu item | opens a window |
+| More › Plant settings › Lead, options › Move down | menu item | works, and closes |
+| More › Plant settings › Lead, options › Remove | menu item | says “Removed” |
 | More › Process flow | menu item | goes to `/plants/koyo-1/flow` |
+| More › Add area | menu item | opens a window |
+| More › Add area › Area name | field | can be filled in |
+| More › Add area › Assigned to | select | opens its options: Filling operator; Quality engineer; Electrical engineer; Plant engineer; Shift supervisor |
+| More › Add area › Also works here | button | opens its options |
+| More › Add area › Also works here › Nobody else | select | searches the options, which are open |
+| More › Add area › Also works here › Filling operator | option | changes what is shown |
+| More › Add area › Also works here › Quality engineer | option | changes what is shown |
+| More › Add area › Also works here › Electrical engineer | option | changes what is shown |
+| More › Add area › Devices | button | opens its options |
+| More › Add area › Devices › None yet | select | searches the options, which are open |
+| More › Add area › Devices › AT-402Second lead analyser | option | changes what is shown |
+| More › Add area › Devices › LCP-1Filler panel and key switch | option | changes what is shown |
+| More › Add area › Cancel | button | works, and closes |
 | More › Add a product line | menu item | opens a window |
 | More › Add a product line › Name | field | can be filled in |
 | More › Add a product line › What it makes | field | can be filled in |
-| More › Add a product line › Sachet line, In this line | switch | changes what is shown |
-| More › Add a product line › Packing table, In this line | switch | changes what is shown |
-| More › Add a product line › Spare bay, In this line | switch | changes what is shown |
+| More › Add a product line › Sachet line, In this line (one of 3) | switch | changes what is shown |
 | More › Add a product line › Cancel | button | works, and closes |
 | More › Duplicate | menu item | opens a window |
 | More › Duplicate › Plant name | field | can be filled in |
@@ -420,7 +246,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | More › Duplicate › Finished goods warehouse | field | can be filled in |
 | More › Duplicate › Scrap warehouse | field | can be filled in |
 | More › Duplicate › Cancel | button | works, and closes |
-| More › Deactivate | menu item | says “Plant deactivated. Its history is kept” |
+| More › Deactivate | menu item | says “Plant is not active” |
 | Edit | button | opens a window |
 | Edit › Plant name | field | can be filled in |
 | Edit › Code | field | can be filled in |
@@ -436,28 +262,215 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Edit › Scrap warehouse | select | opens its options: Koyo 1 Scrap - KI; Koyo 1 Stores - KI; Koyo 1 WIP - KI; Koyo 1 Finished Goods - KI |
 | Edit › Cancel | button | works, and closes |
 | Edit › Save | button | says “Plant saved” |
-| Open live page | link | goes to `/plants/koyo-1` |
-| Details | button | changes what is shown |
-| In ERPNext | button | changes what is shown |
-| Layout | button | changes what is shown |
-| Live page | button | changes what is shown |
-| Where it runs | button | changes what is shown |
-| Layout | tab | is the one shown |
-| Devices | tab | changes what is shown |
-| Kiosks | tab | changes what is shown |
-| Activity | tab | changes what is shown |
-| Drawing | choice | is the one shown |
-| JSON | choice | changes what is shown |
-| Add drawing | button | opens a window |
-| Add drawing › Title | field | can be filled in |
-| Add drawing › Area | select | opens its options: Utilities; Process |
-| Add drawing › Cancel | button | works, and closes |
-| Open draft | button | goes to `/plants/koyo-1/layout/koyo-1-sachet-line` |
-| Edit layout | button | goes to `/plants/koyo-1/layout/koyo-1-utilities` |
+| Open trip | button | goes to `/trips/TRIP-0007` |
+| Tags | tab | goes to `/plants/koyo-1?tab=tags` |
+| Plant | tab | goes to `/plants/koyo-1?tab=plant` |
+| Alarms | tab | goes to `/plants/koyo-1?tab=alarms` |
+| Trends | tab | goes to `/plants/koyo-1?tab=trends` |
+| Areas | tab | goes to `/plants/koyo-1?tab=areas` |
+| Connections | tab | is the one shown |
+| Details | tab | goes to `/plants/koyo-1?tab=details` |
+| Work orders | link | goes to `/work-orders/view` |
+| Job cards | link | goes to `/job-cards/view` |
+| Production runs | link | goes to `/production/view` |
+| New: Production runs | button | opens a window |
+| New: Production runs › Work order | select | opens its options: WO-0413, Pure water, 50 cl sachet |
+| New: Production runs › Workstation | select | opens its options: Sachet line |
+| New: Production runs › Planned output | field | can be filled in |
+| New: Production runs › Takes materials from | select | opens its options: Koyo 1 Stores - KI; Koyo 1 WIP - KI; Koyo 1 Finished Goods - KI; Koyo 1 Scrap - KI |
+| New: Production runs › In progress | select | opens its options: Koyo 1 WIP - KI; Koyo 1 Stores - KI; Koyo 1 Finished Goods - KI; Koyo 1 Scrap - KI |
+| New: Production runs › Posts finished goods to | select | opens its options: Koyo 1 Finished Goods - KI; Koyo 1 Stores - KI; Koyo 1 WIP - KI; Koyo 1 Scrap - KI |
+| New: Production runs › Posts rejects to | select | opens its options: Koyo 1 Scrap - KI; Koyo 1 Stores - KI; Koyo 1 WIP - KI; Koyo 1 Finished Goods - KI |
+| New: Production runs › Cancel | button | works, and closes |
+| New: Production runs › Start run | button | goes to `/production/RUN-0791` |
+| Rejects | link | goes to `/rejects/view` |
+| New: Rejects | button | opens a window |
+| New: Rejects › Production run | select | opens its options: RUN-0412; RUN-0411; RUN-0410; RUN-0409 |
+| New: Rejects › Device | select | opens its options: BH-1, Borehole pump; T1, Raw water tank; P-101, Raw water pump; MMF-101, Media filter |
+| New: Rejects › Reason | select | opens its options: Seal leak; Under-fill; Over-fill; Film misprint; No date code; Other |
+| New: Rejects › Quantity | field | can be filled in |
+| New: Rejects › Show popup | button | opens its options: BH-1, Borehole pump; T1, Raw water tank; P-101, Raw water pump; MMF-101, Media filter |
+| New: Rejects › Cancel | button | works, and closes |
+| Quality holds | link | goes to `/holds/view` |
+| New: Quality holds | button | opens a window |
+| New: Quality holds › Reason | field | can be filled in |
+| New: Quality holds › Run | select | opens its options: RUN-0791; RUN-0412; RUN-0411; RUN-0410 |
+| New: Quality holds › Quantity | field | can be filled in |
+| New: Quality holds › Made from | datetime-local | value  |
+| New: Quality holds › Made until | datetime-local | value  |
+| New: Quality holds › Inspector | select | opens its options: Grace O. |
+| New: Quality holds › Cancel | button | works, and closes |
+| Alarms | link | goes to `/alarms/view` |
+| Interlock trips | link | goes to `/trips/view` |
+| Faults | link | goes to `/faults/view` |
+| New: Faults | button | opens a window |
+| New: Faults › Device | select | opens its options: BH-1, Borehole pump; T1, Raw water tank; P-101, Raw water pump; MMF-101, Media filter |
+| New: Faults › Is it still running? | select | opens its options: Still running; Stopped |
+| New: Faults › What is wrong | field | can be filled in |
+| New: Faults › Note | field | can be filled in |
+| New: Faults › Show popup | button | opens its options: BH-1, Borehole pump; T1, Raw water tank; P-101, Raw water pump; MMF-101, Media filter |
+| New: Faults › Cancel | button | works, and closes |
+| Downtime | link | goes to `/downtime/view` |
+| New: Downtime | button | opens a window |
+| New: Downtime › Device | select | opens its options: BH-1, Borehole pump; T1, Raw water tank; P-101, Raw water pump; MMF-101, Media filter |
+| New: Downtime › Reason | select | opens its options: Film change or splice; Jaw jam; Power dip; Cleaning |
+| New: Downtime › Stopped at | datetime-local | value  |
+| New: Downtime › Started again at | datetime-local | value  |
+| New: Downtime › Note | field | can be filled in |
+| New: Downtime › Show popup | button | opens its options: BH-1, Borehole pump; T1, Raw water tank; P-101, Raw water pump; MMF-101, Media filter |
+| New: Downtime › Cancel | button | works, and closes |
+| Maintenance | link | goes to `/maintenance/view` |
+| New: Maintenance | button | opens a window |
+| New: Maintenance › Job | field | can be filled in |
+| New: Maintenance › Device | select | opens its options: BH-1, Borehole pump; T1, Raw water tank; P-101, Raw water pump; MMF-101, Media filter |
+| New: Maintenance › Kind | select | opens its options: Planned; Breakdown; Condition; Preventive |
+| New: Maintenance › Assigned to | select | opens its options: Ibrahim K.; Dele O. |
+| New: Maintenance › Start | select | opens a window |
+| New: Maintenance › Start › Sunday, 1 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Monday, 2 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Tuesday, 3 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Wednesday, 4 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Thursday, 5 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Friday, 6 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Saturday, 7 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Sunday, 8 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Monday, 9 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Tuesday, 10 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Wednesday, 11 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Thursday, 12 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Friday, 13 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Saturday, 14 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Sunday, 15 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Monday, 16 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Tuesday, 17 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Wednesday, 18 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Thursday, 19 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Friday, 20 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Saturday, 21 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Sunday, 22 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Monday, 23 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Tuesday, 24 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Wednesday, 25 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Thursday, 26 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Friday, 27 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Saturday, 28 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Sunday, 29 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Monday, 30 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Tuesday, 1 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Wednesday, 2 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Thursday, 3 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Friday, 4 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Saturday, 5 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Sunday, 6 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Monday, 7 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Tuesday, 8 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Wednesday, 9 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Thursday, 10 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Friday, 11 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Saturday, 12 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › cycle-calendar-view | button | opens its options |
+| New: Maintenance › Start › cycle-calendar-view › Jan | button | works, and closes |
+| New: Maintenance › Start › cycle-calendar-view › Feb | button | works, and closes |
+| New: Maintenance › Start › cycle-calendar-view › Mar | button | works, and closes |
+| New: Maintenance › Start › cycle-calendar-view › Apr | button | works, and closes |
+| New: Maintenance › Start › previous | button | changes what is shown |
+| New: Maintenance › Start › Today | button | works, and closes |
+| New: Maintenance › Start › next | button | changes what is shown |
+| New: Maintenance › Due | select | opens a window |
+| New: Maintenance › Due › Sunday, 1 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Monday, 2 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Tuesday, 3 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Wednesday, 4 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Thursday, 5 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Friday, 6 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Saturday, 7 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Sunday, 8 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Monday, 9 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Tuesday, 10 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Wednesday, 11 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Thursday, 12 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Friday, 13 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Saturday, 14 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Sunday, 15 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Monday, 16 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Tuesday, 17 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Wednesday, 18 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Thursday, 19 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Friday, 20 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Saturday, 21 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Sunday, 22 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Monday, 23 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Tuesday, 24 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Wednesday, 25 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Thursday, 26 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Friday, 27 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Saturday, 28 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Sunday, 29 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Monday, 30 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Tuesday, 1 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Wednesday, 2 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Thursday, 3 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Friday, 4 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Saturday, 5 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Sunday, 6 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Monday, 7 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Tuesday, 8 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Wednesday, 9 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Thursday, 10 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Friday, 11 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Saturday, 12 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › cycle-calendar-view | button | opens its options |
+| New: Maintenance › Due › cycle-calendar-view › Jan | button | works, and closes |
+| New: Maintenance › Due › cycle-calendar-view › Feb | button | works, and closes |
+| New: Maintenance › Due › cycle-calendar-view › Mar | button | works, and closes |
+| New: Maintenance › Due › cycle-calendar-view › Apr | button | works, and closes |
+| New: Maintenance › Due › previous | button | changes what is shown |
+| New: Maintenance › Due › Today | button | works, and closes |
+| New: Maintenance › Due › next | button | changes what is shown |
+| New: Maintenance › Notes | field | can be filled in |
+| New: Maintenance › Show popup | button | opens its options: BH-1, Borehole pump; T1, Raw water tank; P-101, Raw water pump; MMF-101, Media filter |
+| New: Maintenance › Cancel | button | works, and closes |
+| Devices | link | goes to `/devices/view` |
+| New: Devices | button | opens a window |
+| New: Devices › Asset | select | opens its options: Filler 11ACC-ASS-2025-00049, Filling hall - Koyo 1; Fill pump driveACC-ASS-2025-00051, Treatment room - Koyo 1 |
+| New: Devices › Code | field | can be filled in |
+| New: Devices › Part of | select | opens its options: Nothing; BH-1; T1; P-101 |
+| New: Devices › Icon | select | opens its options: AnalyserGeneral; BaggerGeneral; Belt conveyorGeneral; Borehole pumpWater and beverage |
+| New: Devices › Edge device | select | opens its options: Nothing, it has no signal; F11Filler 11; LT-902Second diesel tank level; AC-1Air compressor |
+| New: Devices › Show popup (one of 3) | button | opens its options: Filler 11ACC-ASS-2025-00049, Filling hall - Koyo 1; Fill pump driveACC-ASS-2025-00051, Treatment room - Koyo 1 |
+| New: Devices › Cancel | button | works, and closes |
+| Tags | link | goes to `/tags/view` |
+| New: Tags | button | opens a window |
+| New: Tags › Device | select | opens its options: BH-1Borehole pump; T1Raw water tank; P-101Raw water pump; MMF-101Media filter |
+| New: Tags › Edge tag | select | opens its options: BH-1.HOURS; BH-1.FAULT; T1.HOURS; T1.FAULT |
+| New: Tags › Key | field | can be filled in |
+| New: Tags › Name | field | can be filled in |
+| New: Tags › Unit | field | can be filled in |
+| New: Tags › Decimals | select | opens its options: 0; 1; 2; 3 |
+| New: Tags › Show popup (one of 2) | button | opens its options: BH-1Borehole pump; T1Raw water tank; P-101Raw water pump; MMF-101Media filter |
+| New: Tags › Cancel | button | works, and closes |
+| Interlocks | link | goes to `/interlocks/view` |
+| Config versions | link | goes to `/config-versions/view?plant=koyo-1` |
+| Shift assignments | link | goes to `/shift-assignments/view` |
+| Kiosks | link | goes to `/kiosks/view` |
+| New: Kiosks | button | opens a window |
+| New: Kiosks › Name | field | can be filled in |
+| New: Kiosks › Place | field | can be filled in |
+| New: Kiosks › Tablet | field | can be filled in |
+| New: Kiosks › Position | select | opens its options: Filling operator; Quality engineer; Electrical engineer; Plant engineer |
+| New: Kiosks › Screen | select | opens its options: Copy of Filling hall T-02; Copy of Filling hall T-03; Copy of Maintenance T-05; Copy of Quality lab T-06; Empty |
+| New: Kiosks › Runs on | select | opens its options: OpsKiosk; Cloud site |
+| New: Kiosks › Areas | button | opens its options |
+| New: Kiosks › Areas › Every area of the position | select | searches the options, which are open |
+| New: Kiosks › Areas › ProcessQuality engineer | option | changes what is shown |
+| New: Kiosks › Areas › PackingFilling operator | option | changes what is shown |
+| New: Kiosks › Areas › PowerElectrical engineer | option | changes what is shown |
+| New: Kiosks › Cancel | button | works, and closes |
+| Positions | link | goes to `/positions/view` |
 
-### Frappe Factory: Plant: its devices
+### Frappe Factory: Plant: its own fields
 
-`/plants/koyo-1/details`, board `PlantRecordDevices`
+`/plants/koyo-1`, board `PlantRecord`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
@@ -470,54 +483,40 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | More › Plant settings › Checks and records | tab | changes what is shown |
 | More › Plant settings › People | tab | changes what is shown |
 | More › Plant settings › Shifts | tab | changes what is shown |
+| More › Plant settings › Reject reasons | tab | changes what is shown |
 | More › Plant settings › Downtime reasons | tab | changes what is shown |
 | More › Plant settings › Alarm definitions | tab | changes what is shown |
 | More › Plant settings › Notifications | tab | changes what is shown |
 | More › Plant settings › WhatsApp | tab | changes what is shown |
 | More › Plant settings › Connector | tab | changes what is shown |
 | More › Plant settings › Data retention | tab | changes what is shown |
-| More › Plant settings › Pinned tags, Show | switch | changes what is shown |
-| More › Plant settings › Layout, Show | switch | changes what is shown |
-| More › Plant settings › This shift, Show | switch | changes what is shown |
-| More › Plant settings › Active alarms, Show | switch | changes what is shown |
-| More › Plant settings › Power, Show | switch | changes what is shown |
-| More › Plant settings › Time left, Show | switch | changes what is shown |
-| More › Plant settings › Work orders, Show | switch | changes what is shown |
+| More › Plant settings › This shift, Show (one of 2) | switch | changes what is shown |
 | More › Plant settings › Number 1 | select | opens its options: Good output; Downtime; OEE; Rejects; Energy |
 | More › Plant settings › Number 2 | select | opens its options: Downtime; Good output; OEE; Rejects; Energy |
 | More › Plant settings › Number 3 | select | opens its options: Open run; Good output; Downtime; OEE; Rejects; Energy |
 | More › Plant settings › Number 4 | select | opens its options: Supervisor; Good output; Downtime; OEE; Rejects; Energy |
-| More › Plant settings › AT-401 Lead, options | button | opens a menu |
-| More › Plant settings › AT-401 Lead, options › Move up | menu item | opens a window |
-| More › Plant settings › AT-401 Lead, options › Move down | menu item | works, and closes |
-| More › Plant settings › AT-401 Lead, options › Remove | menu item | says “Removed” |
-| More › Plant settings › AT-301 pH, options | button | opens a menu |
-| More › Plant settings › AT-301 pH, options › Move up | menu item | opens a window |
-| More › Plant settings › AT-301 pH, options › Move down | menu item | works, and closes |
-| More › Plant settings › AT-301 pH, options › Remove | menu item | says “Removed” |
-| More › Plant settings › AT-302 Conductivity, options | button | opens a menu |
-| More › Plant settings › AT-302 Conductivity, options › Move up | menu item | opens a window |
-| More › Plant settings › AT-302 Conductivity, options › Move down | menu item | works, and closes |
-| More › Plant settings › AT-302 Conductivity, options › Remove | menu item | says “Removed” |
-| More › Plant settings › AT-303 Turbidity, options | button | opens a menu |
-| More › Plant settings › AT-303 Turbidity, options › Move up | menu item | opens a window |
-| More › Plant settings › AT-303 Turbidity, options › Move down | menu item | works, and closes |
-| More › Plant settings › AT-303 Turbidity, options › Remove | menu item | says “Removed” |
-| More › Plant settings › UV-301 Intensity, options | button | opens a menu |
-| More › Plant settings › UV-301 Intensity, options › Move up | menu item | opens a window |
-| More › Plant settings › UV-301 Intensity, options › Move down | menu item | works, and closes |
-| More › Plant settings › UV-301 Intensity, options › Remove | menu item | says “Removed” |
-| More › Plant settings › FT-201 Permeate, options | button | opens a menu |
-| More › Plant settings › FT-201 Permeate, options › Move up | menu item | opens a window |
-| More › Plant settings › FT-201 Permeate, options › Move down | menu item | works, and closes |
-| More › Plant settings › FT-201 Permeate, options › Remove | menu item | says “Removed” |
+| More › Plant settings › Lead, options (one of 6) | button | opens a menu |
+| More › Plant settings › Lead, options › Move up | menu item | opens a window |
+| More › Plant settings › Lead, options › Move down | menu item | works, and closes |
+| More › Plant settings › Lead, options › Remove | menu item | says “Removed” |
 | More › Process flow | menu item | goes to `/plants/koyo-1/flow` |
+| More › Add area | menu item | opens a window |
+| More › Add area › Area name | field | can be filled in |
+| More › Add area › Assigned to | select | opens its options: Filling operator; Quality engineer; Electrical engineer; Plant engineer; Shift supervisor |
+| More › Add area › Also works here | button | opens its options |
+| More › Add area › Also works here › Nobody else | select | searches the options, which are open |
+| More › Add area › Also works here › Filling operator | option | changes what is shown |
+| More › Add area › Also works here › Quality engineer | option | changes what is shown |
+| More › Add area › Also works here › Electrical engineer | option | changes what is shown |
+| More › Add area › Devices | button | opens its options |
+| More › Add area › Devices › None yet | select | searches the options, which are open |
+| More › Add area › Devices › AT-402Second lead analyser | option | changes what is shown |
+| More › Add area › Devices › LCP-1Filler panel and key switch | option | changes what is shown |
+| More › Add area › Cancel | button | works, and closes |
 | More › Add a product line | menu item | opens a window |
 | More › Add a product line › Name | field | can be filled in |
 | More › Add a product line › What it makes | field | can be filled in |
-| More › Add a product line › Sachet line, In this line | switch | changes what is shown |
-| More › Add a product line › Packing table, In this line | switch | changes what is shown |
-| More › Add a product line › Spare bay, In this line | switch | changes what is shown |
+| More › Add a product line › Sachet line, In this line (one of 3) | switch | changes what is shown |
 | More › Add a product line › Cancel | button | works, and closes |
 | More › Duplicate | menu item | opens a window |
 | More › Duplicate › Plant name | field | can be filled in |
@@ -533,7 +532,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | More › Duplicate › Finished goods warehouse | field | can be filled in |
 | More › Duplicate › Scrap warehouse | field | can be filled in |
 | More › Duplicate › Cancel | button | works, and closes |
-| More › Deactivate | menu item | says “Plant deactivated. Its history is kept” |
+| More › Deactivate | menu item | says “Plant is not active” |
 | Edit | button | opens a window |
 | Edit › Plant name | field | can be filled in |
 | Edit › Code | field | can be filled in |
@@ -549,80 +548,25 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Edit › Scrap warehouse | select | opens its options: Koyo 1 Scrap - KI; Koyo 1 Stores - KI; Koyo 1 WIP - KI; Koyo 1 Finished Goods - KI |
 | Edit › Cancel | button | works, and closes |
 | Edit › Save | button | says “Plant saved” |
-| Open live page | link | goes to `/plants/koyo-1` |
+| Open trip | button | goes to `/trips/TRIP-0007` |
+| Tags | tab | goes to `/plants/koyo-1?tab=tags` |
+| Plant | tab | goes to `/plants/koyo-1?tab=plant` |
+| Alarms | tab | goes to `/plants/koyo-1?tab=alarms` |
+| Trends | tab | goes to `/plants/koyo-1?tab=trends` |
+| Areas | tab | goes to `/plants/koyo-1?tab=areas` |
+| Connections | tab | goes to `/plants/koyo-1?tab=connections` |
+| Details | tab | is the one shown |
 | Details | button | changes what is shown |
 | In ERPNext | button | changes what is shown |
+| Shifts | button | changes what is shown |
 | Layout | button | changes what is shown |
 | Live page | button | changes what is shown |
 | Where it runs | button | changes what is shown |
-| Layout | tab | is the one shown |
-| Devices | tab | changes what is shown |
-| Kiosks | tab | changes what is shown |
-| Activity | tab | changes what is shown |
-| Open as a list | link | goes to `/plants/koyo-1/devices/view` |
-| Add device | button | opens a window |
-| Add device › Asset | select | opens its options: Filler 11ACC-ASS-2025-00049, Filling hall - Koyo 1; Air compressorACC-ASS-2025-00050, Filling hall - Koyo 1; Fill pump driveACC-ASS-2025-00051, Treatment room - Koyo 1 |
-| Add device › Code | field | can be filled in |
-| Add device › Part of | select | opens its options: Nothing; BH-1; T1; P-101 |
-| Add device › Icon | select | opens its options: AnalyserGeneral; BaggerGeneral; Belt conveyorGeneral; Borehole pumpWater and beverage |
-| Add device › Edge device | select | opens its options: Nothing, it has no signal; F11Filler 11; LT-902Second diesel tank level; AC-1Air compressor |
-| Add device › Show popup (one of 3) | button | opens its options: Filler 11ACC-ASS-2025-00049, Filling hall - Koyo 1; Air compressorACC-ASS-2025-00050, Filling hall - Koyo 1; Fill pump driveACC-ASS-2025-00051, Treatment room - Koyo 1 |
-| Add device › Cancel | button | works, and closes |
-| Filler 11F11F114Not linked | row | goes to `/plants/koyo-1/devices/F11` |
-| LTSecond diesel tank levelLT-902LT-9021Not linke | row | goes to `/plants/koyo-1/devices/LT-902` |
-| Air compressorAC-1AC-12Not linked | row | goes to `/plants/koyo-1/devices/AC-1` |
-| Borehole pumpBH-1Borehole - Koyo 1BH-11Reporting | row | goes to `/plants/koyo-1/devices/BH-1` |
-| Raw water tankT1Treatment room - Koyo 1T11Report | row | goes to `/plants/koyo-1/devices/T1` |
-| Raw water pumpP-101Treatment room - Koyo 1P-1011 | row | goes to `/plants/koyo-1/devices/P-101` |
-| Media filterMMF-101Treatment room - Koyo 1MMF-10 | row | goes to `/plants/koyo-1/devices/MMF-101` |
-| Carbon filterCF-102Treatment room - Koyo 1CF-102 | row | goes to `/plants/koyo-1/devices/CF-102` |
-| Antiscalant dosing pumpDS-1Treatment room - Koyo | row | goes to `/plants/koyo-1/devices/DS-1` |
-| Cartridge filter, 5 µmCF-201Treatment room - Koy | row | goes to `/plants/koyo-1/devices/CF-201` |
-| High pressure pumpP-201Treatment room - Koyo 1P- | row | goes to `/plants/koyo-1/devices/P-201` |
-| Reverse osmosisRO-1Treatment room - Koyo 1RO-12R | row | goes to `/plants/koyo-1/devices/RO-1` |
-| Reject drainRJ-1Treatment room - Koyo 10Not read | row | goes to `/plants/koyo-1/devices/RJ-1` |
-| Permeate tankT2Treatment room - Koyo 1T21Reporti | row | goes to `/plants/koyo-1/devices/T2` |
-| Transfer pumpP-301Treatment room - Koyo 1P-3011R | row | goes to `/plants/koyo-1/devices/P-301` |
-| Mineral A dosing pumpDP-ATreatment room - Koyo 1 | row | goes to `/plants/koyo-1/devices/DP-A` |
-| Mineral B dosing pumpDP-BTreatment room - Koyo 1 | row | goes to `/plants/koyo-1/devices/DP-B` |
-| Mineral C dosing pumpDP-CTreatment room - Koyo 1 | row | goes to `/plants/koyo-1/devices/DP-C` |
-| Cartridge filter, 1 µmCF-301Treatment room - Koy | row | goes to `/plants/koyo-1/devices/CF-301` |
-| UV unitUV-301Treatment room - Koyo 1UV-3012Repor | row | goes to `/plants/koyo-1/devices/UV-301` |
-| ALead analyserAT-401Treatment room - Koyo 1AT-40 | row | goes to `/plants/koyo-1/devices/AT-401` |
-| Diverter valveXV-301Treatment room - Koyo 1XV-30 | row | goes to `/plants/koyo-1/devices/XV-301` |
-| Verification tankT4Treatment room - Koyo 1T41Rep | row | goes to `/plants/koyo-1/devices/T4` |
-| Fill pumpP-401Treatment room - Koyo 1P-4012Repor | row | goes to `/plants/koyo-1/devices/P-401` |
-| Drain valve of T4XV-402Treatment room - Koyo 1XV | row | goes to `/plants/koyo-1/devices/XV-402` |
-| Quarantine tankT5Treatment room - Koyo 1T51Repor | row | goes to `/plants/koyo-1/devices/T5` |
-| Recycle pumpP-501Treatment room - Koyo 1P-5011Re | row | goes to `/plants/koyo-1/devices/P-501` |
-| Resin columnIX-501Treatment room - Koyo 1IX-5011 | row | goes to `/plants/koyo-1/devices/IX-501` |
-| Filler 1F1Filling hall - Koyo 1F14Reporting | row | goes to `/plants/koyo-1/devices/F1` |
-| Filler 2F2Filling hall - Koyo 1F24Reporting | row | goes to `/plants/koyo-1/devices/F2` |
-| Filler 3F3Filling hall - Koyo 1F34Reporting | row | goes to `/plants/koyo-1/devices/F3` |
-| Filler 4F4Filling hall - Koyo 1F44Reporting | row | goes to `/plants/koyo-1/devices/F4` |
-| Filler 5F5Filling hall - Koyo 1F54Reporting | row | goes to `/plants/koyo-1/devices/F5` |
-| Filler 6F6Filling hall - Koyo 1F64Reporting | row | goes to `/plants/koyo-1/devices/F6` |
-| Filler 7F7Filling hall - Koyo 1F74Reporting | row | goes to `/plants/koyo-1/devices/F7` |
-| Filler 8F8Filling hall - Koyo 1F84Reporting | row | goes to `/plants/koyo-1/devices/F8` |
-| Filler 9F9Filling hall - Koyo 1F94Reporting | row | goes to `/plants/koyo-1/devices/F9` |
-| Filler 10F10Filling hall - Koyo 1F104Reporting | row | goes to `/plants/koyo-1/devices/F10` |
-| Grid incomerGRIDPower room - Koyo 1GRID1Reportin | row | goes to `/plants/koyo-1/devices/GRID` |
-| kWhGrid energy meterEM-1Power room - Koyo 1EM-12 | row | goes to `/plants/koyo-1/devices/EM-1` |
-| Changeover switchATS-1Power room - Koyo 1ATS-11R | row | goes to `/plants/koyo-1/devices/ATS-1` |
-| Diesel day tankDT-1Power room - Koyo 1DT-11Repor | row | goes to `/plants/koyo-1/devices/DT-1` |
-| GeneratorGEN-1Power room - Koyo 1GEN-12Reporting | row | goes to `/plants/koyo-1/devices/GEN-1` |
-| Board, RO and pumpsDB-ROPower room - Koyo 10Not  | row | goes to `/plants/koyo-1/devices/DB-RO` |
-| Board, fillersDB-FILLPower room - Koyo 10Not rea | row | goes to `/plants/koyo-1/devices/DB-FILL` |
-| Board, lights and officeDB-AUXPower room - Koyo  | row | goes to `/plants/koyo-1/devices/DB-AUX` |
-| ApH analyserAT-301Treatment room - Koyo 1AT-3011 | row | goes to `/plants/koyo-1/devices/AT-301` |
-| AConductivity analyserAT-302Treatment room - Koy | row | goes to `/plants/koyo-1/devices/AT-302` |
-| ATurbidity analyserAT-303Treatment room - Koyo 1 | row | goes to `/plants/koyo-1/devices/AT-303` |
-| ASecond lead analyserAT-402Treatment room - Koyo | row | goes to `/plants/koyo-1/devices/AT-402` |
-| Filler panel and key switchLCP-1Filling hall - K | row | goes to `/plants/koyo-1/devices/LCP-1` |
+| Note | field | can be filled in |
 
-### Frappe Factory: Plant: its kiosks
+### Frappe Factory: Plant: its areas, and who looks after each
 
-`/plants/koyo-1/details`, board `PlantRecordKiosks`
+`/plants/koyo-1`, board `PlantRecordAreas`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
@@ -635,54 +579,40 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | More › Plant settings › Checks and records | tab | changes what is shown |
 | More › Plant settings › People | tab | changes what is shown |
 | More › Plant settings › Shifts | tab | changes what is shown |
+| More › Plant settings › Reject reasons | tab | changes what is shown |
 | More › Plant settings › Downtime reasons | tab | changes what is shown |
 | More › Plant settings › Alarm definitions | tab | changes what is shown |
 | More › Plant settings › Notifications | tab | changes what is shown |
 | More › Plant settings › WhatsApp | tab | changes what is shown |
 | More › Plant settings › Connector | tab | changes what is shown |
 | More › Plant settings › Data retention | tab | changes what is shown |
-| More › Plant settings › Pinned tags, Show | switch | changes what is shown |
-| More › Plant settings › Layout, Show | switch | changes what is shown |
-| More › Plant settings › This shift, Show | switch | changes what is shown |
-| More › Plant settings › Active alarms, Show | switch | changes what is shown |
-| More › Plant settings › Power, Show | switch | changes what is shown |
-| More › Plant settings › Time left, Show | switch | changes what is shown |
-| More › Plant settings › Work orders, Show | switch | changes what is shown |
+| More › Plant settings › This shift, Show (one of 2) | switch | changes what is shown |
 | More › Plant settings › Number 1 | select | opens its options: Good output; Downtime; OEE; Rejects; Energy |
 | More › Plant settings › Number 2 | select | opens its options: Downtime; Good output; OEE; Rejects; Energy |
 | More › Plant settings › Number 3 | select | opens its options: Open run; Good output; Downtime; OEE; Rejects; Energy |
 | More › Plant settings › Number 4 | select | opens its options: Supervisor; Good output; Downtime; OEE; Rejects; Energy |
-| More › Plant settings › AT-401 Lead, options | button | opens a menu |
-| More › Plant settings › AT-401 Lead, options › Move up | menu item | opens a window |
-| More › Plant settings › AT-401 Lead, options › Move down | menu item | works, and closes |
-| More › Plant settings › AT-401 Lead, options › Remove | menu item | says “Removed” |
-| More › Plant settings › AT-301 pH, options | button | opens a menu |
-| More › Plant settings › AT-301 pH, options › Move up | menu item | opens a window |
-| More › Plant settings › AT-301 pH, options › Move down | menu item | works, and closes |
-| More › Plant settings › AT-301 pH, options › Remove | menu item | says “Removed” |
-| More › Plant settings › AT-302 Conductivity, options | button | opens a menu |
-| More › Plant settings › AT-302 Conductivity, options › Move up | menu item | opens a window |
-| More › Plant settings › AT-302 Conductivity, options › Move down | menu item | works, and closes |
-| More › Plant settings › AT-302 Conductivity, options › Remove | menu item | says “Removed” |
-| More › Plant settings › AT-303 Turbidity, options | button | opens a menu |
-| More › Plant settings › AT-303 Turbidity, options › Move up | menu item | opens a window |
-| More › Plant settings › AT-303 Turbidity, options › Move down | menu item | works, and closes |
-| More › Plant settings › AT-303 Turbidity, options › Remove | menu item | says “Removed” |
-| More › Plant settings › UV-301 Intensity, options | button | opens a menu |
-| More › Plant settings › UV-301 Intensity, options › Move up | menu item | opens a window |
-| More › Plant settings › UV-301 Intensity, options › Move down | menu item | works, and closes |
-| More › Plant settings › UV-301 Intensity, options › Remove | menu item | says “Removed” |
-| More › Plant settings › FT-201 Permeate, options | button | opens a menu |
-| More › Plant settings › FT-201 Permeate, options › Move up | menu item | opens a window |
-| More › Plant settings › FT-201 Permeate, options › Move down | menu item | works, and closes |
-| More › Plant settings › FT-201 Permeate, options › Remove | menu item | says “Removed” |
+| More › Plant settings › Lead, options (one of 6) | button | opens a menu |
+| More › Plant settings › Lead, options › Move up | menu item | opens a window |
+| More › Plant settings › Lead, options › Move down | menu item | works, and closes |
+| More › Plant settings › Lead, options › Remove | menu item | says “Removed” |
 | More › Process flow | menu item | goes to `/plants/koyo-1/flow` |
+| More › Add area | menu item | opens a window |
+| More › Add area › Area name | field | can be filled in |
+| More › Add area › Assigned to | select | opens its options: Filling operator; Quality engineer; Electrical engineer; Plant engineer; Shift supervisor |
+| More › Add area › Also works here | button | opens its options |
+| More › Add area › Also works here › Nobody else | select | searches the options, which are open |
+| More › Add area › Also works here › Filling operator | option | changes what is shown |
+| More › Add area › Also works here › Quality engineer | option | changes what is shown |
+| More › Add area › Also works here › Electrical engineer | option | changes what is shown |
+| More › Add area › Devices | button | opens its options |
+| More › Add area › Devices › None yet | select | searches the options, which are open |
+| More › Add area › Devices › AT-402Second lead analyser | option | changes what is shown |
+| More › Add area › Devices › LCP-1Filler panel and key switch | option | changes what is shown |
+| More › Add area › Cancel | button | works, and closes |
 | More › Add a product line | menu item | opens a window |
 | More › Add a product line › Name | field | can be filled in |
 | More › Add a product line › What it makes | field | can be filled in |
-| More › Add a product line › Sachet line, In this line | switch | changes what is shown |
-| More › Add a product line › Packing table, In this line | switch | changes what is shown |
-| More › Add a product line › Spare bay, In this line | switch | changes what is shown |
+| More › Add a product line › Sachet line, In this line (one of 3) | switch | changes what is shown |
 | More › Add a product line › Cancel | button | works, and closes |
 | More › Duplicate | menu item | opens a window |
 | More › Duplicate › Plant name | field | can be filled in |
@@ -698,7 +628,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | More › Duplicate › Finished goods warehouse | field | can be filled in |
 | More › Duplicate › Scrap warehouse | field | can be filled in |
 | More › Duplicate › Cancel | button | works, and closes |
-| More › Deactivate | menu item | says “Plant deactivated. Its history is kept” |
+| More › Deactivate | menu item | says “Plant is not active” |
 | Edit | button | opens a window |
 | Edit › Plant name | field | can be filled in |
 | Edit › Code | field | can be filled in |
@@ -714,26 +644,37 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Edit › Scrap warehouse | select | opens its options: Koyo 1 Scrap - KI; Koyo 1 Stores - KI; Koyo 1 WIP - KI; Koyo 1 Finished Goods - KI |
 | Edit › Cancel | button | works, and closes |
 | Edit › Save | button | says “Plant saved” |
-| Open live page | link | goes to `/plants/koyo-1` |
-| Details | button | changes what is shown |
-| In ERPNext | button | changes what is shown |
-| Layout | button | changes what is shown |
-| Live page | button | changes what is shown |
-| Where it runs | button | changes what is shown |
-| Layout | tab | is the one shown |
-| Devices | tab | changes what is shown |
-| Kiosks | tab | changes what is shown |
-| Activity | tab | changes what is shown |
-| Filling hall T-02Filling operator, Quality engin | row | goes to `/plants/koyo-1/kiosks/koyo-1-t02` |
-| Filling hall T-03Filling operator, Quality engin | row | goes to `/plants/koyo-1/kiosks/koyo-1-t03` |
-| Maintenance T-05Plant engineer26 devicesOnline | row | goes to `/plants/koyo-1/kiosks/koyo-1-t05` |
-| Quality lab T-06Quality engineer6 devicesOnline | row | goes to `/plants/koyo-1/kiosks/koyo-1-t06` |
+| Open trip | button | goes to `/trips/TRIP-0007` |
+| Tags | tab | goes to `/plants/koyo-1?tab=tags` |
+| Plant | tab | goes to `/plants/koyo-1?tab=plant` |
+| Alarms | tab | goes to `/plants/koyo-1?tab=alarms` |
+| Trends | tab | goes to `/plants/koyo-1?tab=trends` |
+| Areas | tab | is the one shown |
+| Connections | tab | goes to `/plants/koyo-1?tab=connections` |
+| Details | tab | goes to `/plants/koyo-1?tab=details` |
+| Add area | button | opens a window |
+| Add area › Area name | field | can be filled in |
+| Add area › Assigned to | select | opens its options: Filling operator; Quality engineer; Electrical engineer; Plant engineer; Shift supervisor |
+| Add area › Also works here | button | opens its options |
+| Add area › Also works here › Nobody else | select | searches the options, which are open |
+| Add area › Also works here › Filling operator | option | changes what is shown |
+| Add area › Also works here › Quality engineer | option | changes what is shown |
+| Add area › Also works here › Electrical engineer | option | changes what is shown |
+| Add area › Devices | button | opens its options |
+| Add area › Devices › None yet | select | searches the options, which are open |
+| Add area › Devices › AT-402Second lead analyser | option | changes what is shown |
+| Add area › Devices › LCP-1Filler panel and key switch | option | changes what is shown |
+| Add area › Cancel | button | works, and closes |
+| ProcessQuality engineerPlant engineer, Shift sup | row | goes to `/plants/koyo-1?tab=plant&drawing=process` |
+| Process, more (one of 3) | button | goes to `/plants/koyo-1?tab=plant&drawing=process` |
+| PackingFilling operatorQuality engineer, Plant e | row | goes to `/plants/koyo-1?tab=plant&drawing=packing` |
+| PowerElectrical engineerPlant engineer, Shift su | row | goes to `/plants/koyo-1?tab=plant&drawing=power` |
 
 ## Product lines: one plant with one, one with two
 
 ### Frappe Factory: Oil mill: its two product lines
 
-`/plants/oil-mill/details`, board `LinesPlant`
+`/plants/oil-mill`, board `LinesPlant`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
@@ -747,55 +688,43 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | More › Plant settings › Checks and records | tab | changes what is shown |
 | More › Plant settings › People | tab | changes what is shown |
 | More › Plant settings › Shifts | tab | changes what is shown |
+| More › Plant settings › Reject reasons | tab | changes what is shown |
 | More › Plant settings › Downtime reasons | tab | changes what is shown |
 | More › Plant settings › Alarm definitions | tab | changes what is shown |
 | More › Plant settings › Notifications | tab | changes what is shown |
 | More › Plant settings › WhatsApp | tab | changes what is shown |
 | More › Plant settings › Connector | tab | changes what is shown |
 | More › Plant settings › Data retention | tab | changes what is shown |
-| More › Plant settings › Pinned tags, Show | switch | changes what is shown |
-| More › Plant settings › Layout, Show | switch | changes what is shown |
-| More › Plant settings › This shift, Show | switch | changes what is shown |
-| More › Plant settings › Active alarms, Show | switch | changes what is shown |
-| More › Plant settings › Power, Show | switch | changes what is shown |
-| More › Plant settings › Time left, Show | switch | changes what is shown |
-| More › Plant settings › Work orders, Show | switch | changes what is shown |
+| More › Plant settings › This shift, Show (one of 2) | switch | changes what is shown |
 | More › Plant settings › Number 1 | select | opens its options: Good output; Downtime; OEE; Rejects; Energy |
 | More › Plant settings › Number 2 | select | opens its options: Downtime; Good output; OEE; Rejects; Energy |
 | More › Plant settings › Number 3 | select | opens its options: Open run; Good output; Downtime; OEE; Rejects; Energy |
 | More › Plant settings › Number 4 | select | opens its options: Supervisor; Good output; Downtime; OEE; Rejects; Energy |
-| More › Plant settings › Seed feed, options | button | opens a menu |
-| More › Plant settings › Seed feed, options › Move up | menu item | opens a window |
-| More › Plant settings › Seed feed, options › Move down | menu item | works, and closes |
-| More › Plant settings › Seed feed, options › Remove | menu item | says “Removed” |
-| More › Plant settings › Oil yield, options | button | opens a menu |
-| More › Plant settings › Oil yield, options › Move up | menu item | opens a window |
-| More › Plant settings › Oil yield, options › Move down | menu item | works, and closes |
-| More › Plant settings › Oil yield, options › Remove | menu item | says “Removed” |
-| More › Plant settings › Cooker, options | button | opens a menu |
-| More › Plant settings › Cooker, options › Move up | menu item | opens a window |
-| More › Plant settings › Cooker, options › Move down | menu item | works, and closes |
-| More › Plant settings › Cooker, options › Remove | menu item | says “Removed” |
-| More › Plant settings › Deodorizer, options | button | opens a menu |
-| More › Plant settings › Deodorizer, options › Move up | menu item | opens a window |
-| More › Plant settings › Deodorizer, options › Move down | menu item | works, and closes |
-| More › Plant settings › Deodorizer, options › Remove | menu item | says “Removed” |
-| More › Plant settings › Refined FFA, options | button | opens a menu |
-| More › Plant settings › Refined FFA, options › Move up | menu item | opens a window |
-| More › Plant settings › Refined FFA, options › Move down | menu item | works, and closes |
-| More › Plant settings › Refined FFA, options › Remove | menu item | says “Removed” |
-| More › Plant settings › Refined oil tank, options | button | opens a menu |
-| More › Plant settings › Refined oil tank, options › Move up | menu item | opens a window |
-| More › Plant settings › Refined oil tank, options › Move down | menu item | works, and closes |
-| More › Plant settings › Refined oil tank, options › Remove | menu item | says “Removed” |
+| More › Plant settings › Cake flow, options (one of 6) | button | opens a menu |
+| More › Plant settings › Cake flow, options › Move up | menu item | opens a window |
+| More › Plant settings › Cake flow, options › Move down | menu item | works, and closes |
+| More › Plant settings › Cake flow, options › Remove | menu item | says “Removed” |
 | More › Process flow | menu item | goes to `/plants/oil-mill/flow` |
+| More › Add area | menu item | opens a window |
+| More › Add area › Area name | field | can be filled in |
+| More › Add area › Assigned to | select | opens its options: Bottling operator; Press operator; Quality engineer; Plant engineer; Shift supervisor |
+| More › Add area › Also works here | button | opens its options |
+| More › Add area › Also works here › Nobody else | select | searches the options, which are open |
+| More › Add area › Also works here › Bottling operator | option | changes what is shown |
+| More › Add area › Also works here › Press operator | option | changes what is shown |
+| More › Add area › Also works here › Quality engineer | option | changes what is shown |
+| More › Add area › Product lines | button | opens its options |
+| More › Add area › Product lines › All lines | select | searches the options, which are open |
+| More › Add area › Product lines › Refined oil | option | changes what is shown |
+| More › Add area › Product lines › Bottled oil | option | changes what is shown |
+| More › Add area › Devices | button | opens its options |
+| More › Add area › Devices › None yet | select | searches the options, which are open |
+| More › Add area › Devices › Select All | button | nothing, when every device is in an area |
+| More › Add area › Cancel | button | works, and closes |
 | More › Add a product line | menu item | opens a window |
 | More › Add a product line › Name | field | can be filled in |
 | More › Add a product line › What it makes | field | can be filled in |
-| More › Add a product line › Press hall, In this line | switch | changes what is shown |
-| More › Add a product line › Refinery, In this line | switch | changes what is shown |
-| More › Add a product line › Bottling line, In this line | switch | changes what is shown |
-| More › Add a product line › Spare bay, In this line | switch | changes what is shown |
+| More › Add a product line › Press hall, In this line (one of 4) | switch | changes what is shown |
 | More › Add a product line › Cancel | button | works, and closes |
 | More › Duplicate | menu item | opens a window |
 | More › Duplicate › Plant name | field | can be filled in |
@@ -811,7 +740,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | More › Duplicate › Finished goods warehouse | field | can be filled in |
 | More › Duplicate › Scrap warehouse | field | can be filled in |
 | More › Duplicate › Cancel | button | works, and closes |
-| More › Deactivate | menu item | says “Plant deactivated. Its history is kept” |
+| More › Deactivate | menu item | says “Plant is not active” |
 | Edit (one of 3) | button | opens a window |
 | Edit › Plant name | field | can be filled in |
 | Edit › Code | field | can be filled in |
@@ -827,24 +756,37 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Edit › Scrap warehouse | select | opens its options: Oil mill Scrap - KI; Oil mill Stores - KI; Oil mill WIP - KI; Oil mill Finished Goods - KI |
 | Edit › Cancel | button | works, and closes |
 | Edit › Save | button | says “Plant saved” |
-| Open live page | link | goes to `/plants/oil-mill` |
-| Details | button | changes what is shown |
-| In ERPNext | button | changes what is shown |
-| Layout | button | changes what is shown |
-| Live page | button | changes what is shown |
-| Where it runs | button | changes what is shown |
-| Layout | tab | is the one shown |
-| Devices | tab | changes what is shown |
-| Kiosks | tab | changes what is shown |
-| Product lines | tab | changes what is shown |
-| Activity | tab | changes what is shown |
+| Open alarm | button | goes to `/plants/oil-mill?tab=alarms` |
+| Tags | tab | goes to `/plants/oil-mill?tab=tags` |
+| Plant | tab | goes to `/plants/oil-mill?tab=plant` |
+| Alarms | tab | goes to `/plants/oil-mill?tab=alarms` |
+| Trends | tab | goes to `/plants/oil-mill?tab=trends` |
+| Areas and lines | tab | is the one shown |
+| Connections | tab | goes to `/plants/oil-mill?tab=connections` |
+| Details | tab | goes to `/plants/oil-mill?tab=details` |
+| Add area | button | opens a window |
+| Add area › Area name | field | can be filled in |
+| Add area › Assigned to | select | opens its options: Bottling operator; Press operator; Quality engineer; Plant engineer; Shift supervisor |
+| Add area › Also works here | button | opens its options |
+| Add area › Also works here › Nobody else | select | searches the options, which are open |
+| Add area › Also works here › Bottling operator | option | changes what is shown |
+| Add area › Also works here › Press operator | option | changes what is shown |
+| Add area › Also works here › Quality engineer | option | changes what is shown |
+| Add area › Product lines | button | opens its options |
+| Add area › Product lines › All lines | select | searches the options, which are open |
+| Add area › Product lines › Refined oil | option | changes what is shown |
+| Add area › Product lines › Bottled oil | option | changes what is shown |
+| Add area › Devices | button | opens its options |
+| Add area › Devices › None yet | select | searches the options, which are open |
+| Add area › Devices › Select All | button | nothing, when every device is in an area |
+| Add area › Cancel | button | works, and closes |
+| PressingPress operatorQuality engineer, Plant en | row | goes to `/plants/oil-mill?tab=plant&drawing=pressing` |
+| Pressing, more (one of 3) | button | goes to `/plants/oil-mill?tab=plant&drawing=pressing` |
+| RefiningRefinery operatorQuality engineer, Plant (one of 2) | row | goes to `/plants/oil-mill?tab=plant&drawing=refining` |
 | Add a product line | button | opens a window |
 | Add a product line › Name | field | can be filled in |
 | Add a product line › What it makes | field | can be filled in |
-| Add a product line › Press hall, In this line | switch | changes what is shown |
-| Add a product line › Refinery, In this line | switch | changes what is shown |
-| Add a product line › Bottling line, In this line | switch | changes what is shown |
-| Add a product line › Spare bay, In this line | switch | changes what is shown |
+| Add a product line › Press hall, In this line (one of 4) | switch | changes what is shown |
 | Add a product line › Cancel | button | works, and closes |
 
 ### Frappe Factory: Oil mill live, the bottling line
@@ -858,6 +800,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Account menu › Apps › Desk | menu item | says “Desk opens in the app, not in this preview” |
 | Account menu › Settings | menu item | opens a window |
 | Account menu › Settings › General | tab | is the one shown |
+| Account menu › Settings › Shift types | tab | changes what is shown |
 | Account menu › Settings › Users | tab | changes what is shown |
 | Account menu › Settings › Roles and levels | tab | changes what is shown |
 | Account menu › Settings › Process templates | tab | changes what is shown |
@@ -869,8 +812,6 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Account menu › Settings › Company name | field | can be filled in |
 | Account menu › Settings › ERPNext company | select | opens its options: Koyo Industries Ltd; Koyo Farms Ltd |
 | Account menu › Settings › Default time zone | select | opens its options: Africa/Lagos; Africa/Accra; Europe/London |
-| Account menu › Settings › Default shift pattern | select | opens its options: 3 shifts of 8 h; 2 shifts of 12 h |
-| Account menu › Settings › Shift handover is required | switch | says “Saved” |
 | Account menu › Settings › Show the machine unit next to packs | switch | says “Saved” |
 | Account menu › Settings › Keep summaries | select | opens its options: 5 years; 2 years; 10 years |
 | Account menu › Dark theme | menu item | works, and closes |
@@ -878,99 +819,179 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Account menu › Sign in as | menu item | opens a menu |
 | Account menu › Sign in as › Production Manager | menu item | goes to `/dashboard` |
 | Account menu › Sign in as › Production Manager, water plants only | menu item | goes to `/dashboard` |
-| All plants | link | goes to `/plants/view` |
-| Plant | select | opens its options: Koyo 1; Plant B; Plant D |
-| Live page | link | goes to `/plants/oil-mill` |
-| Plant details (one of 2) | link | goes to `/plants/oil-mill/details` |
-| Kiosks | link | goes to `/plants/oil-mill/kiosks/view` |
-| Alarms | link | goes to `/plants/oil-mill/alarms/view` |
-| Interlock trips | link | goes to `/plants/oil-mill/trips/view` |
-| Quality holds | link | goes to `/plants/oil-mill/holds/view` |
-| Resources | link | goes to `/plants/oil-mill/resources` |
-| Trends | link | goes to `/plants/oil-mill/trends` |
-| Shift handover | link | goes to `/plants/oil-mill/handover` |
-| Production | link | goes to `/plants/oil-mill/production/view` |
-| Work orders | link | goes to `/plants/oil-mill/work-orders/view` |
-| Job cards | link | goes to `/plants/oil-mill/job-cards/view` |
-| Downtime | link | goes to `/plants/oil-mill/downtime/view` |
-| Maintenance | link | goes to `/plants/oil-mill/maintenance/view` |
-| Devices | link | goes to `/plants/oil-mill/devices/view` |
-| Tags | link | goes to `/plants/oil-mill/tags/view` |
-| Interlocks | link | goes to `/plants/oil-mill/interlocks/view` |
-| Process flow | link | goes to `/plants/oil-mill/flow` |
-| Symbol library | link | goes to `/plants/oil-mill/symbols/view` |
-| Plant settings | link | opens a window |
-| Plant settings › Plant page | tab | is the one shown |
-| Plant settings › Units | tab | changes what is shown |
-| Plant settings › Reading units | tab | changes what is shown |
-| Plant settings › Positions | tab | changes what is shown |
-| Plant settings › Checks and records | tab | changes what is shown |
-| Plant settings › People | tab | changes what is shown |
-| Plant settings › Shifts | tab | changes what is shown |
-| Plant settings › Downtime reasons | tab | changes what is shown |
-| Plant settings › Alarm definitions | tab | changes what is shown |
-| Plant settings › Notifications | tab | changes what is shown |
-| Plant settings › WhatsApp | tab | changes what is shown |
-| Plant settings › Connector | tab | changes what is shown |
-| Plant settings › Data retention | tab | changes what is shown |
-| Plant settings › Pinned tags, Show | switch | changes what is shown |
-| Plant settings › Layout, Show | switch | changes what is shown |
-| Plant settings › This shift, Show | switch | changes what is shown |
-| Plant settings › Active alarms, Show | switch | changes what is shown |
-| Plant settings › Power, Show | switch | changes what is shown |
-| Plant settings › Time left, Show | switch | changes what is shown |
-| Plant settings › Work orders, Show | switch | changes what is shown |
-| Plant settings › Number 1 | select | opens its options: Good output; Downtime; OEE; Rejects; Energy |
-| Plant settings › Number 2 | select | opens its options: Downtime; Good output; OEE; Rejects; Energy |
-| Plant settings › Number 3 | select | opens its options: Open run; Good output; Downtime; OEE; Rejects; Energy |
-| Plant settings › Number 4 | select | opens its options: Supervisor; Good output; Downtime; OEE; Rejects; Energy |
-| Plant settings › Seed feed, options | button | opens a menu |
-| Plant settings › Seed feed, options › Move up | menu item | opens a window |
-| Plant settings › Seed feed, options › Move down | menu item | works, and closes |
-| Plant settings › Seed feed, options › Remove | menu item | says “Removed” |
-| Plant settings › Oil yield, options | button | opens a menu |
-| Plant settings › Oil yield, options › Move up | menu item | opens a window |
-| Plant settings › Oil yield, options › Move down | menu item | works, and closes |
-| Plant settings › Oil yield, options › Remove | menu item | says “Removed” |
-| Plant settings › Cooker, options | button | opens a menu |
-| Plant settings › Cooker, options › Move up | menu item | opens a window |
-| Plant settings › Cooker, options › Move down | menu item | works, and closes |
-| Plant settings › Cooker, options › Remove | menu item | says “Removed” |
-| Plant settings › Deodorizer, options | button | opens a menu |
-| Plant settings › Deodorizer, options › Move up | menu item | opens a window |
-| Plant settings › Deodorizer, options › Move down | menu item | works, and closes |
-| Plant settings › Deodorizer, options › Remove | menu item | says “Removed” |
-| Plant settings › Refined FFA, options | button | opens a menu |
-| Plant settings › Refined FFA, options › Move up | menu item | opens a window |
-| Plant settings › Refined FFA, options › Move down | menu item | works, and closes |
-| Plant settings › Refined FFA, options › Remove | menu item | says “Removed” |
-| Plant settings › Refined oil tank, options | button | opens a menu |
-| Plant settings › Refined oil tank, options › Move up | menu item | opens a window |
-| Plant settings › Refined oil tank, options › Move down | menu item | works, and closes |
-| Plant settings › Refined oil tank, options › Remove | menu item | says “Removed” |
+| Dashboard | link | goes to `/dashboard` |
+| Plants (one of 2) | link | goes to `/plants/view` |
+| Work orders | link | goes to `/work-orders/view` |
+| Job cards | link | goes to `/job-cards/view` |
+| Production runs | link | goes to `/production/view` |
+| Rejects | link | goes to `/rejects/view` |
+| Quality holds | link | goes to `/holds/view` |
+| Shift assignments | link | goes to `/shift-assignments/view` |
+| Alarms | link | goes to `/alarms/view` |
+| Interlock trips | link | goes to `/trips/view` |
+| Faults | link | goes to `/faults/view` |
+| Downtime | link | goes to `/downtime/view` |
+| Maintenance | link | goes to `/maintenance/view` |
+| Devices | link | goes to `/devices/view` |
+| Tags | link | goes to `/tags/view` |
+| Kiosks | link | goes to `/kiosks/view` |
+| Positions | link | goes to `/positions/view` |
+| Interlocks | link | goes to `/interlocks/view` |
+| Symbol library | link | goes to `/symbols/view` |
 | Collapse | button | changes what is shown |
-| Plants | link | goes to `/plants/view` |
-| Oil mill | link | goes to `/plants/oil-mill` |
-| Edit layout | link | goes to `/plants/oil-mill/layout/oil-mill-bottling` |
-| Refined oil | choice | goes to `/plants/oil-mill?line=refined` |
-| Bottled oil | choice | is the one shown |
+| Oil mill | button | is the one shown |
+| More (one of 2) | button | opens a menu |
+| More › Plant settings | menu item | opens a window |
+| More › Plant settings › Plant page | tab | is the one shown |
+| More › Plant settings › Units | tab | changes what is shown |
+| More › Plant settings › Reading units | tab | changes what is shown |
+| More › Plant settings › Positions | tab | changes what is shown |
+| More › Plant settings › Checks and records | tab | changes what is shown |
+| More › Plant settings › People | tab | changes what is shown |
+| More › Plant settings › Shifts | tab | changes what is shown |
+| More › Plant settings › Reject reasons | tab | changes what is shown |
+| More › Plant settings › Downtime reasons | tab | changes what is shown |
+| More › Plant settings › Alarm definitions | tab | changes what is shown |
+| More › Plant settings › Notifications | tab | changes what is shown |
+| More › Plant settings › WhatsApp | tab | changes what is shown |
+| More › Plant settings › Connector | tab | changes what is shown |
+| More › Plant settings › Data retention | tab | changes what is shown |
+| More › Plant settings › This shift, Show (one of 2) | switch | changes what is shown |
+| More › Plant settings › Number 1 | select | opens its options: Good output; Downtime; OEE; Rejects; Energy |
+| More › Plant settings › Number 2 | select | opens its options: Downtime; Good output; OEE; Rejects; Energy |
+| More › Plant settings › Number 3 | select | opens its options: Open run; Good output; Downtime; OEE; Rejects; Energy |
+| More › Plant settings › Number 4 | select | opens its options: Supervisor; Good output; Downtime; OEE; Rejects; Energy |
+| More › Plant settings › Cake flow, options (one of 6) | button | opens a menu |
+| More › Plant settings › Cake flow, options › Move up | menu item | opens a window |
+| More › Plant settings › Cake flow, options › Move down | menu item | works, and closes |
+| More › Plant settings › Cake flow, options › Remove | menu item | says “Removed” |
+| More › Process flow | menu item | goes to `/plants/oil-mill/flow` |
+| More › Add area | menu item | opens a window |
+| More › Add area › Area name | field | can be filled in |
+| More › Add area › Assigned to | select | opens its options: Bottling operator; Press operator; Quality engineer; Plant engineer; Shift supervisor |
+| More › Add area › Also works here | button | opens its options |
+| More › Add area › Also works here › Nobody else | select | searches the options, which are open |
+| More › Add area › Also works here › Bottling operator | option | changes what is shown |
+| More › Add area › Also works here › Press operator | option | changes what is shown |
+| More › Add area › Also works here › Quality engineer | option | changes what is shown |
+| More › Add area › Product lines | button | opens its options |
+| More › Add area › Product lines › All lines | select | searches the options, which are open |
+| More › Add area › Product lines › Refined oil | option | changes what is shown |
+| More › Add area › Product lines › Bottled oil | option | changes what is shown |
+| More › Add area › Devices | button | opens its options |
+| More › Add area › Devices › None yet | select | searches the options, which are open |
+| More › Add area › Devices › Select All | button | nothing, when every device is in an area |
+| More › Add area › Cancel | button | works, and closes |
+| More › Add a product line | menu item | opens a window |
+| More › Add a product line › Name | field | can be filled in |
+| More › Add a product line › What it makes | field | can be filled in |
+| More › Add a product line › Press hall, In this line (one of 4) | switch | changes what is shown |
+| More › Add a product line › Cancel | button | works, and closes |
+| More › Duplicate | menu item | opens a window |
+| More › Duplicate › Plant name | field | can be filled in |
+| More › Duplicate › Code | field | can be filled in |
+| More › Duplicate › Industry | select | opens its options: Edible oil; Sachet and bottled water; Rice milling; Poultry farm; Bakery; Other |
+| More › Duplicate › Plant head | select | opens its options: Zainab U.; Ngozi E.; Ifeoma D.; Kunle A. |
+| More › Duplicate › Address | field | can be filled in |
+| More › Duplicate › Time zone | select | opens its options: Africa/Lagos; Africa/Accra |
+| More › Duplicate › Company | select | opens its options: Koyo Industries Ltd; Koyo Farms Ltd |
+| More › Duplicate › Plant floor | field | can be filled in |
+| More › Duplicate › Source warehouse | field | can be filled in |
+| More › Duplicate › Work in progress warehouse | field | can be filled in |
+| More › Duplicate › Finished goods warehouse | field | can be filled in |
+| More › Duplicate › Scrap warehouse | field | can be filled in |
+| More › Duplicate › Cancel | button | works, and closes |
+| More › Deactivate | menu item | says “Plant is not active” |
 | Edit | button | opens a window |
-| Edit › Search tags | search | can be filled in |
-| Edit › Move Bottles this shift down | button | changes what is shown |
-| Edit › Unpin Bottles this shift | button | changes what is shown |
-| Edit › Move Bottles up | button | changes what is shown |
-| Edit › Move Bottles down | button | changes what is shown |
-| Edit › Unpin Bottles | button | changes what is shown |
-| Edit › Move Refined oil tank up | button | changes what is shown |
-| Edit › Unpin Refined oil tank | button | changes what is shown |
-| Edit › Save | button | says “Pinned tags saved” |
-| View trends | link | goes to `/plants/oil-mill/trends` |
-| View runs | link | goes to `/plants/oil-mill/production/view` |
-| View all | link | goes to `/plants/oil-mill/alarms/view` |
+| Edit › Plant name | field | can be filled in |
+| Edit › Code | field | can be filled in |
+| Edit › Industry | select | opens its options: Edible oil; Sachet and bottled water; Rice milling; Poultry farm; Bakery; Other |
+| Edit › Plant head | select | opens its options: Zainab U.; Ngozi E.; Ifeoma D.; Kunle A. |
+| Edit › Address | field | can be filled in |
+| Edit › Time zone | select | opens its options: Africa/Lagos; Africa/Accra |
+| Edit › Company | select | opens its options: Koyo Industries Ltd; Koyo Farms Ltd |
+| Edit › Plant floor | select | opens its options: Oil mill; Main floor |
+| Edit › Source warehouse | select | opens its options: Oil mill Stores - KI; Oil mill WIP - KI; Oil mill Finished Goods - KI; Oil mill Scrap - KI |
+| Edit › Work in progress warehouse | select | opens its options: Oil mill WIP - KI; Oil mill Stores - KI; Oil mill Finished Goods - KI; Oil mill Scrap - KI |
+| Edit › Finished goods warehouse | select | opens its options: Oil mill Finished Goods - KI; Oil mill Stores - KI; Oil mill WIP - KI; Oil mill Scrap - KI |
+| Edit › Scrap warehouse | select | opens its options: Oil mill Scrap - KI; Oil mill Stores - KI; Oil mill WIP - KI; Oil mill Finished Goods - KI |
+| Edit › Cancel | button | works, and closes |
+| Edit › Save | button | says “Plant saved” |
+| Open alarm | button | goes to `/plants/oil-mill?line=bottled&tab=alarms` |
+| Tags | tab | goes to `/plants/oil-mill?line=bottled&tab=tags` |
+| Plant | tab | goes to `/plants/oil-mill?line=bottled&tab=plant` |
+| Alarms | tab | goes to `/plants/oil-mill?line=bottled&tab=alarms` |
+| Trends | tab | goes to `/plants/oil-mill?line=bottled&tab=trends` |
+| Areas and lines | tab | goes to `/plants/oil-mill?line=bottled&tab=areas` |
+| Connections | tab | goes to `/plants/oil-mill?line=bottled&tab=connections` |
+| Details | tab | goes to `/plants/oil-mill?line=bottled&tab=details` |
+| Tag | field | can be filled in |
+| Area | select | opens its options: Any area; Pressing; Refining; Bottling |
+| Limits | select | opens its options: Any limits; Trip; Alert; In limits |
+| Quality | select | opens its options: Any quality; Bad; Good; Old; No value |
+| Refresh | button | reads the records again |
+| Filter | button | opens a window |
+| Filter › Add filter | button | changes what is shown |
+| Sort | button | opens a window |
+| Sort › Add sort | button | changes what is shown |
+| Columns | button | opens a window |
+| Columns › Value | tick box | changes what is shown |
+| Columns › Limits | tick box | changes what is shown |
+| Columns › Quality | tick box | changes what is shown |
+| Columns › Key | tick box | changes what is shown |
+| Columns › Device | tick box | changes what is shown |
+| Columns › Area | tick box | changes what is shown |
+| Columns › Line | tick box | changes what is shown |
+| Columns › Last reading | tick box | changes what is shown |
+| Columns › Asset | tick box | changes what is shown |
+| Columns › Edge device | tick box | changes what is shown |
+| Columns › Sent by | tick box | changes what is shown |
+| Columns › Pinned | tick box | changes what is shown |
+| Columns › Reset columns | button | changes what is shown |
+| no name (one of 21) | tick box | changes what is shown |
+| Tag | button | changes what is shown |
+| Value | button | changes what is shown |
+| Limits | button | changes what is shown |
+| Quality | button | changes what is shown |
+| Key | button | changes what is shown |
+| Device | button | changes what is shown |
+| Area | button | changes what is shown |
+| Line | button | changes what is shown |
+| Last reading | button | changes what is shown |
+| Pinned | button | changes what is shown |
+| E-1 runningOnGoodE-1.RUNE-1Pressing2 s ago | link | goes to `/tags/oil-mill-E-1.RUN` |
+| Cleaner runningOnGoodCL-1.RUNCL-1Pressing1 s ago | link | goes to `/tags/oil-mill-CL-1.RUN` |
+| Cooker runningOnGoodCK-1.RUNCK-1Pressing4 s ago | link | goes to `/tags/oil-mill-CK-1.RUN` |
+| EX-1 runningOnGoodEX-1.RUNEX-1Pressing3 s ago | link | goes to `/tags/oil-mill-EX-1.RUN` |
+| EX-1 overload tripOffGoodEX-1.TRIPEX-1Pressing2  | link | goes to `/tags/oil-mill-EX-1.TRIP` |
+| EX-1 current31 AIn limitsGoodEX-1.AMPSEX-1Pressi | link | goes to `/tags/oil-mill-EX-1.AMPS` |
+| Pin EX-1 current | button | says “6 tags are pinned alreadyTake one off under Trends first.” |
+| EX-2 runningOnGoodEX-2.RUNEX-2Pressing1 s ago | link | goes to `/tags/oil-mill-EX-2.RUN` |
+| EX-2 overload tripOffGoodEX-2.TRIPEX-2Pressing3  | link | goes to `/tags/oil-mill-EX-2.TRIP` |
+| EX-2 current30 AIn limitsGoodEX-2.AMPSEX-2Pressi | link | goes to `/tags/oil-mill-EX-2.AMPS` |
+| Pin EX-2 current | button | says “6 tags are pinned alreadyTake one off under Trends first.” |
+| EX-3 runningOffGoodEX-3.RUNEX-3Pressing1 s ago | link | goes to `/tags/oil-mill-EX-3.RUN` |
+| EX-3 overload tripOnGoodEX-3.TRIPEX-3Pressing4 s | link | goes to `/tags/oil-mill-EX-3.TRIP` |
+| EX-3 current0 AIn limitsGoodEX-3.AMPSEX-3Pressin | link | goes to `/tags/oil-mill-EX-3.AMPS` |
+| Pin EX-3 current | button | says “6 tags are pinned alreadyTake one off under Trends first.” |
+| Screw conveyor runningOnGoodSC-1.RUNSC-1Pressing | link | goes to `/tags/oil-mill-SC-1.RUN` |
+| Filter press runningOnGoodFP-1.RUNFP-1Refining5  | link | goes to `/tags/oil-mill-FP-1.RUN` |
+| Neutralizer runningOnGoodNT-1.RUNNT-1Refining1 s | link | goes to `/tags/oil-mill-NT-1.RUN` |
+| Bleacher runningOnGoodBL-1.RUNBL-1Refining3 s ag | link | goes to `/tags/oil-mill-BL-1.RUN` |
+| Deodorizer runningOnGoodDO-1.RUNDO-1Refining2 s  | link | goes to `/tags/oil-mill-DO-1.RUN` |
+| Bottling runningOnGoodBF-1.RUNBF-1Bottling1 s ag | link | goes to `/tags/oil-mill-BF-1.RUN` |
+| Silo 1 level70%In limitsGoodLT-SEEDSS-1Pressing4 | link | goes to `/tags/oil-mill-LT-SEED` |
+| Pin Silo 1 level | button | says “6 tags are pinned alreadyTake one off under Trends first.” |
+| Cooker105 °CIn limitsGoodTT-CKCK-1Pressing3 s ag | link | goes to `/tags/oil-mill-TT-CK` |
+| Unpin Cooker | button | says “Cooker is no longer pinned” |
+| 20 | choice | is the one shown |
+| 50 | choice | changes what is shown |
+| 100 | choice | changes what is shown |
+| Load More | button | changes what is shown |
 
 ## Kiosks: the list and the record
 
-### Frappe Factory: Kiosks / List, every plant
+### Frappe Factory: Kiosks / List
 
 `/kiosks`, board `CoKiosks`
 
@@ -979,15 +1000,9 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Kiosks | link | is the one shown |
 | New kiosk | button | opens a window |
 | New kiosk › Plant | select | opens its options: Koyo 1; Oil mill; Plant B; Rice mill; Poultry farm; Plant D |
-| New kiosk › Name | field | can be filled in |
-| New kiosk › Place | field | can be filled in |
-| New kiosk › Tablet | field | can be filled in |
-| New kiosk › Position | select | opens its options: Filling operator; Quality engineer; Plant engineer; Shift supervisor |
-| New kiosk › Screen | select | opens its options: Copy of Filling hall T-02; Copy of Filling hall T-03; Copy of Maintenance T-05; Copy of Quality lab T-06; Empty |
-| New kiosk › Runs on | select | opens its options: OpsKiosk; Cloud site |
 | New kiosk › Cancel | button | works, and closes |
 | Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
-| Line | select | opens its options: Any line |
+| Line | select | opens its options: Any line; Refined oil; Bottled oil |
 | Kiosk | field | can be filled in |
 | Positions | field | can be filled in |
 | Status | select | opens its options: Any status; Online; Offline; Not registered |
@@ -1001,9 +1016,6 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Sort › Sort by › Kiosk › Remove sort (one of 2) | button | changes what is shown |
 | Sort › Sort by › Kiosk › Add sort | button | changes what is shown |
 | Sort › Sort by › Kiosk › Clear sort | button | changes what is shown |
-| Sort › Sort by › Status | option | gone after another change |
-| Sort › Sort by › Plant | option | gone after another change |
-| Sort › Sort by › Line | option | gone after another change |
 | Sort › Ascending (one of 2) | button | changes what is shown |
 | Sort › Remove sort (one of 2) | button | changes what is shown |
 | Sort › Add sort | button | changes what is shown |
@@ -1013,7 +1025,8 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Columns › Plant | tick box | changes what is shown |
 | Columns › Line | tick box | changes what is shown |
 | Columns › Positions | tick box | changes what is shown |
-| Columns › Manages | tick box | changes what is shown |
+| Columns › Areas | tick box | changes what is shown |
+| Columns › Devices | tick box | changes what is shown |
 | Columns › People | tick box | changes what is shown |
 | Columns › Place | tick box | changes what is shown |
 | Columns › Runs on | tick box | changes what is shown |
@@ -1029,37 +1042,35 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Status | button | changes what is shown |
 | Plant | button | changes what is shown |
 | Positions | button | changes what is shown |
-| Manages | button | changes what is shown |
+| Areas | button | changes what is shown |
 | People | button | changes what is shown |
 | Place | button | changes what is shown |
 | Runs on | button | changes what is shown |
 | Last seen | button | changes what is shown |
-| Filling hall T-02OnlineKoyo 1Filling operator, Q | link | goes to `/plants/koyo-1/kiosks/koyo-1-t02` |
-| Filling hall T-03OnlineKoyo 1Filling operator, Q | link | goes to `/plants/koyo-1/kiosks/koyo-1-t03` |
-| Maintenance T-05OnlineKoyo 1Plant engineer26 dev | link | goes to `/plants/koyo-1/kiosks/koyo-1-t05` |
-| Quality lab T-06OnlineKoyo 1Quality engineer6 de | link | goes to `/plants/koyo-1/kiosks/koyo-1-t06` |
-| Bottling T-01OnlineOil millBottling operator5 de | link | goes to `/plants/oil-mill/kiosks/oil-mill-t01` |
-| Engineers T-03OfflineOil millPlant engineer, Qua | link | goes to `/plants/oil-mill/kiosks/oil-mill-t03` |
-| Filler T-01OnlinePlant BFiller operator4 devices | link | goes to `/plants/plant-b/kiosks/plant-b-t01` |
-| Flock and egg lab T-02OnlinePoultry farmQuality  | link | goes to `/plants/poultry-farm/kiosks/poultry-farm-t02` |
-| Houses T-01OnlinePoultry farmHouse attendant, Qu | link | goes to `/plants/poultry-farm/kiosks/poultry-farm-t01` |
+| Filling hall T-02OnlineKoyo 1Filling operator, Q (one of 2) | link | goes to `/kiosks/koyo-1-t02` |
+| Maintenance T-05OnlineKoyo 1Plant engineer, Elec | link | goes to `/kiosks/koyo-1-t05` |
+| Quality lab T-06OnlineKoyo 1Quality engineerProc | link | goes to `/kiosks/koyo-1-t06` |
+| Bottling T-01OnlineOil millBottling operatorBott | link | goes to `/kiosks/oil-mill-t01` |
+| Engineers T-03OfflineOil millPlant engineer, Qua | link | goes to `/kiosks/oil-mill-t03` |
+| Filler T-01OnlinePlant BFiller operatorBottling1 | link | goes to `/kiosks/plant-b-t01` |
+| Flock and egg lab T-02OnlinePoultry farmQuality  | link | goes to `/kiosks/poultry-farm-t02` |
+| Houses T-01OnlinePoultry farmHouse attendant, Qu | link | goes to `/kiosks/poultry-farm-t01` |
 | 20 | choice | is the one shown |
 | 50 | choice | changes what is shown |
 | 100 | choice | changes what is shown |
 
-### Frappe Factory: Kiosk: the part of the plant a filling operator manages
+### Frappe Factory: Kiosk: the areas of the plant it covers
 
-`/plants/koyo-1/kiosks/koyo-1-t02`, board `KioskRecord`
+`/kiosks/koyo-1-t02`, board `KioskRecord`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Koyo 1 (one of 2) | link | goes to `/plants/koyo-1` |
-| Kiosks | link | goes to `/plants/koyo-1/kiosks/view` |
+| Kiosks | link | goes to `/kiosks/view` |
 | Filling hall T-02 | button | is the one shown |
 | More | button | opens a menu |
 | More › Add a person | menu item | opens a window |
 | More › Add a person › Person | select | opens its options: Ade O.; Halima S.; Femi A.; Kemi E.; Bola N.; Grace O. |
-| More › Add a person › Position | select | opens its options: Filling operator; Quality engineer; Plant engineer; Shift supervisor; Storekeeper |
+| More › Add a person › Position | select | opens its options: Filling operator; Quality engineer; Electrical engineer; Plant engineer; Shift supervisor |
 | More › Add a person › Cancel | button | works, and closes |
 | More › Add a person › Add | button | says “Added. They set a PIN the first time they sign in” |
 | More › Duplicate | menu item | opens a window |
@@ -1073,7 +1084,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | More › Duplicate › Cancel | button | works, and closes |
 | More › Restart the tablet | menu item | says “The tablet restarts when nobody is typing on it” |
 | More › Delete | menu item | opens a window |
-| More › Delete › Delete | button | goes to `/plants/koyo-1/kiosks/view` |
+| More › Delete › Delete | button | goes to `/kiosks/view` |
 | Edit | button | opens a window |
 | Edit › Name | field | can be filled in |
 | Edit › Place | field | can be filled in |
@@ -1081,21 +1092,55 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Edit › Runs on | select | opens its options: OpsKiosk; Cloud site |
 | Edit › Frappe login again after | select | opens its options: 30 days; 7 days; Every shift |
 | Edit › Sign out when idle for | select | opens its options: 5 min; 2 min; 10 min; 15 min |
+| Edit › Areas | button | opens its options |
+| Edit › Areas › Every area of the position | select | is the one picked |
+| Edit › Areas › ProcessQuality engineer | option | changes what is shown |
+| Edit › Areas › PackingFilling operator | option | changes what is shown |
+| Edit › Areas › PowerElectrical engineer | option | changes what is shown |
+| Edit › Areas › Clear All | button | changes what is shown |
+| Edit › Areas › Select All | button | changes what is shown |
+| Edit › Positions | button | opens its options |
+| Edit › Positions › Select option | select | is the one picked |
+| Edit › Positions › Filling operator | option | changes what is shown |
+| Edit › Positions › Quality engineer | option | changes what is shown |
+| Edit › Positions › Electrical engineer | option | changes what is shown |
 | Edit › Cancel | button | works, and closes |
 | Edit › Save | button | says “Kiosk saved” |
 | Open the kiosk | link | goes to `/kiosk/koyo-1-t02` |
 | Details | button | changes what is shown |
+| Koyo 1 | link | goes to `/plants/koyo-1` |
 | Sign in | button | changes what is shown |
-| Part of the plant | tab | is the one shown |
+| Areas | tab | is the one shown |
 | Screen | tab | changes what is shown |
 | People | tab | changes what is shown |
 | Activity | tab | changes what is shown |
 | Drawing | choice | is the one shown |
 | JSON | choice | changes what is shown |
-| Filling operator | choice | is the one shown |
-| Quality engineer | choice | changes what is shown |
-| Shift supervisor | choice | changes what is shown |
-| Change | button | changes what is shown |
+| Process | choice | is the one shown |
+| Packing | choice | changes what is shown |
+| Change areas | button | opens a window |
+| Change areas › Name | field | can be filled in |
+| Change areas › Place | field | can be filled in |
+| Change areas › Tablet | field | can be filled in |
+| Change areas › Runs on | select | opens its options: OpsKiosk; Cloud site |
+| Change areas › Frappe login again after | select | opens its options: 30 days; 7 days; Every shift |
+| Change areas › Sign out when idle for | select | opens its options: 5 min; 2 min; 10 min; 15 min |
+| Change areas › Areas | button | opens its options |
+| Change areas › Areas › Every area of the position | select | is the one picked |
+| Change areas › Areas › ProcessQuality engineer | option | changes what is shown |
+| Change areas › Areas › PackingFilling operator | option | changes what is shown |
+| Change areas › Areas › PowerElectrical engineer | option | changes what is shown |
+| Change areas › Areas › Clear All | button | changes what is shown |
+| Change areas › Areas › Select All | button | changes what is shown |
+| Change areas › Positions | button | opens its options |
+| Change areas › Positions › Select option | select | is the one picked |
+| Change areas › Positions › Filling operator | option | changes what is shown |
+| Change areas › Positions › Quality engineer | option | changes what is shown |
+| Change areas › Positions › Electrical engineer | option | changes what is shown |
+| Change areas › Cancel | button | works, and closes |
+| Change areas › Save | button | says “Kiosk saved” |
+| PackingFilling operator, Quality engineer, Shift | row | goes to `/plants/koyo-1?tab=plant&drawing=packing` |
+| ProcessQuality engineer, Shift supervisor30 | row | goes to `/plants/koyo-1?tab=plant&drawing=process` |
 
 ## New plant, from a template
 
@@ -1141,22 +1186,6 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Back | button | goes to `/plants/new?step=details` |
 | Continue | button | goes to `/plants/new?type=blank&step=positions` |
 
-### Frappe Factory: New plant: OpsEdge or ThingsBoard, and where it runs
-
-`/plants/new`, board `AddPlantEdge`
-
-| Control | Kind | What it does |
-| --- | --- | --- |
-| New plant | button | is the one shown |
-| Finish later | button | goes to `/plants/view` |
-| OpsEdgeIts own app on a box at the plant. It rea | choice | is the one shown |
-| ThingsBoardA ThingsBoard server you already have | choice | changes what is shown |
-| On the plant’s own boxRecommended. Screens and k | choice | is the one shown |
-| On the plant’s own box, with ERPNextBoth run at  | choice | changes what is shown |
-| On the ERPNext siteScreens need the internet. Wi | choice | changes what is shown |
-| Back | button | goes to `/plants/new?step=industry` |
-| Continue | button | goes to `/plants/new?step=devices` |
-
 ### Frappe Factory: New plant: its devices, from ERPNext’s assets
 
 `/plants/new`, board `AddPlantDevices`
@@ -1165,89 +1194,394 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | --- | --- | --- |
 | New plant | button | is the one shown |
 | Finish later | button | goes to `/plants/view` |
-| ACC-ASS-2026-00211, Code | field | can be filled in |
-| ACC-ASS-2026-00211, Icon | select | opens its options: Analyser; Bagger; Belt conveyor; Borehole pump |
-| ACC-ASS-2026-00211, options | button | opens a menu |
+| ACC-ASS-2026-00211, Code (one of 11) | field | can be filled in |
+| ACC-ASS-2026-00211, Area (one of 11) | field | can be filled in |
+| ACC-ASS-2026-00211, Icon (one of 11) | select | opens its options: Analyser; Bagger; Belt conveyor; Borehole pump |
+| ACC-ASS-2026-00211, options (one of 11) | button | opens a menu |
 | ACC-ASS-2026-00211, options › Remove | menu item | says “Removed” |
-| ACC-ASS-2026-00212, Code | field | can be filled in |
-| ACC-ASS-2026-00212, Icon | select | opens its options: Analyser; Bagger; Belt conveyor; Borehole pump |
-| ACC-ASS-2026-00212, options | button | opens a menu |
-| ACC-ASS-2026-00212, options › Remove | menu item | says “Removed” |
-| ACC-ASS-2026-00213, Code | field | can be filled in |
-| ACC-ASS-2026-00213, Icon | select | opens its options: Analyser; Bagger; Belt conveyor; Borehole pump |
-| ACC-ASS-2026-00213, options | button | opens a menu |
-| ACC-ASS-2026-00213, options › Remove | menu item | says “Removed” |
-| ACC-ASS-2026-00214, Code | field | can be filled in |
-| ACC-ASS-2026-00214, Icon | select | opens its options: Analyser; Bagger; Belt conveyor; Borehole pump |
-| ACC-ASS-2026-00214, options | button | opens a menu |
-| ACC-ASS-2026-00214, options › Remove | menu item | says “Removed” |
-| ACC-ASS-2026-00215, Code | field | can be filled in |
-| ACC-ASS-2026-00215, Icon | select | opens its options: Analyser; Bagger; Belt conveyor; Borehole pump |
-| ACC-ASS-2026-00215, options | button | opens a menu |
-| ACC-ASS-2026-00215, options › Remove | menu item | says “Removed” |
-| ACC-ASS-2026-00216, Code | field | can be filled in |
-| ACC-ASS-2026-00216, Icon | select | opens its options: Analyser; Bagger; Belt conveyor; Borehole pump |
-| ACC-ASS-2026-00216, options | button | opens a menu |
-| ACC-ASS-2026-00216, options › Remove | menu item | says “Removed” |
-| ACC-ASS-2026-00217, Code | field | can be filled in |
-| ACC-ASS-2026-00217, Icon | select | opens its options: Analyser; Bagger; Belt conveyor; Borehole pump |
-| ACC-ASS-2026-00217, options | button | opens a menu |
-| ACC-ASS-2026-00217, options › Remove | menu item | says “Removed” |
-| ACC-ASS-2026-00218, Code | field | can be filled in |
-| ACC-ASS-2026-00218, Icon | select | opens its options: Analyser; Bagger; Belt conveyor; Borehole pump |
-| ACC-ASS-2026-00218, options | button | opens a menu |
-| ACC-ASS-2026-00218, options › Remove | menu item | says “Removed” |
-| ACC-ASS-2026-00219, Code | field | can be filled in |
-| ACC-ASS-2026-00219, Icon | select | opens its options: Analyser; Bagger; Belt conveyor; Borehole pump |
-| ACC-ASS-2026-00219, options | button | opens a menu |
-| ACC-ASS-2026-00219, options › Remove | menu item | says “Removed” |
-| ACC-ASS-2026-00220, Code | field | can be filled in |
-| ACC-ASS-2026-00220, Icon | select | opens its options: Analyser; Bagger; Belt conveyor; Borehole pump |
-| ACC-ASS-2026-00220, options | button | opens a menu |
-| ACC-ASS-2026-00220, options › Remove | menu item | says “Removed” |
-| ACC-ASS-2026-00221, Code | field | can be filled in |
-| ACC-ASS-2026-00221, Icon | select | opens its options: Analyser; Bagger; Belt conveyor; Borehole pump |
-| ACC-ASS-2026-00221, options | button | opens a menu |
-| ACC-ASS-2026-00221, options › Remove | menu item | says “Removed” |
 | Back | button | goes to `/plants/new?step=box` |
 | Continue | button | goes to `/plants/new?step=layout` |
 
 ## Plant page, live, Koyo 1
 
-### Frappe Factory: Koyo 1, stopped by a trip
+### Frappe Factory: Koyo 1 / Tags, every reading the edge box sends
 
 `/plants/koyo-1`, board `Main`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Koyo 1 | link | is the one shown |
-| Plant details | link | goes to `/plants/koyo-1/details` |
-| Edit layout | link | goes to `/plants/koyo-1/layout/koyo-1-sachet-line` |
-| Open trip | button | goes to `/plants/koyo-1/trips/TRIP-0007` |
+| More (one of 2) | button | opens a menu |
+| More › Plant settings | menu item | opens a window |
+| More › Plant settings › Plant page | tab | is the one shown |
+| More › Plant settings › Units | tab | changes what is shown |
+| More › Plant settings › Reading units | tab | changes what is shown |
+| More › Plant settings › Positions | tab | changes what is shown |
+| More › Plant settings › Checks and records | tab | changes what is shown |
+| More › Plant settings › People | tab | changes what is shown |
+| More › Plant settings › Shifts | tab | changes what is shown |
+| More › Plant settings › Reject reasons | tab | changes what is shown |
+| More › Plant settings › Downtime reasons | tab | changes what is shown |
+| More › Plant settings › Alarm definitions | tab | changes what is shown |
+| More › Plant settings › Notifications | tab | changes what is shown |
+| More › Plant settings › WhatsApp | tab | changes what is shown |
+| More › Plant settings › Connector | tab | changes what is shown |
+| More › Plant settings › Data retention | tab | changes what is shown |
+| More › Plant settings › This shift, Show (one of 2) | switch | changes what is shown |
+| More › Plant settings › Number 1 | select | opens its options: Good output; Downtime; OEE; Rejects; Energy |
+| More › Plant settings › Number 2 | select | opens its options: Downtime; Good output; OEE; Rejects; Energy |
+| More › Plant settings › Number 3 | select | opens its options: Open run; Good output; Downtime; OEE; Rejects; Energy |
+| More › Plant settings › Number 4 | select | opens its options: Supervisor; Good output; Downtime; OEE; Rejects; Energy |
+| More › Plant settings › Lead, options (one of 6) | button | opens a menu |
+| More › Plant settings › Lead, options › Move up | menu item | opens a window |
+| More › Plant settings › Lead, options › Move down | menu item | works, and closes |
+| More › Plant settings › Lead, options › Remove | menu item | says “Removed” |
+| More › Process flow | menu item | goes to `/plants/koyo-1/flow` |
+| More › Add area | menu item | opens a window |
+| More › Add area › Area name | field | can be filled in |
+| More › Add area › Assigned to | select | opens its options: Filling operator; Quality engineer; Electrical engineer; Plant engineer; Shift supervisor |
+| More › Add area › Also works here | button | opens its options |
+| More › Add area › Also works here › Nobody else | select | searches the options, which are open |
+| More › Add area › Also works here › Filling operator | option | changes what is shown |
+| More › Add area › Also works here › Quality engineer | option | changes what is shown |
+| More › Add area › Also works here › Electrical engineer | option | changes what is shown |
+| More › Add area › Devices | button | opens its options |
+| More › Add area › Devices › None yet | select | searches the options, which are open |
+| More › Add area › Devices › AT-402Second lead analyser | option | changes what is shown |
+| More › Add area › Devices › LCP-1Filler panel and key switch | option | changes what is shown |
+| More › Add area › Cancel | button | works, and closes |
+| More › Add a product line | menu item | opens a window |
+| More › Add a product line › Name | field | can be filled in |
+| More › Add a product line › What it makes | field | can be filled in |
+| More › Add a product line › Sachet line, In this line (one of 3) | switch | changes what is shown |
+| More › Add a product line › Cancel | button | works, and closes |
+| More › Duplicate | menu item | opens a window |
+| More › Duplicate › Plant name | field | can be filled in |
+| More › Duplicate › Code | field | can be filled in |
+| More › Duplicate › Industry | select | opens its options: Sachet and bottled water; Edible oil; Rice milling; Poultry farm; Bakery; Other |
+| More › Duplicate › Plant head | select | opens its options: Ngozi E.; Ifeoma D.; Zainab U.; Kunle A. |
+| More › Duplicate › Address | field | can be filled in |
+| More › Duplicate › Time zone | select | opens its options: Africa/Lagos; Africa/Accra |
+| More › Duplicate › Company | select | opens its options: Koyo Industries Ltd; Koyo Farms Ltd |
+| More › Duplicate › Plant floor | field | can be filled in |
+| More › Duplicate › Source warehouse | field | can be filled in |
+| More › Duplicate › Work in progress warehouse | field | can be filled in |
+| More › Duplicate › Finished goods warehouse | field | can be filled in |
+| More › Duplicate › Scrap warehouse | field | can be filled in |
+| More › Duplicate › Cancel | button | works, and closes |
+| More › Deactivate | menu item | says “Plant is not active” |
 | Edit | button | opens a window |
-| Edit › Search tags | search | can be filled in |
-| Edit › Move AT-401 Lead down | button | changes what is shown |
-| Edit › Unpin AT-401 Lead | button | changes what is shown |
-| Edit › Move AT-301 pH up | button | changes what is shown |
-| Edit › Move AT-301 pH down | button | changes what is shown |
-| Edit › Unpin AT-301 pH | button | changes what is shown |
-| Edit › Move AT-302 Conductivity up | button | changes what is shown |
-| Edit › Move AT-302 Conductivity down | button | changes what is shown |
-| Edit › Unpin AT-302 Conductivity | button | changes what is shown |
-| Edit › Move AT-303 Turbidity up | button | changes what is shown |
-| Edit › Move AT-303 Turbidity down | button | changes what is shown |
-| Edit › Unpin AT-303 Turbidity | button | changes what is shown |
-| Edit › Move UV-301 Intensity up | button | changes what is shown |
-| Edit › Move UV-301 Intensity down | button | changes what is shown |
-| Edit › Unpin UV-301 Intensity | button | changes what is shown |
-| Edit › Move FT-201 Permeate up | button | changes what is shown |
-| Edit › Unpin FT-201 Permeate | button | changes what is shown |
-| Edit › Save | button | says “Pinned tags saved” |
-| View trends | link | goes to `/plants/koyo-1/trends` |
-| View runs | link | goes to `/plants/koyo-1/production/view` |
-| View all | link | goes to `/plants/koyo-1/alarms/view` |
-| Acknowledge | button | says “T4 failed verification acknowledged” |
-| Details | link | goes to `/plants/koyo-1/resources` |
+| Edit › Plant name | field | can be filled in |
+| Edit › Code | field | can be filled in |
+| Edit › Industry | select | opens its options: Sachet and bottled water; Edible oil; Rice milling; Poultry farm; Bakery; Other |
+| Edit › Plant head | select | opens its options: Ngozi E.; Ifeoma D.; Zainab U.; Kunle A. |
+| Edit › Address | field | can be filled in |
+| Edit › Time zone | select | opens its options: Africa/Lagos; Africa/Accra |
+| Edit › Company | select | opens its options: Koyo Industries Ltd; Koyo Farms Ltd |
+| Edit › Plant floor | select | opens its options: Koyo 1; Main floor |
+| Edit › Source warehouse | select | opens its options: Koyo 1 Stores - KI; Koyo 1 WIP - KI; Koyo 1 Finished Goods - KI; Koyo 1 Scrap - KI |
+| Edit › Work in progress warehouse | select | opens its options: Koyo 1 WIP - KI; Koyo 1 Stores - KI; Koyo 1 Finished Goods - KI; Koyo 1 Scrap - KI |
+| Edit › Finished goods warehouse | select | opens its options: Koyo 1 Finished Goods - KI; Koyo 1 Stores - KI; Koyo 1 WIP - KI; Koyo 1 Scrap - KI |
+| Edit › Scrap warehouse | select | opens its options: Koyo 1 Scrap - KI; Koyo 1 Stores - KI; Koyo 1 WIP - KI; Koyo 1 Finished Goods - KI |
+| Edit › Cancel | button | works, and closes |
+| Edit › Save | button | says “Plant saved” |
+| Open trip | button | goes to `/trips/TRIP-0007` |
+| Tags | tab | goes to `/plants/koyo-1?tab=tags` |
+| Plant | tab | goes to `/plants/koyo-1?tab=plant` |
+| Alarms | tab | goes to `/plants/koyo-1?tab=alarms` |
+| Trends | tab | goes to `/plants/koyo-1?tab=trends` |
+| Areas | tab | goes to `/plants/koyo-1?tab=areas` |
+| Connections | tab | goes to `/plants/koyo-1?tab=connections` |
+| Details | tab | goes to `/plants/koyo-1?tab=details` |
+| Tag | field | can be filled in |
+| Area | select | opens its options: Any area; Process; Packing; Power |
+| Limits | select | opens its options: Any limits; Trip; Alert; In limits |
+| Quality | select | opens its options: Any quality; Bad; Good; Old; No value |
+| Refresh | button | reads the records again |
+| Filter | button | opens a window |
+| Filter › Add filter | button | changes what is shown |
+| Sort | button | opens a window |
+| Sort › Add sort | button | changes what is shown |
+| Columns | button | opens a window |
+| Columns › Value | tick box | changes what is shown |
+| Columns › Limits | tick box | changes what is shown |
+| Columns › Quality | tick box | changes what is shown |
+| Columns › Key | tick box | changes what is shown |
+| Columns › Device | tick box | changes what is shown |
+| Columns › Area | tick box | changes what is shown |
+| Columns › Last reading | tick box | changes what is shown |
+| Columns › Asset | tick box | changes what is shown |
+| Columns › Edge device | tick box | changes what is shown |
+| Columns › Sent by | tick box | changes what is shown |
+| Columns › Pinned | tick box | changes what is shown |
+| Columns › Reset columns | button | changes what is shown |
+| no name (one of 21) | tick box | changes what is shown |
+| Tag | button | changes what is shown |
+| Value | button | changes what is shown |
+| Limits | button | changes what is shown |
+| Quality | button | changes what is shown |
+| Key | button | changes what is shown |
+| Device | button | changes what is shown |
+| Area | button | changes what is shown |
+| Last reading | button | changes what is shown |
+| Pinned | button | changes what is shown |
+| Grid load0 kWOldEM-1.KWEM-1Power2 h ago | link | goes to `/tags/koyo-1-EM-1.KW` |
+| Pin Grid load | button | says “6 tags are pinned alreadyTake one off under Trends first.” |
+| Generator load78 kWIn limitsGoodGEN-1.KWGEN-1Pow | link | goes to `/tags/koyo-1-GEN-1.KW` |
+| Pin Generator load | button | changes what is shown |
+| Diesel day tank28%AlertGoodLT-901.LVLDT-1Power4  | link | goes to `/tags/koyo-1-LT-901.LVL` |
+| Pin Diesel day tank | button | says “6 tags are pinned alreadyTake one off under Trends first.” |
+| Grid has voltageOffGoodGRID.OKGRIDPower3 s ago | link | goes to `/tags/koyo-1-GRID.OK` |
+| Changeover on generatorOnGoodATS-1.GENATS-1Power | link | goes to `/tags/koyo-1-ATS-1.GEN` |
+| GEN-1 runningOnGoodGEN-1.RUNGEN-1Power5 s ago | link | goes to `/tags/koyo-1-GEN-1.RUN` |
+| T1 raw level58%In limitsGoodLT-101.LVLT1Process1 | link | goes to `/tags/koyo-1-LT-101.LVL` |
+| Pin T1 raw level | button | says “6 tags are pinned alreadyTake one off under Trends first.” |
+| T2 permeate level70%In limitsGoodLT-201.LVLT2Pro | link | goes to `/tags/koyo-1-LT-201.LVL` |
+| Pin T2 permeate level | button | says “6 tags are pinned alreadyTake one off under Trends first.” |
+| T4 verification level0%GoodLT-401.LVLT4Process2  | link | goes to `/tags/koyo-1-LT-401.LVL` |
+| Pin T4 verification level | button | says “6 tags are pinned alreadyTake one off under Trends first.” |
+| T5 quarantine level46%In limitsGoodLT-501.LVLT5P | link | goes to `/tags/koyo-1-LT-501.LVL` |
+| Pin T5 quarantine level | button | says “6 tags are pinned alreadyTake one off under Trends first.” |
+| Media filter pressure drop0.4 barIn limitsGoodDP | link | goes to `/tags/koyo-1-DP-101.DP` |
+| Pin Media filter pressure drop | button | says “6 tags are pinned alreadyTake one off under Trends first.” |
+| Carbon filter pressure drop1.3 barAlertGoodDP-10 | link | goes to `/tags/koyo-1-DP-102.DP` |
+| Pin Carbon filter pressure drop | button | changes what is shown |
+| HP pump pressure12.6 barIn limitsGoodPT-201.PRES | link | goes to `/tags/koyo-1-PT-201.PRES` |
+| Pin HP pump pressure | button | says “6 tags are pinned alreadyTake one off under Trends first.” |
+| Permeate flow6.0 m³/hIn limitsGoodFT-201.FLOWRO- | link | goes to `/tags/koyo-1-FT-201.FLOW` |
+| Unpin Permeate flow | button | says “Permeate flow is no longer pinned” |
+| RO reject42%GoodRO-1.REJECTRO-1Process1 s ago | link | goes to `/tags/koyo-1-RO-1.REJECT` |
+| Pin RO reject | button | says “RO reject is pinned under Trends” |
+| UV intensity96%In limitsGoodUV-301.INTUV-301Proc | link | goes to `/tags/koyo-1-UV-301.INT` |
+| Unpin UV intensity | button | says “UV intensity is no longer pinned” |
+| Lead9.4 µg/LTripGoodAT-401.LEADAT-401Process2 s  | link | goes to `/tags/koyo-1-AT-401.LEAD` |
+| Unpin Lead | button | says “Lead is no longer pinned” |
+| Resin used12%In limitsGoodIX-501.USEDIX-501Proce | link | goes to `/tags/koyo-1-IX-501.USED` |
+| Pin Resin used | button | says “Resin used is pinned under Trends” |
+| BH-1 runningOnGoodBH-1.RUNBH-1Process4 s ago | link | goes to `/tags/koyo-1-BH-1.RUN` |
+| P-101 runningOnGoodP-101.RUNP-101Process3 s ago | link | goes to `/tags/koyo-1-P-101.RUN` |
+| 20 | choice | is the one shown |
+| 50 | choice | changes what is shown |
+| 100 | choice | changes what is shown |
+| Load More | button | changes what is shown |
+
+### Frappe Factory: Koyo 1 / Plant, the Process area
+
+`/plants/koyo-1`, board `MainProcess`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| More | button | opens a menu |
+| More › Plant settings | menu item | opens a window |
+| More › Plant settings › Plant page | tab | is the one shown |
+| More › Plant settings › Units | tab | changes what is shown |
+| More › Plant settings › Reading units | tab | changes what is shown |
+| More › Plant settings › Positions | tab | changes what is shown |
+| More › Plant settings › Checks and records | tab | changes what is shown |
+| More › Plant settings › People | tab | changes what is shown |
+| More › Plant settings › Shifts | tab | changes what is shown |
+| More › Plant settings › Reject reasons | tab | changes what is shown |
+| More › Plant settings › Downtime reasons | tab | changes what is shown |
+| More › Plant settings › Alarm definitions | tab | changes what is shown |
+| More › Plant settings › Notifications | tab | changes what is shown |
+| More › Plant settings › WhatsApp | tab | changes what is shown |
+| More › Plant settings › Connector | tab | changes what is shown |
+| More › Plant settings › Data retention | tab | changes what is shown |
+| More › Plant settings › This shift, Show (one of 2) | switch | changes what is shown |
+| More › Plant settings › Number 1 | select | opens its options: Good output; Downtime; OEE; Rejects; Energy |
+| More › Plant settings › Number 2 | select | opens its options: Downtime; Good output; OEE; Rejects; Energy |
+| More › Plant settings › Number 3 | select | opens its options: Open run; Good output; Downtime; OEE; Rejects; Energy |
+| More › Plant settings › Number 4 | select | opens its options: Supervisor; Good output; Downtime; OEE; Rejects; Energy |
+| More › Plant settings › Lead, options (one of 6) | button | opens a menu |
+| More › Plant settings › Lead, options › Move up | menu item | opens a window |
+| More › Plant settings › Lead, options › Move down | menu item | works, and closes |
+| More › Plant settings › Lead, options › Remove | menu item | says “Removed” |
+| More › Process flow | menu item | goes to `/plants/koyo-1/flow` |
+| More › Add area | menu item | opens a window |
+| More › Add area › Area name | field | can be filled in |
+| More › Add area › Assigned to | select | opens its options: Filling operator; Quality engineer; Electrical engineer; Plant engineer; Shift supervisor |
+| More › Add area › Also works here | button | opens its options |
+| More › Add area › Also works here › Nobody else | select | searches the options, which are open |
+| More › Add area › Also works here › Filling operator | option | changes what is shown |
+| More › Add area › Also works here › Quality engineer | option | changes what is shown |
+| More › Add area › Also works here › Electrical engineer | option | changes what is shown |
+| More › Add area › Devices | button | opens its options |
+| More › Add area › Devices › None yet | select | searches the options, which are open |
+| More › Add area › Devices › AT-402Second lead analyser | option | changes what is shown |
+| More › Add area › Devices › LCP-1Filler panel and key switch | option | changes what is shown |
+| More › Add area › Cancel | button | works, and closes |
+| More › Add a product line | menu item | opens a window |
+| More › Add a product line › Name | field | can be filled in |
+| More › Add a product line › What it makes | field | can be filled in |
+| More › Add a product line › Sachet line, In this line (one of 3) | switch | changes what is shown |
+| More › Add a product line › Cancel | button | works, and closes |
+| More › Duplicate | menu item | opens a window |
+| More › Duplicate › Plant name | field | can be filled in |
+| More › Duplicate › Code | field | can be filled in |
+| More › Duplicate › Industry | select | opens its options: Sachet and bottled water; Edible oil; Rice milling; Poultry farm; Bakery; Other |
+| More › Duplicate › Plant head | select | opens its options: Ngozi E.; Ifeoma D.; Zainab U.; Kunle A. |
+| More › Duplicate › Address | field | can be filled in |
+| More › Duplicate › Time zone | select | opens its options: Africa/Lagos; Africa/Accra |
+| More › Duplicate › Company | select | opens its options: Koyo Industries Ltd; Koyo Farms Ltd |
+| More › Duplicate › Plant floor | field | can be filled in |
+| More › Duplicate › Source warehouse | field | can be filled in |
+| More › Duplicate › Work in progress warehouse | field | can be filled in |
+| More › Duplicate › Finished goods warehouse | field | can be filled in |
+| More › Duplicate › Scrap warehouse | field | can be filled in |
+| More › Duplicate › Cancel | button | works, and closes |
+| More › Deactivate | menu item | says “Plant is not active” |
+| Edit | button | opens a window |
+| Edit › Plant name | field | can be filled in |
+| Edit › Code | field | can be filled in |
+| Edit › Industry | select | opens its options: Sachet and bottled water; Edible oil; Rice milling; Poultry farm; Bakery; Other |
+| Edit › Plant head | select | opens its options: Ngozi E.; Ifeoma D.; Zainab U.; Kunle A. |
+| Edit › Address | field | can be filled in |
+| Edit › Time zone | select | opens its options: Africa/Lagos; Africa/Accra |
+| Edit › Company | select | opens its options: Koyo Industries Ltd; Koyo Farms Ltd |
+| Edit › Plant floor | select | opens its options: Koyo 1; Main floor |
+| Edit › Source warehouse | select | opens its options: Koyo 1 Stores - KI; Koyo 1 WIP - KI; Koyo 1 Finished Goods - KI; Koyo 1 Scrap - KI |
+| Edit › Work in progress warehouse | select | opens its options: Koyo 1 WIP - KI; Koyo 1 Stores - KI; Koyo 1 Finished Goods - KI; Koyo 1 Scrap - KI |
+| Edit › Finished goods warehouse | select | opens its options: Koyo 1 Finished Goods - KI; Koyo 1 Stores - KI; Koyo 1 WIP - KI; Koyo 1 Scrap - KI |
+| Edit › Scrap warehouse | select | opens its options: Koyo 1 Scrap - KI; Koyo 1 Stores - KI; Koyo 1 WIP - KI; Koyo 1 Finished Goods - KI |
+| Edit › Cancel | button | works, and closes |
+| Edit › Save | button | says “Plant saved” |
+| Open trip | button | goes to `/trips/TRIP-0007` |
+| Tags | tab | goes to `/plants/koyo-1?tab=tags&drawing=process` |
+| Plant | tab | changes what is shown |
+| Alarms | tab | goes to `/plants/koyo-1?tab=alarms&drawing=process` |
+| Trends | tab | goes to `/plants/koyo-1?tab=trends&drawing=process` |
+| Areas | tab | goes to `/plants/koyo-1?tab=areas&drawing=process` |
+| Connections | tab | goes to `/plants/koyo-1?tab=connections&drawing=process` |
+| Details | tab | goes to `/plants/koyo-1?tab=details&drawing=process` |
+| Whole plant | choice | goes to `/plants/koyo-1?tab=plant&drawing=plant` |
+| Process | choice | is the one shown |
+| Packing | choice | goes to `/plants/koyo-1?tab=plant&drawing=packing` |
+| Power | choice | goes to `/plants/koyo-1?tab=plant&drawing=power` |
+| Drawing | choice | is the one shown |
+| JSON | choice | changes what is shown |
+| Add drawing | button | opens a window |
+| Add drawing › Area name | field | can be filled in |
+| Add drawing › Assigned to | select | opens its options: Filling operator; Quality engineer; Electrical engineer; Plant engineer; Shift supervisor |
+| Add drawing › Also works here | button | opens its options |
+| Add drawing › Also works here › Nobody else | select | searches the options, which are open |
+| Add drawing › Also works here › Filling operator | option | changes what is shown |
+| Add drawing › Also works here › Quality engineer | option | changes what is shown |
+| Add drawing › Also works here › Electrical engineer | option | changes what is shown |
+| Add drawing › Devices | button | opens its options |
+| Add drawing › Devices › None yet | select | searches the options, which are open |
+| Add drawing › Devices › AT-402Second lead analyser | option | changes what is shown |
+| Add drawing › Devices › LCP-1Filler panel and key switch | option | changes what is shown |
+| Add drawing › Cancel | button | works, and closes |
+| Open draft | link | goes to `/plants/koyo-1/layout/process` |
+| View runs | link | goes to `/production/view?plant=koyo-1` |
+
+### Frappe Factory: Koyo 1 / Trends, the pinned tags and their charts
+
+`/plants/koyo-1`, board `Trends`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| More | button | opens a menu |
+| More › Plant settings | menu item | opens a window |
+| More › Plant settings › Plant page | tab | is the one shown |
+| More › Plant settings › Units | tab | changes what is shown |
+| More › Plant settings › Reading units | tab | changes what is shown |
+| More › Plant settings › Positions | tab | changes what is shown |
+| More › Plant settings › Checks and records | tab | changes what is shown |
+| More › Plant settings › People | tab | changes what is shown |
+| More › Plant settings › Shifts | tab | changes what is shown |
+| More › Plant settings › Reject reasons | tab | changes what is shown |
+| More › Plant settings › Downtime reasons | tab | changes what is shown |
+| More › Plant settings › Alarm definitions | tab | changes what is shown |
+| More › Plant settings › Notifications | tab | changes what is shown |
+| More › Plant settings › WhatsApp | tab | changes what is shown |
+| More › Plant settings › Connector | tab | changes what is shown |
+| More › Plant settings › Data retention | tab | changes what is shown |
+| More › Plant settings › This shift, Show (one of 2) | switch | changes what is shown |
+| More › Plant settings › Number 1 | select | opens its options: Good output; Downtime; OEE; Rejects; Energy |
+| More › Plant settings › Number 2 | select | opens its options: Downtime; Good output; OEE; Rejects; Energy |
+| More › Plant settings › Number 3 | select | opens its options: Open run; Good output; Downtime; OEE; Rejects; Energy |
+| More › Plant settings › Number 4 | select | opens its options: Supervisor; Good output; Downtime; OEE; Rejects; Energy |
+| More › Plant settings › Lead, options (one of 6) | button | opens a menu |
+| More › Plant settings › Lead, options › Move up | menu item | opens a window |
+| More › Plant settings › Lead, options › Move down | menu item | works, and closes |
+| More › Plant settings › Lead, options › Remove | menu item | says “Removed” |
+| More › Process flow | menu item | goes to `/plants/koyo-1/flow` |
+| More › Add area | menu item | opens a window |
+| More › Add area › Area name | field | can be filled in |
+| More › Add area › Assigned to | select | opens its options: Filling operator; Quality engineer; Electrical engineer; Plant engineer; Shift supervisor |
+| More › Add area › Also works here | button | opens its options |
+| More › Add area › Also works here › Nobody else | select | searches the options, which are open |
+| More › Add area › Also works here › Filling operator | option | changes what is shown |
+| More › Add area › Also works here › Quality engineer | option | changes what is shown |
+| More › Add area › Also works here › Electrical engineer | option | changes what is shown |
+| More › Add area › Devices | button | opens its options |
+| More › Add area › Devices › None yet | select | searches the options, which are open |
+| More › Add area › Devices › AT-402Second lead analyser | option | changes what is shown |
+| More › Add area › Devices › LCP-1Filler panel and key switch | option | changes what is shown |
+| More › Add area › Cancel | button | works, and closes |
+| More › Add a product line | menu item | opens a window |
+| More › Add a product line › Name | field | can be filled in |
+| More › Add a product line › What it makes | field | can be filled in |
+| More › Add a product line › Sachet line, In this line (one of 3) | switch | changes what is shown |
+| More › Add a product line › Cancel | button | works, and closes |
+| More › Duplicate | menu item | opens a window |
+| More › Duplicate › Plant name | field | can be filled in |
+| More › Duplicate › Code | field | can be filled in |
+| More › Duplicate › Industry | select | opens its options: Sachet and bottled water; Edible oil; Rice milling; Poultry farm; Bakery; Other |
+| More › Duplicate › Plant head | select | opens its options: Ngozi E.; Ifeoma D.; Zainab U.; Kunle A. |
+| More › Duplicate › Address | field | can be filled in |
+| More › Duplicate › Time zone | select | opens its options: Africa/Lagos; Africa/Accra |
+| More › Duplicate › Company | select | opens its options: Koyo Industries Ltd; Koyo Farms Ltd |
+| More › Duplicate › Plant floor | field | can be filled in |
+| More › Duplicate › Source warehouse | field | can be filled in |
+| More › Duplicate › Work in progress warehouse | field | can be filled in |
+| More › Duplicate › Finished goods warehouse | field | can be filled in |
+| More › Duplicate › Scrap warehouse | field | can be filled in |
+| More › Duplicate › Cancel | button | works, and closes |
+| More › Deactivate | menu item | says “Plant is not active” |
+| Edit (one of 2) | button | opens a window |
+| Edit › Plant name | field | can be filled in |
+| Edit › Code | field | can be filled in |
+| Edit › Industry | select | opens its options: Sachet and bottled water; Edible oil; Rice milling; Poultry farm; Bakery; Other |
+| Edit › Plant head | select | opens its options: Ngozi E.; Ifeoma D.; Zainab U.; Kunle A. |
+| Edit › Address | field | can be filled in |
+| Edit › Time zone | select | opens its options: Africa/Lagos; Africa/Accra |
+| Edit › Company | select | opens its options: Koyo Industries Ltd; Koyo Farms Ltd |
+| Edit › Plant floor | select | opens its options: Koyo 1; Main floor |
+| Edit › Source warehouse | select | opens its options: Koyo 1 Stores - KI; Koyo 1 WIP - KI; Koyo 1 Finished Goods - KI; Koyo 1 Scrap - KI |
+| Edit › Work in progress warehouse | select | opens its options: Koyo 1 WIP - KI; Koyo 1 Stores - KI; Koyo 1 Finished Goods - KI; Koyo 1 Scrap - KI |
+| Edit › Finished goods warehouse | select | opens its options: Koyo 1 Finished Goods - KI; Koyo 1 Stores - KI; Koyo 1 WIP - KI; Koyo 1 Scrap - KI |
+| Edit › Scrap warehouse | select | opens its options: Koyo 1 Scrap - KI; Koyo 1 Stores - KI; Koyo 1 WIP - KI; Koyo 1 Finished Goods - KI |
+| Edit › Cancel | button | works, and closes |
+| Edit › Save | button | says “Plant saved” |
+| Open trip | button | goes to `/trips/TRIP-0007` |
+| Tags | tab | goes to `/plants/koyo-1?tab=tags` |
+| Plant | tab | goes to `/plants/koyo-1?tab=plant` |
+| Alarms | tab | goes to `/plants/koyo-1?tab=alarms` |
+| Trends | tab | is the one shown |
+| Areas | tab | goes to `/plants/koyo-1?tab=areas` |
+| Connections | tab | goes to `/plants/koyo-1?tab=connections` |
+| Details | tab | goes to `/plants/koyo-1?tab=details` |
+| 1 h | choice | changes what is shown |
+| 8 h | choice | changes what is shown |
+| 24 h | choice | changes what is shown |
+| 7 days | choice | changes what is shown |
+| 30 days | choice | changes what is shown |
+| Tags | button | opens its options |
+| Tags › Select tags | select | searches the options, which are open |
+| Tags › Grid loadEM-1.KW | option | changes what is shown |
+| Tags › Generator loadGEN-1.KW | option | changes what is shown |
+| Tags › Diesel day tankLT-901.LVL | option | changes what is shown |
+| Pinned tags | button | opens a menu |
+| Pinned tags › Pinned tags | menu item | works, and closes |
+| Pinned tags › Lead and polishing | menu item | works, and closes |
+| Show events | switch | changes what is shown |
+| Export CSV | button | says “trends-koyo-1-8h.csv: the rows shown. The file downloads in the app.” |
+| LeadAT-401.LEADµg/L2.11.41.849.1 | row | goes to `/tags/koyo-1-AT-401.LEAD` |
+| ConductivityAT-302.CONDµS/cm183.7175.9184.4194.1 | row | goes to `/tags/koyo-1-AT-302.COND` |
+| TurbidityAT-303.TURBNTU0.7070.6650.6970.734 | row | goes to `/tags/koyo-1-AT-303.TURB` |
+| UV intensityUV-301.INT%97.991.395.8100.7 | row | goes to `/tags/koyo-1-UV-301.INT` |
+| Permeate flowFT-201.FLOWm³/h5.935.716.026.29 | row | goes to `/tags/koyo-1-FT-201.FLOW` |
 
 ## A plant that uses ThingsBoard: the same pages, another edge tool
 
@@ -1271,6 +1605,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Update open screens every › 2 s › Checks and records | tab | changes what is shown |
 | Update open screens every › 2 s › People | tab | changes what is shown |
 | Update open screens every › 2 s › Shifts | tab | changes what is shown |
+| Update open screens every › 2 s › Reject reasons | tab | changes what is shown |
 | Update open screens every › 2 s › Downtime reasons | tab | changes what is shown |
 | Update open screens every › 2 s › Alarm definitions | tab | changes what is shown |
 | Update open screens every › 2 s › Notifications | tab | changes what is shown |
@@ -1284,7 +1619,6 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Update open screens every › 2 s › On the plant’s own boxEvery screen, alarm and ki | choice | changes what is shown |
 | Update open screens every › 2 s › On the plant’s own box, with ERPNextFor very poo | choice | changes what is shown |
 | Update open screens every › 2 s › On the ERPNext siteEvery screen and kiosk needs  | choice | changes what is shown |
-| Update open screens every › 2 s › Test now | button | gone after another change |
 | Update open screens every › 2 s › Reset | button | opens a window |
 | Update open screens every › 2 s › Reset › API key | field | can be filled in |
 | Update open screens every › 2 s › Reset › API secret | field | can be filled in |
@@ -1298,6 +1632,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Update open screens every › 1 s › Checks and records | tab | changes what is shown |
 | Update open screens every › 1 s › People | tab | changes what is shown |
 | Update open screens every › 1 s › Shifts | tab | changes what is shown |
+| Update open screens every › 1 s › Reject reasons | tab | changes what is shown |
 | Update open screens every › 1 s › Downtime reasons | tab | changes what is shown |
 | Update open screens every › 1 s › Alarm definitions | tab | changes what is shown |
 | Update open screens every › 1 s › Notifications | tab | changes what is shown |
@@ -1312,7 +1647,6 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Update open screens every › 1 s › On the plant’s own box, with ERPNextFor very poo | choice | changes what is shown |
 | Update open screens every › 1 s › On the ERPNext siteEvery screen and kiosk needs  | choice | changes what is shown |
 | Update open screens every › 1 s › Discard | button | changes what is shown |
-| Update open screens every › 1 s › Save | button | gone after another change |
 | Update open screens every › 1 s › Reset | button | works, and closes |
 | On the plant’s own boxEvery screen, alarm and ki | choice | changes what is shown |
 | On the plant’s own box, with ERPNextFor very poo | choice | changes what is shown |
@@ -1322,20 +1656,19 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 
 ### Frappe Factory: Without ERPNext: Work orders / List, with New work order
 
-`/plants/rice-mill/work-orders/view/list`, board `AloneOrders`
+`/work-orders/view/list`, board `AloneOrders`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Rice mill | link | goes to `/plants/rice-mill` |
-| Work orders | link | goes to `/plants/rice-mill/work-orders/view` |
+| Work orders | link | goes to `/work-orders/view` |
 | List | button | opens a menu |
-| List › List | menu item | works, and closes |
-| List › Kanban | menu item | goes to `/plants/rice-mill/work-orders/view/kanban` |
-| List › Gantt | menu item | goes to `/plants/rice-mill/work-orders/view/gantt` |
+| List › List | menu item | goes to `/work-orders/view/list` |
+| List › Kanban | menu item | goes to `/work-orders/view/kanban` |
+| List › Gantt | menu item | goes to `/work-orders/view/gantt` |
 | List › Save this view | menu item | opens a window |
 | List › Save this view › Name | field | can be filled in |
 | New work order | button | opens a window |
-| New work order › Product | select | opens its options: Parboiled long grain, 50 kg; Parboiled long grain, 25 kg; Broken rice; Rice bran |
+| New work order › Product | select | opens its options: Parboiled long grain, 50 kg; Parboiled long grain, 25 kg |
 | New work order › Quantity | field | can be filled in |
 | New work order › Planned start | select | opens a window |
 | New work order › Planned start › Sunday, 1 November 2026 | gridcell | works, and closes |
@@ -1455,59 +1788,180 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | To make | button | changes what is shown |
 | Done | button | changes what is shown |
 | Status | button | changes what is shown |
-| Parboiled long grain, 50 kgWO-0233432 bags600 ba | link | goes to `/plants/rice-mill/work-orders/WO-0233` |
-| Parboiled long grain, 25 kgWO-02340 bags800 bags | link | goes to `/plants/rice-mill/work-orders/WO-0234` |
+| Parboiled long grain, 50 kgWO-0233432 bags600 ba | link | goes to `/work-orders/WO-0233` |
+| Parboiled long grain, 25 kgWO-02340 bags800 bags | link | goes to `/work-orders/WO-0234` |
 
 ### Frappe Factory: Without ERPNext: a work order
 
-`/plants/rice-mill/work-orders/WO-0233`, board `AloneOrder`
+`/work-orders/WO-0233`, board `AloneOrder`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Work orders | link | goes to `/plants/rice-mill/work-orders/view` |
+| Work orders | link | goes to `/work-orders/view` |
 | WO-0233 | button | is the one shown |
 | Close order | button | says “Work order closed” |
 | Start run | button | opens a window |
 | Start run › Work order | select | opens its options: WO-0233, Parboiled long grain, 50 kg; WO-0234, Parboiled long grain, 25 kg |
-| Start run › Shift | select | opens its options: Morning; Afternoon; Night |
-| Start run › Supervisor | select | opens its options: Ladi M. |
 | Start run › Planned output | field | can be filled in |
 | Start run › Cancel | button | works, and closes |
-| Start run › Start run | button | goes to `/plants/rice-mill/production/RUN-0791` |
+| Start run › Start run | button | goes to `/production/RUN-0791` |
 | Details | button | changes what is shown |
+| BOM-PLG-50-001 | link | goes to `/boms/BOM-PLG-50-001` |
 | Plant | button | changes what is shown |
 | Rice mill | link | goes to `/plants/rice-mill` |
-| Overview | tab | is the one shown |
-| Runs | tab | changes what is shown |
+| Runs | tab | is the one shown |
+| Materials | tab | changes what is shown |
 | Activity | tab | changes what is shown |
-| RUN-0233Morning432 bags1.1%88%Running3 h ago | row | goes to `/plants/rice-mill/production/RUN-0233` |
+| RUN-0233Morning432 bags32.3%88%Running3 h ago | row | goes to `/production/RUN-0233` |
 
-### Frappe Factory: Without ERPNext: start a run from it
+### Frappe Factory: Without ERPNext: Items / List
 
-`/plants/rice-mill/work-orders/WO-0234`, board `AloneRun`
+`/items`, board `AloneItems`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Work orders | link | goes to `/plants/rice-mill/work-orders/view` |
+| Items | link | is the one shown |
+| New item | button | opens a window |
+| New item › Name | field | can be filled in |
+| New item › Item code | field | can be filled in |
+| New item › Used as | select | opens its options: Raw material; Product |
+| New item › Unit | field | can be filled in |
+| New item › Cancel | button | works, and closes |
+| Item | field | can be filled in |
+| Item code | field | can be filled in |
+| Used as | select | opens its options: Any used as; Product; Raw material |
+| Refresh | button | reads the records again |
+| Filter | button | opens a window |
+| Filter › Add filter | button | changes what is shown |
+| Used as (one of 2) | button | opens a window |
+| Used as › Sort by | select | opens its options: Item |
+| Columns | button | opens a window |
+| Columns › Item code | tick box | changes what is shown |
+| Columns › Used as | tick box | changes what is shown |
+| Columns › Unit | tick box | changes what is shown |
+| Columns › Reset columns | button | changes what is shown |
+| More | button | opens a menu |
+| More › Export | menu item | says “items.csv: the rows shown. The file downloads in the app.” |
+| no name (one of 7) | tick box | changes what is shown |
+| Item | button | changes what is shown |
+| Item code | button | changes what is shown |
+| Unit | button | changes what is shown |
+| Parboiled long grain, 50 kgPLG-50ProductBag | link | goes to `/items/PLG-50` |
+| Parboiled long grain, 25 kgPLG-25ProductBag | link | goes to `/items/PLG-25` |
+| Paddy, long grainPADDY-LGRaw materialt | link | goes to `/items/PADDY-LG` |
+| Woven bag, 50 kgWB-50Raw materialeach | link | goes to `/items/WB-50` |
+| Sewing threadTHR-1Raw materialkg | link | goes to `/items/THR-1` |
+| Woven bag, 25 kgWB-25Raw materialeach | link | goes to `/items/WB-25` |
+| 20 | choice | is the one shown |
+| 50 | choice | changes what is shown |
+| 100 | choice | changes what is shown |
+
+### Frappe Factory: Without ERPNext: BOMs / List
+
+`/boms`, board `AloneBoms`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| BOMs | link | is the one shown |
+| New BOM | button | opens a window |
+| New BOM › Product | select | opens its options: Parboiled long grain, 50 kg; Parboiled long grain, 25 kg |
+| New BOM › PADDY-LG, Quantity (one of 4) | field | can be filled in |
+| New BOM › PADDY-LG, options (one of 4) | button | opens a menu |
+| New BOM › PADDY-LG, options › Remove | menu item | opens a window |
+| New BOM › PADDY-LG, options › Remove › Product | select | opens its options |
+| New BOM › PADDY-LG, options › Remove › WB-50, Quantity (one of 3) | field | can be filled in |
+| New BOM › PADDY-LG, options › Remove › WB-50, options (one of 3) | button | opens a menu |
+| New BOM › PADDY-LG, options › Remove › Cancel | button | works, and closes |
+| New BOM › PADDY-LG, options › Remove › Create | button | goes to `/boms/BOM-PLG-50-002` |
+| New BOM › Cancel | button | works, and closes |
+| New BOM › Create | button | goes to `/boms/BOM-PLG-50-003` |
+| Product | field | can be filled in |
+| BOM | field | can be filled in |
+| Status | select | opens its options: Any status; Active; Replaced |
+| Refresh | button | changes what is shown |
+| Filter | button | opens a window |
+| Filter › Add filter | button | changes what is shown |
+| Product (one of 2) | button | opens a window |
+| Product › Sort by | select | opens its options: Product |
+| Product › Sort by › Product › Sort by | select | opens its options |
+| Product › Sort by › Product › Ascending | button | changes what is shown |
+| Product › Sort by › Product › Remove sort | button | changes what is shown |
+| Product › Sort by › Product › Add sort | button | changes what is shown |
+| Product › Sort by › Product › Clear sort | button | changes what is shown |
+| Columns | button | opens a window |
+| Columns › BOM | tick box | changes what is shown |
+| Columns › Materials | tick box | changes what is shown |
+| Columns › For one | tick box | changes what is shown |
+| Columns › Status | tick box | changes what is shown |
+| Columns › Reset columns | button | changes what is shown |
+| More | button | opens a menu |
+| More › Export | menu item | says “boms.csv: the rows shown. The file downloads in the app.” |
+| no name (one of 3) | tick box | changes what is shown |
+| BOM | button | changes what is shown |
+| Materials | button | changes what is shown |
+| For one | button | changes what is shown |
+| Status | button | changes what is shown |
+| Parboiled long grain, 25 kgBOM-PLG-25-0013BagAct | link | goes to `/boms/BOM-PLG-25-001` |
+| Parboiled long grain, 50 kgBOM-PLG-50-0013BagAct | link | goes to `/boms/BOM-PLG-50-001` |
+| 20 | choice | is the one shown |
+| 50 | choice | changes what is shown |
+| 100 | choice | changes what is shown |
+
+### Frappe Factory: Without ERPNext: an item, with the BOMs that use it
+
+`/items/THR-1`, board `AloneItem`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Items | link | goes to `/items/view` |
+| THR-1 | button | is the one shown |
+| Details | button | changes what is shown |
+| BOMs | tab | is the one shown |
+| Work orders | tab | changes what is shown |
+| Activity | tab | changes what is shown |
+| Parboiled long grain, 50 kgBOM-PLG-50-0010.0012  | row | goes to `/boms/BOM-PLG-50-001` |
+| Parboiled long grain, 25 kgBOM-PLG-25-0010.0009  | row | goes to `/boms/BOM-PLG-25-001` |
+
+### Frappe Factory: Without ERPNext: a BOM
+
+`/boms/BOM-PLG-50-001`, board `AloneBom`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| BOMs | link | goes to `/boms/view` |
+| BOM-PLG-50-001 | button | is the one shown |
+| Details | button | changes what is shown |
+| Parboiled long grain, 50 kg | link | goes to `/items/PLG-50` |
+| Materials | tab | is the one shown |
+| Work orders | tab | changes what is shown |
+| Activity | tab | changes what is shown |
+| Paddy, long grainPADDY-LG0.0769 t | row | goes to `/items/PADDY-LG` |
+| Woven bag, 50 kgWB-501 each | row | goes to `/items/WB-50` |
+| Sewing threadTHR-10.0012 kg | row | goes to `/items/THR-1` |
+
+### Frappe Factory: Without ERPNext: start a run from it
+
+`/work-orders/WO-0234`, board `AloneRun`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Work orders | link | goes to `/work-orders/view` |
 | WO-0234 | button | is the one shown |
 | Close order | button | says “Work order closed” |
 | Start run (one of 2) | button | opens a window |
 | Start run › Work order | select | opens its options: WO-0234, Parboiled long grain, 25 kg; WO-0233, Parboiled long grain, 50 kg |
-| Start run › Shift | select | opens its options: Morning; Afternoon; Night |
-| Start run › Supervisor | select | opens its options: Ladi M. |
 | Start run › Planned output | field | can be filled in |
 | Start run › Cancel | button | works, and closes |
-| Start run › Start run | button | goes to `/plants/rice-mill/production/RUN-0791` |
+| Start run › Start run | button | goes to `/production/RUN-0791` |
 | Details | button | changes what is shown |
+| BOM-PLG-25-001 | link | goes to `/boms/BOM-PLG-25-001` |
 | Plant | button | changes what is shown |
 | Rice mill | link | goes to `/plants/rice-mill` |
-| Overview | tab | is the one shown |
-| Runs | tab | changes what is shown |
+| Runs | tab | is the one shown |
+| Materials | tab | changes what is shown |
 | Activity | tab | changes what is shown |
 | Close | button | closes the window |
 | Work order | select | opens its options: WO-0234, Parboiled long grain, 25 kg; WO-0233, Parboiled long grain, 50 kg |
-| Shift | select | opens its options: Morning; Afternoon; Night |
-| Supervisor | select | opens its options: Ladi M. |
 | Planned output | field | can be filled in |
 | Cancel | button | closes the window |
 
@@ -1534,180 +1988,195 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 
 ## Production: List, Kanban and Gantt
 
-### Frappe Factory: Production / List, Koyo 1
+### Frappe Factory: Production / List, Koyo 1 in the filter
 
-`/plants/koyo-1/production`, board `Runs`
+`/production`, board `Runs`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Koyo 1 | link | goes to `/plants/koyo-1` |
-| Production | link | is the one shown |
+| Production runs | link | goes to `/production/view` |
 | List | button | opens a menu |
-| List › List | menu item | goes to `/plants/koyo-1/production/view/list` |
-| List › Kanban | menu item | goes to `/plants/koyo-1/production/view/kanban` |
+| List › List | menu item | goes to `/production/view/list` |
+| List › Kanban | menu item | goes to `/production/view/kanban` |
 | Start run | button | opens a window |
-| Start run › Work order | select | opens its options: WO-0413, Pure water, 50 cl sachet; WO-0412, Pure water, 50 cl sachet; WO-0414, Pure water, 50 cl sachet |
+| Start run › Plant | select | opens its options: Koyo 1; Oil mill; Plant B; Rice mill; Poultry farm; Plant D |
+| Start run › Work order | select | opens its options: WO-0413, Pure water, 50 cl sachet |
 | Start run › Workstation | select | opens its options: Sachet line |
-| Start run › Shift | select | opens its options: Morning; Afternoon; Night |
-| Start run › Supervisor | select | opens its options: Musa A.; Bola N. |
 | Start run › Planned output | field | can be filled in |
 | Start run › Takes materials from | select | opens its options: Koyo 1 Stores - KI; Koyo 1 WIP - KI; Koyo 1 Finished Goods - KI; Koyo 1 Scrap - KI |
 | Start run › In progress | select | opens its options: Koyo 1 WIP - KI; Koyo 1 Stores - KI; Koyo 1 Finished Goods - KI; Koyo 1 Scrap - KI |
 | Start run › Posts finished goods to | select | opens its options: Koyo 1 Finished Goods - KI; Koyo 1 Stores - KI; Koyo 1 WIP - KI; Koyo 1 Scrap - KI |
 | Start run › Posts rejects to | select | opens its options: Koyo 1 Scrap - KI; Koyo 1 Stores - KI; Koyo 1 WIP - KI; Koyo 1 Finished Goods - KI |
 | Start run › Cancel | button | works, and closes |
-| Start run › Start run | button | goes to `/plants/koyo-1/production/RUN-0791` |
+| Start run › Start run | button | goes to `/production/RUN-0791` |
+| Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
 | Product | field | can be filled in |
 | Workstation | field | can be filled in |
 | Shift | select | opens its options: Any shift; Morning; Afternoon; Night |
 | Status | select | opens its options: Any status; Running; Stopped by trip; Not posted; Completed |
-| Refresh | button | reads the records again |
+| Refresh | button | changes what is shown |
 | Filter | button | opens a window |
 | Filter › Add filter | button | changes what is shown |
 | Started (one of 2) | button | opens a window |
 | Started › Sort by | select | opens its options: Product |
 | Columns | button | opens a window |
-| Columns › Run | tick box | changes what is shown |
-| Columns › Work order | tick box | changes what is shown |
-| Columns › Workstation | tick box | changes what is shown |
-| Columns › Shift | tick box | changes what is shown |
-| Columns › Good output | tick box | changes what is shown |
-| Columns › Of plan | tick box | changes what is shown |
-| Columns › Rejects | tick box | changes what is shown |
-| Columns › OEE | tick box | changes what is shown |
-| Columns › Status | tick box | changes what is shown |
-| Columns › Started | tick box | changes what is shown |
-| Columns › Ended | tick box | changes what is shown |
+| Columns › Running | tick box | changes what is shown |
+| Columns › Stopped by trip | tick box | changes what is shown |
+| Columns › Not posted | tick box | changes what is shown |
+| Columns › Completed | tick box | changes what is shown |
 | Columns › Reset columns | button | changes what is shown |
 | More | button | opens a menu |
 | More › Export | menu item | says “production.csv: the rows shown. The file downloads in the app.” |
 | no name (one of 21) | tick box | changes what is shown |
 | Product | button | changes what is shown |
 | Run | button | changes what is shown |
+| Plant | button | changes what is shown |
 | Work order | button | changes what is shown |
 | Good output | button | changes what is shown |
 | Of plan | button | changes what is shown |
 | Rejects | button | changes what is shown |
 | OEE | button | changes what is shown |
 | Status | button | changes what is shown |
-| Pure water, 50 cl sachetRUN-0412WO-04121,743 bag | link | goes to `/plants/koyo-1/production/RUN-0412` |
-| Pure water, 50 cl sachetRUN-0411WO-04114,780 bag | link | goes to `/plants/koyo-1/production/RUN-0411` |
-| Pure water, 50 cl sachetRUN-0410WO-04116,935 bag | link | goes to `/plants/koyo-1/production/RUN-0410` |
-| Pure water, 50 cl sachetRUN-0409WO-04115,746 bag | link | goes to `/plants/koyo-1/production/RUN-0409` |
-| Pure water, 50 cl sachetRUN-0408WO-04107,090 bag | link | goes to `/plants/koyo-1/production/RUN-0408` |
-| Pure water, 50 cl sachetRUN-0406WO-04105,184 bag | link | goes to `/plants/koyo-1/production/RUN-0406` |
-| Pure water, 50 cl sachetRUN-0407WO-04106,770 bag | link | goes to `/plants/koyo-1/production/RUN-0407` |
-| Pure water, 50 cl sachetRUN-0402WO-04106,120 bag | link | goes to `/plants/koyo-1/production/RUN-0402` |
-| Pure water, 50 cl sachetRUN-0399WO-04096,336 bag | link | goes to `/plants/koyo-1/production/RUN-0399` |
-| Pure water, 50 cl sachetRUN-0395WO-04095,328 bag | link | goes to `/plants/koyo-1/production/RUN-0395` |
-| Pure water, 50 cl sachetRUN-0388WO-04086,480 bag | link | goes to `/plants/koyo-1/production/RUN-0388` |
-| Pure water, 50 cl sachetRUN-0392WO-04085,544 bag | link | goes to `/plants/koyo-1/production/RUN-0392` |
-| Pure water, 50 cl sachetRUN-0385WO-04076,696 bag | link | goes to `/plants/koyo-1/production/RUN-0385` |
-| Pure water, 50 cl sachetRUN-0381WO-04075,688 bag | link | goes to `/plants/koyo-1/production/RUN-0381` |
-| Pure water, 50 cl sachetRUN-0378WO-04075,904 bag | link | goes to `/plants/koyo-1/production/RUN-0378` |
-| Pure water, 50 cl sachetRUN-0374WO-04076,840 bag | link | goes to `/plants/koyo-1/production/RUN-0374` |
-| Pure water, 50 cl sachetRUN-0367WO-04076,048 bag | link | goes to `/plants/koyo-1/production/RUN-0367` |
-| Pure water, 50 cl sachetRUN-0371WO-04077,056 bag | link | goes to `/plants/koyo-1/production/RUN-0371` |
-| Pure water, 50 cl sachetRUN-0364WO-04076,264 bag | link | goes to `/plants/koyo-1/production/RUN-0364` |
-| Pure water, 50 cl sachetRUN-0360WO-04075,256 bag | link | goes to `/plants/koyo-1/production/RUN-0360` |
+| Pure water, 50 cl sachetRUN-0412Koyo 1WO-04121,7 | link | goes to `/production/RUN-0412` |
+| Pure water, 50 cl sachetRUN-0411Koyo 1WO-04114,7 | link | goes to `/production/RUN-0411` |
+| Pure water, 50 cl sachetRUN-0410Koyo 1WO-04106,9 | link | goes to `/production/RUN-0410` |
+| Pure water, 50 cl sachetRUN-0409Koyo 1WO-04095,7 | link | goes to `/production/RUN-0409` |
+| Pure water, 50 cl sachetRUN-0408Koyo 1WO-04087,0 | link | goes to `/production/RUN-0408` |
+| Pure water, 50 cl sachetRUN-0407Koyo 1WO-04076,7 | link | goes to `/production/RUN-0407` |
+| Pure water, 50 cl sachetRUN-0406Koyo 1WO-04065,1 | link | goes to `/production/RUN-0406` |
+| Pure water, 50 cl sachetRUN-0402Koyo 1WO-04056,1 | link | goes to `/production/RUN-0402` |
+| Pure water, 50 cl sachetRUN-0399Koyo 1WO-04046,3 | link | goes to `/production/RUN-0399` |
+| Pure water, 50 cl sachetRUN-0395Koyo 1WO-04035,3 | link | goes to `/production/RUN-0395` |
+| Pure water, 50 cl sachetRUN-0388Koyo 1WO-04026,4 | link | goes to `/production/RUN-0388` |
+| Pure water, 50 cl sachetRUN-0392Koyo 1WO-04015,5 | link | goes to `/production/RUN-0392` |
+| Pure water, 50 cl sachetRUN-0385Koyo 1WO-04006,6 | link | goes to `/production/RUN-0385` |
+| Pure water, 50 cl sachetRUN-0381Koyo 1WO-03995,6 | link | goes to `/production/RUN-0381` |
+| Pure water, 50 cl sachetRUN-0378Koyo 1WO-03985,9 | link | goes to `/production/RUN-0378` |
+| Pure water, 50 cl sachetRUN-0374Koyo 1WO-03976,8 | link | goes to `/production/RUN-0374` |
+| Pure water, 50 cl sachetRUN-0367Koyo 1WO-03966,0 | link | goes to `/production/RUN-0367` |
+| Pure water, 50 cl sachetRUN-0371Koyo 1WO-03957,0 | link | goes to `/production/RUN-0371` |
+| Pure water, 50 cl sachetRUN-0364Koyo 1WO-03946,2 | link | goes to `/production/RUN-0364` |
+| Pure water, 50 cl sachetRUN-0360Koyo 1WO-03935,2 | link | goes to `/production/RUN-0360` |
 | 20 | choice | is the one shown |
 | 50 | choice | changes what is shown |
 | 100 | choice | changes what is shown |
 | Load More | button | changes what is shown |
 
-### Frappe Factory: Production / Kanban, Koyo 1
+### Frappe Factory: Production / Kanban, Koyo 1 in the filter
 
-`/plants/koyo-1/production/view/kanban`, board `RunsKanban`
+`/production/view/kanban`, board `RunsKanban`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Koyo 1 | link | goes to `/plants/koyo-1` |
-| Production | link | goes to `/plants/koyo-1/production/view` |
+| Production runs | link | goes to `/production/view` |
 | Kanban | button | opens a menu |
-| Kanban › List | menu item | goes to `/plants/koyo-1/production/view/list` |
-| Kanban › Kanban | menu item | works, and closes |
-| Kanban › Gantt | menu item | goes to `/plants/koyo-1/production/view/gantt` |
+| Kanban › List | menu item | goes to `/production/view/list` |
+| Kanban › Kanban | menu item | goes to `/production/view/kanban` |
+| Kanban › Gantt | menu item | goes to `/production/view/gantt` |
 | Kanban › Save this view | menu item | opens a window |
 | Kanban › Save this view › Name | field | can be filled in |
-| Start run (one of 5) | button | opens a window |
-| Start run › Work order | select | opens its options: WO-0413, Pure water, 50 cl sachet; WO-0412, Pure water, 50 cl sachet; WO-0414, Pure water, 50 cl sachet |
+| Start run (one of 2) | button | opens a window |
+| Start run › Plant | select | opens its options: Koyo 1; Oil mill; Plant B; Rice mill; Poultry farm; Plant D |
+| Start run › Work order | select | opens its options: WO-0413, Pure water, 50 cl sachet |
 | Start run › Workstation | select | opens its options: Sachet line |
-| Start run › Shift | select | opens its options: Morning; Afternoon; Night |
-| Start run › Supervisor | select | opens its options: Musa A.; Bola N. |
 | Start run › Planned output | field | can be filled in |
 | Start run › Takes materials from | select | opens its options: Koyo 1 Stores - KI; Koyo 1 WIP - KI; Koyo 1 Finished Goods - KI; Koyo 1 Scrap - KI |
 | Start run › In progress | select | opens its options: Koyo 1 WIP - KI; Koyo 1 Stores - KI; Koyo 1 Finished Goods - KI; Koyo 1 Scrap - KI |
 | Start run › Posts finished goods to | select | opens its options: Koyo 1 Finished Goods - KI; Koyo 1 Stores - KI; Koyo 1 WIP - KI; Koyo 1 Scrap - KI |
 | Start run › Posts rejects to | select | opens its options: Koyo 1 Scrap - KI; Koyo 1 Stores - KI; Koyo 1 WIP - KI; Koyo 1 Finished Goods - KI |
 | Start run › Cancel | button | works, and closes |
-| Start run › Start run | button | goes to `/plants/koyo-1/production/RUN-0791` |
+| Start run › Start run | button | goes to `/production/RUN-0791` |
+| Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
 | Product | field | can be filled in |
 | Workstation | field | can be filled in |
 | Shift | select | opens its options: Any shift; Morning; Afternoon; Night |
 | Status | select | opens its options: Any status; Running; Stopped by trip; Not posted; Completed |
 | Started | button | opens a window |
 | Started › Sort by | select | opens its options: Product |
-| Running, options | button | opens a menu |
+| Running, options (one of 4) | button | opens a menu |
 | Running, options › Hide column | menu item | works, and closes |
-| Stopped by trip, options | button | opens a menu |
-| Stopped by trip, options › Hide column | menu item | works, and closes |
-| Pure water, 50 cl sachet (one of 22) | link | goes to `/plants/koyo-1/production/RUN-0407` |
-| Not posted, options | button | opens a menu |
-| Not posted, options › Hide column | menu item | works, and closes |
-| Completed, options | button | opens a menu |
-| Completed, options › Hide column | menu item | works, and closes |
+| RUN-0412 | link | goes to `/production/RUN-0412` |
+| WO-0412 | link | goes to `/work-orders/WO-0412` |
+| RUN-0407 | link | goes to `/production/RUN-0407` |
+| WO-0407 | link | goes to `/work-orders/WO-0407` |
+| RUN-0411 | link | goes to `/production/RUN-0411` |
+| WO-0411 | link | goes to `/work-orders/WO-0411` |
+| RUN-0410 | link | goes to `/production/RUN-0410` |
+| WO-0410 | link | goes to `/work-orders/WO-0410` |
+| RUN-0409 | link | goes to `/production/RUN-0409` |
+| WO-0409 | link | goes to `/work-orders/WO-0409` |
+| RUN-0408 | link | goes to `/production/RUN-0408` |
+| WO-0408 | link | goes to `/work-orders/WO-0408` |
+| RUN-0406 | link | goes to `/production/RUN-0406` |
+| WO-0406 | link | goes to `/work-orders/WO-0406` |
+| RUN-0402 | link | goes to `/production/RUN-0402` |
+| WO-0405 | link | goes to `/work-orders/WO-0405` |
+| RUN-0399 | link | goes to `/production/RUN-0399` |
+| WO-0404 | link | goes to `/work-orders/WO-0404` |
+| RUN-0395 | link | goes to `/production/RUN-0395` |
+| WO-0403 | link | goes to `/work-orders/WO-0403` |
+| RUN-0388 | link | goes to `/production/RUN-0388` |
+| WO-0402 | link | goes to `/work-orders/WO-0402` |
+| RUN-0392 | link | goes to `/production/RUN-0392` |
+| WO-0401 | link | goes to `/work-orders/WO-0401` |
+| RUN-0385 | link | goes to `/production/RUN-0385` |
+| WO-0400 | link | goes to `/work-orders/WO-0400` |
+| RUN-0381 | link | goes to `/production/RUN-0381` |
+| WO-0399 | link | goes to `/work-orders/WO-0399` |
+| RUN-0378 | link | goes to `/production/RUN-0378` |
+| WO-0398 | link | goes to `/work-orders/WO-0398` |
+| RUN-0374 | link | goes to `/production/RUN-0374` |
+| WO-0397 | link | goes to `/work-orders/WO-0397` |
+| RUN-0367 | link | goes to `/production/RUN-0367` |
+| WO-0396 | link | goes to `/work-orders/WO-0396` |
+| RUN-0371 | link | goes to `/production/RUN-0371` |
+| WO-0395 | link | goes to `/work-orders/WO-0395` |
+| RUN-0364 | link | goes to `/production/RUN-0364` |
+| WO-0394 | link | goes to `/work-orders/WO-0394` |
+| RUN-0360 | link | goes to `/production/RUN-0360` |
+| WO-0393 | link | goes to `/work-orders/WO-0393` |
+| RUN-0357 | link | goes to `/production/RUN-0357` |
+| WO-0392 | link | goes to `/work-orders/WO-0392` |
+| RUN-0353 | link | goes to `/production/RUN-0353` |
+| WO-0391 | link | goes to `/work-orders/WO-0391` |
 
-### Frappe Factory: Production / Gantt, Koyo 1
+### Frappe Factory: Production / Gantt, Koyo 1 in the filter
 
-`/plants/koyo-1/production/view/gantt`, board `RunsGantt`
+`/production/view/gantt`, board `RunsGantt`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Koyo 1 | link | goes to `/plants/koyo-1` |
-| Production | link | goes to `/plants/koyo-1/production/view` |
+| Production runs | link | goes to `/production/view` |
 | Gantt | button | opens a menu |
-| Gantt › List | menu item | goes to `/plants/koyo-1/production/view/list` |
-| Gantt › Kanban | menu item | goes to `/plants/koyo-1/production/view/kanban` |
-| Gantt › Gantt | menu item | works, and closes |
+| Gantt › List | menu item | goes to `/production/view/list` |
+| Gantt › Kanban | menu item | goes to `/production/view/kanban` |
+| Gantt › Gantt | menu item | goes to `/production/view/gantt` |
 | Gantt › Save this view | menu item | opens a window |
 | Gantt › Save this view › Name | field | can be filled in |
 | Start run | button | opens a window |
+| Start run › Plant | select | opens its options: Koyo 1; Oil mill; Plant B; Rice mill; Poultry farm; Plant D |
 | Start run › Work order | select | opens its options: WO-0413, Pure water, 50 cl sachet |
 | Start run › Workstation | select | opens its options: Sachet line |
-| Start run › Shift | select | opens its options: Morning; Afternoon; Night |
-| Start run › Supervisor | select | opens its options: Musa A.; Bola N. |
 | Start run › Planned output | field | can be filled in |
 | Start run › Takes materials from | select | opens its options: Koyo 1 Stores - KI; Koyo 1 WIP - KI; Koyo 1 Finished Goods - KI; Koyo 1 Scrap - KI |
 | Start run › In progress | select | opens its options: Koyo 1 WIP - KI; Koyo 1 Stores - KI; Koyo 1 Finished Goods - KI; Koyo 1 Scrap - KI |
 | Start run › Posts finished goods to | select | opens its options: Koyo 1 Finished Goods - KI; Koyo 1 Stores - KI; Koyo 1 WIP - KI; Koyo 1 Scrap - KI |
 | Start run › Posts rejects to | select | opens its options: Koyo 1 Scrap - KI; Koyo 1 Stores - KI; Koyo 1 WIP - KI; Koyo 1 Finished Goods - KI |
 | Start run › Cancel | button | works, and closes |
-| Start run › Start run | button | goes to `/plants/koyo-1/production/RUN-0791` |
+| Start run › Start run | button | goes to `/production/RUN-0791` |
+| Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
 | Product | field | can be filled in |
 | Workstation | field | can be filled in |
 | Shift | select | opens its options: Any shift; Morning; Afternoon; Night |
 | Status | select | opens its options: Any status; Running; Stopped by trip; Not posted; Completed |
 | Started | button | opens a window |
 | Started › Sort by | select | opens its options: Product |
-| Close all groups | button | changes what is shown |
-| Sachet line 8 | button | changes what is shown |
-| RUN-0412, morning (one of 2) | button | goes to `/plants/koyo-1/production/RUN-0412` |
-| RUN-0411, night (one of 3) | button | goes to `/plants/koyo-1/production/RUN-0411` |
-| RUN-0410, afternoon (one of 3) | button | goes to `/plants/koyo-1/production/RUN-0410` |
-| ‹ 21 Nov, 13:54 | button | changes what is shown |
-| ‹ 21 Nov, 05:16 | button | changes what is shown |
-| ‹ 21 Nov, 05:42 | button | changes what is shown |
-| ‹ 20 Nov, 21:52 | button | changes what is shown |
-| ‹ 20 Nov, 22:06 | button | changes what is shown |
-| Hour | choice | is the one shown |
-| Day | choice | changes what is shown |
-| Week | choice | changes what is shown |
-| Month | choice | changes what is shown |
-| Today | button | scrolls to now, which was on screen |
+| Today | button | changes what is shown |
+| Scale | select | changes the scale of the time line |
 
 ## Work orders: List, Kanban and Gantt
 
-### Frappe Factory: Work orders / List, all plants
+### Frappe Factory: Work orders / List
 
 `/work-orders`, board `WorkOrders`
 
@@ -1718,11 +2187,11 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | List › List | menu item | goes to `/work-orders/view/list` |
 | List › Kanban | menu item | goes to `/work-orders/view/kanban` |
 | Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
-| Line | select | opens its options: Any line |
+| Line | select | opens its options: Any line; Refined oil; Bottled oil |
 | Product | field | can be filled in |
 | Work order | field | can be filled in |
 | Status | select | opens its options: Any status; Draft; Submitted; Not Started |
-| Refresh | button | changes what is shown |
+| Refresh | button | reads the records again |
 | Filter | button | opens a window |
 | Filter › Field | select | opens its options: Product |
 | Filter › Field › Product › Field | select | opens its options |
@@ -1731,9 +2200,6 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Filter › Field › Product › Remove filter | button | changes what is shown |
 | Filter › Field › Product › Add filter | button | changes what is shown |
 | Filter › Field › Product › Clear all | button | changes what is shown |
-| Filter › Field › Work order | option | gone after another change |
-| Filter › Field › Item code | option | gone after another change |
-| Filter › Field › Line | option | gone after another change |
 | Filter › Condition | select | opens its options: is |
 | Filter › Condition › is › Field | select | opens its options |
 | Filter › Condition › is › Condition | select | opens its options |
@@ -1741,9 +2207,6 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Filter › Condition › is › Remove filter | button | changes what is shown |
 | Filter › Condition › is › Add filter | button | changes what is shown |
 | Filter › Condition › is › Clear all | button | changes what is shown |
-| Filter › Condition › is not | option | gone after another change |
-| Filter › Condition › is set | option | gone after another change |
-| Filter › Condition › is not set | option | gone after another change |
 | Filter › Value | select | opens its options: Draft |
 | Filter › Value › Draft › Field | select | opens its options |
 | Filter › Value › Draft › Condition | select | opens its options |
@@ -1751,9 +2214,6 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Filter › Value › Draft › Remove filter | button | changes what is shown |
 | Filter › Value › Draft › Add filter | button | changes what is shown |
 | Filter › Value › Draft › Clear all | button | changes what is shown |
-| Filter › Value › Submitted | option | gone after another change |
-| Filter › Value › Not Started | option | gone after another change |
-| Filter › Value › In Process | option | gone after another change |
 | Filter › Remove filter | button | changes what is shown |
 | Filter › Add filter | button | changes what is shown |
 | Filter › Clear all | button | changes what is shown |
@@ -1779,7 +2239,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Columns › Reset columns | button | changes what is shown |
 | More | button | opens a menu |
 | More › Export | menu item | says “workOrders.csv: the rows shown. The file downloads in the app.” |
-| no name (one of 17) | tick box | changes what is shown |
+| no name (one of 18) | tick box | changes what is shown |
 | Product | button | changes what is shown |
 | Work order | button | changes what is shown |
 | Plant | button | changes what is shown |
@@ -1787,100 +2247,133 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | To make | button | changes what is shown |
 | Done | button | changes what is shown |
 | Status | button | changes what is shown |
-| Pure water, 50 cl sachetWO-0309Plant D8,820 bags | link | goes to `/plants/plant-d/work-orders/WO-0309` |
-| Pure water, 50 cl sachetWO-0412Koyo 11,743 bags7 | link | goes to `/plants/koyo-1/work-orders/WO-0412` |
-| Refined soybean oil, bulkWO-0118Oil mill6.1 t8.4 | link | goes to `/plants/oil-mill/work-orders/WO-0118` |
-| Bottled water, 75 clWO-0790Plant B14,200 bottles | link | goes to `/plants/plant-b/work-orders/WO-0790` |
-| Table eggs, tray of 30WO-0051Poultry farm329 tra | link | goes to `/plants/poultry-farm/work-orders/WO-0051` |
-| Pure water, 50 cl sachetWO-0413Koyo 10 bags7,200 | link | goes to `/plants/koyo-1/work-orders/WO-0413` |
-| Layer mash, bulkWO-0052Poultry farm1.2 t2 t60%In | link | goes to `/plants/poultry-farm/work-orders/WO-0052` |
-| Refined soybean oil, 1 LWO-0121Oil mill582 carto | link | goes to `/plants/oil-mill/work-orders/WO-0121` |
-| Parboiled long grain, 50 kgWO-0233Rice mill432 b | link | goes to `/plants/rice-mill/work-orders/WO-0233` |
-| Pure water, 50 cl sachetWO-0414Koyo 10 bags7,200 | link | goes to `/plants/koyo-1/work-orders/WO-0414` |
-| Bottled water, 75 clWO-0791Plant B0 bottles18,00 | link | goes to `/plants/plant-b/work-orders/WO-0791` |
-| Refined soybean oil, bulkWO-0119Oil mill0 t8.4 t | link | goes to `/plants/oil-mill/work-orders/WO-0119` |
-| Table eggs, tray of 30WO-0053Poultry farm0 trays | link | goes to `/plants/poultry-farm/work-orders/WO-0053` |
-| Refined soybean oil, 5 LWO-0122Oil mill0 cartons | link | goes to `/plants/oil-mill/work-orders/WO-0122` |
-| Parboiled long grain, 25 kgWO-0234Rice mill0 bag | link | goes to `/plants/rice-mill/work-orders/WO-0234` |
-| Pure water, 50 cl sachetWO-0310Plant D0 bags10,0 | link | goes to `/plants/plant-d/work-orders/WO-0310` |
+| Pure water, 50 cl sachetWO-0407Koyo 10 bags6,700 | link | goes to `/work-orders/WO-0407` |
+| Pure water, 50 cl sachetWO-0309Plant D8,820 bags | link | goes to `/work-orders/WO-0309` |
+| Pure water, 50 cl sachetWO-0412Koyo 11,743 bags7 | link | goes to `/work-orders/WO-0412` |
+| Refined soybean oil, bulkWO-0118Oil mill6.1 t8.4 | link | goes to `/work-orders/WO-0118` |
+| Bottled water, 75 clWO-0790Plant B14,200 bottles | link | goes to `/work-orders/WO-0790` |
+| Table eggs, tray of 30WO-0051Poultry farm329 tra | link | goes to `/work-orders/WO-0051` |
+| Pure water, 50 cl sachetWO-0413Koyo 10 bags7,200 | link | goes to `/work-orders/WO-0413` |
+| Layer mash, bulkWO-0052Poultry farm1.2 t2 t60%In | link | goes to `/work-orders/WO-0052` |
+| Refined soybean oil, 1 LWO-0121Oil mill582 carto | link | goes to `/work-orders/WO-0121` |
+| Parboiled long grain, 50 kgWO-0233Rice mill432 b | link | goes to `/work-orders/WO-0233` |
+| Pure water, 50 cl sachetWO-0414Koyo 10 bags7,200 | link | goes to `/work-orders/WO-0414` |
+| Bottled water, 75 clWO-0791Plant B0 bottles18,00 | link | goes to `/work-orders/WO-0791` |
+| Refined soybean oil, bulkWO-0119Oil mill0 t8.4 t | link | goes to `/work-orders/WO-0119` |
+| Table eggs, tray of 30WO-0053Poultry farm0 trays | link | goes to `/work-orders/WO-0053` |
+| Refined soybean oil, 5 LWO-0122Oil mill0 cartons | link | goes to `/work-orders/WO-0122` |
+| Parboiled long grain, 25 kgWO-0234Rice mill0 bag | link | goes to `/work-orders/WO-0234` |
+| Pure water, 50 cl sachetWO-0310Plant D0 bags10,0 | link | goes to `/work-orders/WO-0310` |
 | 20 | choice | is the one shown |
 | 50 | choice | changes what is shown |
 | 100 | choice | changes what is shown |
 
-## Job cards and a work order
+### Frappe Factory: Work orders / Kanban, Koyo 1 selected
 
-### Frappe Factory: Job cards / List, Koyo 1
-
-`/plants/koyo-1/job-cards`, board `JobCards`
+`/work-orders/view/kanban`, board `WorkOrdersKanban`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Koyo 1 | link | goes to `/plants/koyo-1` |
-| Job cards | link | is the one shown |
+| Work orders | link | goes to `/work-orders/view` |
+| Kanban | button | opens a menu |
+| Kanban › List | menu item | goes to `/work-orders/view/list` |
+| Kanban › Kanban | menu item | goes to `/work-orders/view/kanban` |
+| Kanban › Gantt | menu item | goes to `/work-orders/view/gantt` |
+| Kanban › Save this view | menu item | opens a window |
+| Kanban › Save this view › Name | field | can be filled in |
+| Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
+| Product | field | can be filled in |
+| Work order | field | can be filled in |
+| Status | select | opens its options: Any status; Draft; Submitted; Not Started |
+| Planned end | button | opens a window |
+| Planned end › Sort by | select | opens its options: Product |
+| Not Started, options (one of 4) | button | opens a menu |
+| Not Started, options › Hide column | menu item | works, and closes |
+| WO-0414 | link | goes to `/work-orders/WO-0414` |
+| WO-0413 | link | goes to `/work-orders/WO-0413` |
+| WO-0412 | link | goes to `/work-orders/WO-0412` |
+| WO-0407 | link | goes to `/work-orders/WO-0407` |
+| WO-0411 | link | goes to `/work-orders/WO-0411` |
+| WO-0410 | link | goes to `/work-orders/WO-0410` |
+| WO-0409 | link | goes to `/work-orders/WO-0409` |
+| WO-0408 | link | goes to `/work-orders/WO-0408` |
+| WO-0406 | link | goes to `/work-orders/WO-0406` |
+| WO-0405 | link | goes to `/work-orders/WO-0405` |
+| WO-0404 | link | goes to `/work-orders/WO-0404` |
+| WO-0403 | link | goes to `/work-orders/WO-0403` |
+| WO-0402 | link | goes to `/work-orders/WO-0402` |
+| WO-0401 | link | goes to `/work-orders/WO-0401` |
+| WO-0400 | link | goes to `/work-orders/WO-0400` |
+| WO-0399 | link | goes to `/work-orders/WO-0399` |
+| WO-0398 | link | goes to `/work-orders/WO-0398` |
+| WO-0397 | link | goes to `/work-orders/WO-0397` |
+| WO-0396 | link | goes to `/work-orders/WO-0396` |
+| WO-0395 | link | goes to `/work-orders/WO-0395` |
+| WO-0394 | link | goes to `/work-orders/WO-0394` |
+| WO-0393 | link | goes to `/work-orders/WO-0393` |
+| WO-0392 | link | goes to `/work-orders/WO-0392` |
+| WO-0391 | link | goes to `/work-orders/WO-0391` |
+
+### Frappe Factory: Work orders / Gantt
+
+`/work-orders/view/gantt`, board `WorkOrdersGantt`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Work orders | link | goes to `/work-orders/view` |
+| Gantt | button | opens a menu |
+| Gantt › List | menu item | goes to `/work-orders/view/list` |
+| Gantt › Kanban | menu item | goes to `/work-orders/view/kanban` |
+| Gantt › Gantt | menu item | works, and closes |
+| Gantt › Save this view | menu item | opens a window |
+| Gantt › Save this view › Name | field | can be filled in |
+| Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
+| Line | select | opens its options: Any line; Refined oil; Bottled oil |
+| Product | field | can be filled in |
+| Work order | field | can be filled in |
+| Status | select | opens its options: Any status; Draft; Submitted; Not Started |
+| Clear filters | button | changes what is shown |
+| Planned end | button | opens a window |
+| Planned end › Sort by | select | opens its options: Product |
+| Today | button | scrolls to now, which was on screen |
+| Scale | select | changes the scale of the time line |
+
+## Job cards and a work order
+
+### Frappe Factory: Job cards / List, Koyo 1 in the filter
+
+`/job-cards`, board `JobCards`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Job cards | link | goes to `/job-cards/view` |
 | List | button | opens a menu |
-| List › List | menu item | goes to `/plants/koyo-1/job-cards/view/list` |
-| List › Kanban | menu item | goes to `/plants/koyo-1/job-cards/view/kanban` |
+| List › List | menu item | goes to `/job-cards/view/list` |
+| List › Kanban | menu item | goes to `/job-cards/view/kanban` |
+| Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
 | Operation | field | can be filled in |
 | Workstation | field | can be filled in |
 | Status | select | opens its options: Any status; Open; Work In Progress; Partially Transferred |
-| Refresh | button | reads the records again |
+| Refresh | button | changes what is shown |
 | Filter | button | opens a window |
-| Filter › Field | select | opens its options: Operation |
-| Filter › Field › Operation › Field | select | opens its options |
-| Filter › Field › Operation › Condition | select | opens its options |
-| Filter › Field › Operation › Value | field | can be filled in |
-| Filter › Field › Operation › Remove filter | button | changes what is shown |
-| Filter › Field › Operation › Add filter | button | changes what is shown |
-| Filter › Field › Operation › Clear all | button | changes what is shown |
-| Filter › Field › Job card | option | gone after another change |
-| Filter › Field › Work order | option | gone after another change |
-| Filter › Field › Product | option | gone after another change |
-| Filter › Condition | select | opens its options: is |
-| Filter › Condition › is › Field | select | opens its options |
-| Filter › Condition › is › Condition | select | opens its options |
-| Filter › Condition › is › Value | select | opens its options |
-| Filter › Condition › is › Remove filter | button | changes what is shown |
-| Filter › Condition › is › Add filter | button | changes what is shown |
-| Filter › Condition › is › Clear all | button | changes what is shown |
-| Filter › Condition › is not | option | gone after another change |
-| Filter › Condition › is set | option | gone after another change |
-| Filter › Condition › is not set | option | gone after another change |
-| Filter › Value | select | opens its options: Open |
-| Filter › Value › Open › Field | select | opens its options |
-| Filter › Value › Open › Condition | select | opens its options |
-| Filter › Value › Open › Value | select | opens its options |
-| Filter › Value › Open › Remove filter | button | changes what is shown |
-| Filter › Value › Open › Add filter | button | changes what is shown |
-| Filter › Value › Open › Clear all | button | changes what is shown |
-| Filter › Value › Work In Progress | option | gone after another change |
-| Filter › Value › Partially Transferred | option | gone after another change |
-| Filter › Value › Material Transferred | option | gone after another change |
-| Filter › Remove filter | button | changes what is shown |
 | Filter › Add filter | button | changes what is shown |
-| Filter › Clear all | button | changes what is shown |
-| Clear filters | button | changes what is shown |
 | Expected start (one of 2) | button | opens a window |
-| Expected start › Sort by | select | opens its options: Operation; Job card; Work order; Product |
-| Expected start › Ascending | button | changes what is shown |
-| Expected start › Remove sort | button | changes what is shown |
-| Expected start › Add sort | button | changes what is shown |
-| Expected start › Clear sort | button | changes what is shown |
+| Expected start › Sort by | select | opens its options: Operation |
 | Columns | button | opens a window |
-| Columns › Job card | tick box | changes what is shown |
-| Columns › Work order | tick box | changes what is shown |
-| Columns › Product | tick box | changes what is shown |
-| Columns › Workstation | tick box | changes what is shown |
+| Columns › Open | tick box | changes what is shown |
+| Columns › Work In Progress | tick box | changes what is shown |
+| Columns › Partially Transferred | tick box | changes what is shown |
+| Columns › Material Transferred | tick box | changes what is shown |
+| Columns › On Hold | tick box | changes what is shown |
+| Columns › Submitted | tick box | changes what is shown |
 | Columns › Completed | tick box | changes what is shown |
-| Columns › Done | tick box | changes what is shown |
-| Columns › Status | tick box | changes what is shown |
-| Columns › Expected start | tick box | changes what is shown |
-| Columns › Expected end | tick box | changes what is shown |
-| Columns › Actual end | tick box | changes what is shown |
+| Columns › Cancelled | tick box | changes what is shown |
 | Columns › Reset columns | button | changes what is shown |
 | More | button | opens a menu |
 | More › Export | menu item | says “jobCards.csv: the rows shown. The file downloads in the app.” |
-| no name (one of 7) | tick box | changes what is shown |
+| no name (one of 21) | tick box | changes what is shown |
 | Operation | button | changes what is shown |
+| Plant | button | changes what is shown |
 | Job card | button | changes what is shown |
 | Work order | button | changes what is shown |
 | Product | button | changes what is shown |
@@ -1888,128 +2381,233 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Completed | button | changes what is shown |
 | Done | button | changes what is shown |
 | Status | button | changes what is shown |
-| Filling and sealingJC-0412WO-0412Pure water, 50  | link | goes to `/plants/koyo-1/work-orders/WO-0412` |
-| Filling and sealingJC-0413WO-0413Pure water, 50  | link | goes to `/plants/koyo-1/work-orders/WO-0413` |
-| BaggingJC-0412-2WO-0412Pure water, 50 cl sachetP | link | goes to `/plants/koyo-1/work-orders/WO-0412` |
-| BaggingJC-0413-2WO-0413Pure water, 50 cl sachetP | link | goes to `/plants/koyo-1/work-orders/WO-0413` |
-| Filling and sealingJC-0414WO-0414Pure water, 50  | link | goes to `/plants/koyo-1/work-orders/WO-0414` |
-| BaggingJC-0414-2WO-0414Pure water, 50 cl sachetP | link | goes to `/plants/koyo-1/work-orders/WO-0414` |
+| BaggingKoyo 1JC-0414-2WO-0414Pure water, 50 cl s (one of 10) | link | goes to `/job-cards/JC-0414-2` |
+| Filling and sealingKoyo 1JC-0414WO-0414Pure wate (one of 10) | link | goes to `/job-cards/JC-0414` |
 | 20 | choice | is the one shown |
 | 50 | choice | changes what is shown |
 | 100 | choice | changes what is shown |
+| Load More | button | changes what is shown |
 
-### Frappe Factory: Work order with its job cards and runs
+### Frappe Factory: Job cards / Kanban, Koyo 1 in the filter
 
-`/plants/koyo-1/work-orders/WO-0412`, board `WorkOrder`
+`/job-cards/view/kanban`, board `JobCardsKanban`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Koyo 1 (one of 2) | link | goes to `/plants/koyo-1` |
-| Work orders | link | goes to `/plants/koyo-1/work-orders/view` |
+| Job cards | link | goes to `/job-cards/view` |
+| Kanban | button | opens a menu |
+| Kanban › List | menu item | goes to `/job-cards/view/list` |
+| Kanban › Kanban | menu item | goes to `/job-cards/view/kanban` |
+| Kanban › Gantt | menu item | goes to `/job-cards/view/gantt` |
+| Kanban › Save this view | menu item | opens a window |
+| Kanban › Save this view › Name | field | can be filled in |
+| Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
+| Operation | field | can be filled in |
+| Workstation | field | can be filled in |
+| Status | select | opens its options: Any status; Open; Work In Progress; Partially Transferred |
+| Expected start | button | opens a window |
+| Expected start › Sort by | select | opens its options: Operation |
+| Open, options (one of 4) | button | opens a menu |
+| Open, options › Hide column | menu item | works, and closes |
+| Bagging (one of 14) | link | goes to `/job-cards/JC-0407-2` |
+| WO-0414 (one of 2) | link | goes to `/work-orders/WO-0414` |
+| Filling and sealing (one of 14) | link | goes to `/job-cards/JC-0414` |
+| WO-0413 (one of 2) | link | goes to `/work-orders/WO-0413` |
+| WO-0407 (one of 2) | link | goes to `/work-orders/WO-0407` |
+| WO-0412 (one of 2) | link | goes to `/work-orders/WO-0412` |
+| WO-0411 (one of 2) | link | goes to `/work-orders/WO-0411` |
+| WO-0410 (one of 2) | link | goes to `/work-orders/WO-0410` |
+| WO-0409 (one of 2) | link | goes to `/work-orders/WO-0409` |
+| WO-0408 (one of 2) | link | goes to `/work-orders/WO-0408` |
+| WO-0406 (one of 2) | link | goes to `/work-orders/WO-0406` |
+| WO-0405 (one of 2) | link | goes to `/work-orders/WO-0405` |
+| WO-0404 (one of 2) | link | goes to `/work-orders/WO-0404` |
+| WO-0403 (one of 2) | link | goes to `/work-orders/WO-0403` |
+| WO-0402 (one of 2) | link | goes to `/work-orders/WO-0402` |
+| WO-0401 (one of 2) | link | goes to `/work-orders/WO-0401` |
+
+### Frappe Factory: Job cards / Gantt by workstation, Koyo 1 in the filter
+
+`/job-cards/view/gantt`, board `JobCardsGantt`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Job cards | link | goes to `/job-cards/view` |
+| Gantt | button | opens a menu |
+| Gantt › List | menu item | goes to `/job-cards/view/list` |
+| Gantt › Kanban | menu item | goes to `/job-cards/view/kanban` |
+| Gantt › Gantt | menu item | goes to `/job-cards/view/gantt` |
+| Gantt › Save this view | menu item | opens a window |
+| Gantt › Save this view › Name | field | can be filled in |
+| Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
+| Operation | field | can be filled in |
+| Workstation | field | can be filled in |
+| Status | select | opens its options: Any status; Open; Work In Progress; Partially Transferred |
+| Expected start | button | opens a window |
+| Expected start › Sort by | select | opens its options: Operation |
+| Today | button | changes what is shown |
+| Scale | select | changes the scale of the time line |
+
+### Frappe Factory: Job card
+
+`/job-cards/JC-0412`, board `JobCard`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Job cards | link | goes to `/job-cards/view` |
+| JC-0412 | button | is the one shown |
+| Open in ERPNext | button | says “JC-0412 opens in the app, not in this preview” |
+| Details | button | changes what is shown |
+| Koyo 1 | link | goes to `/plants/koyo-1` |
+| WO-0412 | link | goes to `/work-orders/WO-0412` |
+| Dates | button | changes what is shown |
+| Linked records | button | changes what is shown |
+| BOM-PW-50CL-001 | button | says “BOM-PW-50CL-001 opens in the app, not in this preview” |
+| Time logs | tab | is the one shown |
+| Production runs | tab | changes what is shown |
+| Materials | tab | changes what is shown |
+| Scrap | tab | changes what is shown |
+| Activity | tab | changes what is shown |
+
+### Frappe Factory: Work order with its job cards and runs
+
+`/work-orders/WO-0412`, board `WorkOrder`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Work orders | link | goes to `/work-orders/view` |
 | WO-0412 | button | is the one shown |
 | Open in ERPNext | button | says “WO-0412 opens in the app, not in this preview” |
 | Start run | button | opens a window |
-| Start run › Work order | select | opens its options: WO-0412, Pure water, 50 cl sachet; WO-0413, Pure water, 50 cl sachet; WO-0414, Pure water, 50 cl sachet |
+| Start run › Work order | select | opens its options: WO-0412, Pure water, 50 cl sachet |
 | Start run › Workstation | select | opens its options: Sachet line |
-| Start run › Shift | select | opens its options: Morning; Afternoon; Night |
-| Start run › Supervisor | select | opens its options: Musa A.; Bola N. |
 | Start run › Planned output | field | can be filled in |
 | Start run › Takes materials from | select | opens its options: Koyo 1 Stores - KI; Koyo 1 WIP - KI; Koyo 1 Finished Goods - KI; Koyo 1 Scrap - KI |
 | Start run › In progress | select | opens its options: Koyo 1 WIP - KI; Koyo 1 Stores - KI; Koyo 1 Finished Goods - KI; Koyo 1 Scrap - KI |
 | Start run › Posts finished goods to | select | opens its options: Koyo 1 Finished Goods - KI; Koyo 1 Stores - KI; Koyo 1 WIP - KI; Koyo 1 Scrap - KI |
 | Start run › Posts rejects to | select | opens its options: Koyo 1 Scrap - KI; Koyo 1 Stores - KI; Koyo 1 WIP - KI; Koyo 1 Finished Goods - KI |
 | Start run › Cancel | button | works, and closes |
-| Start run › Start run | button | goes to `/plants/koyo-1/production/RUN-0791` |
+| Start run › Start run | button | goes to `/production/RUN-0791` |
 | Details | button | changes what is shown |
+| BOM-PW-50CL-001 | button | says “BOM-PW-50CL-001 opens in the app, not in this preview” |
 | Plant | button | changes what is shown |
-| Overview | tab | is the one shown |
-| Job cards | tab | changes what is shown |
+| Koyo 1 | link | goes to `/plants/koyo-1` |
+| Job cards | tab | is the one shown |
 | Runs | tab | changes what is shown |
 | Materials | tab | changes what is shown |
 | Activity | tab | changes what is shown |
-| RUN-0412MorningSachet line1,743 bags1.4%70%Stopp | row | goes to `/plants/koyo-1/production/RUN-0412` |
+| Filling and sealingJC-0412Sachet line1,743 bags2 | row | goes to `/job-cards/JC-0412` |
+| BaggingJC-0412-2Packing table1,673 bags23%On Hol | row | goes to `/job-cards/JC-0412-2` |
 
 ## A production run
 
 ### Frappe Factory: Run, overview
 
-`/plants/koyo-1/production/RUN-0412`, board `RunDetail`
+`/production/RUN-0412`, board `RunDetail`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Koyo 1 | link | goes to `/plants/koyo-1` |
-| Production | link | goes to `/plants/koyo-1/production/view` |
+| Production runs | link | goes to `/production/view` |
 | RUN-0412 | button | changes what is shown |
 | End run | button | opens a window |
 | End run › Good bags | field | can be filled in |
-| End run › Rejected pieces | field | can be filled in |
 | End run › Cancel | button | works, and closes |
 | End run › End run | button | says “Run ended. Its counts are posted to ERPNext” |
 | Details | button | changes what is shown |
-| TRIP-0007 | link | goes to `/plants/koyo-1/trips/TRIP-0007` |
+| Koyo 1 | link | goes to `/plants/koyo-1` |
+| TRIP-0007 | link | goes to `/trips/TRIP-0007` |
 | In ERPNext | button | changes what is shown |
-| WO-0412 | link | goes to `/plants/koyo-1/work-orders/WO-0412` |
-| JC-0412, on hold | link | goes to `/plants/koyo-1/job-cards/view` |
-| Crew | button | changes what is shown |
-| Overview | tab | is the one shown |
+| WO-0412 | link | goes to `/work-orders/WO-0412` |
+| JC-0412, on hold | link | goes to `/job-cards/JC-0412` |
+| On shift | button | changes what is shown |
+| Musa A. | link | goes to `/shift-assignments/HR-SHA-26-11-00456` |
+| Kemi E. | link | goes to `/shift-assignments/HR-SHA-26-11-00455` |
+| Sani I. | link | goes to `/shift-assignments/HR-SHA-26-11-00454` |
+| Grace O. | link | goes to `/shift-assignments/HR-SHA-26-11-00453` |
+| Ibrahim K. | link | goes to `/shift-assignments/HR-SHA-26-11-00452` |
+| Overview | tab | changes what is shown |
 | Fillers | tab | changes what is shown |
 | Stops | tab | changes what is shown |
+| Rejects | tab | changes what is shown |
+| Holds | tab | changes what is shown |
 | Materials | tab | changes what is shown |
 | Activity | tab | changes what is shown |
 
 ## Alarms: List, Kanban and Gantt
 
-### Frappe Factory: Alarms / List, Koyo 1
+### Frappe Factory: Alarms / Kanban, Koyo 1 selected
 
-`/plants/koyo-1/alarms`, board `Alarms`
+`/alarms/view/kanban`, board `CoAlarmsKanban`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Koyo 1 | link | goes to `/plants/koyo-1` |
-| Alarms | link | is the one shown |
-| List | button | opens a menu |
-| List › List | menu item | goes to `/plants/koyo-1/alarms/view/list` |
-| List › Kanban | menu item | goes to `/plants/koyo-1/alarms/view/kanban` |
-| Alarm | field | can be filled in |
+| Alarms | link | goes to `/alarms/view` |
+| Kanban | button | opens a menu |
+| Kanban › List | menu item | goes to `/alarms/view/list` |
+| Kanban › Kanban | menu item | goes to `/alarms/view/kanban` |
+| Kanban › Gantt | menu item | goes to `/alarms/view/gantt` |
+| Kanban › Save this view | menu item | opens a window |
+| Kanban › Save this view › Name | field | can be filled in |
+| Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
+| Device | select | opens its options: Any device; BF-1; RO-1 |
+| Area | select | opens its options: Any area; Treatment; Bottling |
 | Priority | select | opens its options: Any priority; P1; P2; P3 |
 | State | select | opens its options: Any state; Unacknowledged; Acknowledged; Cleared, not acknowledged; Shelved; Closed |
-| Refresh | button | changes what is shown |
-| Filter | button | opens a window |
-| Filter › Field | select | opens its options: Alarm |
-| Filter › Field › Alarm › Field | select | opens its options |
-| Filter › Field › Alarm › Condition | select | opens its options |
-| Filter › Field › Alarm › Value | field | can be filled in |
-| Filter › Field › Alarm › Remove filter | button | changes what is shown |
-| Filter › Field › Alarm › Add filter | button | changes what is shown |
-| Filter › Field › Alarm › Clear all | button | changes what is shown |
-| Filter › Field › Priority | option | gone after another change |
-| Filter › Field › Tag | option | gone after another change |
-| Filter › Field › Area | option | gone after another change |
-| Filter › Condition | select | opens its options: is |
-| Filter › Condition › is › Field | select | opens its options |
-| Filter › Condition › is › Condition | select | opens its options |
-| Filter › Condition › is › Value | select | opens its options |
-| Filter › Condition › is › Remove filter | button | changes what is shown |
-| Filter › Condition › is › Add filter | button | changes what is shown |
-| Filter › Condition › is › Clear all | button | changes what is shown |
-| Filter › Condition › is not | option | gone after another change |
-| Filter › Condition › is set | option | gone after another change |
-| Filter › Condition › is not set | option | gone after another change |
-| Filter › Value | select | opens its options: Unacknowledged |
-| Filter › Value › Unacknowledged › Field | select | opens its options |
-| Filter › Value › Unacknowledged › Condition | select | opens its options |
-| Filter › Value › Unacknowledged › Value | select | opens its options |
-| Filter › Value › Unacknowledged › Remove filter | button | changes what is shown |
-| Filter › Value › Unacknowledged › Add filter | button | changes what is shown |
-| Filter › Value › Unacknowledged › Clear all | button | changes what is shown |
-| Filter › Value › Acknowledged | option | gone after another change |
-| Filter › Value › Cleared, not acknowledged | option | gone after another change |
-| Filter › Value › Shelved | option | gone after another change |
-| Filter › Value › Closed | option | gone after another change |
-| Filter › Remove filter | button | changes what is shown |
-| Filter › Add filter | button | changes what is shown |
-| Filter › Clear all | button | changes what is shown |
+| Unacknowledged, options (one of 5) | button | opens a menu |
+| Unacknowledged, options › Hide column | menu item | works, and closes |
+| T4 failed verification (one of 10) | link | goes to `/alarms/ALM-2260` |
+| T4 (one of 10) | link | goes to `/devices/koyo-1-T4` |
+| Move T4 failed verification | button | opens a menu |
+| Move T4 failed verification › Acknowledged | menu item | says “T4 failed verification is now Acknowledged” |
+| AT-401 lead trip (one of 2) | link | goes to `/alarms/ALM-2291` |
+| AT-401 (one of 2) | link | goes to `/devices/koyo-1-AT-401` |
+| DP-102 carbon filter ΔP high (one of 11) | link | goes to `/alarms/ALM-2288` |
+| CF-102 (one of 11) | link | goes to `/devices/koyo-1-CF-102` |
+| Diesel runway under 48 h | link | goes to `/alarms/ALM-2279` |
+| DT-1 | link | goes to `/devices/koyo-1-DT-1` |
+| F9 jaw temperature low | link | goes to `/alarms/ALM-2270` |
+| F9 | link | goes to `/devices/koyo-1-F9` |
+
+### Frappe Factory: Alarms / Gantt
+
+`/alarms/view/gantt`, board `CoAlarmsGantt`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Alarms | link | goes to `/alarms/view` |
+| Gantt | button | opens a menu |
+| Gantt › List | menu item | goes to `/alarms/view/list` |
+| Gantt › Kanban | menu item | goes to `/alarms/view/kanban` |
+| Gantt › Gantt | menu item | works, and closes |
+| Gantt › Save this view | menu item | opens a window |
+| Gantt › Save this view › Name | field | can be filled in |
+| Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
+| Device | select | opens its options: Any device; BF-1; RO-1 |
+| Area | select | opens its options: Any area; Treatment; Bottling |
+| Priority | select | opens its options: Any priority; P1; P2; P3 |
+| State | select | opens its options: Any state; Unacknowledged; Acknowledged; Cleared, not acknowledged; Shelved; Closed |
 | Clear filters | button | changes what is shown |
+| Today | button | scrolls to now, which was on screen |
+| Scale | select | changes the scale of the time line |
+
+### Frappe Factory: Alarms / List, Koyo 1 in the filter
+
+`/alarms`, board `Alarms`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Alarms | link | goes to `/alarms/view` |
+| List | button | opens a menu |
+| List › List | menu item | goes to `/alarms/view/list` |
+| List › Kanban | menu item | goes to `/alarms/view/kanban` |
+| Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
+| Device | select | opens its options: Any device; BF-1; RO-1 |
+| Area | select | opens its options: Any area; Treatment; Bottling |
+| Priority | select | opens its options: Any priority; P1; P2; P3 |
+| State | select | opens its options: Any state; Unacknowledged; Acknowledged; Cleared, not acknowledged; Shelved; Closed |
+| Refresh | button | reads the records again |
+| Filter | button | opens a window |
+| Filter › Add filter | button | changes what is shown |
 | Sort | button | opens a window |
 | Sort › Sort by (one of 2) | select | opens its options: Alarm |
 | Sort › Sort by › Alarm › Sort by (one of 2) | select | opens its options |
@@ -2018,9 +2616,6 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Sort › Sort by › Alarm › Descending | button | changes what is shown |
 | Sort › Sort by › Alarm › Add sort | button | changes what is shown |
 | Sort › Sort by › Alarm › Clear sort | button | changes what is shown |
-| Sort › Sort by › Priority | option | gone after another change |
-| Sort › Sort by › Tag | option | gone after another change |
-| Sort › Sort by › Area | option | gone after another change |
 | Sort › Ascending | button | changes what is shown |
 | Sort › Remove sort (one of 2) | button | changes what is shown |
 | Sort › Descending | button | changes what is shown |
@@ -2028,6 +2623,8 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Sort › Clear sort | button | changes what is shown |
 | Columns | button | opens a window |
 | Columns › Priority | tick box | changes what is shown |
+| Columns › Plant | tick box | changes what is shown |
+| Columns › Device | tick box | changes what is shown |
 | Columns › Tag | tick box | changes what is shown |
 | Columns › Area | tick box | changes what is shown |
 | Columns › Value | tick box | changes what is shown |
@@ -2041,33 +2638,35 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Columns › Reset columns | button | changes what is shown |
 | More | button | opens a menu |
 | More › Export | menu item | says “alarms.csv: the rows shown. The file downloads in the app.” |
-| no name (one of 6) | tick box | changes what is shown |
+| no name (one of 21) | tick box | changes what is shown |
 | Alarm | button | changes what is shown |
 | Priority | button | changes what is shown |
+| Plant | button | changes what is shown |
+| Device | button | changes what is shown |
 | Value | button | changes what is shown |
 | Limit | button | changes what is shown |
 | State | button | changes what is shown |
 | Acknowledged by | button | changes what is shown |
 | Raised | button | changes what is shown |
-| AT-401 lead tripP19.4 µg/Ltrip at 8AcknowledgedM | link | goes to `/plants/koyo-1/alarms/ALM-2291` |
-| T4 failed verificationP26.1 µg/Lalert at 5Unackn | link | goes to `/plants/koyo-1/alarms/ALM-2294` |
-| DP-102 carbon filter ΔP highP31.3 baralert at 1. | link | goes to `/plants/koyo-1/alarms/ALM-2288` |
-| Diesel runway under 48 hP341 halert under 48Ackn | link | goes to `/plants/koyo-1/alarms/ALM-2279` |
-| F9 jaw temperature lowP396 °Calert under 130Shel | link | goes to `/plants/koyo-1/alarms/ALM-2270` |
+| AT-401 lead tripP1Koyo 1AT-4019.4 µg/Ltrip at 8A | link | goes to `/alarms/ALM-2291` |
+| AT-401 lead tripP1Koyo 1AT-4018.6 µg/Ltrip at 8C | link | goes to `/alarms/ALM-2198` |
+| T4 failed verificationP2Koyo 1T46.1 µg/Lalert at | link | goes to `/alarms/ALM-2294` |
+| T4 failed verificationP2Koyo 1T45.4 µg/Lalert at (one of 9) | link | goes to `/alarms/ALM-2260` |
+| DP-102 carbon filter ΔP highP2Koyo 1CF-1021.4 ba (one of 8) | link | goes to `/alarms/ALM-2254` |
 | 20 | choice | is the one shown |
 | 50 | choice | changes what is shown |
 | 100 | choice | changes what is shown |
+| Load More | button | changes what is shown |
 
 ## An alarm
 
 ### Frappe Factory: Alarm, not acknowledged
 
-`/plants/koyo-1/alarms/ALM-2294`, board `AlarmDetail`
+`/alarms/ALM-2294`, board `AlarmDetail`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Koyo 1 | link | goes to `/plants/koyo-1` |
-| Alarms | link | goes to `/plants/koyo-1/alarms/view` |
+| Alarms | link | goes to `/alarms/view` |
 | ALM-2294 | button | changes what is shown |
 | Shelve | button | opens a window |
 | Shelve › For | select | opens its options: 1 hour; 4 hours; Until the shift ends |
@@ -2075,9 +2674,11 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Shelve › Cancel | button | works, and closes |
 | Acknowledge | button | says “Alarm acknowledged” |
 | Details | button | changes what is shown |
+| Koyo 1 | link | goes to `/plants/koyo-1` |
+| T4, Verification tank | link | goes to `/devices/koyo-1-T4` |
 | Linked records | button | changes what is shown |
-| TRIP-0007 | link | goes to `/plants/koyo-1/trips/TRIP-0007` |
-| QH-0031 | link | goes to `/plants/koyo-1/holds/QH-0031` |
+| TRIP-0007 | link | goes to `/trips/TRIP-0007` |
+| QH-0031 | link | goes to `/holds/QH-0031` |
 | ALD-0014 | link | opens a window |
 | ALD-0014 › Plant page | tab | changes what is shown |
 | ALD-0014 › Units | tab | changes what is shown |
@@ -2086,6 +2687,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | ALD-0014 › Checks and records | tab | changes what is shown |
 | ALD-0014 › People | tab | changes what is shown |
 | ALD-0014 › Shifts | tab | changes what is shown |
+| ALD-0014 › Reject reasons | tab | changes what is shown |
 | ALD-0014 › Downtime reasons | tab | changes what is shown |
 | ALD-0014 › Alarm definitions | tab | changes what is shown |
 | ALD-0014 › Notifications | tab | changes what is shown |
@@ -2105,7 +2707,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | ALD-0014 › New definition › P3Act this shift. | choice | changes what is shown |
 | ALD-0014 › New definition › Likely cause | field | can be filled in |
 | ALD-0014 › New definition › What to do | field | can be filled in |
-| ALD-0014 › New definition › First | select | opens its options: Shift supervisor; Filling operator; Quality engineer; Plant engineer; Storekeeper |
+| ALD-0014 › New definition › First | select | opens its options: Shift supervisor; Filling operator; Quality engineer; Electrical engineer; Plant engineer |
 | ALD-0014 › New definition › If nobody answers | select | opens its options: Plant head, after 20 min; Shift supervisor, after 10 min; Nobody |
 | ALD-0014 › New definition › May be shelved | select | opens its options: For up to 8 h, with a reason; Never |
 | ALD-0014 › New definition › Show popup | button | opens its options: EM-1.KWGrid load; GEN-1.KWGenerator load; LT-901.LVLDiesel day tank; LT-101.LVLT1 raw level |
@@ -2136,18 +2738,52 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 
 ## Interlock trips: List, Kanban and Gantt
 
-### Frappe Factory: Interlock trips / List, Koyo 1
+### Frappe Factory: Interlock trips / Kanban, Koyo 1 selected
 
-`/plants/koyo-1/trips`, board `TripList`
+`/trips/view/kanban`, board `CoTripsKanban`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Koyo 1 | link | goes to `/plants/koyo-1` |
-| Interlock trips | link | is the one shown |
+| Interlock trips | link | goes to `/trips/view` |
+| Kanban | button | opens a menu |
+| Kanban › List | menu item | goes to `/trips/view/list` |
+| Kanban › Kanban | menu item | goes to `/trips/view/kanban` |
+| Kanban › Gantt | menu item | goes to `/trips/view/gantt` |
+| Kanban › Save this view | menu item | opens a window |
+| Kanban › Save this view › Name | field | can be filled in |
+| Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
+| Device | select | opens its options: Any device; AT-11; AT-12 |
+| Interlock | field | can be filled in |
+| Status | select | opens its options: Any status; Draining; Sampling; Finding the cause |
+| Tripped | button | opens a window |
+| Tripped › Sort by | select | opens its options: Trip |
+| Draining, options (one of 7) | button | opens a menu |
+| Draining, options › Hide column | menu item | works, and closes |
+| TRIP-0007 | link | goes to `/trips/TRIP-0007` |
+| RUN-0412 | link | goes to `/production/RUN-0412` |
+| TRIP-0006 | link | goes to `/trips/TRIP-0006` |
+| RUN-0371 | link | goes to `/production/RUN-0371` |
+| TRIP-0005 | link | goes to `/trips/TRIP-0005` |
+| RUN-0294 | link | goes to `/production/RUN-0294` |
+| TRIP-0004 | link | goes to `/trips/TRIP-0004` |
+| RUN-0245 | link | goes to `/production/RUN-0245` |
+| TRIP-0003 | link | goes to `/trips/TRIP-0003` |
+| RUN-0136 | link | goes to `/production/RUN-0136` |
+| TRIP-0002 | link | goes to `/trips/TRIP-0002` |
+| TRIP-0001 | link | goes to `/trips/TRIP-0001` |
+
+### Frappe Factory: Interlock trips / List, Koyo 1 in the filter
+
+`/trips`, board `TripList`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Interlock trips | link | goes to `/trips/view` |
 | List | button | opens a menu |
-| List › List | menu item | goes to `/plants/koyo-1/trips/view/list` |
-| List › Kanban | menu item | goes to `/plants/koyo-1/trips/view/kanban` |
-| Trip | field | can be filled in |
+| List › List | menu item | goes to `/trips/view/list` |
+| List › Kanban | menu item | goes to `/trips/view/kanban` |
+| Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
+| Device | select | opens its options: Any device; AT-11; AT-12 |
 | Interlock | field | can be filled in |
 | Status | select | opens its options: Any status; Draining; Sampling; Finding the cause |
 | Refresh | button | changes what is shown |
@@ -2156,31 +2792,31 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Tripped (one of 2) | button | opens a window |
 | Tripped › Sort by | select | opens its options: Trip |
 | Columns | button | opens a window |
-| Columns › Interlock | tick box | changes what is shown |
-| Columns › Reading | tick box | changes what is shown |
-| Columns › Status | tick box | changes what is shown |
-| Columns › Detail | tick box | changes what is shown |
-| Columns › Tripped | tick box | changes what is shown |
+| Columns › Draining | tick box | changes what is shown |
+| Columns › Sampling | tick box | changes what is shown |
+| Columns › Finding the cause | tick box | changes what is shown |
+| Columns › Waiting for QA | tick box | changes what is shown |
+| Columns › Waiting for the key | tick box | changes what is shown |
 | Columns › Restarted | tick box | changes what is shown |
-| Columns › Stopped for | tick box | changes what is shown |
-| Columns › Quality hold | tick box | changes what is shown |
+| Columns › Closed | tick box | changes what is shown |
 | Columns › Reset columns | button | changes what is shown |
 | More | button | opens a menu |
 | More › Export | menu item | says “trips.csv: the rows shown. The file downloads in the app.” |
 | no name (one of 8) | tick box | changes what is shown |
 | Trip | button | changes what is shown |
 | Interlock | button | changes what is shown |
-| Reading | button | changes what is shown |
+| Device | button | changes what is shown |
+| Plant | button | changes what is shown |
 | Status | button | changes what is shown |
 | Detail | button | changes what is shown |
 | Stopped for | button | changes what is shown |
-| TRIP-0007IL-01 Lead high-highAT-401 9.4 µg/LSamp | link | goes to `/plants/koyo-1/trips/TRIP-0007` |
-| TRIP-0006IL-01 Lead high-highAT-401 8.6 µg/LClos | link | goes to `/plants/koyo-1/trips/TRIP-0006` |
-| TRIP-0005IL-02 Turbidity highAT-303 4.3 NTUClose | link | goes to `/plants/koyo-1/trips/TRIP-0005` |
-| TRIP-0004IL-03 UV intensity lowUV-301 64%ClosedL | link | goes to `/plants/koyo-1/trips/TRIP-0004` |
-| TRIP-0003IL-01 Lead high-highAT-401 8.6 µg/LClos | link | goes to `/plants/koyo-1/trips/TRIP-0003` |
-| TRIP-0002IL-03 UV intensity lowUV-301 64%ClosedL | link | goes to `/plants/koyo-1/trips/TRIP-0002` |
-| TRIP-0001IL-02 Turbidity highAT-303 4.3 NTUClose | link | goes to `/plants/koyo-1/trips/TRIP-0001` |
+| TRIP-0007IL-01 Lead high-highAT-401Koyo 1Samplin | link | goes to `/trips/TRIP-0007` |
+| TRIP-0006IL-01 Lead high-highAT-401Koyo 1ClosedB | link | goes to `/trips/TRIP-0006` |
+| TRIP-0005IL-02 Turbidity highAT-303Koyo 1ClosedM | link | goes to `/trips/TRIP-0005` |
+| TRIP-0004IL-03 UV intensity lowUV-301Koyo 1Close | link | goes to `/trips/TRIP-0004` |
+| TRIP-0003IL-01 Lead high-highAT-401Koyo 1ClosedB | link | goes to `/trips/TRIP-0003` |
+| TRIP-0002IL-03 UV intensity lowUV-301Koyo 1Close | link | goes to `/trips/TRIP-0002` |
+| TRIP-0001IL-02 Turbidity highAT-303Koyo 1ClosedM | link | goes to `/trips/TRIP-0001` |
 | 20 | choice | is the one shown |
 | 50 | choice | changes what is shown |
 | 100 | choice | changes what is shown |
@@ -2189,20 +2825,22 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 
 ### Frappe Factory: Trip, sampling
 
-`/plants/koyo-1/trips/TRIP-0007`, board `Trip`
+`/trips/TRIP-0007`, board `Trip`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Koyo 1 | link | goes to `/plants/koyo-1` |
-| Interlock trips | link | goes to `/plants/koyo-1/trips/view` |
+| Interlock trips | link | goes to `/trips/view` |
 | TRIP-0007 | button | is the one shown |
 | Report | button | says “The report of TRIP-0007 opens in the app, not in this preview” |
 | Details | button | changes what is shown |
+| Koyo 1 | link | goes to `/plants/koyo-1` |
+| AT-401, Lead analyser | link | goes to `/devices/koyo-1-AT-401` |
+| IL-01 Lead high-high | link | goes to `/interlocks/IL-01` |
 | T5 quarantine | button | changes what is shown |
 | Linked records | button | changes what is shown |
-| QH-0031 | link | goes to `/plants/koyo-1/holds/QH-0031` |
-| STOP-1042 | link | goes to `/plants/koyo-1/downtime/STOP-1042` |
-| RUN-0412 | link | goes to `/plants/koyo-1/production/RUN-0412` |
+| QH-0031 | link | goes to `/holds/QH-0031` |
+| STOP-1042 | link | goes to `/downtime/STOP-1042` |
+| RUN-0412 | link | goes to `/production/RUN-0412` |
 | Recovery | tab | is the one shown |
 | Reading | tab | changes what is shown |
 | Activity | tab | changes what is shown |
@@ -2214,18 +2852,21 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 
 ## Quality holds: List, Kanban and Gantt
 
-### Frappe Factory: Quality holds / List, Koyo 1
+### Frappe Factory: Quality holds / Kanban, Koyo 1 selected
 
-`/plants/koyo-1/holds`, board `HoldList`
+`/holds/view/kanban`, board `CoHoldsKanban`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Koyo 1 | link | goes to `/plants/koyo-1` |
-| Quality holds | link | is the one shown |
-| List | button | opens a menu |
-| List › List | menu item | goes to `/plants/koyo-1/holds/view/list` |
-| List › Kanban | menu item | goes to `/plants/koyo-1/holds/view/kanban` |
-| Hold product | button | opens a window |
+| Quality holds | link | goes to `/holds/view` |
+| Kanban | button | opens a menu |
+| Kanban › List | menu item | goes to `/holds/view/list` |
+| Kanban › Kanban | menu item | goes to `/holds/view/kanban` |
+| Kanban › Gantt | menu item | goes to `/holds/view/gantt` |
+| Kanban › Save this view | menu item | opens a window |
+| Kanban › Save this view › Name | field | can be filled in |
+| Hold product (one of 2) | button | opens a window |
+| Hold product › Plant | select | opens its options: Koyo 1; Oil mill; Plant B; Rice mill; Poultry farm; Plant D |
 | Hold product › Reason | field | can be filled in |
 | Hold product › Run | select | opens its options: RUN-0412; RUN-0411; RUN-0410; RUN-0409 |
 | Hold product › Quantity | field | can be filled in |
@@ -2233,7 +2874,50 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Hold product › Made until | datetime-local | value  |
 | Hold product › Inspector | select | opens its options: Grace O. |
 | Hold product › Cancel | button | works, and closes |
-| Hold | field | can be filled in |
+| Production run | field | can be filled in |
+| Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
+| Raised by | select | opens its options: Any raised by; Interlock trip; Alarm rule; Routine check; By hand |
+| Status | select | opens its options: Any status; On hold; Waiting for approval; Ready to close; Closed |
+| On hold, options (one of 4) | button | opens a menu |
+| On hold, options › Hide column | menu item | works, and closes |
+| QH-0031 | link | goes to `/holds/QH-0031` |
+| RUN-0412 | link | goes to `/production/RUN-0412` |
+| QH-0030 | link | goes to `/holds/QH-0030` |
+| RUN-0395 | link | goes to `/production/RUN-0395` |
+| QH-0029 | link | goes to `/holds/QH-0029` |
+| RUN-0371 | link | goes to `/production/RUN-0371` |
+| QH-0028 | link | goes to `/holds/QH-0028` |
+| RUN-0315 | link | goes to `/production/RUN-0315` |
+| QH-0025 | link | goes to `/holds/QH-0025` |
+| RUN-0294 | link | goes to `/production/RUN-0294` |
+| QH-0023 | link | goes to `/holds/QH-0023` |
+| RUN-0245 | link | goes to `/production/RUN-0245` |
+| QH-0021 | link | goes to `/holds/QH-0021` |
+| RUN-0185 | link | goes to `/production/RUN-0185` |
+| QH-0019 | link | goes to `/holds/QH-0019` |
+| RUN-0126 | link | goes to `/production/RUN-0126` |
+
+### Frappe Factory: Quality holds / List, Koyo 1 in the filter
+
+`/holds`, board `HoldList`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Quality holds | link | goes to `/holds/view` |
+| List | button | opens a menu |
+| List › List | menu item | goes to `/holds/view/list` |
+| List › Kanban | menu item | goes to `/holds/view/kanban` |
+| Hold product | button | opens a window |
+| Hold product › Plant | select | opens its options: Koyo 1; Oil mill; Plant B; Rice mill; Poultry farm; Plant D |
+| Hold product › Reason | field | can be filled in |
+| Hold product › Run | select | opens its options: RUN-0412; RUN-0411; RUN-0410; RUN-0409 |
+| Hold product › Quantity | field | can be filled in |
+| Hold product › Made from | datetime-local | value  |
+| Hold product › Made until | datetime-local | value  |
+| Hold product › Inspector | select | opens its options: Grace O. |
+| Hold product › Cancel | button | works, and closes |
+| Production run | field | can be filled in |
+| Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
 | Raised by | select | opens its options: Any raised by; Interlock trip; Alarm rule; Routine check; By hand |
 | Status | select | opens its options: Any status; On hold; Waiting for approval; Ready to close; Closed |
 | Refresh | button | reads the records again |
@@ -2246,16 +2930,16 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Sort › Sort by › Hold › Remove sort (one of 2) | button | changes what is shown |
 | Sort › Sort by › Hold › Add sort | button | changes what is shown |
 | Sort › Sort by › Hold › Clear sort | button | changes what is shown |
-| Sort › Sort by › Reason | option | gone after another change |
-| Sort › Sort by › Raised by | option | gone after another change |
-| Sort › Sort by › Held | option | gone after another change |
 | Sort › Descending (one of 2) | button | changes what is shown |
 | Sort › Remove sort (one of 2) | button | changes what is shown |
 | Sort › Add sort | button | changes what is shown |
 | Sort › Clear sort | button | changes what is shown |
 | Columns | button | opens a window |
+| Columns › Production run | tick box | changes what is shown |
+| Columns › Product | tick box | changes what is shown |
 | Columns › Reason | tick box | changes what is shown |
 | Columns › Raised by | tick box | changes what is shown |
+| Columns › Plant | tick box | changes what is shown |
 | Columns › Held | tick box | changes what is shown |
 | Columns › Status | tick box | changes what is shown |
 | Columns › Outcome | tick box | changes what is shown |
@@ -2264,52 +2948,306 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Columns › Reset columns | button | changes what is shown |
 | More | button | opens a menu |
 | More › Export | menu item | says “holds.csv: the rows shown. The file downloads in the app.” |
-| no name (one of 21) | tick box | changes what is shown |
+| no name (one of 9) | tick box | changes what is shown |
 | Hold | button | changes what is shown |
+| Production run | button | changes what is shown |
+| Product | button | changes what is shown |
 | Reason | button | changes what is shown |
-| Raised by | button | changes what is shown |
+| Plant | button | changes what is shown |
 | Held | button | changes what is shown |
 | Status | button | changes what is shown |
-| Outcome | button | changes what is shown |
 | Opened | button | changes what is shown |
-| QH-0031Lead trip, TRIP-0007Interlock trip256 bag | link | goes to `/plants/koyo-1/holds/QH-0031` |
-| QH-0030Coliform plate failedRoutine check40 bags | link | goes to `/plants/koyo-1/holds/QH-0030` |
-| QH-0029Lead trip, TRIP-0006Interlock trip430 bag | link | goes to `/plants/koyo-1/holds/QH-0029` |
-| QH-0028Customer complaint, tasteBy hand120 bagsC | link | goes to `/plants/koyo-1/holds/QH-0028` |
-| QH-0025Turbidity trip, TRIP-0005Interlock trip18 | link | goes to `/plants/koyo-1/holds/QH-0025` |
-| QH-0023UV trip, TRIP-0004Interlock trip64 bagsCl | link | goes to `/plants/koyo-1/holds/QH-0023` |
-| QH-0021Seal leakRoutine check35 bagsClosedRework | link | goes to `/plants/koyo-1/holds/QH-0021` |
-| QH-0019Date code missingRoutine check210 bagsClo | link | goes to `/plants/koyo-1/holds/QH-0019` |
-| QH-0018Coliform plate failedRoutine check40 bags | link | goes to `/plants/koyo-1/holds/QH-0018` |
-| QH-0017Customer complaint, tasteBy hand120 bagsC | link | goes to `/plants/koyo-1/holds/QH-0017` |
-| QH-0016Seal leakRoutine check35 bagsClosedRework | link | goes to `/plants/koyo-1/holds/QH-0016` |
-| QH-0015Date code missingRoutine check210 bagsClo | link | goes to `/plants/koyo-1/holds/QH-0015` |
-| QH-0014Customer complaint, tasteBy hand120 bagsC | link | goes to `/plants/koyo-1/holds/QH-0014` |
-| QH-0013Seal leakRoutine check35 bagsClosedRework | link | goes to `/plants/koyo-1/holds/QH-0013` |
-| QH-0012Date code missingRoutine check210 bagsClo | link | goes to `/plants/koyo-1/holds/QH-0012` |
-| QH-0011Coliform plate failedRoutine check40 bags | link | goes to `/plants/koyo-1/holds/QH-0011` |
-| QH-0010Seal leakRoutine check35 bagsClosedRework | link | goes to `/plants/koyo-1/holds/QH-0010` |
-| QH-0009Date code missingRoutine check210 bagsClo | link | goes to `/plants/koyo-1/holds/QH-0009` |
-| QH-0008Coliform plate failedRoutine check40 bags | link | goes to `/plants/koyo-1/holds/QH-0008` |
-| QH-0007Customer complaint, tasteBy hand120 bagsC | link | goes to `/plants/koyo-1/holds/QH-0007` |
+| QH-0031RUN-0412Pure water, 50 cl sachetLead trip | link | goes to `/holds/QH-0031` |
+| QH-0030RUN-0395Pure water, 50 cl sachetColiform  | link | goes to `/holds/QH-0030` |
+| QH-0029RUN-0371Pure water, 50 cl sachetLead trip | link | goes to `/holds/QH-0029` |
+| QH-0028RUN-0315Pure water, 50 cl sachetCustomer  | link | goes to `/holds/QH-0028` |
+| QH-0025RUN-0294Pure water, 50 cl sachetTurbidity | link | goes to `/holds/QH-0025` |
+| QH-0023RUN-0245Pure water, 50 cl sachetUV trip,  | link | goes to `/holds/QH-0023` |
+| QH-0021RUN-0185Pure water, 50 cl sachetSeal leak | link | goes to `/holds/QH-0021` |
+| QH-0019RUN-0126Pure water, 50 cl sachetDate code | link | goes to `/holds/QH-0019` |
+| 20 | choice | is the one shown |
+| 50 | choice | changes what is shown |
+| 100 | choice | changes what is shown |
+
+## Rejects: every one belongs to a production run
+
+### Frappe Factory: Rejects / List
+
+`/rejects`, board `Rejects`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Rejects | link | is the one shown |
+| Log rejects | button | opens a window |
+| Log rejects › Plant | select | opens its options: Koyo 1; Oil mill; Plant B; Rice mill; Poultry farm; Plant D |
+| Log rejects › Cancel | button | works, and closes |
+| Production run | field | can be filled in |
+| Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
+| Line | select | opens its options: Any line; Refined oil; Bottled oil |
+| Device | select | opens its options: Any device; B-1; BF-1; DO-1 |
+| Reason | field | can be filled in |
+| Refresh | button | changes what is shown |
+| Filter | button | opens a window |
+| Filter › Add filter | button | changes what is shown |
+| Logged (one of 2) | button | opens a window |
+| Logged › Sort by | select | opens its options: Reject |
+| Columns | button | opens a window |
+| Columns › Production run | tick box | changes what is shown |
+| Columns › Product | tick box | changes what is shown |
+| Columns › Plant | tick box | changes what is shown |
+| Columns › Line | tick box | changes what is shown |
+| Columns › Device | tick box | changes what is shown |
+| Columns › Reason | tick box | changes what is shown |
+| Columns › Quantity | tick box | changes what is shown |
+| Columns › Logged by | tick box | changes what is shown |
+| Columns › Logged | tick box | changes what is shown |
+| Columns › Shift | tick box | changes what is shown |
+| Columns › Reset columns | button | changes what is shown |
+| More | button | opens a menu |
+| More › Export | menu item | says “rejects.csv: the rows shown. The file downloads in the app.” |
+| no name (one of 21) | tick box | changes what is shown |
+| Reject | button | changes what is shown |
+| Production run | button | changes what is shown |
+| Product | button | changes what is shown |
+| Plant | button | changes what is shown |
+| Device | button | changes what is shown |
+| Reason | button | changes what is shown |
+| Quantity | button | changes what is shown |
+| Logged by | button | changes what is shown |
+| REJ-00932RUN-0412Pure water, 50 cl sachetKoyo 1F | link | goes to `/rejects/REJ-00932` |
+| REJ-00931RUN-0412Pure water, 50 cl sachetKoyo 1F | link | goes to `/rejects/REJ-00931` |
+| REJ-00942RUN-0121Refined soybean oil, 1 LOil mil | link | goes to `/rejects/REJ-00942` |
+| REJ-00939RUN-0233Parboiled long grain, 50 kgRice | link | goes to `/rejects/REJ-00939` |
+| REJ-00935RUN-0790Bottled water, 75 clPlant BBF-1 | link | goes to `/rejects/REJ-00935` |
+| REJ-00923RUN-0051Table eggs, tray of 30Poultry f | link | goes to `/rejects/REJ-00923` |
+| REJ-00930RUN-0412Pure water, 50 cl sachetKoyo 1F | link | goes to `/rejects/REJ-00930` |
+| REJ-00929RUN-0412Pure water, 50 cl sachetKoyo 1F | link | goes to `/rejects/REJ-00929` |
+| REJ-00941RUN-0121Refined soybean oil, 1 LOil mil | link | goes to `/rejects/REJ-00941` |
+| REJ-00938RUN-0233Parboiled long grain, 50 kgRice | link | goes to `/rejects/REJ-00938` |
+| REJ-00936RUN-0118Refined soybean oil, bulkOil mi | link | goes to `/rejects/REJ-00936` |
+| REJ-00934RUN-0790Bottled water, 75 clPlant BLB-1 | link | goes to `/rejects/REJ-00934` |
+| REJ-00928RUN-0412Pure water, 50 cl sachetKoyo 1F | link | goes to `/rejects/REJ-00928` |
+| REJ-00922RUN-0051Table eggs, tray of 30Poultry f | link | goes to `/rejects/REJ-00922` |
+| REJ-00927RUN-0412Pure water, 50 cl sachetKoyo 1F | link | goes to `/rejects/REJ-00927` |
+| REJ-00926RUN-0412Pure water, 50 cl sachetKoyo 1F | link | goes to `/rejects/REJ-00926` |
+| REJ-00940RUN-0121Refined soybean oil, 1 LOil mil | link | goes to `/rejects/REJ-00940` |
+| REJ-00937RUN-0233Parboiled long grain, 50 kgRice | link | goes to `/rejects/REJ-00937` |
+| REJ-00933RUN-0790Bottled water, 75 clPlant BBF-1 | link | goes to `/rejects/REJ-00933` |
+| REJ-00925RUN-0412Pure water, 50 cl sachetKoyo 1F | link | goes to `/rejects/REJ-00925` |
 | 20 | choice | is the one shown |
 | 50 | choice | changes what is shown |
 | 100 | choice | changes what is shown |
 | Load More | button | changes what is shown |
 
+### Frappe Factory: Rejects / List, one run in the filter
+
+`/rejects`, board `RejectsRun`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Rejects | link | goes to `/rejects/view` |
+| Log rejects | button | opens a window |
+| Log rejects › Plant | select | opens its options: Koyo 1; Oil mill; Plant B; Rice mill; Poultry farm; Plant D |
+| Log rejects › Cancel | button | works, and closes |
+| Production run | field | can be filled in |
+| Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
+| Line | select | opens its options: Any line; Refined oil; Bottled oil |
+| Device | select | opens its options: Any device; B-1; BF-1; DO-1 |
+| Reason | field | can be filled in |
+| Refresh | button | reads the records again |
+| Filter | button | opens a window |
+| Filter › Add filter | button | changes what is shown |
+| Logged (one of 2) | button | opens a window |
+| Logged › Sort by | select | opens its options: Reject |
+| Columns | button | opens a window |
+| Columns › Production run | tick box | changes what is shown |
+| Columns › Product | tick box | changes what is shown |
+| Columns › Plant | tick box | changes what is shown |
+| Columns › Line | tick box | changes what is shown |
+| Columns › Device | tick box | changes what is shown |
+| Columns › Reason | tick box | changes what is shown |
+| Columns › Quantity | tick box | changes what is shown |
+| Columns › Logged by | tick box | changes what is shown |
+| Columns › Logged | tick box | changes what is shown |
+| Columns › Shift | tick box | changes what is shown |
+| Columns › Reset columns | button | changes what is shown |
+| More | button | opens a menu |
+| More › Export | menu item | says “rejects.csv: the rows shown. The file downloads in the app.” |
+| no name (one of 10) | tick box | changes what is shown |
+| Reject | button | changes what is shown |
+| Production run | button | changes what is shown |
+| Product | button | changes what is shown |
+| Plant | button | changes what is shown |
+| Device | button | changes what is shown |
+| Reason | button | changes what is shown |
+| Quantity | button | changes what is shown |
+| Logged by | button | changes what is shown |
+| REJ-00932RUN-0412Pure water, 50 cl sachetKoyo 1F | link | goes to `/rejects/REJ-00932` |
+| REJ-00931RUN-0412Pure water, 50 cl sachetKoyo 1F | link | goes to `/rejects/REJ-00931` |
+| REJ-00930RUN-0412Pure water, 50 cl sachetKoyo 1F | link | goes to `/rejects/REJ-00930` |
+| REJ-00929RUN-0412Pure water, 50 cl sachetKoyo 1F | link | goes to `/rejects/REJ-00929` |
+| REJ-00928RUN-0412Pure water, 50 cl sachetKoyo 1F | link | goes to `/rejects/REJ-00928` |
+| REJ-00927RUN-0412Pure water, 50 cl sachetKoyo 1F | link | goes to `/rejects/REJ-00927` |
+| REJ-00926RUN-0412Pure water, 50 cl sachetKoyo 1F | link | goes to `/rejects/REJ-00926` |
+| REJ-00925RUN-0412Pure water, 50 cl sachetKoyo 1F | link | goes to `/rejects/REJ-00925` |
+| REJ-00924RUN-0412Pure water, 50 cl sachetKoyo 1F | link | goes to `/rejects/REJ-00924` |
+| 20 | choice | is the one shown |
+| 50 | choice | changes what is shown |
+| 100 | choice | changes what is shown |
+
+### Frappe Factory: A reject: its run, device and shift
+
+`/rejects/REJ-00931`, board `Reject`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Rejects | link | goes to `/rejects/view` |
+| REJ-00931 | button | is the one shown |
+| Details | button | changes what is shown |
+| Koyo 1 | link | goes to `/plants/koyo-1` |
+| RUN-0412 | link | goes to `/production/RUN-0412` |
+| F8, Filler 8 | link | goes to `/devices/koyo-1-F8` |
+| In ERPNext | button | changes what is shown |
+| WO-0412 | link | goes to `/work-orders/WO-0412` |
+| Other rejects of this run | tab | is the one shown |
+| Activity | tab | changes what is shown |
+| REJ-00932F10Over-fill67 sachetsKKemi E.17 min ag | row | goes to `/rejects/REJ-00932` |
+| REJ-00930F7Under-fill49 sachetsKKemi E.50 min ag | row | goes to `/rejects/REJ-00930` |
+| REJ-00929F6Film misprint61 sachetsSSani I.1 h ag | row | goes to `/rejects/REJ-00929` |
+| REJ-00928F5Seal leak73 sachetsKKemi E.1 h ago | row | goes to `/rejects/REJ-00928` |
+| REJ-00927F4Over-fill43 sachetsSSani I.2 h ago | row | goes to `/rejects/REJ-00927` |
+| REJ-00926F3No date code55 sachetsKKemi E.2 h ago | row | goes to `/rejects/REJ-00926` |
+| REJ-00925F2Under-fill67 sachetsSSani I.2 h ago | row | goes to `/rejects/REJ-00925` |
+| REJ-00924F1Film misprint37 sachetsKKemi E.2 h ag | row | goes to `/rejects/REJ-00924` |
+
+### Frappe Factory: Run, its rejects
+
+`/production/RUN-0412`, board `RunRejects`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Production runs | link | goes to `/production/view` |
+| RUN-0412 | button | changes what is shown |
+| End run | button | opens a window |
+| End run › Good bags | field | can be filled in |
+| End run › Cancel | button | works, and closes |
+| End run › End run | button | says “Run ended. Its counts are posted to ERPNext” |
+| Details | button | changes what is shown |
+| Koyo 1 | link | goes to `/plants/koyo-1` |
+| TRIP-0007 | link | goes to `/trips/TRIP-0007` |
+| In ERPNext | button | changes what is shown |
+| WO-0412 | link | goes to `/work-orders/WO-0412` |
+| JC-0412, on hold | link | goes to `/job-cards/JC-0412` |
+| On shift | button | changes what is shown |
+| Musa A. | link | goes to `/shift-assignments/HR-SHA-26-11-00456` |
+| Kemi E. | link | goes to `/shift-assignments/HR-SHA-26-11-00455` |
+| Sani I. | link | goes to `/shift-assignments/HR-SHA-26-11-00454` |
+| Grace O. | link | goes to `/shift-assignments/HR-SHA-26-11-00453` |
+| Ibrahim K. | link | goes to `/shift-assignments/HR-SHA-26-11-00452` |
+| Overview | tab | changes what is shown |
+| Fillers | tab | changes what is shown |
+| Stops | tab | changes what is shown |
+| Rejects | tab | changes what is shown |
+| Holds | tab | changes what is shown |
+| Materials | tab | changes what is shown |
+| Activity | tab | changes what is shown |
+| Log rejects | button | opens a window |
+| Log rejects › Production run | select | opens its options: RUN-0412; RUN-0411; RUN-0410; RUN-0409 |
+| Log rejects › Device | select | opens its options: BH-1, Borehole pump; T1, Raw water tank; P-101, Raw water pump; MMF-101, Media filter |
+| Log rejects › Reason | select | opens its options: Seal leak; Under-fill; Over-fill; Film misprint; No date code; Other |
+| Log rejects › Quantity | field | can be filled in |
+| Log rejects › Show popup | button | opens its options: BH-1, Borehole pump; T1, Raw water tank; P-101, Raw water pump; MMF-101, Media filter |
+| Log rejects › Cancel | button | works, and closes |
+| REJ-00932F10Over-fill67 sachetsKKemi E.17 min ag | row | goes to `/rejects/REJ-00932` |
+| REJ-00931F8No date code37 sachetsSSani I.33 min  | row | goes to `/rejects/REJ-00931` |
+| REJ-00930F7Under-fill49 sachetsKKemi E.50 min ag | row | goes to `/rejects/REJ-00930` |
+| REJ-00929F6Film misprint61 sachetsSSani I.1 h ag | row | goes to `/rejects/REJ-00929` |
+| REJ-00928F5Seal leak73 sachetsKKemi E.1 h ago | row | goes to `/rejects/REJ-00928` |
+| REJ-00927F4Over-fill43 sachetsSSani I.2 h ago | row | goes to `/rejects/REJ-00927` |
+| REJ-00926F3No date code55 sachetsKKemi E.2 h ago | row | goes to `/rejects/REJ-00926` |
+| REJ-00925F2Under-fill67 sachetsSSani I.2 h ago | row | goes to `/rejects/REJ-00925` |
+| REJ-00924F1Film misprint37 sachetsKKemi E.2 h ag | row | goes to `/rejects/REJ-00924` |
+
+### Frappe Factory: Run, its quality holds
+
+`/production/RUN-0412`, board `RunHolds`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Production runs | link | goes to `/production/view` |
+| RUN-0412 | button | changes what is shown |
+| End run | button | opens a window |
+| End run › Good bags | field | can be filled in |
+| End run › Cancel | button | works, and closes |
+| End run › End run | button | says “Run ended. Its counts are posted to ERPNext” |
+| Details | button | changes what is shown |
+| Koyo 1 | link | goes to `/plants/koyo-1` |
+| TRIP-0007 | link | goes to `/trips/TRIP-0007` |
+| In ERPNext | button | changes what is shown |
+| WO-0412 | link | goes to `/work-orders/WO-0412` |
+| JC-0412, on hold | link | goes to `/job-cards/JC-0412` |
+| On shift | button | changes what is shown |
+| Musa A. | link | goes to `/shift-assignments/HR-SHA-26-11-00456` |
+| Kemi E. | link | goes to `/shift-assignments/HR-SHA-26-11-00455` |
+| Sani I. | link | goes to `/shift-assignments/HR-SHA-26-11-00454` |
+| Grace O. | link | goes to `/shift-assignments/HR-SHA-26-11-00453` |
+| Ibrahim K. | link | goes to `/shift-assignments/HR-SHA-26-11-00452` |
+| Overview | tab | changes what is shown |
+| Fillers | tab | changes what is shown |
+| Stops | tab | changes what is shown |
+| Rejects | tab | changes what is shown |
+| Holds | tab | changes what is shown |
+| Materials | tab | changes what is shown |
+| Activity | tab | changes what is shown |
+| Hold product | button | opens a window |
+| Hold product › Reason | field | can be filled in |
+| Hold product › Run | select | opens its options: RUN-0412; RUN-0411; RUN-0410; RUN-0409 |
+| Hold product › Quantity | field | can be filled in |
+| Hold product › Made from | datetime-local | value  |
+| Hold product › Made until | datetime-local | value  |
+| Hold product › Inspector | select | opens its options: Grace O. |
+| Hold product › Cancel | button | works, and closes |
+| QH-0031Lead trip, TRIP-0007256 bagsOn hold32 min | row | goes to `/holds/QH-0031` |
+
+### Frappe Factory: Koyo 1 settings: reject reasons
+
+`/plants/koyo-1/settings`, board `RejectReasons`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Plant page | tab | changes what is shown |
+| Units | tab | changes what is shown |
+| Reading units | tab | changes what is shown |
+| Positions | tab | changes what is shown |
+| Checks and records | tab | changes what is shown |
+| People | tab | changes what is shown |
+| Shifts | tab | changes what is shown |
+| Reject reasons | tab | is the one shown |
+| Downtime reasons | tab | changes what is shown |
+| Alarm definitions | tab | changes what is shown |
+| Notifications | tab | changes what is shown |
+| WhatsApp | tab | changes what is shown |
+| Connector | tab | changes what is shown |
+| Data retention | tab | changes what is shown |
+| Add reason | button | opens a window |
+| Close | button | works, and closes |
+| Seal leak, options (one of 6) | button | opens a menu |
+| Seal leak, options › Edit | menu item | opens a window |
+
 ## A quality hold
 
 ### Frappe Factory: Hold, deciding lots
 
-`/plants/koyo-1/holds/QH-0031`, board `QualityHold`
+`/holds/QH-0031`, board `QualityHold`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Koyo 1 | link | goes to `/plants/koyo-1` |
-| Quality holds | link | goes to `/plants/koyo-1/holds/view` |
+| Quality holds | link | goes to `/holds/view` |
 | QH-0031 | button | is the one shown |
 | Details | button | changes what is shown |
-| TRIP-0007 | link | goes to `/plants/koyo-1/trips/TRIP-0007` |
+| Koyo 1 | link | goes to `/plants/koyo-1` |
+| RUN-0412 | link | goes to `/production/RUN-0412` |
+| TRIP-0007 | link | goes to `/trips/TRIP-0007` |
 | In ERPNext | button | changes what is shown |
 | Lots | tab | is the one shown |
 | Tests | tab | changes what is shown |
@@ -2318,74 +3256,414 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Decision for L2 | select | opens its options: Release with deviation; Rework; Scrap |
 | Decision for L3 | select | opens its options: Release; Release with deviation; Rework; Scrap |
 
-## Downtime: List and Gantt
+## Faults: reported on a device, repaired by a maintenance job
 
-### Frappe Factory: Downtime / List, Koyo 1
+### Frappe Factory: Faults / List
 
-`/plants/koyo-1/downtime`, board `Downtime`
+`/faults`, board `Faults`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Koyo 1 | link | goes to `/plants/koyo-1` |
-| Downtime | link | is the one shown |
+| Faults | link | is the one shown |
 | List | button | opens a menu |
-| List › List | menu item | goes to `/plants/koyo-1/downtime/view/list` |
-| List › Gantt | menu item | goes to `/plants/koyo-1/downtime/view/gantt` |
+| List › List | menu item | goes to `/faults/view/list` |
+| List › Kanban | menu item | goes to `/faults/view/kanban` |
+| Report a fault | button | opens a window |
+| Report a fault › Plant | select | opens its options: Koyo 1; Oil mill; Plant B; Rice mill; Poultry farm; Plant D |
+| Report a fault › Cancel | button | works, and closes |
+| Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
+| Line | select | opens its options: Any line; Refined oil; Bottled oil |
+| Device | select | opens its options: Any device; EX-3; F3; F9 |
+| Area | select | opens its options: Any area; Process; Packing; Power |
+| Status | select | opens its options: Any status; Open; In repair; Fixed |
+| Refresh | button | reads the records again |
+| Filter | button | opens a window |
+| Filter › Field | select | opens its options: Fault |
+| Filter › Field › Fault › Field | select | opens its options |
+| Filter › Field › Fault › Condition | select | opens its options |
+| Filter › Field › Fault › Value | field | can be filled in |
+| Filter › Field › Fault › Remove filter | button | changes what is shown |
+| Filter › Field › Fault › Add filter | button | changes what is shown |
+| Filter › Field › Fault › Clear all | button | changes what is shown |
+| Filter › Condition | select | opens its options: is |
+| Filter › Condition › is › Field | select | opens its options |
+| Filter › Condition › is › Condition | select | opens its options |
+| Filter › Condition › is › Value | select | opens its options |
+| Filter › Condition › is › Remove filter | button | changes what is shown |
+| Filter › Condition › is › Add filter | button | changes what is shown |
+| Filter › Condition › is › Clear all | button | changes what is shown |
+| Filter › Value | select | opens its options: Open |
+| Filter › Value › Open › Field | select | opens its options |
+| Filter › Value › Open › Condition | select | opens its options |
+| Filter › Value › Open › Value | select | opens its options |
+| Filter › Value › Open › Remove filter | button | changes what is shown |
+| Filter › Value › Open › Add filter | button | changes what is shown |
+| Filter › Value › Open › Clear all | button | changes what is shown |
+| Filter › Remove filter | button | changes what is shown |
+| Filter › Add filter | button | changes what is shown |
+| Filter › Clear all | button | changes what is shown |
+| Clear filters | button | changes what is shown |
+| Reported (one of 2) | button | opens a window |
+| Reported › Sort by | select | opens its options: Fault; Device; Plant; Line |
+| Reported › Descending | button | changes what is shown |
+| Reported › Remove sort | button | changes what is shown |
+| Reported › Add sort | button | changes what is shown |
+| Reported › Clear sort | button | changes what is shown |
+| Columns | button | opens a window |
+| Columns › Device | tick box | changes what is shown |
+| Columns › Plant | tick box | changes what is shown |
+| Columns › Line | tick box | changes what is shown |
+| Columns › Area | tick box | changes what is shown |
+| Columns › Device is | tick box | changes what is shown |
+| Columns › Status | tick box | changes what is shown |
+| Columns › Maintenance job | tick box | changes what is shown |
+| Columns › Reported by | tick box | changes what is shown |
+| Columns › Reported | tick box | changes what is shown |
+| Columns › Fixed | tick box | changes what is shown |
+| Columns › Shift | tick box | changes what is shown |
+| Columns › ID | tick box | changes what is shown |
+| Columns › Reset columns | button | changes what is shown |
+| More | button | opens a menu |
+| More › Export | menu item | says “faults.csv: the rows shown. The file downloads in the app.” |
+| no name (one of 4) | tick box | changes what is shown |
+| Fault | button | changes what is shown |
+| Device | button | changes what is shown |
+| Plant | button | changes what is shown |
+| Device is | button | changes what is shown |
+| Status | button | changes what is shown |
+| Maintenance job | button | changes what is shown |
+| Reported by | button | changes what is shown |
+| The cooling pad is dry on one sideH3-PADPoultry  | link | goes to `/faults/FLT-0027` |
+| Tripped on overload, smells hotEX-3Oil millStopp | link | goes to `/faults/FLT-0026` |
+| The jaw stays cold and the seals openF9Koyo 1Sto | link | goes to `/faults/FLT-0025` |
+| 20 | choice | is the one shown |
+| 50 | choice | changes what is shown |
+| 100 | choice | changes what is shown |
+
+### Frappe Factory: Faults / Kanban, Koyo 1 selected
+
+`/faults/view/kanban`, board `FaultsKanban`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Faults | link | goes to `/faults/view` |
+| Kanban | button | opens a menu |
+| Kanban › List | menu item | goes to `/faults/view/list` |
+| Kanban › Kanban | menu item | goes to `/faults/view/kanban` |
+| Kanban › Gantt | menu item | goes to `/faults/view/gantt` |
+| Kanban › Save this view | menu item | opens a window |
+| Kanban › Save this view › Name | field | can be filled in |
+| Report a fault (one of 2) | button | opens a window |
+| Report a fault › Plant | select | opens its options: Koyo 1; Oil mill; Plant B; Rice mill; Poultry farm; Plant D |
+| Report a fault › Device | select | opens its options: BH-1, Borehole pump; T1, Raw water tank; P-101, Raw water pump; MMF-101, Media filter |
+| Report a fault › Is it still running? | select | opens its options: Still running; Stopped |
+| Report a fault › What is wrong | field | can be filled in |
+| Report a fault › Note | field | can be filled in |
+| Report a fault › Show popup | button | opens its options: BH-1, Borehole pump; T1, Raw water tank; P-101, Raw water pump; MMF-101, Media filter |
+| Report a fault › Cancel | button | works, and closes |
+| Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
+| Device | select | opens its options: Any device |
+| Area | select | opens its options: Any area; Treatment; Bottling |
+| Status | select | opens its options: Any status; Open; In repair; Fixed |
+| Reported | button | opens a window |
+| Reported › Sort by | select | opens its options: Fault |
+| Open, options (one of 3) | button | opens a menu |
+| Open, options › Hide column | menu item | works, and closes |
+| The jaw stays cold and the seals open | link | goes to `/faults/FLT-0025` |
+| MNT-0088 | link | goes to `/maintenance/MNT-0088` |
+| Seals open, the jaw is not hot (one of 8) | link | goes to `/faults/FLT-0024` |
+| MNT-0079 | link | goes to `/maintenance/MNT-0079` |
+| MNT-0073 | link | goes to `/maintenance/MNT-0073` |
+| MNT-0067 | link | goes to `/maintenance/MNT-0067` |
+| MNT-0061 | link | goes to `/maintenance/MNT-0061` |
+| MNT-0055 | link | goes to `/maintenance/MNT-0055` |
+| MNT-0049 | link | goes to `/maintenance/MNT-0049` |
+| MNT-0043 | link | goes to `/maintenance/MNT-0043` |
+| MNT-0037 | link | goes to `/maintenance/MNT-0037` |
+
+### Frappe Factory: A fault: its device, job and stop
+
+`/faults/FLT-0025`, board `Fault`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Faults | link | goes to `/faults/view` |
+| FLT-0025 | button | is the one shown |
+| Open job | link | goes to `/maintenance/MNT-0088` |
+| Details | button | changes what is shown |
+| Koyo 1 | link | goes to `/plants/koyo-1` |
+| F9, Filler 9 | link | goes to `/devices/koyo-1-F9` |
+| Maintenance job | tab | is the one shown |
+| Downtime | tab | changes what is shown |
+| Activity | tab | changes what is shown |
+| Replace the jaw heater, test 40 sachetsMNT-0088I | row | goes to `/maintenance/MNT-0088` |
+
+### Frappe Factory: A device: what links to it
+
+`/devices/koyo-1-F9`, board `DeviceConnections`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Devices | link | goes to `/devices/view` |
+| F9 | button | is the one shown |
+| Check readings | button | says “Asking OpsEdge K1” |
+| Edit | button | opens a window |
+| Edit › Asset | select | opens its options: Filler 9ACC-ASS-2025-00034, Filling hall - Koyo 1; Fill pump driveACC-ASS-2025-00051, Treatment room - Koyo 1 |
+| Edit › Part of | select | opens its options: Nothing; BH-1; T1; P-101 |
+| Edit › Icon | select | opens its options: AnalyserGeneral; BaggerGeneral; Belt conveyorGeneral; Borehole pumpWater and beverage |
+| Edit › Edge device | select | opens its options: Nothing, it has no signal; F9Filler 9; F11Filler 11; LT-902Second diesel tank level; AC-1Air compressor |
+| Edit › Show popup (one of 3) | button | opens its options: Filler 9ACC-ASS-2025-00034, Filling hall - Koyo 1; Fill pump driveACC-ASS-2025-00051, Treatment room - Koyo 1 |
+| Edit › Cancel | button | works, and closes |
+| Edit › Save | button | says “Device saved” |
+| Asset in ERPNext | button | changes what is shown |
+| Koyo 1 | link | goes to `/plants/koyo-1` |
+| ACC-ASS-2025-00034 | button | says “ACC-ASS-2025-00034 opens in the app, not in this preview” |
+| Readings | button | changes what is shown |
+| Used | button | changes what is shown |
+| Tags | tab | is the one shown |
+| Connections | tab | changes what is shown |
+| Icon and state | tab | changes what is shown |
+| Layouts | tab | changes what is shown |
+| Activity | tab | changes what is shown |
+| Alarms | link | goes to `/alarms/view` |
+| Interlock trips | link | goes to `/trips/view` |
+| Faults | link | goes to `/faults/view` |
+| New: Faults | button | opens a window |
+| New: Faults › Device | select | opens its options: BH-1, Borehole pump; T1, Raw water tank; P-101, Raw water pump; MMF-101, Media filter |
+| New: Faults › Is it still running? | select | opens its options: Still running; Stopped |
+| New: Faults › What is wrong | field | can be filled in |
+| New: Faults › Note | field | can be filled in |
+| New: Faults › Show popup | button | opens its options: BH-1, Borehole pump; T1, Raw water tank; P-101, Raw water pump; MMF-101, Media filter |
+| New: Faults › Cancel | button | works, and closes |
+| Downtime | link | goes to `/downtime/view` |
+| New: Downtime | button | opens a window |
+| New: Downtime › Device | select | opens its options: BH-1, Borehole pump; T1, Raw water tank; P-101, Raw water pump; MMF-101, Media filter |
+| New: Downtime › Reason | select | opens its options: Film change or splice; Jaw jam; Power dip; Cleaning |
+| New: Downtime › Stopped at | datetime-local | value  |
+| New: Downtime › Started again at | datetime-local | value  |
+| New: Downtime › Note | field | can be filled in |
+| New: Downtime › Show popup | button | opens its options: BH-1, Borehole pump; T1, Raw water tank; P-101, Raw water pump; MMF-101, Media filter |
+| New: Downtime › Cancel | button | works, and closes |
+| New: Downtime › Save | button | goes to `/downtime/STOP-1043` |
+| Maintenance | link | goes to `/maintenance/view` |
+| New: Maintenance | button | opens a window |
+| New: Maintenance › Job | field | can be filled in |
+| New: Maintenance › Device | select | opens its options: BH-1, Borehole pump; T1, Raw water tank; P-101, Raw water pump; MMF-101, Media filter |
+| New: Maintenance › Kind | select | opens its options: Planned; Breakdown; Condition; Preventive |
+| New: Maintenance › Assigned to | select | opens its options: Ibrahim K.; Dele O. |
+| New: Maintenance › Start | select | opens a window |
+| New: Maintenance › Start › Sunday, 1 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Monday, 2 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Tuesday, 3 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Wednesday, 4 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Thursday, 5 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Friday, 6 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Saturday, 7 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Sunday, 8 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Monday, 9 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Tuesday, 10 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Wednesday, 11 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Thursday, 12 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Friday, 13 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Saturday, 14 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Sunday, 15 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Monday, 16 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Tuesday, 17 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Wednesday, 18 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Thursday, 19 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Friday, 20 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Saturday, 21 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Sunday, 22 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Monday, 23 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Tuesday, 24 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Wednesday, 25 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Thursday, 26 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Friday, 27 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Saturday, 28 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Sunday, 29 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Monday, 30 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Tuesday, 1 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Wednesday, 2 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Thursday, 3 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Friday, 4 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Saturday, 5 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Sunday, 6 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Monday, 7 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Tuesday, 8 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Wednesday, 9 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Thursday, 10 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Friday, 11 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › Saturday, 12 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Start › cycle-calendar-view | button | opens its options |
+| New: Maintenance › Start › cycle-calendar-view › Jan | button | works, and closes |
+| New: Maintenance › Start › cycle-calendar-view › Feb | button | works, and closes |
+| New: Maintenance › Start › cycle-calendar-view › Mar | button | works, and closes |
+| New: Maintenance › Start › cycle-calendar-view › Apr | button | works, and closes |
+| New: Maintenance › Start › previous | button | changes what is shown |
+| New: Maintenance › Start › Today | button | works, and closes |
+| New: Maintenance › Start › next | button | changes what is shown |
+| New: Maintenance › Due | select | opens a window |
+| New: Maintenance › Due › Sunday, 1 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Monday, 2 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Tuesday, 3 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Wednesday, 4 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Thursday, 5 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Friday, 6 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Saturday, 7 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Sunday, 8 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Monday, 9 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Tuesday, 10 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Wednesday, 11 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Thursday, 12 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Friday, 13 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Saturday, 14 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Sunday, 15 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Monday, 16 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Tuesday, 17 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Wednesday, 18 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Thursday, 19 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Friday, 20 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Saturday, 21 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Sunday, 22 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Monday, 23 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Tuesday, 24 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Wednesday, 25 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Thursday, 26 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Friday, 27 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Saturday, 28 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Sunday, 29 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Monday, 30 November 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Tuesday, 1 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Wednesday, 2 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Thursday, 3 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Friday, 4 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Saturday, 5 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Sunday, 6 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Monday, 7 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Tuesday, 8 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Wednesday, 9 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Thursday, 10 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Friday, 11 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › Saturday, 12 December 2026 | gridcell | works, and closes |
+| New: Maintenance › Due › cycle-calendar-view | button | opens its options |
+| New: Maintenance › Due › cycle-calendar-view › Jan | button | works, and closes |
+| New: Maintenance › Due › cycle-calendar-view › Feb | button | works, and closes |
+| New: Maintenance › Due › cycle-calendar-view › Mar | button | works, and closes |
+| New: Maintenance › Due › cycle-calendar-view › Apr | button | works, and closes |
+| New: Maintenance › Due › previous | button | changes what is shown |
+| New: Maintenance › Due › Today | button | works, and closes |
+| New: Maintenance › Due › next | button | changes what is shown |
+| New: Maintenance › Notes | field | can be filled in |
+| New: Maintenance › Show popup | button | opens its options: BH-1, Borehole pump; T1, Raw water tank; P-101, Raw water pump; MMF-101, Media filter |
+| New: Maintenance › Cancel | button | works, and closes |
+| Rejects | link | goes to `/rejects/view` |
+| New: Rejects | button | opens a window |
+| New: Rejects › Production run | select | opens its options: RUN-0412; RUN-0411; RUN-0410; RUN-0409 |
+| New: Rejects › Device | select | opens its options: BH-1, Borehole pump; T1, Raw water tank; P-101, Raw water pump; MMF-101, Media filter |
+| New: Rejects › Reason | select | opens its options: Seal leak; Under-fill; Over-fill; Film misprint; No date code; Other |
+| New: Rejects › Quantity | field | can be filled in |
+| New: Rejects › Show popup | button | opens its options: BH-1, Borehole pump; T1, Raw water tank; P-101, Raw water pump; MMF-101, Media filter |
+| New: Rejects › Cancel | button | works, and closes |
+
+## Downtime: List and Gantt
+
+### Frappe Factory: Downtime / Gantt
+
+`/downtime/view/gantt`, board `CoDowntimeGantt`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Downtime | link | goes to `/downtime/view` |
+| Gantt | button | opens a menu |
+| Gantt › List | menu item | goes to `/downtime/view/list` |
+| Gantt › Gantt | menu item | works, and closes |
+| Gantt › Save this view | menu item | opens a window |
+| Gantt › Save this view › Name | field | can be filled in |
 | Log downtime | button | opens a window |
-| Log downtime › Machine | select | opens its options: BH-1, Borehole pump; T1, Raw water tank; P-101, Raw water pump; MMF-101, Media filter |
+| Log downtime › Plant | select | opens its options: Koyo 1; Oil mill; Plant B; Rice mill; Poultry farm; Plant D |
+| Log downtime › Cancel | button | works, and closes |
+| Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
+| Line | select | opens its options: Any line; Refined oil; Bottled oil |
+| Device | select | opens its options: Any device; BF-1; EG-1; EX-3 |
+| Status | select | opens its options: Any status; Stopped; Needs a reason; Over |
+| Type | select | opens its options: Any type; Unplanned; Planned |
+| Started | button | opens a window |
+| Started › Sort by | select | opens its options: Device |
+| Today | button | scrolls to now, which was on screen |
+| Scale | select | changes the scale of the time line |
+
+### Frappe Factory: Downtime / List, Koyo 1 in the filter
+
+`/downtime`, board `Downtime`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Downtime | link | goes to `/downtime/view` |
+| List | button | opens a menu |
+| List › List | menu item | goes to `/downtime/view/list` |
+| List › Gantt | menu item | goes to `/downtime/view/gantt` |
+| Log downtime | button | opens a window |
+| Log downtime › Plant | select | opens its options: Koyo 1; Oil mill; Plant B; Rice mill; Poultry farm; Plant D |
+| Log downtime › Device | select | opens its options: BH-1, Borehole pump; T1, Raw water tank; P-101, Raw water pump; MMF-101, Media filter |
 | Log downtime › Reason | select | opens its options: Film change or splice; Jaw jam; Power dip; Cleaning |
 | Log downtime › Stopped at | datetime-local | value  |
 | Log downtime › Started again at | datetime-local | value  |
 | Log downtime › Note | field | can be filled in |
 | Log downtime › Show popup | button | opens its options: BH-1, Borehole pump; T1, Raw water tank; P-101, Raw water pump; MMF-101, Media filter |
 | Log downtime › Cancel | button | works, and closes |
-| Log downtime › Save | button | goes to `/plants/koyo-1/downtime/STOP-1043` |
-| Machine | field | can be filled in |
+| Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
+| Device | select | opens its options: Any device; BF-1 |
 | Status | select | opens its options: Any status; Stopped; Needs a reason; Over |
 | Type | select | opens its options: Any type; Unplanned; Planned |
-| Refresh | button | changes what is shown |
+| Refresh | button | reads the records again |
 | Filter | button | opens a window |
 | Filter › Add filter | button | changes what is shown |
 | Started (one of 2) | button | opens a window |
-| Started › Sort by | select | opens its options: Machine |
+| Started › Sort by | select | opens its options: Device |
 | Columns | button | opens a window |
+| Columns › Plant | tick box | changes what is shown |
+| Columns › Production run | tick box | changes what is shown |
 | Columns › Reason | tick box | changes what is shown |
 | Columns › Type | tick box | changes what is shown |
 | Columns › Lost | tick box | changes what is shown |
 | Columns › Status | tick box | changes what is shown |
+| Columns › Fault | tick box | changes what is shown |
 | Columns › Logged by | tick box | changes what is shown |
 | Columns › Started | tick box | changes what is shown |
 | Columns › Ended | tick box | changes what is shown |
+| Columns › Shift | tick box | changes what is shown |
 | Columns › Reset columns | button | changes what is shown |
 | More | button | opens a menu |
 | More › Export | menu item | says “downtime.csv: the rows shown. The file downloads in the app.” |
 | no name (one of 21) | tick box | changes what is shown |
-| Machine | button | changes what is shown |
+| Device | button | changes what is shown |
+| Plant | button | changes what is shown |
+| Production run | button | changes what is shown |
 | Reason | button | changes what is shown |
 | Type | button | changes what is shown |
 | Lost | button | changes what is shown |
 | Status | button | changes what is shown |
 | Logged by | button | changes what is shown |
-| All fillersQuality hold, interlock IL-01Unplanne | link | goes to `/plants/koyo-1/downtime/STOP-1042` |
-| All fillersNot givenUnplanned3 minNeeds a reason | link | goes to `/plants/koyo-1/downtime/STOP-1040` |
-| F4Film change or spliceUnplanned6 minOverKKemi E | link | goes to `/plants/koyo-1/downtime/STOP-1039` |
-| F2Jaw jamUnplanned4 minOverSSani I.2 h ago | link | goes to `/plants/koyo-1/downtime/STOP-1036` |
-| F9Maintenance, jaw heaterPlanned3 h 14 minStoppe | link | goes to `/plants/koyo-1/downtime/STOP-1034` |
-| F7Not givenUnplanned2 minNeeds a reasonAAutomati | link | goes to `/plants/koyo-1/downtime/STOP-1033` |
-| F9Seal temperature lowUnplanned14 minOverIIbrahi | link | goes to `/plants/koyo-1/downtime/STOP-1031` |
-| F3Not givenUnplanned5 minNeeds a reasonAAutomati | link | goes to `/plants/koyo-1/downtime/STOP-1030` |
-| F2Jaw jamUnplanned5 minOverSSani I.yesterday | link | goes to `/plants/koyo-1/downtime/STOP-1024` |
-| F9Seal temperature lowUnplanned21 minOverIIbrahi | link | goes to `/plants/koyo-1/downtime/STOP-1028` |
-| F4Film change or spliceUnplanned8 minOverKKemi E | link | goes to `/plants/koyo-1/downtime/STOP-1029` |
-| F9Seal temperature lowUnplanned9 minOverIIbrahim | link | goes to `/plants/koyo-1/downtime/STOP-1020` |
-| F4Film change or spliceUnplanned22 minOverKKemi  | link | goes to `/plants/koyo-1/downtime/STOP-1021` |
-| F4Film change or spliceUnplanned17 minOverKKemi  | link | goes to `/plants/koyo-1/downtime/STOP-1022` |
-| F2Jaw jamUnplanned19 minOverSSani I.2 days ago | link | goes to `/plants/koyo-1/downtime/STOP-1016` |
-| F4Film change or spliceUnplanned10 minOverKKemi  | link | goes to `/plants/koyo-1/downtime/STOP-1013` |
-| F4Film change or spliceUnplanned5 minOverKKemi E | link | goes to `/plants/koyo-1/downtime/STOP-1014` |
-| F9Seal temperature lowUnplanned23 minOverIIbrahi | link | goes to `/plants/koyo-1/downtime/STOP-1012` |
-| F4Film change or spliceUnplanned19 minOverKKemi  | link | goes to `/plants/koyo-1/downtime/STOP-1006` |
-| F9Seal temperature lowUnplanned11 minOverIIbrahi | link | goes to `/plants/koyo-1/downtime/STOP-1004` |
+| All fillersKoyo 1RUN-0412Quality hold, interlock | link | goes to `/downtime/STOP-1042` |
+| All fillersKoyo 1RUN-0412Not givenUnplanned3 min | link | goes to `/downtime/STOP-1040` |
+| F4Koyo 1RUN-0412Film change or spliceUnplanned6  | link | goes to `/downtime/STOP-1039` |
+| F2Koyo 1RUN-0412Jaw jamUnplanned4 minOverSSani I | link | goes to `/downtime/STOP-1036` |
+| F9Koyo 1NoneMaintenance, jaw heaterPlanned3 h 14 | link | goes to `/downtime/STOP-1034` |
+| F7Koyo 1NoneNot givenUnplanned2 minNeeds a reaso | link | goes to `/downtime/STOP-1033` |
+| F9Koyo 1RUN-0411Seal temperature lowUnplanned14  | link | goes to `/downtime/STOP-1031` |
+| F3Koyo 1RUN-0411Not givenUnplanned5 minNeeds a r | link | goes to `/downtime/STOP-1030` |
+| F2Koyo 1RUN-0410Jaw jamUnplanned5 minOverSSani I | link | goes to `/downtime/STOP-1024` |
+| F9Koyo 1RUN-0409Seal temperature lowUnplanned21  | link | goes to `/downtime/STOP-1028` |
+| F4Koyo 1RUN-0408Film change or spliceUnplanned8  | link | goes to `/downtime/STOP-1029` |
+| F9Koyo 1RUN-0407Seal temperature lowUnplanned9 m | link | goes to `/downtime/STOP-1020` |
+| F4Koyo 1NoneFilm change or spliceUnplanned22 min | link | goes to `/downtime/STOP-1021` |
+| F4Koyo 1NoneFilm change or spliceUnplanned17 min | link | goes to `/downtime/STOP-1022` |
+| F2Koyo 1RUN-0406Jaw jamUnplanned19 minOverSSani  | link | goes to `/downtime/STOP-1016` |
+| F4Koyo 1RUN-0402Film change or spliceUnplanned10 | link | goes to `/downtime/STOP-1013` |
+| F4Koyo 1RUN-0402Film change or spliceUnplanned5  | link | goes to `/downtime/STOP-1014` |
+| F9Koyo 1NoneSeal temperature lowUnplanned23 minO | link | goes to `/downtime/STOP-1012` |
+| F4Koyo 1NoneFilm change or spliceUnplanned19 min | link | goes to `/downtime/STOP-1006` |
+| F9Koyo 1RUN-0395Seal temperature lowUnplanned11  | link | goes to `/downtime/STOP-1004` |
 | 20 | choice | is the one shown |
 | 50 | choice | changes what is shown |
 | 100 | choice | changes what is shown |
@@ -2393,16 +3671,15 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 
 ### Frappe Factory: Machine stop, needs a reason
 
-`/plants/koyo-1/downtime/STOP-1040`, board `StopReason`
+`/downtime/STOP-1040`, board `StopReason`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Koyo 1 | link | goes to `/plants/koyo-1` |
-| Downtime | link | goes to `/plants/koyo-1/downtime/view` |
+| Downtime | link | goes to `/downtime/view` |
 | STOP-1040 | button | is the one shown |
 | Details | button | changes what is shown |
-| Linked records | button | changes what is shown |
-| RUN-0412 | link | goes to `/plants/koyo-1/production/RUN-0412` |
+| Koyo 1 | link | goes to `/plants/koyo-1` |
+| RUN-0412 | link | goes to `/production/RUN-0412` |
 | Reason | tab | is the one shown |
 | Activity | tab | changes what is shown |
 | Film change or splice | choice | changes what is shown |
@@ -2417,7 +3694,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 
 ## Maintenance: List, Kanban and Gantt
 
-### Frappe Factory: Maintenance / List, all plants
+### Frappe Factory: Maintenance / List
 
 `/maintenance`, board `CoMaint`
 
@@ -2428,10 +3705,100 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | List › List | menu item | goes to `/maintenance/view/list` |
 | List › Kanban | menu item | goes to `/maintenance/view/kanban` |
 | New job | button | opens a window |
+| New job › Plant | select | opens its options: Koyo 1; Oil mill; Plant B; Rice mill; Poultry farm; Plant D |
+| New job › Cancel | button | works, and closes |
+| Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
+| Line | select | opens its options: Any line; Refined oil; Bottled oil |
+| Device | select | opens its options: Any device; AT-401; BF-1; CF-102 |
+| Kind | select | opens its options: Any kind; Breakdown; Condition; Planned; Preventive |
+| Status | select | opens its options: Any status; Open; In progress; Waiting for parts; Overdue; Done |
+| Refresh | button | reads the records again |
+| Filter | button | opens a window |
+| Filter › Field | select | opens its options: Job |
+| Filter › Field › Job › Field | select | opens its options |
+| Filter › Field › Job › Condition | select | opens its options |
+| Filter › Field › Job › Value | field | can be filled in |
+| Filter › Field › Job › Remove filter | button | changes what is shown |
+| Filter › Field › Job › Add filter | button | changes what is shown |
+| Filter › Field › Job › Clear all | button | changes what is shown |
+| Filter › Condition | select | opens its options: is |
+| Filter › Condition › is › Field | select | opens its options |
+| Filter › Condition › is › Condition | select | opens its options |
+| Filter › Condition › is › Value | select | opens its options |
+| Filter › Condition › is › Remove filter | button | changes what is shown |
+| Filter › Condition › is › Add filter | button | changes what is shown |
+| Filter › Condition › is › Clear all | button | changes what is shown |
+| Filter › Value | select | opens its options: Open |
+| Filter › Value › Open › Field | select | opens its options |
+| Filter › Value › Open › Condition | select | opens its options |
+| Filter › Value › Open › Value | select | opens its options |
+| Filter › Value › Open › Remove filter | button | changes what is shown |
+| Filter › Value › Open › Add filter | button | changes what is shown |
+| Filter › Value › Open › Clear all | button | changes what is shown |
+| Filter › Remove filter | button | changes what is shown |
+| Filter › Add filter | button | changes what is shown |
+| Filter › Clear all | button | changes what is shown |
+| Clear filters | button | changes what is shown |
+| Due (one of 2) | button | opens a window |
+| Due › Sort by | select | opens its options: Job; Device; Plant; Line |
+| Due › Ascending | button | changes what is shown |
+| Due › Remove sort | button | changes what is shown |
+| Due › Add sort | button | changes what is shown |
+| Due › Clear sort | button | changes what is shown |
+| Columns | button | opens a window |
+| Columns › Device | tick box | changes what is shown |
+| Columns › Plant | tick box | changes what is shown |
+| Columns › Line | tick box | changes what is shown |
+| Columns › Kind | tick box | changes what is shown |
+| Columns › Status | tick box | changes what is shown |
+| Columns › Assigned to | tick box | changes what is shown |
+| Columns › Planned start | tick box | changes what is shown |
+| Columns › Due | tick box | changes what is shown |
+| Columns › Fault | tick box | changes what is shown |
+| Columns › ID | tick box | changes what is shown |
+| Columns › Reset columns | button | changes what is shown |
+| More | button | opens a menu |
+| More › Export | menu item | says “maintenance.csv: the rows shown. The file downloads in the app.” |
+| no name (one of 11) | tick box | changes what is shown |
+| Job | button | changes what is shown |
+| Device | button | changes what is shown |
+| Plant | button | changes what is shown |
+| Kind | button | changes what is shown |
+| Status | button | changes what is shown |
+| Assigned to | button | changes what is shown |
+| Clean the membranes in placeRO-1Plant BPreventiv | link | goes to `/maintenance/MNT-0080` |
+| Inspect motor and screw after the overloadEX-3Oi | link | goes to `/maintenance/MNT-0087` |
+| Check the cooling pad pump and floatH3-PADPoultr | link | goes to `/maintenance/MNT-0089` |
+| Replace the jaw heater, test 40 sachetsF9Koyo 1P | link | goes to `/maintenance/MNT-0088` |
+| Backwash the carbon filterCF-102Koyo 1ConditionO | link | goes to `/maintenance/MNT-0090` |
+| Refill antiscalant from MR-0193DS-1Koyo 1Planned | link | goes to `/maintenance/MNT-0091` |
+| Bearing check, every 500 hW-2Rice millPreventive | link | goes to `/maintenance/MNT-0085` |
+| Grease the elevator bearingsE-1Rice millPreventi | link | goes to `/maintenance/MNT-0092` |
+| Service the generator, every 250 hGEN-1Koyo 1Pre | link | goes to `/maintenance/MNT-0093` |
+| Calibrate the lead analyserAT-401Koyo 1Preventiv | link | goes to `/maintenance/MNT-0094` |
+| 20 | choice | is the one shown |
+| 50 | choice | changes what is shown |
+| 100 | choice | changes what is shown |
+
+### Frappe Factory: Maintenance / Kanban, Koyo 1 selected
+
+`/maintenance/view/kanban`, board `CoMaintKanban`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Maintenance | link | goes to `/maintenance/view` |
+| Kanban | button | opens a menu |
+| Kanban › List | menu item | goes to `/maintenance/view/list` |
+| Kanban › Kanban | menu item | goes to `/maintenance/view/kanban` |
+| Kanban › Gantt | menu item | goes to `/maintenance/view/gantt` |
+| Kanban › Save this view | menu item | opens a window |
+| Kanban › Save this view › Name | field | can be filled in |
+| New job (one of 2) | button | opens a window |
+| New job › Plant | select | opens its options: Koyo 1; Oil mill; Plant B; Rice mill; Poultry farm; Plant D |
 | New job › Job | field | can be filled in |
-| New job › Device | select | opens its options: BH-1, Borehole pumpKoyo 1; T1, Raw water tankKoyo 1; P-101, Raw water pumpKoyo 1; MMF-101, Media filterKoyo 1 |
+| New job › Device | select | opens its options: BH-1, Borehole pump; T1, Raw water tank; P-101, Raw water pump; MMF-101, Media filter |
 | New job › Kind | select | opens its options: Planned; Breakdown; Condition; Preventive |
-| New job › Assigned to | select | opens its options: Ibrahim K.; Femi A.; Chidi O.; Sule M.; Sani D. |
+| New job › Assigned to | select | opens its options: Ibrahim K.; Dele O. |
 | New job › Start | select | opens a window |
 | New job › Start › Sunday, 1 November 2026 | gridcell | works, and closes |
 | New job › Start › Monday, 2 November 2026 | gridcell | works, and closes |
@@ -2535,413 +3902,571 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | New job › Due › Today | button | works, and closes |
 | New job › Due › next | button | changes what is shown |
 | New job › Notes | field | can be filled in |
-| New job › Show popup | button | opens its options: BH-1, Borehole pumpKoyo 1; T1, Raw water tankKoyo 1; P-101, Raw water pumpKoyo 1; MMF-101, Media filterKoyo 1 |
+| New job › Show popup | button | opens its options: BH-1, Borehole pump; T1, Raw water tank; P-101, Raw water pump; MMF-101, Media filter |
 | New job › Cancel | button | works, and closes |
 | Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
-| Line | select | opens its options: Any line |
-| Job | field | can be filled in |
+| Device | select | opens its options: Any device; BF-1; RO-1 |
 | Kind | select | opens its options: Any kind; Breakdown; Condition; Planned; Preventive |
 | Status | select | opens its options: Any status; Open; In progress; Waiting for parts; Overdue; Done |
-| Refresh | button | reads the records again |
+| Due | button | opens a window |
+| Due › Sort by | select | opens its options: Job |
+| Open, options (one of 5) | button | opens a menu |
+| Open, options › Hide column | menu item | works, and closes |
+| Backwash the carbon filter | link | goes to `/maintenance/MNT-0090` |
+| CF-102 | link | goes to `/devices/koyo-1-CF-102` |
+| Move Backwash the carbon filter | button | opens a menu |
+| Move Backwash the carbon filter › In progress | menu item | says “Backwash the carbon filter is now In progress” |
+| Move Backwash the carbon filter › Waiting for parts | menu item | says “Backwash the carbon filter is now Waiting for parts” |
+| Move Backwash the carbon filter › Done | menu item | says “Backwash the carbon filter is now Done” |
+| Service the generator, every 250 h | link | goes to `/maintenance/MNT-0093` |
+| GEN-1 | link | goes to `/devices/koyo-1-GEN-1` |
+| Move Service the generator, every 250 h | button | opens a menu |
+| Move Service the generator, every 250 h › In progress | menu item | says “Service the generator, every 250 h is now In progress” |
+| Move Service the generator, every 250 h › Waiting for parts | menu item | says “Service the generator, every 250 h is now Waiting for parts” |
+| Move Service the generator, every 250 h › Done | menu item | says “Service the generator, every 250 h is now Done” |
+| Calibrate the lead analyser | link | goes to `/maintenance/MNT-0094` |
+| AT-401 | link | goes to `/devices/koyo-1-AT-401` |
+| Move Calibrate the lead analyser | button | opens a menu |
+| Move Calibrate the lead analyser › In progress | menu item | says “Calibrate the lead analyser is now In progress” |
+| Move Calibrate the lead analyser › Waiting for parts | menu item | says “Calibrate the lead analyser is now Waiting for parts” |
+| Move Calibrate the lead analyser › Done | menu item | says “Calibrate the lead analyser is now Done” |
+| Replace the jaw heater, test 40 sachets | link | goes to `/maintenance/MNT-0088` |
+| F9 | link | goes to `/devices/koyo-1-F9` |
+| Move Replace the jaw heater, test 40 sachets | button | opens a menu |
+| Move Replace the jaw heater, test 40 sachets › Open | menu item | says “Replace the jaw heater, test 40 sachets is now Open” |
+| Move Replace the jaw heater, test 40 sachets › Waiting for parts | menu item | says “Replace the jaw heater, test 40 sachets is now Waiting for parts” |
+| Move Replace the jaw heater, test 40 sachets › Done | menu item | says “Replace the jaw heater, test 40 sachets is now Done” |
+| Refill antiscalant from MR-0193 | link | goes to `/maintenance/MNT-0091` |
+| DS-1 | link | goes to `/devices/koyo-1-DS-1` |
+| Move Refill antiscalant from MR-0193 | button | opens a menu |
+| Move Refill antiscalant from MR-0193 › Open | menu item | says “Refill antiscalant from MR-0193 is now Open” |
+| Move Refill antiscalant from MR-0193 › In progress | menu item | says “Refill antiscalant from MR-0193 is now In progress” |
+| Move Refill antiscalant from MR-0193 › Done | menu item | says “Refill antiscalant from MR-0193 is now Done” |
+| Backwash the media filter (one of 8) | link | goes to `/maintenance/MNT-0036` |
+| MMF-101 (one of 8) | link | goes to `/devices/koyo-1-MMF-101` |
+| Move Backwash the media filter (one of 8) | button | opens a menu |
+| Move Backwash the media filter › Open | menu item | says “Backwash the media filter is now Open” |
+| Move Backwash the media filter › In progress | menu item | says “Backwash the media filter is now In progress” |
+| Move Backwash the media filter › Waiting for parts | menu item | says “Backwash the media filter is now Waiting for parts” |
+| Replace the jaw heater (one of 8) | link | goes to `/maintenance/MNT-0037` |
+| F3 (one of 8) | link | goes to `/devices/koyo-1-F3` |
+| Move Replace the jaw heater (one of 8) | button | opens a menu |
+| Move Replace the jaw heater › Open | menu item | says “Replace the jaw heater is now Open” |
+| Move Replace the jaw heater › In progress | menu item | says “Replace the jaw heater is now In progress” |
+| Move Replace the jaw heater › Waiting for parts | menu item | says “Replace the jaw heater is now Waiting for parts” |
+
+### Frappe Factory: Maintenance / Gantt
+
+`/maintenance/view/gantt`, board `CoMaintGantt`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Maintenance | link | goes to `/maintenance/view` |
+| Gantt | button | opens a menu |
+| Gantt › List | menu item | goes to `/maintenance/view/list` |
+| Gantt › Kanban | menu item | goes to `/maintenance/view/kanban` |
+| Gantt › Gantt | menu item | works, and closes |
+| Gantt › Save this view | menu item | opens a window |
+| Gantt › Save this view › Name | field | can be filled in |
+| New job | button | opens a window |
+| New job › Plant | select | opens its options: Koyo 1; Oil mill; Plant B; Rice mill; Poultry farm; Plant D |
+| New job › Cancel | button | works, and closes |
+| Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
+| Line | select | opens its options: Any line; Refined oil; Bottled oil |
+| Device | select | opens its options: Any device; AT-401; BF-1; CF-102 |
+| Kind | select | opens its options: Any kind; Breakdown; Condition; Planned; Preventive |
+| Status | select | opens its options: Any status; Open; In progress; Waiting for parts; Overdue; Done |
+| Clear filters | button | changes what is shown |
+| Due | button | opens a window |
+| Due › Sort by | select | opens its options: Job |
+| Today | button | scrolls to now, which was on screen |
+| Scale | select | changes the scale of the time line |
+
+## Shifts, as in Frappe HRMS
+
+### Frappe Factory: Shift assignments / List, read from HRMS
+
+`/shift-assignments`, board `Shifts`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Shift assignments | link | is the one shown |
+| List | button | opens a menu |
+| List › List | menu item | goes to `/shift-assignments/view/list` |
+| List › Gantt | menu item | goes to `/shift-assignments/view/gantt` |
+| Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
+| Shift type | select | opens its options: Any shift type; Morning; Afternoon; Night |
+| Employee | field | can be filled in |
+| Status | select | opens its options: Any status; Active; Inactive |
+| Refresh | button | changes what is shown |
 | Filter | button | opens a window |
-| Filter › Field | select | opens its options: Job |
-| Filter › Field › Job › Field | select | opens its options |
-| Filter › Field › Job › Condition | select | opens its options |
-| Filter › Field › Job › Value | field | can be filled in |
-| Filter › Field › Job › Remove filter | button | changes what is shown |
-| Filter › Field › Job › Add filter | button | changes what is shown |
-| Filter › Field › Job › Clear all | button | changes what is shown |
-| Filter › Field › Machine | option | gone after another change |
-| Filter › Field › Line | option | gone after another change |
-| Filter › Field › Kind | option | gone after another change |
-| Filter › Condition | select | opens its options: is |
-| Filter › Condition › is › Field | select | opens its options |
-| Filter › Condition › is › Condition | select | opens its options |
-| Filter › Condition › is › Value | select | opens its options |
-| Filter › Condition › is › Remove filter | button | changes what is shown |
-| Filter › Condition › is › Add filter | button | changes what is shown |
-| Filter › Condition › is › Clear all | button | changes what is shown |
-| Filter › Condition › is not | option | gone after another change |
-| Filter › Condition › is set | option | gone after another change |
-| Filter › Condition › is not set | option | gone after another change |
-| Filter › Value | select | opens its options: Open |
-| Filter › Value › Open › Field | select | opens its options |
-| Filter › Value › Open › Condition | select | opens its options |
-| Filter › Value › Open › Value | select | opens its options |
-| Filter › Value › Open › Remove filter | button | changes what is shown |
-| Filter › Value › Open › Add filter | button | changes what is shown |
-| Filter › Value › Open › Clear all | button | changes what is shown |
-| Filter › Value › In progress | option | gone after another change |
-| Filter › Value › Waiting for parts | option | gone after another change |
-| Filter › Value › Overdue | option | gone after another change |
-| Filter › Value › Done | option | gone after another change |
+| Filter › Field | select | opens its options: Employee |
+| Filter › Field › Employee › Field | select | opens its options |
+| Filter › Field › Employee › Condition | select | opens its options |
+| Filter › Field › Employee › Value | field | can be filled in |
+| Filter › Field › Employee › Remove filter | button | changes what is shown |
+| Filter › Field › Employee › Add filter | button | changes what is shown |
+| Filter › Field › Employee › Clear all | button | changes what is shown |
+| Filter › Condition | select | opens its options: is on or after |
+| Filter › Condition › is on or after › Field | select | opens its options |
+| Filter › Condition › is on or after › Condition | select | opens its options |
+| Filter › Condition › is on or after › Value | field | can be filled in |
+| Filter › Condition › is on or after › Remove filter | button | changes what is shown |
+| Filter › Condition › is on or after › Add filter | button | changes what is shown |
+| Filter › Condition › is on or after › Clear all | button | changes what is shown |
+| Filter › Value | field | can be filled in |
 | Filter › Remove filter | button | changes what is shown |
 | Filter › Add filter | button | changes what is shown |
 | Filter › Clear all | button | changes what is shown |
 | Clear filters | button | changes what is shown |
-| Due (one of 2) | button | opens a window |
-| Due › Sort by | select | opens its options: Job; Machine; Plant; Line |
-| Due › Ascending | button | changes what is shown |
-| Due › Remove sort | button | changes what is shown |
-| Due › Add sort | button | changes what is shown |
-| Due › Clear sort | button | changes what is shown |
+| Sort | button | opens a window |
+| Sort › Sort by (one of 2) | select | opens its options: Employee |
+| Sort › Sort by › Employee › Sort by (one of 2) | select | opens its options |
+| Sort › Sort by › Employee › Ascending (one of 2) | button | changes what is shown |
+| Sort › Sort by › Employee › Remove sort (one of 2) | button | changes what is shown |
+| Sort › Sort by › Employee › Add sort | button | changes what is shown |
+| Sort › Sort by › Employee › Clear sort | button | changes what is shown |
+| Sort › Ascending (one of 2) | button | changes what is shown |
+| Sort › Remove sort (one of 2) | button | changes what is shown |
+| Sort › Add sort | button | changes what is shown |
+| Sort › Clear sort | button | changes what is shown |
 | Columns | button | opens a window |
-| Columns › Machine | tick box | changes what is shown |
 | Columns › Plant | tick box | changes what is shown |
-| Columns › Line | tick box | changes what is shown |
-| Columns › Kind | tick box | changes what is shown |
+| Columns › Position | tick box | changes what is shown |
+| Columns › Shift type | tick box | changes what is shown |
+| Columns › Start date | tick box | changes what is shown |
+| Columns › End date | tick box | changes what is shown |
 | Columns › Status | tick box | changes what is shown |
-| Columns › Assigned to | tick box | changes what is shown |
-| Columns › Planned start | tick box | changes what is shown |
-| Columns › Due | tick box | changes what is shown |
 | Columns › ID | tick box | changes what is shown |
 | Columns › Reset columns | button | changes what is shown |
 | More | button | opens a menu |
-| More › Export | menu item | says “maintenance.csv: the rows shown. The file downloads in the app.” |
-| no name (one of 11) | tick box | changes what is shown |
-| Job | button | changes what is shown |
-| Machine | button | changes what is shown |
-| Plant | button | changes what is shown |
-| Kind | button | changes what is shown |
-| Status | button | changes what is shown |
-| Assigned to | button | changes what is shown |
-| Clean the membranes in placeRO-1Plant BPreventiv | link | goes to `/plants/plant-b/jobs/MNT-0080` |
-| Inspect motor and screw after the overloadEX-3Oi | link | goes to `/plants/oil-mill/jobs/MNT-0087` |
-| Check the cooling pad pump and floatH3-PADPoultr | link | goes to `/plants/poultry-farm/jobs/MNT-0089` |
-| Replace the jaw heater, test 40 sachetsF9Koyo 1P | link | goes to `/plants/koyo-1/jobs/MNT-0088` |
-| Backwash the carbon filterCF-102Koyo 1ConditionO | link | goes to `/plants/koyo-1/jobs/MNT-0090` |
-| Refill antiscalant from MR-0193DS-1Koyo 1Planned | link | goes to `/plants/koyo-1/jobs/MNT-0091` |
-| Bearing check, every 500 hW-2Rice millPreventive | link | goes to `/plants/rice-mill/jobs/MNT-0085` |
-| Grease the elevator bearingsE-1Rice millPreventi | link | goes to `/plants/rice-mill/jobs/MNT-0092` |
-| Service the generator, every 250 hGEN-1Koyo 1Pre | link | goes to `/plants/koyo-1/jobs/MNT-0093` |
-| Calibrate the lead analyserAT-401Koyo 1Preventiv | link | goes to `/plants/koyo-1/jobs/MNT-0094` |
-| 20 | choice | is the one shown |
-| 50 | choice | changes what is shown |
-| 100 | choice | changes what is shown |
-
-## Resources: water, power and consumables
-
-### Frappe Factory: Resources, on the generator
-
-`/plants/koyo-1/resources`, board `Resources`
-
-| Control | Kind | What it does |
-| --- | --- | --- |
-| Koyo 1 | link | goes to `/plants/koyo-1` |
-| Resources | button | is the one shown |
-| Request materials | button | opens a window |
-| Request materials › Needed by | select | opens a window |
-| Request materials › Needed by › Sunday, 1 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Monday, 2 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Tuesday, 3 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Wednesday, 4 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Thursday, 5 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Friday, 6 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Saturday, 7 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Sunday, 8 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Monday, 9 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Tuesday, 10 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Wednesday, 11 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Thursday, 12 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Friday, 13 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Saturday, 14 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Sunday, 15 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Monday, 16 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Tuesday, 17 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Wednesday, 18 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Thursday, 19 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Friday, 20 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Saturday, 21 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Sunday, 22 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Monday, 23 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Tuesday, 24 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Wednesday, 25 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Thursday, 26 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Friday, 27 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Saturday, 28 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Sunday, 29 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Monday, 30 November 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Tuesday, 1 December 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Wednesday, 2 December 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Thursday, 3 December 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Friday, 4 December 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Saturday, 5 December 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Sunday, 6 December 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Monday, 7 December 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Tuesday, 8 December 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Wednesday, 9 December 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Thursday, 10 December 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Friday, 11 December 2026 | gridcell | works, and closes |
-| Request materials › Needed by › Saturday, 12 December 2026 | gridcell | works, and closes |
-| Request materials › Needed by › cycle-calendar-view | button | opens its options |
-| Request materials › Needed by › cycle-calendar-view › Jan | button | works, and closes |
-| Request materials › Needed by › cycle-calendar-view › Feb | button | works, and closes |
-| Request materials › Needed by › cycle-calendar-view › Mar | button | works, and closes |
-| Request materials › Needed by › cycle-calendar-view › Apr | button | works, and closes |
-| Request materials › Needed by › previous | button | changes what is shown |
-| Request materials › Needed by › Today | button | works, and closes |
-| Request materials › Needed by › next | button | changes what is shown |
-| Request materials › For warehouse | select | opens its options: Koyo 1 Stores - KI; Koyo 1 WIP - KI; Koyo 1 Finished Goods - KI; Koyo 1 Scrap - KI |
-| Request materials › ANTI-25L, Quantity | field | can be filled in |
-| Request materials › CACL2-25L, Quantity | field | can be filled in |
-| Request materials › NAHCO3-25, Quantity | field | can be filled in |
-| Request materials › ANTI-25L, options | button | opens a menu |
-| Request materials › ANTI-25L, options › Remove | menu item | opens a window |
-| Request materials › ANTI-25L, options › Remove › Needed by | select | opens a window |
-| Request materials › ANTI-25L, options › Remove › For warehouse | select | opens its options |
-| Request materials › ANTI-25L, options › Remove › CACL2-25L, Quantity | field | can be filled in |
-| Request materials › ANTI-25L, options › Remove › NAHCO3-25, Quantity | field | can be filled in |
-| Request materials › ANTI-25L, options › Remove › CACL2-25L, options | button | opens a menu |
-| Request materials › ANTI-25L, options › Remove › NAHCO3-25, options | button | opens a menu |
-| Request materials › ANTI-25L, options › Remove › Cancel | button | works, and closes |
-| Request materials › ANTI-25L, options › Remove › Request | button | says “Material Request sent to ERPNext” |
-| Request materials › CACL2-25L, options | button | opens a menu |
-| Request materials › CACL2-25L, options › Remove | menu item | opens a window |
-| Request materials › CACL2-25L, options › Remove › Needed by | select | opens a window |
-| Request materials › CACL2-25L, options › Remove › For warehouse | select | opens its options |
-| Request materials › CACL2-25L, options › Remove › ANTI-25L, Quantity | field | can be filled in |
-| Request materials › CACL2-25L, options › Remove › NAHCO3-25, Quantity | field | can be filled in |
-| Request materials › CACL2-25L, options › Remove › ANTI-25L, options | button | opens a menu |
-| Request materials › CACL2-25L, options › Remove › NAHCO3-25, options | button | opens a menu |
-| Request materials › CACL2-25L, options › Remove › Cancel | button | works, and closes |
-| Request materials › CACL2-25L, options › Remove › Request | button | says “Material Request sent to ERPNext” |
-| Request materials › NAHCO3-25, options | button | opens a menu |
-| Request materials › NAHCO3-25, options › Remove | menu item | opens a window |
-| Request materials › NAHCO3-25, options › Remove › Needed by | select | opens a window |
-| Request materials › NAHCO3-25, options › Remove › For warehouse | select | opens its options |
-| Request materials › NAHCO3-25, options › Remove › ANTI-25L, Quantity | field | can be filled in |
-| Request materials › NAHCO3-25, options › Remove › CACL2-25L, Quantity | field | can be filled in |
-| Request materials › NAHCO3-25, options › Remove › ANTI-25L, options | button | opens a menu |
-| Request materials › NAHCO3-25, options › Remove › CACL2-25L, options | button | opens a menu |
-| Request materials › NAHCO3-25, options › Remove › Cancel | button | works, and closes |
-| Request materials › NAHCO3-25, options › Remove › Request | button | says “Material Request sent to ERPNext” |
-| Request materials › Cancel | button | works, and closes |
-| Request materials › Request | button | says “Material Request sent to ERPNext” |
-| Edit layout | link | goes to `/plants/koyo-1/layout/koyo-1-utilities` |
-| AntiscalantDP-1, before RO38 L1.7 L/h22 h48 h2 d | row | goes to `/plants/koyo-1/resources/ANTI-25L` |
-| Mineral A, CaCl₂DP-3A46 L1.2 L/h38 h48 h4 drums  | row | goes to `/plants/koyo-1/resources/CACL2-25L` |
-| Mineral B, NaHCO₃DP-3B51 L1.2 L/h42 h48 h6 bags  | row | goes to `/plants/koyo-1/resources/NAHCO3-25` |
-| Mineral C, MgSO₄DP-3C60 L0.8 L/h3.1 days48 h5 ba | row | goes to `/plants/koyo-1/resources/MGSO4-25` |
-| Sachet film 320 mmFillers F1 to F1052 rolls34 a  | row | goes to `/plants/koyo-1/resources/FILM-320` |
-| Cartridge filter 5 µmCF-2019 days oldΔP 0.6 of 1 | row | goes to `/plants/koyo-1/resources/CART-5U` |
-| Cartridge filter 1 µmCF-3019 days oldΔP 0.3 of 1 | row | goes to `/plants/koyo-1/resources/CART-1U` |
-| UV lampUV-3016,920 h24 h a day87 days30 days1 sp | row | goes to `/plants/koyo-1/resources/UV-LAMP` |
-| DieselGen-1, tank DT-1560 L13.7 L/h41 h36 hNone | row | goes to `/plants/koyo-1/resources/DIESEL` |
-
-### Frappe Factory: A consumable: antiscalant
-
-`/plants/koyo-1/resources/ANTI-25L`, board `Resource`
-
-| Control | Kind | What it does |
-| --- | --- | --- |
-| Koyo 1 | link | goes to `/plants/koyo-1` |
-| Resources | link | goes to `/plants/koyo-1/resources` |
-| ANTI-25L | button | changes what is shown |
-| Open in ERPNext | button | says “Antiscalant opens in the app, not in this preview” |
-| Request | button | opens a window |
-| Request › Needed by | select | opens a window |
-| Request › Needed by › Sunday, 1 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Monday, 2 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Tuesday, 3 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Wednesday, 4 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Thursday, 5 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Friday, 6 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Saturday, 7 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Sunday, 8 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Monday, 9 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Tuesday, 10 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Wednesday, 11 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Thursday, 12 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Friday, 13 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Saturday, 14 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Sunday, 15 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Monday, 16 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Tuesday, 17 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Wednesday, 18 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Thursday, 19 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Friday, 20 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Saturday, 21 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Sunday, 22 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Monday, 23 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Tuesday, 24 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Wednesday, 25 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Thursday, 26 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Friday, 27 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Saturday, 28 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Sunday, 29 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Monday, 30 November 2026 | gridcell | works, and closes |
-| Request › Needed by › Tuesday, 1 December 2026 | gridcell | works, and closes |
-| Request › Needed by › Wednesday, 2 December 2026 | gridcell | works, and closes |
-| Request › Needed by › Thursday, 3 December 2026 | gridcell | works, and closes |
-| Request › Needed by › Friday, 4 December 2026 | gridcell | works, and closes |
-| Request › Needed by › Saturday, 5 December 2026 | gridcell | works, and closes |
-| Request › Needed by › Sunday, 6 December 2026 | gridcell | works, and closes |
-| Request › Needed by › Monday, 7 December 2026 | gridcell | works, and closes |
-| Request › Needed by › Tuesday, 8 December 2026 | gridcell | works, and closes |
-| Request › Needed by › Wednesday, 9 December 2026 | gridcell | works, and closes |
-| Request › Needed by › Thursday, 10 December 2026 | gridcell | works, and closes |
-| Request › Needed by › Friday, 11 December 2026 | gridcell | works, and closes |
-| Request › Needed by › Saturday, 12 December 2026 | gridcell | works, and closes |
-| Request › Needed by › cycle-calendar-view | button | opens its options |
-| Request › Needed by › cycle-calendar-view › Jan | button | works, and closes |
-| Request › Needed by › cycle-calendar-view › Feb | button | works, and closes |
-| Request › Needed by › cycle-calendar-view › Mar | button | works, and closes |
-| Request › Needed by › cycle-calendar-view › Apr | button | works, and closes |
-| Request › Needed by › previous | button | changes what is shown |
-| Request › Needed by › Today | button | works, and closes |
-| Request › Needed by › next | button | changes what is shown |
-| Request › For warehouse | select | opens its options: Koyo 1 Stores - KI; Koyo 1 WIP - KI; Koyo 1 Finished Goods - KI; Koyo 1 Scrap - KI |
-| Request › ANTI-25L, Quantity | field | can be filled in |
-| Request › ANTI-25L, options | button | opens a menu |
-| Request › ANTI-25L, options › Remove | menu item | opens a window |
-| Request › ANTI-25L, options › Remove › Needed by | select | opens a window |
-| Request › ANTI-25L, options › Remove › For warehouse | select | opens its options |
-| Request › ANTI-25L, options › Remove › Cancel | button | works, and closes |
-| Request › ANTI-25L, options › Remove › Request | button | says “Material Request sent to ERPNext” |
-| Request › Cancel | button | works, and closes |
-| Request › Request | button | says “Material Request sent to ERPNext” |
-| Log a refill | button | opens a window |
-| Log a refill › Amount | field | can be filled in |
-| Log a refill › Batch | field | can be filled in |
-| Log a refill › Note | field | can be filled in |
-| Log a refill › Cancel | button | works, and closes |
-| Log a refill › Log refill | button | says “Refill logged. ERPNext has the stock entry” |
-| Stock | button | changes what is shown |
-| In ERPNext | button | changes what is shown |
-| Stock | tab | is the one shown |
-| Refills | tab | changes what is shown |
-| Activity | tab | changes what is shown |
-
-## Trends
-
-### Frappe Factory: Trends, Koyo 1
-
-`/plants/koyo-1/trends`, board `Trends`
-
-| Control | Kind | What it does |
-| --- | --- | --- |
-| Koyo 1 | link | goes to `/plants/koyo-1` |
-| Trends | button | changes what is shown |
-| Export CSV | button | says “trends-koyo-1-8h.csv: the rows shown. The file downloads in the app.” |
-| 1 h | choice | changes what is shown |
-| 8 h | choice | changes what is shown |
-| 24 h | choice | changes what is shown |
-| 7 days | choice | changes what is shown |
-| 30 days | choice | changes what is shown |
-| Tags | button | opens its options |
-| Tags › Select tags | select | searches the options, which are open |
-| Tags › Grid loadEM-1.KW | option | changes what is shown |
-| Tags › Generator loadGEN-1.KW | option | changes what is shown |
-| Tags › Diesel day tankLT-901.LVL | option | changes what is shown |
-| Lead and polishing | button | opens a menu |
-| Lead and polishing › Lead and polishing | menu item | works, and closes |
-| Lead and polishing › RO health | menu item | works, and closes |
-| Show events | switch | changes what is shown |
-| LeadAT-401.LEADµg/L2.11.41.849.1 | row | goes to `/plants/koyo-1/tags/AT-401.LEAD` |
-| T4 verification levelLT-401.LVL%0061.969.2 | row | goes to `/plants/koyo-1/tags/LT-401.LVL` |
-| T5 quarantine levelLT-501.LVL%465.77.646 | row | goes to `/plants/koyo-1/tags/LT-501.LVL` |
-
-## Shift handover
-
-### Frappe Factory: Shift handover, draft
-
-`/plants/koyo-1/handover`, board `Handover`
-
-| Control | Kind | What it does |
-| --- | --- | --- |
-| Koyo 1 | link | goes to `/plants/koyo-1` |
-| Shift handovers | link | goes to `/plants/koyo-1/handovers/view` |
-| Morning to afternoon | button | is the one shown |
-| Submit handover | button | says “Handover submitted. Bola N. is told” |
-| Details | button | changes what is shown |
-| RUN-0412 | link | goes to `/plants/koyo-1/production/RUN-0412` |
-| Crew | button | changes what is shown |
-| Last handover | button | changes what is shown |
-| Shift | tab | is the one shown |
-| Handed over | tab | changes what is shown |
-| Checks | tab | changes what is shown |
-| Activity | tab | changes what is shown |
-| TRIP-0007 is still openLead interlock at 08:14,  | row | goes to `/plants/koyo-1/trips/TRIP-0007` |
-| 3 stops have no reasonAll fillers at 07:40, F7 a | row | goes to `/plants/koyo-1/downtime/view?state=Needs+a+reason` |
-| Antiscalant 22 h, diesel 41 hMR-0193 is raised f | row | goes to `/plants/koyo-1/resources` |
-| Safety and quality | field | can be filled in |
-| Anything else | field | can be filled in |
-
-### Frappe Factory: Shift handovers / List
-
-`/plants/koyo-1/handovers`, board `HandoverHistory`
-
-| Control | Kind | What it does |
-| --- | --- | --- |
-| Koyo 1 | link | goes to `/plants/koyo-1` |
-| Shift handovers | link | is the one shown |
-| List | button | opens a menu |
-| List › List | menu item | goes to `/plants/koyo-1/handovers/view/list` |
-| List › Kanban | menu item | goes to `/plants/koyo-1/handovers/view/kanban` |
-| Handover | field | can be filled in |
-| From | field | can be filled in |
-| Status | select | opens its options: Any status; Draft; Submitted; Signed; Signed late |
-| Refresh | button | reads the records again |
-| Filter | button | opens a window |
-| Filter › Add filter | button | changes what is shown |
-| Shift change (one of 2) | button | opens a window |
-| Shift change › Sort by | select | opens its options: Handover |
-| Columns | button | opens a window |
-| Columns › Shift change | tick box | changes what is shown |
-| Columns › From | tick box | changes what is shown |
-| Columns › To | tick box | changes what is shown |
-| Columns › Open items | tick box | changes what is shown |
-| Columns › Status | tick box | changes what is shown |
-| Columns › Signed | tick box | changes what is shown |
-| Columns › Reset columns | button | changes what is shown |
-| More | button | opens a menu |
-| More › Export | menu item | says “handovers.csv: the rows shown. The file downloads in the app.” |
+| More › Export | menu item | says “shifts.csv: the rows shown. The file downloads in the app.” |
 | no name (one of 21) | tick box | changes what is shown |
-| Handover | button | changes what is shown |
-| From | button | changes what is shown |
-| To | button | changes what is shown |
-| Open items | button | changes what is shown |
+| Employee | button | changes what is shown |
+| Plant | button | changes what is shown |
+| Position | button | changes what is shown |
+| Shift type | button | changes what is shown |
+| Start date | button | changes what is shown |
+| End date | button | changes what is shown |
 | Status | button | changes what is shown |
-| Signed | button | changes what is shown |
-| Morning to afternoonin 5 hMMusa A.BBola N.6Draft | link | goes to `/plants/koyo-1/handover/HO-412` |
-| Night to morning3 h agoIIbrahim K.MMusa A.3Signe | link | goes to `/plants/koyo-1/handover/HO-411` |
-| Afternoon to nightyesterdayBBola N.IIbrahim K.1S | link | goes to `/plants/koyo-1/handover/HO-410` |
-| Morning to afternoonyesterdayMMusa A.BBola N.4Si | link | goes to `/plants/koyo-1/handover/HO-409` |
-| Night to morningyesterdayIIbrahim K.MMusa A.2Sig | link | goes to `/plants/koyo-1/handover/HO-408` |
-| Afternoon to night2 days agoBBola N.IIbrahim K.0 | link | goes to `/plants/koyo-1/handover/HO-407` |
-| Morning to afternoon2 days agoMMusa A.BBola N.3S | link | goes to `/plants/koyo-1/handover/HO-406` |
-| Night to morning2 days agoIIbrahim K.MMusa A.1Si | link | goes to `/plants/koyo-1/handover/HO-405` |
-| Afternoon to night3 days agoBBola N.IIbrahim K.4 | link | goes to `/plants/koyo-1/handover/HO-404` |
-| Morning to afternoon3 days agoMMusa A.BBola N.2S | link | goes to `/plants/koyo-1/handover/HO-403` |
-| Night to morning3 days agoIIbrahim K.MMusa A.0Si | link | goes to `/plants/koyo-1/handover/HO-402` |
-| Afternoon to night4 days agoBBola N.IIbrahim K.3 | link | goes to `/plants/koyo-1/handover/HO-401` |
-| Morning to afternoon4 days agoMMusa A.BBola N.1S | link | goes to `/plants/koyo-1/handover/HO-400` |
-| Night to morning4 days agoIIbrahim K.MMusa A.4Si | link | goes to `/plants/koyo-1/handover/HO-399` |
-| Afternoon to night5 days agoBBola N.IIbrahim K.2 | link | goes to `/plants/koyo-1/handover/HO-398` |
-| Morning to afternoon5 days agoMMusa A.BBola N.0S | link | goes to `/plants/koyo-1/handover/HO-397` |
-| Night to morning5 days agoIIbrahim K.MMusa A.3Si | link | goes to `/plants/koyo-1/handover/HO-396` |
-| Afternoon to night6 days agoBBola N.IIbrahim K.1 | link | goes to `/plants/koyo-1/handover/HO-395` |
-| Morning to afternoon6 days agoMMusa A.BBola N.4S | link | goes to `/plants/koyo-1/handover/HO-394` |
-| Night to morning6 days agoIIbrahim K.MMusa A.2Si | link | goes to `/plants/koyo-1/handover/HO-393` |
+| BBola N.Koyo 1Shift supervisorAfternoon6 days ag | link | goes to `/shift-assignments/HR-SHA-26-11-00451` |
+| YYusuf B.Koyo 1Filling operatorAfternoon6 days a | link | goes to `/shift-assignments/HR-SHA-26-11-00450` |
+| FFunmi T.Koyo 1Quality engineerAfternoon6 days a | link | goes to `/shift-assignments/HR-SHA-26-11-00449` |
+| DDele O.Koyo 1Electrical engineerAfternoon6 days | link | goes to `/shift-assignments/HR-SHA-26-11-00448` |
+| SSeun F.Oil millShift supervisorAfternoon6 days  | link | goes to `/shift-assignments/HR-SHA-26-11-00381` |
+| FFemi A.Oil millPlant engineerAfternoon6 days ag | link | goes to `/shift-assignments/HR-SHA-26-11-00380` |
+| DDanladi M.Oil millBottling operatorAfternoon6 d | link | goes to `/shift-assignments/HR-SHA-26-11-00379` |
+| EEfe M.Plant BShift supervisorAfternoon6 days ag | link | goes to `/shift-assignments/HR-SHA-26-11-00326` |
+| JJoy K.Plant BFiller operatorAfternoon6 days ago | link | goes to `/shift-assignments/HR-SHA-26-11-00325` |
+| LLanre S.Plant DShift supervisorAfternoon6 days  | link | goes to `/shift-assignments/HR-SHA-26-11-00282` |
+| MMary T.Plant DFilling operatorAfternoon6 days a | link | goes to `/shift-assignments/HR-SHA-26-11-00281` |
+| RRuth K.Poultry farmFarm supervisorAfternoon6 da | link | goes to `/shift-assignments/HR-SHA-26-11-00236` |
+| MMusa D.Poultry farmHouse attendantAfternoon6 da | link | goes to `/shift-assignments/HR-SHA-26-11-00235` |
+| GGarba Y.Rice millShift supervisorAfternoon6 day | link | goes to `/shift-assignments/FSA-0036` |
+| HHadiza W.Rice millMill operatorAfternoon6 days  | link | goes to `/shift-assignments/FSA-0035` |
+| MMusa A.Koyo 1Shift supervisorMorning6 days agot | link | goes to `/shift-assignments/HR-SHA-26-11-00456` |
+| KKemi E.Koyo 1Filling operatorMorning6 days agot | link | goes to `/shift-assignments/HR-SHA-26-11-00455` |
+| SSani I.Koyo 1Filling operatorMorning6 days agot | link | goes to `/shift-assignments/HR-SHA-26-11-00454` |
+| GGrace O.Koyo 1Quality engineerMorning6 days ago | link | goes to `/shift-assignments/HR-SHA-26-11-00453` |
+| IIbrahim K.Koyo 1Plant engineerMorning6 days ago | link | goes to `/shift-assignments/HR-SHA-26-11-00452` |
 | 20 | choice | is the one shown |
 | 50 | choice | changes what is shown |
 | 100 | choice | changes what is shown |
 | Load More | button | changes what is shown |
 
+### Frappe Factory: Shift assignments / Gantt, Koyo 1 in the filter
+
+`/shift-assignments/view/gantt`, board `ShiftsGantt`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Shift assignments | link | goes to `/shift-assignments/view` |
+| Gantt | button | opens a menu |
+| Gantt › List | menu item | goes to `/shift-assignments/view/list` |
+| Gantt › Gantt | menu item | goes to `/shift-assignments/view/gantt` |
+| Gantt › Save this view | menu item | opens a window |
+| Gantt › Save this view › Name | field | can be filled in |
+| Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
+| Shift type | select | opens its options: Any shift type; Morning; Afternoon; Night |
+| Employee | field | can be filled in |
+| Status | select | opens its options: Any status; Active; Inactive |
+| Start date | button | opens a window |
+| Start date › Sort by | select | opens its options: Employee |
+| Today | button | scrolls to now, which was on screen |
+| Scale | select | changes the scale of the time line |
+
+### Frappe Factory: A shift assignment, with the runs of that shift
+
+`/shift-assignments/HR-SHA-26-11-00456`, board `ShiftAssignment`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Shift assignments | link | goes to `/shift-assignments/view` |
+| HR-SHA-26-11-00456 | button | is the one shown |
+| Open in HRMS | button | says “HR-SHA-26-11-00456 opens in the app, not in this preview” |
+| Details | button | changes what is shown |
+| Koyo 1 | link | goes to `/plants/koyo-1` |
+| Production runs | tab | is the one shown |
+| Activity | tab | changes what is shown |
+| RUN-0412Pure water, 50 cl sachet1,743 bagsStoppe | row | goes to `/production/RUN-0412` |
+| RUN-0409Pure water, 50 cl sachet5,746 bagsComple | row | goes to `/production/RUN-0409` |
+| RUN-0395Pure water, 50 cl sachet5,328 bagsComple | row | goes to `/production/RUN-0395` |
+| RUN-0392Pure water, 50 cl sachet5,544 bagsComple | row | goes to `/production/RUN-0392` |
+
+### Frappe Factory: Shift types, read from HRMS
+
+`/settings`, board `ShiftTypes`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| General | tab | changes what is shown |
+| Shift types | tab | is the one shown |
+| Users | tab | changes what is shown |
+| Roles and levels | tab | changes what is shown |
+| Process templates | tab | changes what is shown |
+| Hold templates | tab | changes what is shown |
+| ERPNext | tab | changes what is shown |
+| API and webhooks | tab | changes what is shown |
+| WhatsApp | tab | changes what is shown |
+| ThingsBoard | tab | changes what is shown |
+| Open in HRMS | button | says “Open in HRMS opens in the app, not in this preview” |
+| Close | button | works, and closes |
+
+### Frappe Factory: Koyo 1 settings: its shift location and shifts
+
+`/plants/koyo-1/settings`, board `ShiftPlant`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Plant page | tab | changes what is shown |
+| Units | tab | changes what is shown |
+| Reading units | tab | changes what is shown |
+| Positions | tab | changes what is shown |
+| Checks and records | tab | changes what is shown |
+| People | tab | changes what is shown |
+| Shifts | tab | is the one shown |
+| Reject reasons | tab | changes what is shown |
+| Downtime reasons | tab | changes what is shown |
+| Alarm definitions | tab | changes what is shown |
+| Notifications | tab | changes what is shown |
+| WhatsApp | tab | changes what is shown |
+| Connector | tab | changes what is shown |
+| Data retention | tab | changes what is shown |
+| Open in HRMS | button | says “Open in HRMS opens in the app, not in this preview” |
+| Close | button | works, and closes |
+| Shift location | select | opens its options: Koyo 1 |
+| Shift location › Koyo 1 › Plant page | tab | changes what is shown |
+| Shift location › Koyo 1 › Units | tab | changes what is shown |
+| Shift location › Koyo 1 › Reading units | tab | changes what is shown |
+| Shift location › Koyo 1 › Positions | tab | changes what is shown |
+| Shift location › Koyo 1 › Checks and records | tab | changes what is shown |
+| Shift location › Koyo 1 › People | tab | changes what is shown |
+| Shift location › Koyo 1 › Shifts | tab | changes what is shown |
+| Shift location › Koyo 1 › Reject reasons | tab | changes what is shown |
+| Shift location › Koyo 1 › Downtime reasons | tab | changes what is shown |
+| Shift location › Koyo 1 › Alarm definitions | tab | changes what is shown |
+| Shift location › Koyo 1 › Notifications | tab | changes what is shown |
+| Shift location › Koyo 1 › WhatsApp | tab | changes what is shown |
+| Shift location › Koyo 1 › Connector | tab | changes what is shown |
+| Shift location › Koyo 1 › Data retention | tab | changes what is shown |
+| Shift location › Koyo 1 › Shift location | select | opens its options: Koyo 1; Oil mill; Plant B; Rice mill; Poultry farm; Plant D |
+| Shift location › Koyo 1 › Morning, Works (one of 3) | switch | changes what is shown |
+| Shift location › Koyo 1 › Open in HRMS | button | says “Open in HRMS opens in the app, not in this preview” |
+| Shift location › Oil mill | option | opens a window |
+| Shift location › Oil mill › Plant page | tab | changes what is shown |
+| Shift location › Oil mill › Units | tab | changes what is shown |
+| Shift location › Oil mill › Reading units | tab | changes what is shown |
+| Shift location › Oil mill › Positions | tab | changes what is shown |
+| Shift location › Oil mill › Checks and records | tab | changes what is shown |
+| Shift location › Oil mill › People | tab | changes what is shown |
+| Shift location › Oil mill › Shifts | tab | changes what is shown |
+| Shift location › Oil mill › Reject reasons | tab | changes what is shown |
+| Shift location › Oil mill › Downtime reasons | tab | changes what is shown |
+| Shift location › Oil mill › Alarm definitions | tab | changes what is shown |
+| Shift location › Oil mill › Notifications | tab | changes what is shown |
+| Shift location › Oil mill › WhatsApp | tab | changes what is shown |
+| Shift location › Oil mill › Connector | tab | changes what is shown |
+| Shift location › Oil mill › Data retention | tab | changes what is shown |
+| Shift location › Oil mill › Shift location | select | opens its options: Koyo 1; Oil mill; Plant B; Rice mill; Poultry farm; Plant D |
+| Shift location › Oil mill › Morning, Works (one of 3) | switch | changes what is shown |
+| Shift location › Oil mill › Open in HRMS | button | says “Open in HRMS opens in the app, not in this preview” |
+| Shift location › Plant B | option | opens a window |
+| Shift location › Plant B › Plant page | tab | changes what is shown |
+| Shift location › Plant B › Units | tab | changes what is shown |
+| Shift location › Plant B › Reading units | tab | changes what is shown |
+| Shift location › Plant B › Positions | tab | changes what is shown |
+| Shift location › Plant B › Checks and records | tab | changes what is shown |
+| Shift location › Plant B › People | tab | changes what is shown |
+| Shift location › Plant B › Shifts | tab | changes what is shown |
+| Shift location › Plant B › Reject reasons | tab | changes what is shown |
+| Shift location › Plant B › Downtime reasons | tab | changes what is shown |
+| Shift location › Plant B › Alarm definitions | tab | changes what is shown |
+| Shift location › Plant B › Notifications | tab | changes what is shown |
+| Shift location › Plant B › WhatsApp | tab | changes what is shown |
+| Shift location › Plant B › Connector | tab | changes what is shown |
+| Shift location › Plant B › Data retention | tab | changes what is shown |
+| Shift location › Plant B › Shift location | select | opens its options: Koyo 1; Oil mill; Plant B; Rice mill; Poultry farm; Plant D |
+| Shift location › Plant B › Morning, Works (one of 3) | switch | changes what is shown |
+| Shift location › Plant B › Open in HRMS | button | says “Open in HRMS opens in the app, not in this preview” |
+| Shift location › Rice mill | option | opens a window |
+| Shift location › Rice mill › Plant page | tab | changes what is shown |
+| Shift location › Rice mill › Units | tab | changes what is shown |
+| Shift location › Rice mill › Reading units | tab | changes what is shown |
+| Shift location › Rice mill › Positions | tab | changes what is shown |
+| Shift location › Rice mill › Checks and records | tab | changes what is shown |
+| Shift location › Rice mill › People | tab | changes what is shown |
+| Shift location › Rice mill › Shifts | tab | changes what is shown |
+| Shift location › Rice mill › Reject reasons | tab | changes what is shown |
+| Shift location › Rice mill › Downtime reasons | tab | changes what is shown |
+| Shift location › Rice mill › Alarm definitions | tab | changes what is shown |
+| Shift location › Rice mill › Notifications | tab | changes what is shown |
+| Shift location › Rice mill › WhatsApp | tab | changes what is shown |
+| Shift location › Rice mill › Connector | tab | changes what is shown |
+| Shift location › Rice mill › Data retention | tab | changes what is shown |
+| Shift location › Rice mill › Shift location | select | opens its options: Koyo 1; Oil mill; Plant B; Rice mill; Poultry farm; Plant D |
+| Shift location › Rice mill › Morning, Works (one of 3) | switch | changes what is shown |
+| Shift location › Rice mill › Open in HRMS | button | says “Open in HRMS opens in the app, not in this preview” |
+| Shift location › Poultry farm | option | opens a window |
+| Shift location › Poultry farm › Plant page | tab | changes what is shown |
+| Shift location › Poultry farm › Units | tab | changes what is shown |
+| Shift location › Poultry farm › Reading units | tab | changes what is shown |
+| Shift location › Poultry farm › Positions | tab | changes what is shown |
+| Shift location › Poultry farm › Checks and records | tab | changes what is shown |
+| Shift location › Poultry farm › People | tab | changes what is shown |
+| Shift location › Poultry farm › Shifts | tab | changes what is shown |
+| Shift location › Poultry farm › Reject reasons | tab | changes what is shown |
+| Shift location › Poultry farm › Downtime reasons | tab | changes what is shown |
+| Shift location › Poultry farm › Alarm definitions | tab | changes what is shown |
+| Shift location › Poultry farm › Notifications | tab | changes what is shown |
+| Shift location › Poultry farm › WhatsApp | tab | changes what is shown |
+| Shift location › Poultry farm › Connector | tab | changes what is shown |
+| Shift location › Poultry farm › Data retention | tab | changes what is shown |
+| Shift location › Poultry farm › Shift location | select | opens its options: Koyo 1; Oil mill; Plant B; Rice mill; Poultry farm; Plant D |
+| Shift location › Poultry farm › Morning, Works (one of 3) | switch | changes what is shown |
+| Shift location › Poultry farm › Open in HRMS | button | says “Open in HRMS opens in the app, not in this preview” |
+| Shift location › Plant D | option | opens a window |
+| Shift location › Plant D › Plant page | tab | changes what is shown |
+| Shift location › Plant D › Units | tab | changes what is shown |
+| Shift location › Plant D › Reading units | tab | changes what is shown |
+| Shift location › Plant D › Positions | tab | changes what is shown |
+| Shift location › Plant D › Checks and records | tab | changes what is shown |
+| Shift location › Plant D › People | tab | changes what is shown |
+| Shift location › Plant D › Shifts | tab | changes what is shown |
+| Shift location › Plant D › Reject reasons | tab | changes what is shown |
+| Shift location › Plant D › Downtime reasons | tab | changes what is shown |
+| Shift location › Plant D › Alarm definitions | tab | changes what is shown |
+| Shift location › Plant D › Notifications | tab | changes what is shown |
+| Shift location › Plant D › WhatsApp | tab | changes what is shown |
+| Shift location › Plant D › Connector | tab | changes what is shown |
+| Shift location › Plant D › Data retention | tab | changes what is shown |
+| Shift location › Plant D › Shift location | select | opens its options: Koyo 1; Oil mill; Plant B; Rice mill; Poultry farm; Plant D |
+| Shift location › Plant D › Morning, Works (one of 3) | switch | changes what is shown |
+| Shift location › Plant D › Open in HRMS | button | says “Open in HRMS opens in the app, not in this preview” |
+| Morning, Works (one of 3) | switch | changes what is shown |
+
+### Frappe Factory: Without HRMS: Shift assignments, with New shift assignment
+
+`/shift-assignments`, board `AloneShifts`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Shift assignments | link | is the one shown |
+| List | button | opens a menu |
+| List › List | menu item | goes to `/shift-assignments/view/list` |
+| List › Gantt | menu item | goes to `/shift-assignments/view/gantt` |
+| New shift assignment | button | opens a window |
+| New shift assignment › Person | select | opens its options: Ladi M.; Danjuma K.; Sule M.; Aminu S. |
+| New shift assignment › Shift type | select | opens its options: Morning; Afternoon; Night |
+| New shift assignment › Start date | select | opens a window |
+| New shift assignment › Start date › Sunday, 1 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Monday, 2 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Tuesday, 3 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Wednesday, 4 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Thursday, 5 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Friday, 6 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Saturday, 7 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Sunday, 8 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Monday, 9 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Tuesday, 10 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Wednesday, 11 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Thursday, 12 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Friday, 13 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Saturday, 14 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Sunday, 15 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Monday, 16 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Tuesday, 17 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Wednesday, 18 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Thursday, 19 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Friday, 20 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Saturday, 21 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Sunday, 22 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Monday, 23 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Tuesday, 24 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Wednesday, 25 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Thursday, 26 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Friday, 27 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Saturday, 28 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Sunday, 29 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Monday, 30 November 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Tuesday, 1 December 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Wednesday, 2 December 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Thursday, 3 December 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Friday, 4 December 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Saturday, 5 December 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Sunday, 6 December 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Monday, 7 December 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Tuesday, 8 December 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Wednesday, 9 December 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Thursday, 10 December 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Friday, 11 December 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › Saturday, 12 December 2026 | gridcell | works, and closes |
+| New shift assignment › Start date › cycle-calendar-view | button | opens its options |
+| New shift assignment › Start date › cycle-calendar-view › Jan | button | works, and closes |
+| New shift assignment › Start date › cycle-calendar-view › Feb | button | works, and closes |
+| New shift assignment › Start date › cycle-calendar-view › Mar | button | works, and closes |
+| New shift assignment › Start date › cycle-calendar-view › Apr | button | works, and closes |
+| New shift assignment › Start date › previous | button | changes what is shown |
+| New shift assignment › Start date › Today | button | works, and closes |
+| New shift assignment › Start date › next | button | changes what is shown |
+| New shift assignment › End date | select | opens a window |
+| New shift assignment › End date › Sunday, 29 November 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Monday, 30 November 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Tuesday, 1 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Wednesday, 2 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Thursday, 3 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Friday, 4 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Saturday, 5 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Sunday, 6 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Monday, 7 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Tuesday, 8 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Wednesday, 9 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Thursday, 10 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Friday, 11 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Saturday, 12 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Sunday, 13 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Monday, 14 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Tuesday, 15 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Wednesday, 16 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Thursday, 17 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Friday, 18 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Saturday, 19 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Sunday, 20 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Monday, 21 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Tuesday, 22 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Wednesday, 23 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Thursday, 24 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Friday, 25 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Saturday, 26 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Sunday, 27 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Monday, 28 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Tuesday, 29 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Wednesday, 30 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Thursday, 31 December 2026 | gridcell | works, and closes |
+| New shift assignment › End date › Friday, 1 January 2027 | gridcell | works, and closes |
+| New shift assignment › End date › Saturday, 2 January 2027 (Today) | gridcell | works, and closes |
+| New shift assignment › End date › Sunday, 3 January 2027 | gridcell | works, and closes |
+| New shift assignment › End date › Monday, 4 January 2027 | gridcell | works, and closes |
+| New shift assignment › End date › Tuesday, 5 January 2027 | gridcell | works, and closes |
+| New shift assignment › End date › Wednesday, 6 January 2027 | gridcell | works, and closes |
+| New shift assignment › End date › Thursday, 7 January 2027 | gridcell | works, and closes |
+| New shift assignment › End date › Friday, 8 January 2027 | gridcell | works, and closes |
+| New shift assignment › End date › Saturday, 9 January 2027 | gridcell | works, and closes |
+| New shift assignment › End date › cycle-calendar-view | button | opens its options |
+| New shift assignment › End date › cycle-calendar-view › Jan | button | works, and closes |
+| New shift assignment › End date › cycle-calendar-view › Feb | button | works, and closes |
+| New shift assignment › End date › cycle-calendar-view › Mar | button | works, and closes |
+| New shift assignment › End date › cycle-calendar-view › Apr | button | works, and closes |
+| New shift assignment › End date › previous | button | changes what is shown |
+| New shift assignment › End date › Today | button | works, and closes |
+| New shift assignment › End date › next | button | changes what is shown |
+| New shift assignment › Cancel | button | works, and closes |
+| New shift assignment › Create | button | goes to `/shift-assignments/FSA-0049` |
+| Shift type | select | opens its options: Any shift type; Morning; Afternoon; Night |
+| Employee | field | can be filled in |
+| Status | select | opens its options: Any status; Active; Inactive |
+| Refresh | button | reads the records again |
+| Filter | button | opens a window |
+| Filter › Field | select | opens its options: Employee |
+| Filter › Field › Employee › Field | select | opens its options |
+| Filter › Field › Employee › Condition | select | opens its options |
+| Filter › Field › Employee › Value | field | can be filled in |
+| Filter › Field › Employee › Remove filter | button | changes what is shown |
+| Filter › Field › Employee › Add filter | button | changes what is shown |
+| Filter › Field › Employee › Clear all | button | changes what is shown |
+| Filter › Condition | select | opens its options: is on or after |
+| Filter › Condition › is on or after › Field | select | opens its options |
+| Filter › Condition › is on or after › Condition | select | opens its options |
+| Filter › Condition › is on or after › Value | field | can be filled in |
+| Filter › Condition › is on or after › Remove filter | button | changes what is shown |
+| Filter › Condition › is on or after › Add filter | button | changes what is shown |
+| Filter › Condition › is on or after › Clear all | button | changes what is shown |
+| Filter › Value | field | can be filled in |
+| Filter › Remove filter | button | changes what is shown |
+| Filter › Add filter | button | changes what is shown |
+| Filter › Clear all | button | changes what is shown |
+| Clear filters | button | changes what is shown |
+| Sort | button | opens a window |
+| Sort › Sort by (one of 2) | select | opens its options: Employee |
+| Sort › Sort by › Employee › Sort by (one of 2) | select | opens its options |
+| Sort › Sort by › Employee › Ascending (one of 2) | button | changes what is shown |
+| Sort › Sort by › Employee › Remove sort (one of 2) | button | changes what is shown |
+| Sort › Sort by › Employee › Add sort | button | changes what is shown |
+| Sort › Sort by › Employee › Clear sort | button | changes what is shown |
+| Sort › Ascending (one of 2) | button | changes what is shown |
+| Sort › Remove sort (one of 2) | button | changes what is shown |
+| Sort › Add sort | button | changes what is shown |
+| Sort › Clear sort | button | changes what is shown |
+| Columns | button | opens a window |
+| Columns › Position | tick box | changes what is shown |
+| Columns › Shift type | tick box | changes what is shown |
+| Columns › Start date | tick box | changes what is shown |
+| Columns › End date | tick box | changes what is shown |
+| Columns › Status | tick box | changes what is shown |
+| Columns › ID | tick box | changes what is shown |
+| Columns › Reset columns | button | changes what is shown |
+| More | button | opens a menu |
+| More › Export | menu item | says “shifts.csv: the rows shown. The file downloads in the app.” |
+| no name (one of 17) | tick box | changes what is shown |
+| Employee | button | changes what is shown |
+| Position | button | changes what is shown |
+| Shift type | button | changes what is shown |
+| Start date | button | changes what is shown |
+| End date | button | changes what is shown |
+| Status | button | changes what is shown |
+| GGarba Y.Shift supervisorAfternoon6 days agotoda | link | goes to `/shift-assignments/FSA-0036` |
+| HHadiza W.Mill operatorAfternoon6 days agotodayA | link | goes to `/shift-assignments/FSA-0035` |
+| LLadi M.Shift supervisorMorning6 days agotodayAc | link | goes to `/shift-assignments/FSA-0040` |
+| DDanjuma K.Mill operatorMorning6 days agotodayAc | link | goes to `/shift-assignments/FSA-0039` |
+| SSule M.Plant engineerMorning6 days agotodayActi | link | goes to `/shift-assignments/FSA-0038` |
+| AAminu S.Quality engineerMorning6 days agotodayA | link | goes to `/shift-assignments/FSA-0037` |
+| BBello R.Shift supervisorNight6 days agotodayAct | link | goes to `/shift-assignments/FSA-0034` |
+| YYakubu A.Mill operatorNight6 days agotodayActiv | link | goes to `/shift-assignments/FSA-0033` |
+| BBello R.Shift supervisorAfternoontomorrow29 Nov | link | goes to `/shift-assignments/FSA-0042` |
+| YYakubu A.Mill operatorAfternoontomorrow29 NovAc | link | goes to `/shift-assignments/FSA-0041` |
+| GGarba Y.Shift supervisorMorningtomorrow29 NovAc | link | goes to `/shift-assignments/FSA-0044` |
+| HHadiza W.Mill operatorMorningtomorrow29 NovActi | link | goes to `/shift-assignments/FSA-0043` |
+| LLadi M.Shift supervisorNighttomorrow29 NovActiv | link | goes to `/shift-assignments/FSA-0048` |
+| DDanjuma K.Mill operatorNighttomorrow29 NovActiv | link | goes to `/shift-assignments/FSA-0047` |
+| SSule M.Plant engineerNighttomorrow29 NovActive | link | goes to `/shift-assignments/FSA-0046` |
+| AAminu S.Quality engineerNighttomorrow29 NovActi | link | goes to `/shift-assignments/FSA-0045` |
+| 20 | choice | is the one shown |
+| 50 | choice | changes what is shown |
+| 100 | choice | changes what is shown |
+
 ## Devices, tags, interlocks, positions, symbols
 
 ### Frappe Factory: Devices / List
 
-`/plants/koyo-1/devices`, board `Devices`
+`/devices`, board `Devices`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Koyo 1 | link | goes to `/plants/koyo-1` |
-| Devices | link | is the one shown |
+| Devices | link | goes to `/devices/view` |
 | List | button | opens a menu |
-| List › List | menu item | goes to `/plants/koyo-1/devices/view/list` |
-| List › Kanban | menu item | goes to `/plants/koyo-1/devices/view/kanban` |
+| List › List | menu item | goes to `/devices/view/list` |
+| List › Kanban | menu item | goes to `/devices/view/kanban` |
 | Add device | button | opens a window |
+| Add device › Plant | select | opens its options: Koyo 1; Oil mill; Plant B; Rice mill; Poultry farm; Plant D |
 | Add device › Asset | select | opens its options: Filler 11ACC-ASS-2025-00049, Filling hall - Koyo 1; Fill pump driveACC-ASS-2025-00051, Treatment room - Koyo 1 |
 | Add device › Code | field | can be filled in |
 | Add device › Part of | select | opens its options: Nothing; BH-1; T1; P-101 |
@@ -2949,97 +4474,54 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Add device › Edge device | select | opens its options: Nothing, it has no signal; F11Filler 11; LT-902Second diesel tank level; AC-1Air compressor |
 | Add device › Show popup (one of 3) | button | opens its options: Filler 11ACC-ASS-2025-00049, Filling hall - Koyo 1; Fill pump driveACC-ASS-2025-00051, Treatment room - Koyo 1 |
 | Add device › Cancel | button | works, and closes |
+| Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
 | Asset | field | can be filled in |
-| Code | field | can be filled in |
-| Location | field | can be filled in |
+| Area | select | opens its options: Any area; Treatment; Bottling |
 | Status | select | opens its options: Any status; No data; Not linked; Reporting; Not read; Ignored |
 | Refresh | button | reads the records again |
 | Filter | button | opens a window |
-| Filter › Field | select | opens its options: Asset |
-| Filter › Field › Asset › Field | select | opens its options |
-| Filter › Field › Asset › Condition | select | opens its options |
-| Filter › Field › Asset › Value | field | can be filled in |
-| Filter › Field › Asset › Remove filter | button | changes what is shown |
-| Filter › Field › Asset › Add filter | button | changes what is shown |
-| Filter › Field › Asset › Clear all | button | changes what is shown |
-| Filter › Field › Code | option | gone after another change |
-| Filter › Field › Location | option | gone after another change |
-| Filter › Field › Read from | option | gone after another change |
-| Filter › Condition | select | opens its options: is |
-| Filter › Condition › is › Field | select | opens its options |
-| Filter › Condition › is › Condition | select | opens its options |
-| Filter › Condition › is › Value | select | opens its options |
-| Filter › Condition › is › Remove filter | button | changes what is shown |
-| Filter › Condition › is › Add filter | button | changes what is shown |
-| Filter › Condition › is › Clear all | button | changes what is shown |
-| Filter › Condition › is not | option | gone after another change |
-| Filter › Condition › is set | option | gone after another change |
-| Filter › Condition › is not set | option | gone after another change |
-| Filter › Value | select | opens its options: No data |
-| Filter › Value › No data › Field | select | opens its options |
-| Filter › Value › No data › Condition | select | opens its options |
-| Filter › Value › No data › Value | select | opens its options |
-| Filter › Value › No data › Remove filter | button | changes what is shown |
-| Filter › Value › No data › Add filter | button | changes what is shown |
-| Filter › Value › No data › Clear all | button | changes what is shown |
-| Filter › Value › Not linked | option | gone after another change |
-| Filter › Value › Reporting | option | gone after another change |
-| Filter › Value › Not read | option | gone after another change |
-| Filter › Value › Ignored | option | gone after another change |
-| Filter › Remove filter | button | changes what is shown |
 | Filter › Add filter | button | changes what is shown |
-| Filter › Clear all | button | changes what is shown |
-| Clear filters | button | changes what is shown |
 | Status (one of 2) | button | opens a window |
-| Status › Sort by | select | opens its options: Code; Location; Read from; Edge device |
-| Status › Ascending | button | changes what is shown |
-| Status › Remove sort | button | changes what is shown |
-| Status › Add sort | button | changes what is shown |
-| Status › Clear sort | button | changes what is shown |
+| Status › Sort by | select | opens its options: Plant |
 | Columns | button | opens a window |
-| Columns › Code | tick box | changes what is shown |
-| Columns › Location | tick box | changes what is shown |
-| Columns › Read from | tick box | changes what is shown |
-| Columns › Edge device | tick box | changes what is shown |
-| Columns › Tags | tick box | changes what is shown |
-| Columns › Status | tick box | changes what is shown |
-| Columns › Last data | tick box | changes what is shown |
-| Columns › Asset status | tick box | changes what is shown |
-| Columns › Asset ID | tick box | changes what is shown |
-| Columns › Item | tick box | changes what is shown |
-| Columns › Part of | tick box | changes what is shown |
+| Columns › No data | tick box | changes what is shown |
+| Columns › Not linked | tick box | changes what is shown |
+| Columns › Reporting | tick box | changes what is shown |
+| Columns › Not read | tick box | changes what is shown |
+| Columns › Ignored | tick box | changes what is shown |
 | Columns › Reset columns | button | changes what is shown |
 | More | button | opens a menu |
 | More › Export | menu item | says “devices.csv: the rows shown. The file downloads in the app.” |
-| More › Config versions | menu item | goes to `/plants/koyo-1/config-versions/view` |
+| More › Config versions | menu item | goes to `/config-versions/view?plant=plant-b` |
 | no name (one of 21) | tick box | changes what is shown |
 | Asset | button | changes what is shown |
+| Plant | button | changes what is shown |
 | Code | button | changes what is shown |
-| Location | button | changes what is shown |
+| Area | button | changes what is shown |
 | Read from | button | changes what is shown |
 | Edge device | button | changes what is shown |
 | Tags | button | changes what is shown |
 | Last data | button | changes what is shown |
-| kWhGrid energy meterEM-1Power room - Koyo 1OpsEd | link | goes to `/plants/koyo-1/devices/EM-1` |
-| Filler 11F11OpsEdge K1F114Not linked48 min ago | link | goes to `/plants/koyo-1/devices/F11` |
-| LTSecond diesel tank levelLT-902OpsEdge K1LT-902 | link | goes to `/plants/koyo-1/devices/LT-902` |
-| Air compressorAC-1OpsEdge K1AC-12Not linked3 day | link | goes to `/plants/koyo-1/devices/AC-1` |
-| Cartridge filter, 5 µmCF-201Treatment room - Koy | link | goes to `/plants/koyo-1/devices/CF-201` |
-| Reject drainRJ-1Treatment room - Koyo 1Nothing0N | link | goes to `/plants/koyo-1/devices/RJ-1` |
-| Mineral B dosing pumpDP-BTreatment room - Koyo 1 | link | goes to `/plants/koyo-1/devices/DP-B` |
-| Mineral C dosing pumpDP-CTreatment room - Koyo 1 | link | goes to `/plants/koyo-1/devices/DP-C` |
-| Cartridge filter, 1 µmCF-301Treatment room - Koy | link | goes to `/plants/koyo-1/devices/CF-301` |
-| Board, RO and pumpsDB-ROPower room - Koyo 1Nothi | link | goes to `/plants/koyo-1/devices/DB-RO` |
-| Board, fillersDB-FILLPower room - Koyo 1Nothing0 | link | goes to `/plants/koyo-1/devices/DB-FILL` |
-| Board, lights and officeDB-AUXPower room - Koyo  | link | goes to `/plants/koyo-1/devices/DB-AUX` |
-| ASecond lead analyserAT-402Treatment room - Koyo | link | goes to `/plants/koyo-1/devices/AT-402` |
-| Borehole pumpBH-1Borehole - Koyo 1OpsEdge K1BH-1 | link | goes to `/plants/koyo-1/devices/BH-1` |
-| Raw water tankT1Treatment room - Koyo 1OpsEdge K | link | goes to `/plants/koyo-1/devices/T1` |
-| Raw water pumpP-101Treatment room - Koyo 1OpsEdg | link | goes to `/plants/koyo-1/devices/P-101` |
-| Media filterMMF-101Treatment room - Koyo 1OpsEdg | link | goes to `/plants/koyo-1/devices/MMF-101` |
-| Carbon filterCF-102Treatment room - Koyo 1OpsEdg | link | goes to `/plants/koyo-1/devices/CF-102` |
-| Antiscalant dosing pumpDS-1Treatment room - Koyo | link | goes to `/plants/koyo-1/devices/DS-1` |
-| High pressure pumpP-201Treatment room - Koyo 1Op | link | goes to `/plants/koyo-1/devices/P-201` |
+| kWhGrid energy meterKoyo 1EM-1PowerOpsEdge K1EM- | link | goes to `/devices/koyo-1-EM-1` |
+| Filler 11Koyo 1F11NoneOpsEdge K1F114Not linked48 | link | goes to `/devices/koyo-1-F11` |
+| LTSecond diesel tank levelKoyo 1LT-902NoneOpsEdg | link | goes to `/devices/koyo-1-LT-902` |
+| Air compressorKoyo 1AC-1NoneOpsEdge K1AC-12Not l | link | goes to `/devices/koyo-1-AC-1` |
+| Cartridge filter, 5 µmKoyo 1CF-201ProcessNothing | link | goes to `/devices/koyo-1-CF-201` |
+| Reject drainKoyo 1RJ-1ProcessNothing0Not read | link | goes to `/devices/koyo-1-RJ-1` |
+| Mineral B dosing pumpKoyo 1DP-BProcessNothing0No | link | goes to `/devices/koyo-1-DP-B` |
+| Mineral C dosing pumpKoyo 1DP-CProcessNothing0No | link | goes to `/devices/koyo-1-DP-C` |
+| Cartridge filter, 1 µmKoyo 1CF-301ProcessNothing | link | goes to `/devices/koyo-1-CF-301` |
+| Board, RO and pumpsKoyo 1DB-ROPowerNothing0Not r | link | goes to `/devices/koyo-1-DB-RO` |
+| Board, fillersKoyo 1DB-FILLPowerNothing0Not read | link | goes to `/devices/koyo-1-DB-FILL` |
+| Board, lights and officeKoyo 1DB-AUXPowerNothing | link | goes to `/devices/koyo-1-DB-AUX` |
+| ATSecond lead analyserKoyo 1AT-402ProcessNothing | link | goes to `/devices/koyo-1-AT-402` |
+| Borehole pumpKoyo 1BH-1ProcessOpsEdge K1BH-11Rep | link | goes to `/devices/koyo-1-BH-1` |
+| Raw water tankKoyo 1T1ProcessOpsEdge K1T11Report | link | goes to `/devices/koyo-1-T1` |
+| Raw water pumpKoyo 1P-101ProcessOpsEdge K1P-1011 | link | goes to `/devices/koyo-1-P-101` |
+| Media filterKoyo 1MMF-101ProcessOpsEdge K1MMF-10 | link | goes to `/devices/koyo-1-MMF-101` |
+| Carbon filterKoyo 1CF-102ProcessOpsEdge K1CF-102 | link | goes to `/devices/koyo-1-CF-102` |
+| Antiscalant dosing pumpKoyo 1DS-1ProcessOpsEdge  | link | goes to `/devices/koyo-1-DS-1` |
+| High pressure pumpKoyo 1P-201ProcessOpsEdge K1P- | link | goes to `/devices/koyo-1-P-201` |
 | 20 | choice | is the one shown |
 | 50 | choice | changes what is shown |
 | 100 | choice | changes what is shown |
@@ -3047,18 +4529,18 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 
 ### Frappe Factory: Devices / Kanban
 
-`/plants/koyo-1/devices/view/kanban`, board `DevicesKanban`
+`/devices/view/kanban`, board `DevicesKanban`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Koyo 1 | link | goes to `/plants/koyo-1` |
-| Devices | link | goes to `/plants/koyo-1/devices/view` |
+| Devices | link | goes to `/devices/view` |
 | Kanban | button | opens a menu |
-| Kanban › List | menu item | goes to `/plants/koyo-1/devices/view/list` |
-| Kanban › Kanban | menu item | works, and closes |
+| Kanban › List | menu item | goes to `/devices/view/list` |
+| Kanban › Kanban | menu item | goes to `/devices/view/kanban` |
 | Kanban › Save this view | menu item | opens a window |
 | Kanban › Save this view › Name | field | can be filled in |
-| Add device (one of 5) | button | opens a window |
+| Add device | button | opens a window |
+| Add device › Plant | select | opens its options: Koyo 1; Oil mill; Plant B; Rice mill; Poultry farm; Plant D |
 | Add device › Asset | select | opens its options: Filler 11ACC-ASS-2025-00049, Filling hall - Koyo 1; Fill pump driveACC-ASS-2025-00051, Treatment room - Koyo 1 |
 | Add device › Code | field | can be filled in |
 | Add device › Part of | select | opens its options: Nothing; BH-1; T1; P-101 |
@@ -3066,60 +4548,57 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Add device › Edge device | select | opens its options: Nothing, it has no signal; F11Filler 11; LT-902Second diesel tank level; AC-1Air compressor |
 | Add device › Show popup (one of 3) | button | opens its options: Filler 11ACC-ASS-2025-00049, Filling hall - Koyo 1; Fill pump driveACC-ASS-2025-00051, Treatment room - Koyo 1 |
 | Add device › Cancel | button | works, and closes |
+| Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
 | Asset | field | can be filled in |
-| Code | field | can be filled in |
-| Location | field | can be filled in |
+| Area | select | opens its options: Any area; Treatment; Bottling |
 | Status | select | opens its options: Any status; No data; Not linked; Reporting; Not read; Ignored |
-| Clear filters | button | changes what is shown |
 | Status | button | opens a window |
-| Status › Sort by | select | opens its options: Code |
+| Status › Sort by | select | opens its options: Plant |
 | No data, options (one of 4) | button | opens a menu |
 | No data, options › Hide column | menu item | works, and closes |
-| Grid energy meter | link | goes to `/plants/koyo-1/devices/EM-1` |
-| Filler 11 | link | goes to `/plants/koyo-1/devices/F11` |
-| Second diesel tank level | link | goes to `/plants/koyo-1/devices/LT-902` |
-| Air compressor | link | goes to `/plants/koyo-1/devices/AC-1` |
-| Borehole pump | link | goes to `/plants/koyo-1/devices/BH-1` |
-| Raw water tank | link | goes to `/plants/koyo-1/devices/T1` |
-| Raw water pump | link | goes to `/plants/koyo-1/devices/P-101` |
-| Media filter | link | goes to `/plants/koyo-1/devices/MMF-101` |
-| Carbon filter | link | goes to `/plants/koyo-1/devices/CF-102` |
-| Antiscalant dosing pump | link | goes to `/plants/koyo-1/devices/DS-1` |
-| High pressure pump | link | goes to `/plants/koyo-1/devices/P-201` |
-| Reverse osmosis | link | goes to `/plants/koyo-1/devices/RO-1` |
-| Permeate tank | link | goes to `/plants/koyo-1/devices/T2` |
-| Transfer pump | link | goes to `/plants/koyo-1/devices/P-301` |
-| Mineral A dosing pump | link | goes to `/plants/koyo-1/devices/DP-A` |
-| UV unit | link | goes to `/plants/koyo-1/devices/UV-301` |
-| Lead analyser | link | goes to `/plants/koyo-1/devices/AT-401` |
-| Diverter valve | link | goes to `/plants/koyo-1/devices/XV-301` |
-| Verification tank | link | goes to `/plants/koyo-1/devices/T4` |
-| Fill pump | link | goes to `/plants/koyo-1/devices/P-401` |
-| Drain valve of T4 | link | goes to `/plants/koyo-1/devices/XV-402` |
-| Quarantine tank | link | goes to `/plants/koyo-1/devices/T5` |
-| Recycle pump | link | goes to `/plants/koyo-1/devices/P-501` |
-| Resin column | link | goes to `/plants/koyo-1/devices/IX-501` |
-| Cartridge filter, 5 µm | link | goes to `/plants/koyo-1/devices/CF-201` |
-| Reject drain | link | goes to `/plants/koyo-1/devices/RJ-1` |
-| Mineral B dosing pump | link | goes to `/plants/koyo-1/devices/DP-B` |
-| Mineral C dosing pump | link | goes to `/plants/koyo-1/devices/DP-C` |
-| Cartridge filter, 1 µm | link | goes to `/plants/koyo-1/devices/CF-301` |
-| Board, RO and pumps | link | goes to `/plants/koyo-1/devices/DB-RO` |
-| Board, fillers | link | goes to `/plants/koyo-1/devices/DB-FILL` |
-| Board, lights and office | link | goes to `/plants/koyo-1/devices/DB-AUX` |
-| Second lead analyser | link | goes to `/plants/koyo-1/devices/AT-402` |
-| Add column | button | opens a menu |
-| Add column › Ignored | menu item | works, and closes |
+| Grid energy meter | link | goes to `/devices/koyo-1-EM-1` |
+| Filler 11 | link | goes to `/devices/koyo-1-F11` |
+| Second diesel tank level | link | goes to `/devices/koyo-1-LT-902` |
+| Air compressor | link | goes to `/devices/koyo-1-AC-1` |
+| Borehole pump | link | goes to `/devices/koyo-1-BH-1` |
+| Raw water tank | link | goes to `/devices/koyo-1-T1` |
+| Raw water pump | link | goes to `/devices/koyo-1-P-101` |
+| Media filter | link | goes to `/devices/koyo-1-MMF-101` |
+| Carbon filter | link | goes to `/devices/koyo-1-CF-102` |
+| Antiscalant dosing pump | link | goes to `/devices/koyo-1-DS-1` |
+| High pressure pump | link | goes to `/devices/koyo-1-P-201` |
+| Reverse osmosis | link | goes to `/devices/koyo-1-RO-1` |
+| Permeate tank | link | goes to `/devices/koyo-1-T2` |
+| Transfer pump | link | goes to `/devices/koyo-1-P-301` |
+| Mineral A dosing pump | link | goes to `/devices/koyo-1-DP-A` |
+| UV unit | link | goes to `/devices/koyo-1-UV-301` |
+| Lead analyser | link | goes to `/devices/koyo-1-AT-401` |
+| Diverter valve | link | goes to `/devices/koyo-1-XV-301` |
+| Verification tank | link | goes to `/devices/koyo-1-T4` |
+| Fill pump | link | goes to `/devices/koyo-1-P-401` |
+| Drain valve of T4 | link | goes to `/devices/koyo-1-XV-402` |
+| Quarantine tank | link | goes to `/devices/koyo-1-T5` |
+| Recycle pump | link | goes to `/devices/koyo-1-P-501` |
+| Resin column | link | goes to `/devices/koyo-1-IX-501` |
+| Cartridge filter, 5 µm | link | goes to `/devices/koyo-1-CF-201` |
+| Reject drain | link | goes to `/devices/koyo-1-RJ-1` |
+| Mineral B dosing pump | link | goes to `/devices/koyo-1-DP-B` |
+| Mineral C dosing pump | link | goes to `/devices/koyo-1-DP-C` |
+| Cartridge filter, 1 µm | link | goes to `/devices/koyo-1-CF-301` |
+| Board, RO and pumps | link | goes to `/devices/koyo-1-DB-RO` |
+| Board, fillers | link | goes to `/devices/koyo-1-DB-FILL` |
+| Board, lights and office | link | goes to `/devices/koyo-1-DB-AUX` |
+| Second lead analyser | link | goes to `/devices/koyo-1-AT-402` |
 
 ### Frappe Factory: Tags
 
-`/plants/koyo-1/tags`, board `DevicesTags`
+`/tags`, board `DevicesTags`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Koyo 1 | link | goes to `/plants/koyo-1` |
-| Tags | link | is the one shown |
+| Tags | link | goes to `/tags/view` |
 | Add tag | button | opens a window |
+| Add tag › Plant | select | opens its options: Koyo 1; Oil mill; Plant B; Rice mill; Poultry farm; Plant D |
 | Add tag › Device | select | opens its options: BH-1Borehole pump; T1Raw water tank; P-101Raw water pump; MMF-101Media filter |
 | Add tag › Edge tag | select | opens its options: BH-1.HOURS; BH-1.FAULT; T1.HOURS; T1.FAULT |
 | Add tag › Key | field | can be filled in |
@@ -3128,8 +4607,10 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Add tag › Decimals | select | opens its options: 0; 1; 2; 3 |
 | Add tag › Show popup (one of 2) | button | opens its options: BH-1Borehole pump; T1Raw water tank; P-101Raw water pump; MMF-101Media filter |
 | Add tag › Cancel | button | works, and closes |
+| Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
 | Tag | field | can be filled in |
-| Device | field | can be filled in |
+| Device | select | opens its options: Any device; AT-11; AT-12; BF-1 |
+| Area | select | opens its options: Any area; Treatment; Bottling |
 | Quality | select | opens its options: Any quality; Bad; Good; Old; No value |
 | Refresh | button | reads the records again |
 | Filter | button | opens a window |
@@ -3137,9 +4618,11 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Sort | button | opens a window |
 | Sort › Add sort | button | changes what is shown |
 | Columns | button | opens a window |
+| Columns › Plant | tick box | changes what is shown |
 | Columns › Key | tick box | changes what is shown |
 | Columns › Device | tick box | changes what is shown |
 | Columns › Asset | tick box | changes what is shown |
+| Columns › Area | tick box | changes what is shown |
 | Columns › Value | tick box | changes what is shown |
 | Columns › Quality | tick box | changes what is shown |
 | Columns › Unit | tick box | changes what is shown |
@@ -3151,37 +4634,53 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | More › Export | menu item | says “tags.csv: the rows shown. The file downloads in the app.” |
 | no name (one of 21) | tick box | changes what is shown |
 | Tag | button | changes what is shown |
+| Plant | button | changes what is shown |
 | Key | button | changes what is shown |
 | Device | button | changes what is shown |
 | Asset | button | changes what is shown |
+| Area | button | changes what is shown |
 | Value | button | changes what is shown |
 | Quality | button | changes what is shown |
 | Unit | button | changes what is shown |
 | Interlock | button | changes what is shown |
-| Grid loadEM-1.KWEM-1Grid energy meter0 kWOldkWNo | link | goes to `/plants/koyo-1/tags/EM-1.KW` |
-| Generator loadGEN-1.KWGEN-1Generator78 kWGoodkWN | link | goes to `/plants/koyo-1/tags/GEN-1.KW` |
-| Diesel day tankLT-901.LVLDT-1Diesel day tank28%G | link | goes to `/plants/koyo-1/tags/LT-901.LVL` |
-| Grid has voltageGRID.OKGRIDGrid incomerOffGoodNo | link | goes to `/plants/koyo-1/tags/GRID.OK` |
-| Changeover on generatorATS-1.GENATS-1Changeover  | link | goes to `/plants/koyo-1/tags/ATS-1.GEN` |
-| GEN-1 runningGEN-1.RUNGEN-1GeneratorOnGoodNone | link | goes to `/plants/koyo-1/tags/GEN-1.RUN` |
-| T1 raw levelLT-101.LVLT1Raw water tank58%Good%No | link | goes to `/plants/koyo-1/tags/LT-101.LVL` |
-| T2 permeate levelLT-201.LVLT2Permeate tank70%Goo | link | goes to `/plants/koyo-1/tags/LT-201.LVL` |
-| T4 verification levelLT-401.LVLT4Verification ta | link | goes to `/plants/koyo-1/tags/LT-401.LVL` |
-| T5 quarantine levelLT-501.LVLT5Quarantine tank46 | link | goes to `/plants/koyo-1/tags/LT-501.LVL` |
-| Media filter pressure dropDP-101.DPMMF-101Media  | link | goes to `/plants/koyo-1/tags/DP-101.DP` |
-| Carbon filter pressure dropDP-102.DPCF-102Carbon | link | goes to `/plants/koyo-1/tags/DP-102.DP` |
-| HP pump pressurePT-201.PRESP-201High pressure pu | link | goes to `/plants/koyo-1/tags/PT-201.PRES` |
-| Permeate flowFT-201.FLOWRO-1Reverse osmosis6.0 m | link | goes to `/plants/koyo-1/tags/FT-201.FLOW` |
-| RO rejectRO-1.REJECTRO-1Reverse osmosis42%Good%N | link | goes to `/plants/koyo-1/tags/RO-1.REJECT` |
-| UV intensityUV-301.INTUV-301UV unit96%Good%IL-03 | link | goes to `/plants/koyo-1/tags/UV-301.INT` |
-| LeadAT-401.LEADAT-401Lead analyser9.4 µg/LGoodµg | link | goes to `/plants/koyo-1/tags/AT-401.LEAD` |
-| Resin usedIX-501.USEDIX-501Resin column12%Good%N | link | goes to `/plants/koyo-1/tags/IX-501.USED` |
-| BH-1 runningBH-1.RUNBH-1Borehole pumpOnGoodNone | link | goes to `/plants/koyo-1/tags/BH-1.RUN` |
-| P-101 runningP-101.RUNP-101Raw water pumpOnGoodN | link | goes to `/plants/koyo-1/tags/P-101.RUN` |
+| Grid loadKoyo 1EM-1.KWEM-1Grid energy meterPower | link | goes to `/tags/koyo-1-EM-1.KW` |
+| Generator loadKoyo 1GEN-1.KWGEN-1GeneratorPower7 | link | goes to `/tags/koyo-1-GEN-1.KW` |
+| Diesel day tankKoyo 1LT-901.LVLDT-1Diesel day ta | link | goes to `/tags/koyo-1-LT-901.LVL` |
+| Grid has voltageKoyo 1GRID.OKGRIDGrid incomerPow | link | goes to `/tags/koyo-1-GRID.OK` |
+| Changeover on generatorKoyo 1ATS-1.GENATS-1Chang | link | goes to `/tags/koyo-1-ATS-1.GEN` |
+| GEN-1 runningKoyo 1GEN-1.RUNGEN-1GeneratorPowerO | link | goes to `/tags/koyo-1-GEN-1.RUN` |
+| T1 raw levelKoyo 1LT-101.LVLT1Raw water tankProc | link | goes to `/tags/koyo-1-LT-101.LVL` |
+| T2 permeate levelKoyo 1LT-201.LVLT2Permeate tank | link | goes to `/tags/koyo-1-LT-201.LVL` |
+| T4 verification levelKoyo 1LT-401.LVLT4Verificat | link | goes to `/tags/koyo-1-LT-401.LVL` |
+| T5 quarantine levelKoyo 1LT-501.LVLT5Quarantine  | link | goes to `/tags/koyo-1-LT-501.LVL` |
+| Media filter pressure dropKoyo 1DP-101.DPMMF-101 | link | goes to `/tags/koyo-1-DP-101.DP` |
+| Carbon filter pressure dropKoyo 1DP-102.DPCF-102 | link | goes to `/tags/koyo-1-DP-102.DP` |
+| HP pump pressureKoyo 1PT-201.PRESP-201High press | link | goes to `/tags/koyo-1-PT-201.PRES` |
+| Permeate flowKoyo 1FT-201.FLOWRO-1Reverse osmosi | link | goes to `/tags/koyo-1-FT-201.FLOW` |
+| RO rejectKoyo 1RO-1.REJECTRO-1Reverse osmosisPro | link | goes to `/tags/koyo-1-RO-1.REJECT` |
+| UV intensityKoyo 1UV-301.INTUV-301UV unitProcess | link | goes to `/tags/koyo-1-UV-301.INT` |
+| LeadKoyo 1AT-401.LEADAT-401Lead analyserProcess9 | link | goes to `/tags/koyo-1-AT-401.LEAD` |
+| Resin usedKoyo 1IX-501.USEDIX-501Resin columnPro | link | goes to `/tags/koyo-1-IX-501.USED` |
+| BH-1 runningKoyo 1BH-1.RUNBH-1Borehole pumpProce | link | goes to `/tags/koyo-1-BH-1.RUN` |
+| P-101 runningKoyo 1P-101.RUNP-101Raw water pumpP | link | goes to `/tags/koyo-1-P-101.RUN` |
 | 20 | choice | is the one shown |
 | 50 | choice | changes what is shown |
 | 100 | choice | changes what is shown |
 | Load More | button | changes what is shown |
+
+### Frappe Factory: Config version
+
+`/config-versions/koyo-1-v18`, board `ConfigVersion`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Config versions | link | goes to `/config-versions/view` |
+| v18 | button | is the one shown |
+| Details | button | changes what is shown |
+| Koyo 1 | link | goes to `/plants/koyo-1` |
+| Changes | tab | is the one shown |
+| Activity | tab | changes what is shown |
+| AT-401.LEADAlert at4 µg/L5 µg/L | row | goes to `/tags/koyo-1-AT-401.LEAD` |
 
 ### Frappe Factory: Interlocks
 
@@ -3191,9 +4690,9 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | --- | --- | --- |
 | Interlocks | link | is the one shown |
 | Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
-| Line | select | opens its options: Any line |
+| Line | select | opens its options: Any line; Refined oil; Bottled oil |
 | Interlock | field | can be filled in |
-| Refresh | button | changes what is shown |
+| Refresh | button | reads the records again |
 | Filter | button | opens a window |
 | Filter › Add filter | button | changes what is shown |
 | Code (one of 2) | button | opens a window |
@@ -3218,281 +4717,88 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | What it stops | button | changes what is shown |
 | Trips this year | button | changes what is shown |
 | Last tested | button | changes what is shown |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers | link | opens a window |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Plant page | tab | changes what is shown |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Units | tab | changes what is shown |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Reading units | tab | changes what is shown |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Positions | tab | changes what is shown |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Checks and records | tab | changes what is shown |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › People | tab | changes what is shown |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Shifts | tab | changes what is shown |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Downtime reasons | tab | changes what is shown |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Alarm definitions | tab | changes what is shown |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Notifications | tab | changes what is shown |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › WhatsApp | tab | changes what is shown |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Connector | tab | changes what is shown |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Data retention | tab | changes what is shown |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Search | search | can be filled in |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › New definition | button | opens a window |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › New definition › Name | field | can be filled in |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › New definition › Tag | select | opens its options: EM-1.KWGrid load; GEN-1.KWGenerator load; LT-901.LVLDiesel day tank; LT-101.LVLT1 raw level |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › New definition › When the reading is | select | opens its options: Above the limit; Under the limit |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › New definition › Limit | field | can be filled in |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › New definition › Clears after moving back by | field | can be filled in |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › New definition › For at least, seconds (one of 2) | field | can be filled in |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › New definition › P1Act now. Safety, product or a stopped line. | choice | changes what is shown |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › New definition › P2Act within 15 min, or the line may stop. | choice | changes what is shown |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › New definition › P3Act this shift. | choice | changes what is shown |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › New definition › Likely cause | field | can be filled in |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › New definition › What to do | field | can be filled in |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › New definition › First | select | opens its options: Shift supervisor; Filling operator; Quality engineer; Plant engineer; Storekeeper |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › New definition › If nobody answers | select | opens its options: Plant head, after 20 min; Shift supervisor, after 10 min; Nobody |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › New definition › May be shelved | select | opens its options: For up to 8 h, with a reason; Never |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › New definition › Show popup | button | opens its options: EM-1.KWGrid load; GEN-1.KWGenerator load; LT-901.LVLDiesel day tank; LT-101.LVLT1 raw level |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › New definition › Cancel | button | works, and closes |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Filter | button | opens a window |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Filter › Add filter | button | changes what is shown |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Diesel day tank low-low, options (one of 24) | button | opens a menu |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Diesel day tank low-low, options › Edit | menu item | opens a window |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Diesel day tank low-low, options › Edit › Name | field | can be filled in |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Diesel day tank low-low, options › Edit › When the reading is | select | opens its options |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Diesel day tank low-low, options › Edit › Limit | field | can be filled in |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Diesel day tank low-low, options › Edit › Clears after moving back by | field | can be filled in |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Diesel day tank low-low, options › Edit › For at least, seconds (one of 2) | field | can be filled in |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Diesel day tank low-low, options › Edit › P1Act now. Safety, product or a stopped line. | choice | is the one shown |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Diesel day tank low-low, options › Edit › P2Act within 15 min, or the line may stop. | choice | changes what is shown |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Diesel day tank low-low, options › Edit › P3Act this shift. | choice | changes what is shown |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Diesel day tank low-low, options › Edit › Likely cause | field | can be filled in |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Diesel day tank low-low, options › Edit › What to do | field | can be filled in |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Diesel day tank low-low, options › Edit › First | select | opens its options |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Diesel day tank low-low, options › Edit › If nobody answers | select | opens its options |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Diesel day tank low-low, options › Edit › May be shelved | select | opens its options |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Diesel day tank low-low, options › Edit › Cancel | button | works, and closes |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Diesel day tank low-low, options › Edit › Save | button | says “Saved” |
-| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers › Diesel day tank low-low, options › Remove | menu item | says “Removed” |
-| Turbidity highIL-02Koyo 1AT-3034 NTUAll fillers, | link | opens a window |
-| Turbidity highIL-02Koyo 1AT-3034 NTUAll fillers, › Plant page | tab | changes what is shown |
-| Turbidity highIL-02Koyo 1AT-3034 NTUAll fillers, › Units | tab | changes what is shown |
-| Turbidity highIL-02Koyo 1AT-3034 NTUAll fillers, › Reading units | tab | changes what is shown |
-| Turbidity highIL-02Koyo 1AT-3034 NTUAll fillers, › Positions | tab | changes what is shown |
-| Turbidity highIL-02Koyo 1AT-3034 NTUAll fillers, › Checks and records | tab | changes what is shown |
-| Turbidity highIL-02Koyo 1AT-3034 NTUAll fillers, › People | tab | changes what is shown |
-| Turbidity highIL-02Koyo 1AT-3034 NTUAll fillers, › Shifts | tab | changes what is shown |
-| Turbidity highIL-02Koyo 1AT-3034 NTUAll fillers, › Downtime reasons | tab | changes what is shown |
-| Turbidity highIL-02Koyo 1AT-3034 NTUAll fillers, › Alarm definitions | tab | changes what is shown |
-| Turbidity highIL-02Koyo 1AT-3034 NTUAll fillers, › Notifications | tab | changes what is shown |
-| Turbidity highIL-02Koyo 1AT-3034 NTUAll fillers, › WhatsApp | tab | changes what is shown |
-| Turbidity highIL-02Koyo 1AT-3034 NTUAll fillers, › Connector | tab | changes what is shown |
-| Turbidity highIL-02Koyo 1AT-3034 NTUAll fillers, › Data retention | tab | changes what is shown |
-| Turbidity highIL-02Koyo 1AT-3034 NTUAll fillers, › Search | search | can be filled in |
-| Turbidity highIL-02Koyo 1AT-3034 NTUAll fillers, › New definition | button | works, and closes |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi | link | opens a window |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Plant page | tab | changes what is shown |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Units | tab | changes what is shown |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Reading units | tab | changes what is shown |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Positions | tab | changes what is shown |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Checks and records | tab | changes what is shown |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › People | tab | changes what is shown |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Shifts | tab | changes what is shown |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Downtime reasons | tab | changes what is shown |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Alarm definitions | tab | changes what is shown |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Notifications | tab | changes what is shown |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › WhatsApp | tab | changes what is shown |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Connector | tab | changes what is shown |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Data retention | tab | changes what is shown |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Search | search | can be filled in |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › New definition | button | opens a window |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › New definition › Name | field | can be filled in |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › New definition › Tag | select | opens its options: EM-1.KWGrid load; GEN-1.KWGenerator load; LT-901.LVLDiesel day tank; LT-101.LVLT1 raw level |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › New definition › When the reading is | select | opens its options: Above the limit; Under the limit |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › New definition › Limit | field | can be filled in |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › New definition › Clears after moving back by | field | can be filled in |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › New definition › For at least, seconds (one of 2) | field | can be filled in |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › New definition › P1Act now. Safety, product or a stopped line. | choice | changes what is shown |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › New definition › P2Act within 15 min, or the line may stop. | choice | changes what is shown |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › New definition › P3Act this shift. | choice | changes what is shown |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › New definition › Likely cause | field | can be filled in |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › New definition › What to do | field | can be filled in |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › New definition › First | select | opens its options: Shift supervisor; Filling operator; Quality engineer; Plant engineer; Storekeeper |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › New definition › If nobody answers | select | opens its options: Plant head, after 20 min; Shift supervisor, after 10 min; Nobody |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › New definition › May be shelved | select | opens its options: For up to 8 h, with a reason; Never |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › New definition › Show popup | button | opens its options: EM-1.KWGrid load; GEN-1.KWGenerator load; LT-901.LVLDiesel day tank; LT-101.LVLT1 raw level |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › New definition › Cancel | button | works, and closes |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Filter | button | opens a window |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Filter › Add filter | button | changes what is shown |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Diesel day tank low-low, options (one of 24) | button | opens a menu |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Diesel day tank low-low, options › Edit | menu item | opens a window |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Diesel day tank low-low, options › Edit › Name | field | can be filled in |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Diesel day tank low-low, options › Edit › When the reading is | select | opens its options |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Diesel day tank low-low, options › Edit › Limit | field | can be filled in |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Diesel day tank low-low, options › Edit › Clears after moving back by | field | can be filled in |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Diesel day tank low-low, options › Edit › For at least, seconds (one of 2) | field | can be filled in |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Diesel day tank low-low, options › Edit › P1Act now. Safety, product or a stopped line. | choice | is the one shown |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Diesel day tank low-low, options › Edit › P2Act within 15 min, or the line may stop. | choice | changes what is shown |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Diesel day tank low-low, options › Edit › P3Act this shift. | choice | changes what is shown |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Diesel day tank low-low, options › Edit › Likely cause | field | can be filled in |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Diesel day tank low-low, options › Edit › What to do | field | can be filled in |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Diesel day tank low-low, options › Edit › First | select | opens its options |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Diesel day tank low-low, options › Edit › If nobody answers | select | opens its options |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Diesel day tank low-low, options › Edit › May be shelved | select | opens its options |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Diesel day tank low-low, options › Edit › Cancel | button | works, and closes |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Diesel day tank low-low, options › Edit › Save | button | says “Saved” |
-| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi › Diesel day tank low-low, options › Remove | menu item | says “Removed” |
-| RO conductivity highIL-B1Plant BAT-1140 µS/cmThe | link | opens a window |
-| RO conductivity highIL-B1Plant BAT-1140 µS/cmThe › Plant page | tab | changes what is shown |
-| RO conductivity highIL-B1Plant BAT-1140 µS/cmThe › Units | tab | changes what is shown |
-| RO conductivity highIL-B1Plant BAT-1140 µS/cmThe › Reading units | tab | changes what is shown |
-| RO conductivity highIL-B1Plant BAT-1140 µS/cmThe › Positions | tab | changes what is shown |
-| RO conductivity highIL-B1Plant BAT-1140 µS/cmThe › Checks and records | tab | changes what is shown |
-| RO conductivity highIL-B1Plant BAT-1140 µS/cmThe › People | tab | changes what is shown |
-| RO conductivity highIL-B1Plant BAT-1140 µS/cmThe › Shifts | tab | changes what is shown |
-| RO conductivity highIL-B1Plant BAT-1140 µS/cmThe › Downtime reasons | tab | changes what is shown |
-| RO conductivity highIL-B1Plant BAT-1140 µS/cmThe › Alarm definitions | tab | changes what is shown |
-| RO conductivity highIL-B1Plant BAT-1140 µS/cmThe › Notifications | tab | changes what is shown |
-| RO conductivity highIL-B1Plant BAT-1140 µS/cmThe › WhatsApp | tab | changes what is shown |
-| RO conductivity highIL-B1Plant BAT-1140 µS/cmThe › Connector | tab | changes what is shown |
-| RO conductivity highIL-B1Plant BAT-1140 µS/cmThe › Data retention | tab | changes what is shown |
-| RO conductivity highIL-B1Plant BAT-1140 µS/cmThe › Search | search | can be filled in |
-| RO conductivity highIL-B1Plant BAT-1140 µS/cmThe › New definition | button | works, and closes |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l | link | opens a window |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › Plant page | tab | changes what is shown |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › Units | tab | changes what is shown |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › Reading units | tab | changes what is shown |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › Positions | tab | changes what is shown |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › Checks and records | tab | changes what is shown |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › People | tab | changes what is shown |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › Shifts | tab | changes what is shown |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › Downtime reasons | tab | changes what is shown |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › Alarm definitions | tab | changes what is shown |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › Notifications | tab | changes what is shown |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › WhatsApp | tab | changes what is shown |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › Connector | tab | changes what is shown |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › Data retention | tab | changes what is shown |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › Search | search | can be filled in |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › New definition | button | opens a window |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › New definition › Name | field | can be filled in |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › New definition › Tag | select | opens its options: LT-1T1 raw level; LT-2T2 permeate level; FT-1Raw water flow; DP-1Media filter pressure drop |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › New definition › When the reading is | select | opens its options: Above the limit; Under the limit |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › New definition › Limit | field | can be filled in |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › New definition › Clears after moving back by | field | can be filled in |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › New definition › For at least, seconds (one of 2) | field | can be filled in |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › New definition › P1Act now. Safety, product or a stopped line. | choice | changes what is shown |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › New definition › P2Act within 15 min, or the line may stop. | choice | changes what is shown |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › New definition › P3Act this shift. | choice | changes what is shown |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › New definition › Likely cause | field | can be filled in |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › New definition › What to do | field | can be filled in |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › New definition › First | select | opens its options: Shift supervisor; Filler operator; Quality engineer; Plant engineer |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › New definition › If nobody answers | select | opens its options: Plant head, after 20 min; Shift supervisor, after 10 min; Nobody |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › New definition › May be shelved | select | opens its options: For up to 8 h, with a reason; Never |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › New definition › Show popup | button | opens its options: LT-1T1 raw level; LT-2T2 permeate level; FT-1Raw water flow; DP-1Media filter pressure drop |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › New definition › Cancel | button | works, and closes |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › Filter | button | opens a window |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › Filter › Add filter | button | changes what is shown |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › UV intensity low-low, options (one of 13) | button | opens a menu |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › UV intensity low-low, options › Edit | menu item | opens a window |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › UV intensity low-low, options › Edit › Name | field | can be filled in |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › UV intensity low-low, options › Edit › When the reading is | select | opens its options |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › UV intensity low-low, options › Edit › Limit | field | can be filled in |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › UV intensity low-low, options › Edit › Clears after moving back by | field | can be filled in |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › UV intensity low-low, options › Edit › For at least, seconds (one of 2) | field | can be filled in |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › UV intensity low-low, options › Edit › P1Act now. Safety, product or a stopped line. | choice | is the one shown |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › UV intensity low-low, options › Edit › P2Act within 15 min, or the line may stop. | choice | changes what is shown |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › UV intensity low-low, options › Edit › P3Act this shift. | choice | changes what is shown |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › UV intensity low-low, options › Edit › Likely cause | field | can be filled in |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › UV intensity low-low, options › Edit › What to do | field | can be filled in |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › UV intensity low-low, options › Edit › First | select | opens its options |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › UV intensity low-low, options › Edit › If nobody answers | select | opens its options |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › UV intensity low-low, options › Edit › May be shelved | select | opens its options |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › UV intensity low-low, options › Edit › Cancel | button | works, and closes |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › UV intensity low-low, options › Edit › Save | button | says “Saved” |
-| Turbidity highIL-B2Plant BAT-124 NTUThe filler l › UV intensity low-low, options › Remove | menu item | says “Removed” |
-| Deodorizer vacuum lostIL-O1Oil millPT-VAC8 mbarD | link | opens a window |
-| Deodorizer vacuum lostIL-O1Oil millPT-VAC8 mbarD › Plant page | tab | changes what is shown |
-| Deodorizer vacuum lostIL-O1Oil millPT-VAC8 mbarD › Units | tab | changes what is shown |
-| Deodorizer vacuum lostIL-O1Oil millPT-VAC8 mbarD › Reading units | tab | changes what is shown |
-| Deodorizer vacuum lostIL-O1Oil millPT-VAC8 mbarD › Positions | tab | changes what is shown |
-| Deodorizer vacuum lostIL-O1Oil millPT-VAC8 mbarD › Checks and records | tab | changes what is shown |
-| Deodorizer vacuum lostIL-O1Oil millPT-VAC8 mbarD › People | tab | changes what is shown |
-| Deodorizer vacuum lostIL-O1Oil millPT-VAC8 mbarD › Shifts | tab | changes what is shown |
-| Deodorizer vacuum lostIL-O1Oil millPT-VAC8 mbarD › Downtime reasons | tab | changes what is shown |
-| Deodorizer vacuum lostIL-O1Oil millPT-VAC8 mbarD › Alarm definitions | tab | changes what is shown |
-| Deodorizer vacuum lostIL-O1Oil millPT-VAC8 mbarD › Notifications | tab | changes what is shown |
-| Deodorizer vacuum lostIL-O1Oil millPT-VAC8 mbarD › WhatsApp | tab | changes what is shown |
-| Deodorizer vacuum lostIL-O1Oil millPT-VAC8 mbarD › Connector | tab | changes what is shown |
-| Deodorizer vacuum lostIL-O1Oil millPT-VAC8 mbarD › Data retention | tab | changes what is shown |
-| Deodorizer vacuum lostIL-O1Oil millPT-VAC8 mbarD › Search | search | can be filled in |
-| Deodorizer vacuum lostIL-O1Oil millPT-VAC8 mbarD › New definition | button | works, and closes |
-| House temperature highIL-P1Poultry farmH1 to H43 | link | opens a window |
-| House temperature highIL-P1Poultry farmH1 to H43 › Plant page | tab | changes what is shown |
-| House temperature highIL-P1Poultry farmH1 to H43 › Units | tab | changes what is shown |
-| House temperature highIL-P1Poultry farmH1 to H43 › Reading units | tab | changes what is shown |
-| House temperature highIL-P1Poultry farmH1 to H43 › Positions | tab | changes what is shown |
-| House temperature highIL-P1Poultry farmH1 to H43 › Checks and records | tab | changes what is shown |
-| House temperature highIL-P1Poultry farmH1 to H43 › People | tab | changes what is shown |
-| House temperature highIL-P1Poultry farmH1 to H43 › Shifts | tab | changes what is shown |
-| House temperature highIL-P1Poultry farmH1 to H43 › Downtime reasons | tab | changes what is shown |
-| House temperature highIL-P1Poultry farmH1 to H43 › Alarm definitions | tab | changes what is shown |
-| House temperature highIL-P1Poultry farmH1 to H43 › Notifications | tab | changes what is shown |
-| House temperature highIL-P1Poultry farmH1 to H43 › WhatsApp | tab | changes what is shown |
-| House temperature highIL-P1Poultry farmH1 to H43 › Connector | tab | changes what is shown |
-| House temperature highIL-P1Poultry farmH1 to H43 › Data retention | tab | changes what is shown |
-| House temperature highIL-P1Poultry farmH1 to H43 › Search | search | can be filled in |
-| House temperature highIL-P1Poultry farmH1 to H43 › New definition | button | opens a window |
-| House temperature highIL-P1Poultry farmH1 to H43 › New definition › Name | field | can be filled in |
-| House temperature highIL-P1Poultry farmH1 to H43 › New definition › Tag | select | opens its options: H1.TEMPH1 temperature; H1.RHH1 humidity; H1.NH3H1 ammonia; H1.BIRDSH1 birds |
-| House temperature highIL-P1Poultry farmH1 to H43 › New definition › When the reading is | select | opens its options: Above the limit; Under the limit |
-| House temperature highIL-P1Poultry farmH1 to H43 › New definition › Limit | field | can be filled in |
-| House temperature highIL-P1Poultry farmH1 to H43 › New definition › Clears after moving back by | field | can be filled in |
-| House temperature highIL-P1Poultry farmH1 to H43 › New definition › For at least, seconds (one of 2) | field | can be filled in |
-| House temperature highIL-P1Poultry farmH1 to H43 › New definition › P1Act now. Safety, product or a stopped line. | choice | changes what is shown |
-| House temperature highIL-P1Poultry farmH1 to H43 › New definition › P2Act within 15 min, or the line may stop. | choice | changes what is shown |
-| House temperature highIL-P1Poultry farmH1 to H43 › New definition › P3Act this shift. | choice | changes what is shown |
-| House temperature highIL-P1Poultry farmH1 to H43 › New definition › Likely cause | field | can be filled in |
-| House temperature highIL-P1Poultry farmH1 to H43 › New definition › What to do | field | can be filled in |
-| House temperature highIL-P1Poultry farmH1 to H43 › New definition › First | select | opens its options: Farm supervisor; House attendant; Quality engineer; Feed mill operator; Farm technician |
-| House temperature highIL-P1Poultry farmH1 to H43 › New definition › If nobody answers | select | opens its options: Plant head, after 20 min; Shift supervisor, after 10 min; Nobody |
-| House temperature highIL-P1Poultry farmH1 to H43 › New definition › May be shelved | select | opens its options: For up to 8 h, with a reason; Never |
-| House temperature highIL-P1Poultry farmH1 to H43 › New definition › Show popup | button | opens its options: H1.TEMPH1 temperature; H1.RHH1 humidity; H1.NH3H1 ammonia; H1.BIRDSH1 birds |
-| House temperature highIL-P1Poultry farmH1 to H43 › New definition › Cancel | button | works, and closes |
-| House temperature highIL-P1Poultry farmH1 to H43 › Filter | button | opens a window |
-| House temperature highIL-P1Poultry farmH1 to H43 › Filter › Add filter | button | changes what is shown |
-| House temperature highIL-P1Poultry farmH1 to H43 › Temperature high-high, options (one of 9) | button | opens a menu |
-| House temperature highIL-P1Poultry farmH1 to H43 › Temperature high-high, options › Edit | menu item | opens a window |
-| House temperature highIL-P1Poultry farmH1 to H43 › Temperature high-high, options › Edit › Name | field | can be filled in |
-| House temperature highIL-P1Poultry farmH1 to H43 › Temperature high-high, options › Edit › When the reading is | select | opens its options |
-| House temperature highIL-P1Poultry farmH1 to H43 › Temperature high-high, options › Edit › Limit | field | can be filled in |
-| House temperature highIL-P1Poultry farmH1 to H43 › Temperature high-high, options › Edit › Clears after moving back by | field | can be filled in |
-| House temperature highIL-P1Poultry farmH1 to H43 › Temperature high-high, options › Edit › For at least, seconds (one of 2) | field | can be filled in |
-| House temperature highIL-P1Poultry farmH1 to H43 › Temperature high-high, options › Edit › P1Act now. Safety, product or a stopped line. | choice | is the one shown |
-| House temperature highIL-P1Poultry farmH1 to H43 › Temperature high-high, options › Edit › P2Act within 15 min, or the line may stop. | choice | changes what is shown |
-| House temperature highIL-P1Poultry farmH1 to H43 › Temperature high-high, options › Edit › P3Act this shift. | choice | changes what is shown |
-| House temperature highIL-P1Poultry farmH1 to H43 › Temperature high-high, options › Edit › Likely cause | field | can be filled in |
-| House temperature highIL-P1Poultry farmH1 to H43 › Temperature high-high, options › Edit › What to do | field | can be filled in |
-| House temperature highIL-P1Poultry farmH1 to H43 › Temperature high-high, options › Edit › First | select | opens its options |
-| House temperature highIL-P1Poultry farmH1 to H43 › Temperature high-high, options › Edit › If nobody answers | select | opens its options |
-| House temperature highIL-P1Poultry farmH1 to H43 › Temperature high-high, options › Edit › May be shelved | select | opens its options |
-| House temperature highIL-P1Poultry farmH1 to H43 › Temperature high-high, options › Edit › Cancel | button | works, and closes |
-| House temperature highIL-P1Poultry farmH1 to H43 › Temperature high-high, options › Edit › Save | button | says “Saved” |
-| House temperature highIL-P1Poultry farmH1 to H43 › Temperature high-high, options › Remove | menu item | says “Removed” |
-| Metal detector rejectIL-R1Rice millMD-13 piecesB | link | opens a window |
-| Metal detector rejectIL-R1Rice millMD-13 piecesB › Plant page | tab | changes what is shown |
-| Metal detector rejectIL-R1Rice millMD-13 piecesB › Units | tab | changes what is shown |
-| Metal detector rejectIL-R1Rice millMD-13 piecesB › Reading units | tab | changes what is shown |
-| Metal detector rejectIL-R1Rice millMD-13 piecesB › Positions | tab | changes what is shown |
-| Metal detector rejectIL-R1Rice millMD-13 piecesB › Checks and records | tab | changes what is shown |
-| Metal detector rejectIL-R1Rice millMD-13 piecesB › People | tab | changes what is shown |
-| Metal detector rejectIL-R1Rice millMD-13 piecesB › Shifts | tab | changes what is shown |
-| Metal detector rejectIL-R1Rice millMD-13 piecesB › Downtime reasons | tab | changes what is shown |
-| Metal detector rejectIL-R1Rice millMD-13 piecesB › Alarm definitions | tab | changes what is shown |
-| Metal detector rejectIL-R1Rice millMD-13 piecesB › Notifications | tab | changes what is shown |
-| Metal detector rejectIL-R1Rice millMD-13 piecesB › WhatsApp | tab | changes what is shown |
-| Metal detector rejectIL-R1Rice millMD-13 piecesB › Connector | tab | changes what is shown |
-| Metal detector rejectIL-R1Rice millMD-13 piecesB › Data retention | tab | changes what is shown |
-| Metal detector rejectIL-R1Rice millMD-13 piecesB › Search | search | can be filled in |
-| Metal detector rejectIL-R1Rice millMD-13 piecesB › New definition | button | works, and closes |
+| Lead high-highIL-01Koyo 1AT-4018 µg/LAll fillers | link | goes to `/interlocks/IL-01` |
+| Turbidity highIL-02Koyo 1AT-3034 NTUAll fillers, | link | goes to `/interlocks/IL-02` |
+| UV intensity lowIL-03Koyo 1UV-301Under 70%All fi | link | goes to `/interlocks/IL-03` |
+| RO conductivity highIL-B1Plant BAT-1140 µS/cmThe | link | goes to `/interlocks/IL-B1` |
+| Turbidity highIL-B2Plant BAT-124 NTUThe filler l | link | goes to `/interlocks/IL-B2` |
+| Deodorizer vacuum lostIL-O1Oil millPT-VAC8 mbarD | link | goes to `/interlocks/IL-O1` |
+| House temperature highIL-P1Poultry farmH1 to H43 | link | goes to `/interlocks/IL-P1` |
+| Metal detector rejectIL-R1Rice millMD-13 piecesB | link | goes to `/interlocks/IL-R1` |
 | 20 | choice | is the one shown |
 | 50 | choice | changes what is shown |
 | 100 | choice | changes what is shown |
+
+### Frappe Factory: Interlock
+
+`/interlocks/IL-01`, board `Interlock`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Interlocks | link | goes to `/interlocks/view` |
+| IL-01 | button | is the one shown |
+| Alarm definitions | link | opens a window |
+| Alarm definitions › Plant page | tab | changes what is shown |
+| Alarm definitions › Units | tab | changes what is shown |
+| Alarm definitions › Reading units | tab | changes what is shown |
+| Alarm definitions › Positions | tab | changes what is shown |
+| Alarm definitions › Checks and records | tab | changes what is shown |
+| Alarm definitions › People | tab | changes what is shown |
+| Alarm definitions › Shifts | tab | changes what is shown |
+| Alarm definitions › Reject reasons | tab | changes what is shown |
+| Alarm definitions › Downtime reasons | tab | changes what is shown |
+| Alarm definitions › Alarm definitions | tab | changes what is shown |
+| Alarm definitions › Notifications | tab | changes what is shown |
+| Alarm definitions › WhatsApp | tab | changes what is shown |
+| Alarm definitions › Connector | tab | changes what is shown |
+| Alarm definitions › Data retention | tab | changes what is shown |
+| Alarm definitions › Search | search | can be filled in |
+| Alarm definitions › New definition | button | opens a window |
+| Alarm definitions › New definition › Name | field | can be filled in |
+| Alarm definitions › New definition › Tag | select | opens its options: EM-1.KWGrid load; GEN-1.KWGenerator load; LT-901.LVLDiesel day tank; LT-101.LVLT1 raw level |
+| Alarm definitions › New definition › When the reading is | select | opens its options: Above the limit; Under the limit |
+| Alarm definitions › New definition › Limit | field | can be filled in |
+| Alarm definitions › New definition › Clears after moving back by | field | can be filled in |
+| Alarm definitions › New definition › For at least, seconds (one of 2) | field | can be filled in |
+| Alarm definitions › New definition › P1Act now. Safety, product or a stopped line. | choice | changes what is shown |
+| Alarm definitions › New definition › P2Act within 15 min, or the line may stop. | choice | changes what is shown |
+| Alarm definitions › New definition › P3Act this shift. | choice | changes what is shown |
+| Alarm definitions › New definition › Likely cause | field | can be filled in |
+| Alarm definitions › New definition › What to do | field | can be filled in |
+| Alarm definitions › New definition › First | select | opens its options: Shift supervisor; Filling operator; Quality engineer; Electrical engineer; Plant engineer |
+| Alarm definitions › New definition › If nobody answers | select | opens its options: Plant head, after 20 min; Shift supervisor, after 10 min; Nobody |
+| Alarm definitions › New definition › May be shelved | select | opens its options: For up to 8 h, with a reason; Never |
+| Alarm definitions › New definition › Show popup | button | opens its options: EM-1.KWGrid load; GEN-1.KWGenerator load; LT-901.LVLDiesel day tank; LT-101.LVLT1 raw level |
+| Alarm definitions › New definition › Cancel | button | works, and closes |
+| Alarm definitions › Filter | button | opens a window |
+| Alarm definitions › Filter › Add filter | button | changes what is shown |
+| Alarm definitions › Diesel day tank low-low, options (one of 24) | button | opens a menu |
+| Alarm definitions › Diesel day tank low-low, options › Edit | menu item | opens a window |
+| Alarm definitions › Diesel day tank low-low, options › Edit › Name | field | can be filled in |
+| Alarm definitions › Diesel day tank low-low, options › Edit › When the reading is | select | opens its options |
+| Alarm definitions › Diesel day tank low-low, options › Edit › Limit | field | can be filled in |
+| Alarm definitions › Diesel day tank low-low, options › Edit › Clears after moving back by | field | can be filled in |
+| Alarm definitions › Diesel day tank low-low, options › Edit › For at least, seconds (one of 2) | field | can be filled in |
+| Alarm definitions › Diesel day tank low-low, options › Edit › P1Act now. Safety, product or a stopped line. | choice | is the one shown |
+| Alarm definitions › Diesel day tank low-low, options › Edit › P2Act within 15 min, or the line may stop. | choice | changes what is shown |
+| Alarm definitions › Diesel day tank low-low, options › Edit › P3Act this shift. | choice | changes what is shown |
+| Alarm definitions › Diesel day tank low-low, options › Edit › Likely cause | field | can be filled in |
+| Alarm definitions › Diesel day tank low-low, options › Edit › What to do | field | can be filled in |
+| Alarm definitions › Diesel day tank low-low, options › Edit › First | select | opens its options |
+| Alarm definitions › Diesel day tank low-low, options › Edit › If nobody answers | select | opens its options |
+| Alarm definitions › Diesel day tank low-low, options › Edit › May be shelved | select | opens its options |
+| Alarm definitions › Diesel day tank low-low, options › Edit › Cancel | button | works, and closes |
+| Alarm definitions › Diesel day tank low-low, options › Edit › Save | button | says “Saved” |
+| Alarm definitions › Diesel day tank low-low, options › Remove | menu item | says “Removed” |
+| Details | button | changes what is shown |
+| Koyo 1 | link | goes to `/plants/koyo-1` |
+| AT-401 | link | goes to `/tags/koyo-1-AT-401.LEAD` |
+| Tests | button | changes what is shown |
+| Trips | tab | is the one shown |
+| Activity | tab | changes what is shown |
+| TRIP-0007AT-401 9.4 µg/LSampling32 min32 min ago | row | goes to `/trips/TRIP-0007` |
+| TRIP-0006AT-401 8.6 µg/LClosed1 h 12 min14 Nov | row | goes to `/trips/TRIP-0006` |
+| TRIP-0003AT-401 8.6 µg/LClosed1 h 12 min13 Oct | row | goes to `/trips/TRIP-0003` |
 
 ### Frappe Factory: Positions
 
@@ -3503,8 +4809,8 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Positions | link | is the one shown |
 | Plant | select | opens its options: Any plant; Koyo 1; Oil mill; Plant B |
 | Position | field | can be filled in |
-| Frappe role | select | opens its options: Any frappe role; Machine Operator; Quality Inspector; Maintenance Technician; Floor Supervisor; Storekeeper |
-| Refresh | button | changes what is shown |
+| Frappe role | select | opens its options: Any frappe role; Machine Operator; Quality Inspector; Maintenance Technician; Floor Supervisor |
+| Refresh | button | reads the records again |
 | Filter | button | opens a window |
 | Filter › Add filter | button | changes what is shown |
 | Position (one of 2) | button | opens a window |
@@ -3514,7 +4820,6 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Position › Sort by › Position › Remove sort | button | changes what is shown |
 | Position › Sort by › Position › Add sort | button | changes what is shown |
 | Position › Sort by › Position › Clear sort | button | changes what is shown |
-| Position › Sort by › Plant | option | gone after another change |
 | Columns | button | opens a window |
 | Columns › Plant | tick box | changes what is shown |
 | Columns › Looks after | tick box | changes what is shown |
@@ -3531,6 +4836,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Checks | button | changes what is shown |
 | Records | button | changes what is shown |
 | Bottling operatorOil millBottle filler and carto | link | goes to `/positions/oil-mill-bottling-operator` |
+| Electrical engineerKoyo 1Grid, generator, change | link | goes to `/positions/koyo-1-electrical-engineer` |
 | Farm supervisorPoultry farmThe shift and the flo | link | goes to `/positions/poultry-farm-farm-supervisor` |
 | Farm technicianPoultry farmFans, pads, grader an | link | goes to `/positions/poultry-farm-farm-technician` |
 | Feed mill operatorPoultry farmHammer mill, mixer | link | goes to `/positions/poultry-farm-feed-mill-operator` |
@@ -3549,7 +4855,6 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Quality engineerPoultry farmBird health, eggs, f | link | goes to `/positions/poultry-farm-quality-engineer` |
 | Quality engineerOil millRefined oil, seed and ca | link | goes to `/positions/oil-mill-quality-engineer` |
 | Quality engineerPlant BWater, bottles and held p | link | goes to `/positions/plant-b-quality-engineer` |
-| Quality engineerPlant DWater, sachets and held p | link | goes to `/positions/plant-d-quality-engineer` |
 | 20 | choice | is the one shown |
 | 50 | choice | changes what is shown |
 | 100 | choice | changes what is shown |
@@ -3570,7 +4875,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Symbol | field | can be filled in |
 | Pack | select | opens its options: Any pack; Connections; General; Water and beverage |
 | From | select | opens its options: Any from; Built in; Your company |
-| Refresh | button | changes what is shown |
+| Refresh | button | reads the records again |
 | Filter | button | opens a window |
 | Filter › Add filter | button | changes what is shown |
 | Pack (one of 2) | button | opens a window |
@@ -3595,7 +4900,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Used by | button | changes what is shown |
 | Version | button | changes what is shown |
 | PipepipeConnectionsWhat it followsBuilt in6 layo | link | goes to `/symbols/pipe` |
-| ChutechuteConnectionsWhat it followsBuilt in3 la | link | goes to `/symbols/chute` |
+| ChutechuteConnectionsWhat it followsBuilt in4 la | link | goes to `/symbols/chute` |
 | BeltbeltConnectionsWhat it followsBuilt in5 layo | link | goes to `/symbols/belt` |
 | Air ductductConnectionsWhat it followsBuilt in1  | link | goes to `/symbols/duct` |
 | Power linepowerConnectionsWhat it followsBuilt i | link | goes to `/symbols/power` |
@@ -3606,7 +4911,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Filter pressfilter-press-v1Edible oil3running, f | link | goes to `/symbols/filter-press-v1` |
 | Heat exchangerheat-exchanger-v1Edible oil4temper | link | goes to `/symbols/heat-exchanger-v1` |
 | Neutralizer or bleacherreactor-v1Edible oil4runn | link | goes to `/symbols/reactor-v1` |
-| AAnalyseranalyser-v1General4value, faultBuilt in | link | goes to `/symbols/analyser-v1` |
+| ATAnalyseranalyser-v1General4value, faultBuilt i | link | goes to `/symbols/analyser-v1` |
 | Baggerbagger-v1General4running, fault, countBuil | link | goes to `/symbols/bagger-v1` |
 | Breakerbreaker-v1General2closed, faultBuilt in0  | link | goes to `/symbols/breaker-v1` |
 | Bucket elevatorbucket-elevator-v1General4running | link | goes to `/symbols/bucket-elevator-v1` |
@@ -3622,18 +4927,20 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 
 ### Frappe Factory: Maintenance job, in progress
 
-`/plants/koyo-1/jobs/MNT-0088`, board `Job`
+`/maintenance/MNT-0088`, board `Job`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Koyo 1 | link | goes to `/plants/koyo-1` |
-| Maintenance | link | goes to `/plants/koyo-1/maintenance/view` |
+| Maintenance | link | goes to `/maintenance/view` |
 | MNT-0088 | button | is the one shown |
 | Use a part | button | opens a window |
 | Use a part › Part | select | opens its options: Jaw heater 320 mm; Thermocouple, type K; Bearing 6205; Grease and seals kit; Belt A-42 |
 | Use a part › How many | field | can be filled in |
 | Use a part › Take from stock | button | says “Taken from stock” |
 | Details | button | changes what is shown |
+| Koyo 1 | link | goes to `/plants/koyo-1` |
+| F9, Filler 9 | link | goes to `/devices/koyo-1-F9` |
+| FLT-0025 | link | goes to `/faults/FLT-0025` |
 | Why | button | changes what is shown |
 | Steps | tab | is the one shown |
 | Parts | tab | changes what is shown |
@@ -3647,27 +4954,28 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 
 ### Frappe Factory: Device, what is read from it
 
-`/plants/koyo-1/devices/AT-401`, board `Device`
+`/devices/koyo-1-AT-401`, board `Device`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Koyo 1 | link | goes to `/plants/koyo-1` |
-| Devices | link | goes to `/plants/koyo-1/devices/view` |
+| Devices | link | goes to `/devices/view` |
 | AT-401 | button | is the one shown |
 | Check readings | button | says “Asking OpsEdge K1” |
 | Edit | button | opens a window |
-| Edit › Asset | select | opens its options: Lead analyserACC-ASS-2025-00018, Treatment room - Koyo 1; Filler 11ACC-ASS-2025-00049, Filling hall - Koyo 1; Air compressorACC-ASS-2025-00050, Filling hall - Koyo 1; Fill pump driveACC-ASS-2025-00051, Treatment room - Koyo 1 |
+| Edit › Asset | select | opens its options: Lead analyserACC-ASS-2025-00018, Treatment room - Koyo 1; Filler 11ACC-ASS-2025-00049, Filling hall - Koyo 1 |
 | Edit › Part of | select | opens its options: Nothing; BH-1; T1; P-101 |
 | Edit › Icon | select | opens its options: AnalyserGeneral; BaggerGeneral; Belt conveyorGeneral; Borehole pumpWater and beverage |
 | Edit › Edge device | select | opens its options: Nothing, it has no signal; AT-401Lead analyser; F11Filler 11; LT-902Second diesel tank level; AC-1Air compressor |
-| Edit › Show popup (one of 3) | button | opens its options: Lead analyserACC-ASS-2025-00018, Treatment room - Koyo 1; Filler 11ACC-ASS-2025-00049, Filling hall - Koyo 1; Air compressorACC-ASS-2025-00050, Filling hall - Koyo 1; Fill pump driveACC-ASS-2025-00051, Treatment room - Koyo 1 |
+| Edit › Show popup (one of 3) | button | opens its options: Lead analyserACC-ASS-2025-00018, Treatment room - Koyo 1; Filler 11ACC-ASS-2025-00049, Filling hall - Koyo 1 |
 | Edit › Cancel | button | works, and closes |
 | Edit › Save | button | says “Device saved” |
 | Asset in ERPNext | button | changes what is shown |
+| Koyo 1 | link | goes to `/plants/koyo-1` |
 | ACC-ASS-2025-00018 | button | says “ACC-ASS-2025-00018 opens in the app, not in this preview” |
 | Readings | button | changes what is shown |
 | Used | button | changes what is shown |
 | Tags | tab | is the one shown |
+| Connections | tab | changes what is shown |
 | Icon and state | tab | changes what is shown |
 | Layouts | tab | changes what is shown |
 | Activity | tab | changes what is shown |
@@ -3680,18 +4988,17 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Add tag › Decimals | select | opens its options: 0; 1; 2; 3 |
 | Add tag › Show popup (one of 2) | button | opens its options: BH-1Borehole pump; T1Raw water tank; P-101Raw water pump; MMF-101Media filter |
 | Add tag › Cancel | button | works, and closes |
-| LeadAT-401.LEAD9.4 µg/LGoodµg/L | row | goes to `/plants/koyo-1/tags/AT-401.LEAD` |
+| LeadAT-401.LEAD9.4 µg/LGoodµg/L | row | goes to `/tags/koyo-1-AT-401.LEAD` |
 
 ### Frappe Factory: Tag, with its trend and limits
 
-`/plants/koyo-1/tags/AT-401.LEAD`, board `Tag`
+`/tags/koyo-1-AT-401.LEAD`, board `Tag`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Koyo 1 | link | goes to `/plants/koyo-1` |
-| Tags | link | goes to `/plants/koyo-1/tags/view` |
+| Tags | link | goes to `/tags/view` |
 | AT-401.LEAD | button | changes what is shown |
-| Open in Trends | link | goes to `/plants/koyo-1/trends` |
+| Open in Trends | link | goes to `/plants/koyo-1?tab=trends&tag=AT-401.LEAD` |
 | Edit | button | opens a window |
 | Edit › Device | select | opens its options: BH-1Borehole pump; T1Raw water tank; P-101Raw water pump; MMF-101Media filter |
 | Edit › Edge tag | select | opens its options: AT-401.HOURS; AT-401.FAULT; AT-401.LEAD |
@@ -3702,9 +5009,11 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Edit › Cancel | button | works, and closes |
 | Edit › Save | button | says “Tag saved” |
 | Where it comes from | button | changes what is shown |
-| AT-401, Lead analyser | link | goes to `/plants/koyo-1/devices/AT-401` |
+| Koyo 1 | link | goes to `/plants/koyo-1` |
+| AT-401, Lead analyser | link | goes to `/devices/koyo-1-AT-401` |
 | How it shows | button | changes what is shown |
-| Reading | tab | is the one shown |
+| IL-01 | link | goes to `/interlocks/IL-01` |
+| Reading | tab | changes what is shown |
 | Used by | tab | changes what is shown |
 | Activity | tab | changes what is shown |
 
@@ -3743,6 +5052,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Edit › Checks and records | tab | changes what is shown |
 | Edit › People | tab | changes what is shown |
 | Edit › Shifts | tab | changes what is shown |
+| Edit › Reject reasons | tab | changes what is shown |
 | Edit › Downtime reasons | tab | changes what is shown |
 | Edit › Alarm definitions | tab | changes what is shown |
 | Edit › Notifications | tab | changes what is shown |
@@ -3751,7 +5061,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Edit › Data retention | tab | changes what is shown |
 | Edit › New position | button | opens a window |
 | Edit › New position › Title | field | can be filled in |
-| Edit › New position › Frappe role | select | opens its options: Machine Operator; Quality Inspector; Maintenance Technician; Floor Supervisor; Storekeeper |
+| Edit › New position › Frappe role | select | opens its options: Machine Operator; Quality Inspector; Maintenance Technician; Floor Supervisor |
 | Edit › New position › Looks after | field | can be filled in |
 | Edit › New position › Lead at SP-1, On (one of 10) | switch | changes what is shown |
 | Edit › New position › Kiosk | select | opens its options: None; Filling hall T-02; Filling hall T-03; Maintenance T-05; Quality lab T-06 |
@@ -3777,7 +5087,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | --- | --- | --- |
 | Koyo 1 | link | goes to `/plants/koyo-1` |
 | Process flow | button | is the one shown |
-| Open layout | link | goes to `/plants/koyo-1/layout/koyo-1-sachet-line` |
+| Open layout | link | goes to `/plants/koyo-1/layout/plant` |
 | Add link | button | opens a window |
 | Add link › From | select | opens its options: BH-1; T1; P-101; MMF-101 |
 | Add link › Feeds into | select | opens its options: BH-1; T1; P-101; MMF-101 |
@@ -3798,26 +5108,40 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 
 ## Layout editor: assets, connections, publishing
 
-### Frappe Factory: Layout editor, a pump and the device behind it
+### Frappe Factory: Layout editor, an area picked on the whole plant
 
-`/plants/koyo-1/layout/koyo-1-sachet-line`, board `LayoutEditor`
+`/plants/koyo-1/layout/plant`, board `LayoutArea`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Koyo 1 | link | goes to `/plants/koyo-1/details` |
-| Treatment and filling | button | is the one shown |
+| Koyo 1 | link | goes to `/plants/koyo-1?tab=plant` |
+| Whole plant | button | is the one shown |
+| Whole plant | choice | is the one shown |
+| Process | choice | goes to `/plants/koyo-1/layout/process` |
+| Packing | choice | goes to `/plants/koyo-1/layout/packing` |
+| Power | choice | goes to `/plants/koyo-1/layout/power` |
 | More | button | opens a menu |
-| More › Draw from the process flow | menu item | says “Drawn from the process flow. Undo brings your drawing back” |
+| More › Add area | menu item | opens a window |
+| More › Add area › Area name | field | can be filled in |
+| More › Add area › Assigned to | select | opens its options: Filling operator; Quality engineer; Electrical engineer; Plant engineer; Shift supervisor |
+| More › Add area › Also works here | button | opens its options |
+| More › Add area › Also works here › Nobody else | select | searches the options, which are open |
+| More › Add area › Also works here › Filling operator | option | changes what is shown |
+| More › Add area › Also works here › Quality engineer | option | changes what is shown |
+| More › Add area › Also works here › Electrical engineer | option | changes what is shown |
+| More › Add area › Devices | button | opens its options |
+| More › Add area › Devices › None yet | select | searches the options, which are open |
+| More › Add area › Devices › AT-402Second lead analyser | option | changes what is shown |
+| More › Add area › Devices › LCP-1Filler panel and key switch | option | changes what is shown |
+| More › Add area › Cancel | button | works, and closes |
 | More › Open the process flow | menu item | goes to `/plants/koyo-1/flow` |
 | More › View JSON | menu item | opens a window |
 | More › View JSON › Layout JSON | field | can be filled in |
 | More › View JSON › Copy | button | says “Layout JSON copied” |
-| More › Import JSON | menu item | opens a window |
-| More › Import JSON › Layout JSON | field | can be filled in |
 | More › Discard draft | menu item | works, and closes |
 | Preview | button | changes what is shown |
 | Publish | button | opens a window |
-| Publish › Publish | button | says “Version 5 is live on the plant page and its kiosks” |
+| Publish › Publish | button | says “Process is live on the plant page and its kiosks” |
 | Search assets and connections | field | can be filled in |
 | Pipe | button | changes what is shown |
 | Chute | button | changes what is shown |
@@ -3825,17 +5149,6 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Air duct | button | changes what is shown |
 | Power line | button | changes what is shown |
 | Signal or dosing line | button | changes what is shown |
-| GRID, Grid incomer | button | changes what is shown |
-| EM-1, Grid energy meter | button | changes what is shown |
-| ATS-1, Changeover switch | button | changes what is shown |
-| DT-1, Diesel day tank | button | changes what is shown |
-| GEN-1, Generator | button | changes what is shown |
-| DB-RO, Board, RO and pumps | button | changes what is shown |
-| DB-FILL, Board, fillers | button | changes what is shown |
-| DB-AUX, Board, lights and office | button | changes what is shown |
-| AT-301, pH analyser | button | changes what is shown |
-| AT-302, Conductivity analyser | button | changes what is shown |
-| AT-303, Turbidity analyser | button | changes what is shown |
 | LCP-1, Filler panel and key switch | button | changes what is shown |
 | BH-1, Borehole pump | button | changes what is shown |
 | T1, Raw water tank | button | changes what is shown |
@@ -3872,9 +5185,144 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | F8, Filler 8 | button | changes what is shown |
 | F9, Filler 9 | button | changes what is shown |
 | F10, Filler 10 | button | changes what is shown |
+| GRID, Grid incomer | button | changes what is shown |
+| EM-1, Grid energy meter | button | changes what is shown |
+| ATS-1, Changeover switch | button | changes what is shown |
+| DT-1, Diesel day tank | button | changes what is shown |
+| GEN-1, Generator | button | changes what is shown |
+| DB-RO, Board, RO and pumps | button | changes what is shown |
+| DB-FILL, Board, fillers | button | changes what is shown |
+| DB-AUX, Board, lights and office | button | changes what is shown |
+| AT-301, pH analyser | button | changes what is shown |
+| AT-302, Conductivity analyser | button | changes what is shown |
+| AT-303, Turbidity analyser | button | changes what is shown |
 | AT-402, Second lead analyser | button | changes what is shown |
 | Add device | button | opens a window |
-| Add device › Asset | select | opens its options: Filler 11ACC-ASS-2025-00049, Filling hall - Koyo 1; Air compressorACC-ASS-2025-00050, Filling hall - Koyo 1; Fill pump driveACC-ASS-2025-00051, Treatment room - Koyo 1 |
+| Add device › Asset | select | opens its options: Filler 11ACC-ASS-2025-00049, Filling hall - Koyo 1; Fill pump driveACC-ASS-2025-00051, Treatment room - Koyo 1 |
+| Add device › Code | field | can be filled in |
+| Add device › Part of | select | opens its options: Nothing |
+| Add device › Part of › Nothing › Asset | select | opens its options |
+| Add device › Part of › Nothing › Code | field | can be filled in |
+| Add device › Part of › Nothing › Part of | select | opens its options |
+| Add device › Part of › Nothing › Icon | select | opens its options |
+| Add device › Part of › Nothing › Edge device | select | opens its options |
+| Add device › Part of › Nothing › Show popup (one of 3) | button | opens its options |
+| Add device › Part of › Nothing › Cancel | button | works, and closes |
+| Add device › Part of › BH-1 | option | opens a window |
+| Add device › Part of › BH-1 › Asset | select | opens its options |
+| Add device › Part of › BH-1 › Code | field | can be filled in |
+| Add device › Part of › BH-1 › Part of | select | opens its options |
+| Add device › Part of › BH-1 › Icon | select | opens its options |
+| Add device › Part of › BH-1 › Edge device | select | opens its options |
+| Add device › Part of › BH-1 › Show popup (one of 3) | button | opens its options |
+| Add device › Part of › BH-1 › Cancel | button | works, and closes |
+| Add device › Part of › T1 | option | opens a window |
+| Add device › Part of › T1 › Asset | select | opens its options |
+| Add device › Part of › T1 › Code | field | can be filled in |
+| Add device › Part of › T1 › Part of | select | opens its options |
+| Add device › Part of › T1 › Icon | select | opens its options |
+| Add device › Part of › T1 › Edge device | select | opens its options |
+| Add device › Part of › T1 › Show popup (one of 3) | button | opens its options |
+| Add device › Part of › T1 › Cancel | button | works, and closes |
+| Add device › Part of › P-101 | option | opens a window |
+| Add device › Part of › P-101 › Asset | select | opens its options |
+| Add device › Part of › P-101 › Code | field | can be filled in |
+| Add device › Part of › P-101 › Part of | select | opens its options |
+| Add device › Part of › P-101 › Icon | select | opens its options |
+| Add device › Part of › P-101 › Edge device | select | opens its options |
+| Add device › Part of › P-101 › Show popup (one of 3) | button | opens its options |
+| Add device › Part of › P-101 › Cancel | button | works, and closes |
+| Add device › Icon | select | opens its options: AnalyserGeneral; BaggerGeneral; Belt conveyorGeneral; Borehole pumpWater and beverage |
+| Add device › Edge device | select | opens its options: Nothing, it has no signal; F11Filler 11; LT-902Second diesel tank level; AC-1Air compressor |
+| Add device › Show popup (one of 3) | button | opens its options: AT-402Second lead analyser |
+| Add device › Cancel | button | works, and closes |
+| Zoom out | button | changes what is shown |
+| Zoom in | button | changes what is shown |
+| Fit | button | changes what is shown |
+| Open this area | link | goes to `/plants/koyo-1/layout/packing` |
+| Edit area | button | opens a window |
+| Edit area › Area name | field | can be filled in |
+| Edit area › Assigned to | select | opens its options: Filling operator; Quality engineer; Electrical engineer; Plant engineer; Shift supervisor |
+| Edit area › Also works here | button | opens its options |
+| Edit area › Also works here › Nobody else | select | searches the options, which are open |
+| Edit area › Also works here › Filling operator | option | changes what is shown |
+| Edit area › Also works here › Quality engineer | option | changes what is shown |
+| Edit area › Also works here › Electrical engineer | option | changes what is shown |
+| Edit area › Devices | button | opens its options |
+| Edit area › Devices › None yet | select | searches the options, which are open |
+| Edit area › Devices › F1Filler 1 | option | changes what is shown |
+| Edit area › Devices › F2Filler 2 | option | changes what is shown |
+| Edit area › Devices › F3Filler 3 | option | changes what is shown |
+| Edit area › Cancel | button | works, and closes |
+| Edit area › Save | button | says “Area saved” |
+| X | field | value 10 |
+| Y | field | value 10 |
+| Width | field | can be filled in |
+| Height | field | can be filled in |
+
+### Frappe Factory: Layout editor, the Process area: a pump and the device behind it
+
+`/plants/koyo-1/layout/process`, board `LayoutEditor`
+
+| Control | Kind | What it does |
+| --- | --- | --- |
+| Koyo 1 | link | goes to `/plants/koyo-1?tab=plant&drawing=process` |
+| Process | button | is the one shown |
+| Whole plant | choice | goes to `/plants/koyo-1/layout/plant` |
+| Process | choice | is the one shown |
+| Packing | choice | goes to `/plants/koyo-1/layout/packing` |
+| Power | choice | goes to `/plants/koyo-1/layout/power` |
+| More | button | opens a menu |
+| More › Draw from the process flow | menu item | says “Drawn from the process flow. Undo brings your drawing back” |
+| More › Open the process flow | menu item | goes to `/plants/koyo-1/flow` |
+| More › View JSON | menu item | opens a window |
+| More › View JSON › Layout JSON | field | can be filled in |
+| More › View JSON › Copy | button | says “Layout JSON copied” |
+| More › Import JSON | menu item | opens a window |
+| More › Import JSON › Layout JSON | field | can be filled in |
+| More › Discard draft | menu item | works, and closes |
+| Preview | button | changes what is shown |
+| Publish | button | opens a window |
+| Publish › Publish | button | says “Process is live on the plant page and its kiosks” |
+| Search assets and connections | field | can be filled in |
+| Pipe | button | changes what is shown |
+| Chute | button | changes what is shown |
+| Belt | button | changes what is shown |
+| Air duct | button | changes what is shown |
+| Power line | button | changes what is shown |
+| Signal or dosing line | button | changes what is shown |
+| LCP-1, Filler panel and key switch | button | changes what is shown |
+| BH-1, Borehole pump | button | changes what is shown |
+| T1, Raw water tank | button | changes what is shown |
+| P-101, Raw water pump | button | changes what is shown |
+| MMF-101, Media filter | button | changes what is shown |
+| CF-102, Carbon filter | button | changes what is shown |
+| DS-1, Antiscalant dosing pump | button | changes what is shown |
+| CF-201, Cartridge filter, 5 µm | button | changes what is shown |
+| P-201, High pressure pump | button | changes what is shown |
+| RO-1, Reverse osmosis | button | changes what is shown |
+| RJ-1, Reject drain | button | changes what is shown |
+| T2, Permeate tank | button | changes what is shown |
+| P-301, Transfer pump | button | changes what is shown |
+| DP-A, Mineral A dosing pump | button | changes what is shown |
+| DP-B, Mineral B dosing pump | button | changes what is shown |
+| DP-C, Mineral C dosing pump | button | changes what is shown |
+| CF-301, Cartridge filter, 1 µm | button | changes what is shown |
+| UV-301, UV unit | button | changes what is shown |
+| AT-401, Lead analyser | button | changes what is shown |
+| XV-301, Diverter valve | button | changes what is shown |
+| T4, Verification tank | button | changes what is shown |
+| P-401, Fill pump | button | changes what is shown |
+| XV-402, Drain valve of T4 | button | changes what is shown |
+| T5, Quarantine tank | button | changes what is shown |
+| P-501, Recycle pump | button | changes what is shown |
+| IX-501, Resin column | button | changes what is shown |
+| AT-301, pH analyser | button | changes what is shown |
+| AT-302, Conductivity analyser | button | changes what is shown |
+| AT-303, Turbidity analyser | button | changes what is shown |
+| AT-402, Second lead analyser | button | changes what is shown |
+| Add device | button | opens a window |
+| Add device › Asset | select | opens its options: Filler 11ACC-ASS-2025-00049, Filling hall - Koyo 1; Fill pump driveACC-ASS-2025-00051, Treatment room - Koyo 1 |
 | Add device › Code | field | can be filled in |
 | Add device › Part of | select | opens its options: Nothing |
 | Add device › Part of › Nothing › Asset | select | opens its options |
@@ -3916,9 +5364,9 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Zoom in | button | changes what is shown |
 | Fit | button | changes what is shown |
 | Take off the drawing | button | changes what is shown |
-| Device | select | opens its options: P-301Transfer pump; GRIDGrid incomer; EM-1Grid energy meter; ATS-1Changeover switch |
-| Show popup | button | opens its options: P-301Transfer pump; GRIDGrid incomer; EM-1Grid energy meter; ATS-1Changeover switch |
-| Open device | link | goes to `/plants/koyo-1/devices/ATS-1` |
+| Device | select | opens its options: P-301Transfer pump; LCP-1Filler panel and key switch |
+| Show popup | button | opens its options: P-301Transfer pump; LCP-1Filler panel and key switch |
+| Open device | link | goes to `/devices/koyo-1-LCP-1` |
 | X | field | can be filled in |
 | Y | field | can be filled in |
 | Width | field | can be filled in |
@@ -3939,6 +5387,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Company name | field | can be filled in |
 | ERPNext company | select | opens its options: Koyo Industries Ltd |
 | ERPNext company › Koyo Industries Ltd › General | tab | is the one shown |
+| ERPNext company › Koyo Industries Ltd › Shift types | tab | changes what is shown |
 | ERPNext company › Koyo Industries Ltd › Users | tab | changes what is shown |
 | ERPNext company › Koyo Industries Ltd › Roles and levels | tab | changes what is shown |
 | ERPNext company › Koyo Industries Ltd › Process templates | tab | changes what is shown |
@@ -3950,11 +5399,10 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | ERPNext company › Koyo Industries Ltd › Company name | field | can be filled in |
 | ERPNext company › Koyo Industries Ltd › ERPNext company | select | opens its options: Koyo Industries Ltd; Koyo Farms Ltd |
 | ERPNext company › Koyo Industries Ltd › Default time zone | select | opens its options: Africa/Lagos; Africa/Accra; Europe/London |
-| ERPNext company › Koyo Industries Ltd › Default shift pattern | select | opens its options: 3 shifts of 8 h; 2 shifts of 12 h |
-| ERPNext company › Koyo Industries Ltd › Shift handover is required | switch | changes what is shown |
 | ERPNext company › Koyo Industries Ltd › Show the machine unit next to packs | switch | says “Saved” |
 | ERPNext company › Koyo Industries Ltd › Keep summaries | select | opens its options: 5 years; 2 years; 10 years; Koyo Farms Ltd |
 | ERPNext company › Koyo Farms Ltd › General | tab | is the one shown |
+| ERPNext company › Koyo Farms Ltd › Shift types | tab | changes what is shown |
 | ERPNext company › Koyo Farms Ltd › Users | tab | changes what is shown |
 | ERPNext company › Koyo Farms Ltd › Roles and levels | tab | changes what is shown |
 | ERPNext company › Koyo Farms Ltd › Process templates | tab | changes what is shown |
@@ -3966,12 +5414,11 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | ERPNext company › Koyo Farms Ltd › Company name | field | can be filled in |
 | ERPNext company › Koyo Farms Ltd › ERPNext company | select | opens its options: Koyo Industries Ltd; Koyo Farms Ltd |
 | ERPNext company › Koyo Farms Ltd › Default time zone | select | opens its options: Africa/Lagos; Africa/Accra; Europe/London |
-| ERPNext company › Koyo Farms Ltd › Default shift pattern | select | opens its options: 3 shifts of 8 h; 2 shifts of 12 h |
-| ERPNext company › Koyo Farms Ltd › Shift handover is required | switch | changes what is shown |
 | ERPNext company › Koyo Farms Ltd › Show the machine unit next to packs | switch | says “Saved” |
 | ERPNext company › Koyo Farms Ltd › Keep summaries | select | opens its options: 5 years; 2 years; 10 years |
 | Default time zone | select | opens its options: Africa/Lagos |
 | Default time zone › Africa/Lagos › General | tab | is the one shown |
+| Default time zone › Africa/Lagos › Shift types | tab | changes what is shown |
 | Default time zone › Africa/Lagos › Users | tab | changes what is shown |
 | Default time zone › Africa/Lagos › Roles and levels | tab | changes what is shown |
 | Default time zone › Africa/Lagos › Process templates | tab | changes what is shown |
@@ -3983,11 +5430,10 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Default time zone › Africa/Lagos › Company name | field | can be filled in |
 | Default time zone › Africa/Lagos › ERPNext company | select | opens its options: Koyo Industries Ltd; Koyo Farms Ltd |
 | Default time zone › Africa/Lagos › Default time zone | select | opens its options: Africa/Lagos; Africa/Accra; Europe/London |
-| Default time zone › Africa/Lagos › Default shift pattern | select | opens its options: 3 shifts of 8 h; 2 shifts of 12 h |
-| Default time zone › Africa/Lagos › Shift handover is required | switch | changes what is shown |
 | Default time zone › Africa/Lagos › Show the machine unit next to packs | switch | says “Saved” |
 | Default time zone › Africa/Lagos › Keep summaries | select | opens its options: 5 years; 2 years; 10 years; Africa/Accra |
 | Default time zone › Africa/Accra › General | tab | is the one shown |
+| Default time zone › Africa/Accra › Shift types | tab | changes what is shown |
 | Default time zone › Africa/Accra › Users | tab | changes what is shown |
 | Default time zone › Africa/Accra › Roles and levels | tab | changes what is shown |
 | Default time zone › Africa/Accra › Process templates | tab | changes what is shown |
@@ -3999,11 +5445,10 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Default time zone › Africa/Accra › Company name | field | can be filled in |
 | Default time zone › Africa/Accra › ERPNext company | select | opens its options: Koyo Industries Ltd; Koyo Farms Ltd |
 | Default time zone › Africa/Accra › Default time zone | select | opens its options: Africa/Lagos; Africa/Accra; Europe/London |
-| Default time zone › Africa/Accra › Default shift pattern | select | opens its options: 3 shifts of 8 h; 2 shifts of 12 h |
-| Default time zone › Africa/Accra › Shift handover is required | switch | changes what is shown |
 | Default time zone › Africa/Accra › Show the machine unit next to packs | switch | says “Saved” |
 | Default time zone › Africa/Accra › Keep summaries | select | opens its options: 5 years; 2 years; 10 years; Europe/London |
 | Default time zone › Europe/London › General | tab | is the one shown |
+| Default time zone › Europe/London › Shift types | tab | changes what is shown |
 | Default time zone › Europe/London › Users | tab | changes what is shown |
 | Default time zone › Europe/London › Roles and levels | tab | changes what is shown |
 | Default time zone › Europe/London › Process templates | tab | changes what is shown |
@@ -4015,47 +5460,12 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Default time zone › Europe/London › Company name | field | can be filled in |
 | Default time zone › Europe/London › ERPNext company | select | opens its options: Koyo Industries Ltd; Koyo Farms Ltd |
 | Default time zone › Europe/London › Default time zone | select | opens its options: Africa/Lagos; Africa/Accra; Europe/London |
-| Default time zone › Europe/London › Default shift pattern | select | opens its options: 3 shifts of 8 h; 2 shifts of 12 h |
-| Default time zone › Europe/London › Shift handover is required | switch | changes what is shown |
 | Default time zone › Europe/London › Show the machine unit next to packs | switch | says “Saved” |
 | Default time zone › Europe/London › Keep summaries | select | opens its options: 5 years; 2 years; 10 years |
-| Default shift pattern | select | opens its options: 3 shifts of 8 h |
-| Default shift pattern › 3 shifts of 8 h › General | tab | is the one shown |
-| Default shift pattern › 3 shifts of 8 h › Users | tab | changes what is shown |
-| Default shift pattern › 3 shifts of 8 h › Roles and levels | tab | changes what is shown |
-| Default shift pattern › 3 shifts of 8 h › Process templates | tab | changes what is shown |
-| Default shift pattern › 3 shifts of 8 h › Hold templates | tab | changes what is shown |
-| Default shift pattern › 3 shifts of 8 h › ERPNext | tab | changes what is shown |
-| Default shift pattern › 3 shifts of 8 h › API and webhooks | tab | changes what is shown |
-| Default shift pattern › 3 shifts of 8 h › WhatsApp | tab | changes what is shown |
-| Default shift pattern › 3 shifts of 8 h › ThingsBoard | tab | changes what is shown |
-| Default shift pattern › 3 shifts of 8 h › Company name | field | can be filled in |
-| Default shift pattern › 3 shifts of 8 h › ERPNext company | select | opens its options: Koyo Industries Ltd; Koyo Farms Ltd |
-| Default shift pattern › 3 shifts of 8 h › Default time zone | select | opens its options: Africa/Lagos; Africa/Accra; Europe/London |
-| Default shift pattern › 3 shifts of 8 h › Default shift pattern | select | opens its options: 3 shifts of 8 h; 2 shifts of 12 h |
-| Default shift pattern › 3 shifts of 8 h › Shift handover is required | switch | says “Saved” |
-| Default shift pattern › 3 shifts of 8 h › Show the machine unit next to packs | switch | says “Saved” |
-| Default shift pattern › 3 shifts of 8 h › Keep summaries | select | opens its options: 5 years; 2 years; 10 years; 2 shifts of 12 h |
-| Default shift pattern › 2 shifts of 12 h › General | tab | is the one shown |
-| Default shift pattern › 2 shifts of 12 h › Users | tab | changes what is shown |
-| Default shift pattern › 2 shifts of 12 h › Roles and levels | tab | changes what is shown |
-| Default shift pattern › 2 shifts of 12 h › Process templates | tab | changes what is shown |
-| Default shift pattern › 2 shifts of 12 h › Hold templates | tab | changes what is shown |
-| Default shift pattern › 2 shifts of 12 h › ERPNext | tab | changes what is shown |
-| Default shift pattern › 2 shifts of 12 h › API and webhooks | tab | changes what is shown |
-| Default shift pattern › 2 shifts of 12 h › WhatsApp | tab | changes what is shown |
-| Default shift pattern › 2 shifts of 12 h › ThingsBoard | tab | changes what is shown |
-| Default shift pattern › 2 shifts of 12 h › Company name | field | can be filled in |
-| Default shift pattern › 2 shifts of 12 h › ERPNext company | select | opens its options: Koyo Industries Ltd; Koyo Farms Ltd |
-| Default shift pattern › 2 shifts of 12 h › Default time zone | select | opens its options: Africa/Lagos; Africa/Accra; Europe/London |
-| Default shift pattern › 2 shifts of 12 h › Default shift pattern | select | opens its options: 3 shifts of 8 h; 2 shifts of 12 h |
-| Default shift pattern › 2 shifts of 12 h › Shift handover is required | switch | says “Saved” |
-| Default shift pattern › 2 shifts of 12 h › Show the machine unit next to packs | switch | says “Saved” |
-| Default shift pattern › 2 shifts of 12 h › Keep summaries | select | opens its options: 5 years; 2 years; 10 years |
-| Shift handover is required | switch | says “Saved” |
-| Show the machine unit next to packs | switch | says “Saved” |
+| Show the machine unit next to packs | switch | changes what is shown |
 | Keep summaries | select | opens its options: 5 years |
 | Keep summaries › 5 years › General | tab | is the one shown |
+| Keep summaries › 5 years › Shift types | tab | changes what is shown |
 | Keep summaries › 5 years › Users | tab | changes what is shown |
 | Keep summaries › 5 years › Roles and levels | tab | changes what is shown |
 | Keep summaries › 5 years › Process templates | tab | changes what is shown |
@@ -4067,11 +5477,10 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Keep summaries › 5 years › Company name | field | can be filled in |
 | Keep summaries › 5 years › ERPNext company | select | opens its options: Koyo Industries Ltd; Koyo Farms Ltd |
 | Keep summaries › 5 years › Default time zone | select | opens its options: Africa/Lagos; Africa/Accra; Europe/London |
-| Keep summaries › 5 years › Default shift pattern | select | opens its options: 3 shifts of 8 h; 2 shifts of 12 h |
-| Keep summaries › 5 years › Shift handover is required | switch | changes what is shown |
 | Keep summaries › 5 years › Show the machine unit next to packs | switch | says “Saved” |
 | Keep summaries › 5 years › Keep summaries | select | opens its options: 5 years; 2 years; 10 years; 2 years |
 | Keep summaries › 2 years › General | tab | is the one shown |
+| Keep summaries › 2 years › Shift types | tab | changes what is shown |
 | Keep summaries › 2 years › Users | tab | changes what is shown |
 | Keep summaries › 2 years › Roles and levels | tab | changes what is shown |
 | Keep summaries › 2 years › Process templates | tab | changes what is shown |
@@ -4083,11 +5492,10 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Keep summaries › 2 years › Company name | field | can be filled in |
 | Keep summaries › 2 years › ERPNext company | select | opens its options: Koyo Industries Ltd; Koyo Farms Ltd |
 | Keep summaries › 2 years › Default time zone | select | opens its options: Africa/Lagos; Africa/Accra; Europe/London |
-| Keep summaries › 2 years › Default shift pattern | select | opens its options: 3 shifts of 8 h; 2 shifts of 12 h |
-| Keep summaries › 2 years › Shift handover is required | switch | changes what is shown |
 | Keep summaries › 2 years › Show the machine unit next to packs | switch | says “Saved” |
 | Keep summaries › 2 years › Keep summaries | select | opens its options: 5 years; 2 years; 10 years; 10 years |
 | Keep summaries › 10 years › General | tab | is the one shown |
+| Keep summaries › 10 years › Shift types | tab | changes what is shown |
 | Keep summaries › 10 years › Users | tab | changes what is shown |
 | Keep summaries › 10 years › Roles and levels | tab | changes what is shown |
 | Keep summaries › 10 years › Process templates | tab | changes what is shown |
@@ -4099,8 +5507,6 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Keep summaries › 10 years › Company name | field | can be filled in |
 | Keep summaries › 10 years › ERPNext company | select | opens its options: Koyo Industries Ltd; Koyo Farms Ltd |
 | Keep summaries › 10 years › Default time zone | select | opens its options: Africa/Lagos; Africa/Accra; Europe/London |
-| Keep summaries › 10 years › Default shift pattern | select | opens its options: 3 shifts of 8 h; 2 shifts of 12 h |
-| Keep summaries › 10 years › Shift handover is required | switch | changes what is shown |
 | Keep summaries › 10 years › Show the machine unit next to packs | switch | says “Saved” |
 | Keep summaries › 10 years › Keep summaries | select | opens its options: 5 years; 2 years; 10 years |
 
@@ -4159,12 +5565,13 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Link ERPNext | switch | says “Saved” |
 | On this siteThe two apps share their records, so | choice | is the one shown |
 | On another siteLinked by its address and an API  | choice | says “Saved” |
-| A run starts from a work order | switch | says “Saved” |
-| Post stock when a run ends | switch | says “Saved” |
-| Send stops as Downtime Entry | switch | says “Saved” |
+| A run starts from a work order | switch | changes what is shown |
+| Post stock when a run ends | switch | changes what is shown |
+| Send stops as Downtime Entry | switch | changes what is shown |
 | Set the Workstation status | switch | says “Saved” |
 | Default cost center | select | opens its options: Main, KI |
 | Default cost center › Main, KI › General | tab | changes what is shown |
+| Default cost center › Main, KI › Shift types | tab | changes what is shown |
 | Default cost center › Main, KI › Users | tab | changes what is shown |
 | Default cost center › Main, KI › Roles and levels | tab | changes what is shown |
 | Default cost center › Main, KI › Process templates | tab | changes what is shown |
@@ -4178,7 +5585,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Default cost center › Main, KI › On another siteLinked by its address and an API  | choice | says “Saved” |
 | Default cost center › Main, KI › Address | field | can be filled in |
 | Default cost center › Main, KI › A run starts from a work order | switch | changes what is shown |
-| Default cost center › Main, KI › Post stock when a run ends | switch | says “Saved” |
+| Default cost center › Main, KI › Post stock when a run ends | switch | changes what is shown |
 | Default cost center › Main, KI › Send stops as Downtime Entry | switch | changes what is shown |
 | Default cost center › Main, KI › Set the Workstation status | switch | changes what is shown |
 | Default cost center › Main, KI › Default cost center | select | opens its options: Main, KI |
@@ -4212,6 +5619,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Close | button | works, and closes |
 | Quiet hours | select | opens its options: 22:00 to 06:00 |
 | Quiet hours › 22:00 to 06:00 › General | tab | changes what is shown |
+| Quiet hours › 22:00 to 06:00 › Shift types | tab | changes what is shown |
 | Quiet hours › 22:00 to 06:00 › Users | tab | changes what is shown |
 | Quiet hours › 22:00 to 06:00 › Roles and levels | tab | changes what is shown |
 | Quiet hours › 22:00 to 06:00 › Process templates | tab | changes what is shown |
@@ -4221,11 +5629,12 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Quiet hours › 22:00 to 06:00 › WhatsApp | tab | changes what is shown |
 | Quiet hours › 22:00 to 06:00 › ThingsBoard | tab | changes what is shown |
 | Quiet hours › 22:00 to 06:00 › Quiet hours | select | opens its options: 22:00 to 06:00; None |
-| Quiet hours › 22:00 to 06:00 › Acknowledge by reply | switch | changes what is shown |
-| Quiet hours › 22:00 to 06:00 › P1 alarm or interlock trip, on (one of 6) | switch | changes what is shown |
+| Quiet hours › 22:00 to 06:00 › Acknowledge by reply | switch | says “Saved” |
+| Quiet hours › 22:00 to 06:00 › P1 alarm or interlock trip, on (one of 5) | switch | changes what is shown |
 | Quiet hours › 22:00 to 06:00 › Send a test | button | says “A test went to your own number” |
 | Quiet hours › None | option | opens a window |
 | Quiet hours › None › General | tab | changes what is shown |
+| Quiet hours › None › Shift types | tab | changes what is shown |
 | Quiet hours › None › Users | tab | changes what is shown |
 | Quiet hours › None › Roles and levels | tab | changes what is shown |
 | Quiet hours › None › Process templates | tab | changes what is shown |
@@ -4235,11 +5644,11 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Quiet hours › None › WhatsApp | tab | changes what is shown |
 | Quiet hours › None › ThingsBoard | tab | changes what is shown |
 | Quiet hours › None › Quiet hours | select | opens its options: 22:00 to 06:00; None |
-| Quiet hours › None › Acknowledge by reply | switch | changes what is shown |
-| Quiet hours › None › P1 alarm or interlock trip, on (one of 6) | switch | changes what is shown |
+| Quiet hours › None › Acknowledge by reply | switch | says “Saved” |
+| Quiet hours › None › P1 alarm or interlock trip, on (one of 5) | switch | changes what is shown |
 | Quiet hours › None › Send a test | button | says “A test went to your own number” |
 | Acknowledge by reply | switch | says “Saved” |
-| P1 alarm or interlock trip, on (one of 6) | switch | changes what is shown |
+| P1 alarm or interlock trip, on (one of 5) | switch | changes what is shown |
 
 ### Frappe Factory: Settings, ThingsBoard
 
@@ -4247,7 +5656,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Test connection | button | says “Testing” |
+| Test connection | button | says “It answered in 0.4 s” |
 | Close | button | works, and closes |
 | Server | field | can be filled in |
 | Replace key | button | opens a window |
@@ -4261,12 +5670,12 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Control | Kind | What it does |
 | --- | --- | --- |
 | Close | button | works, and closes |
-| AT-401 Lead, options (one of 6) | button | opens a menu |
-| AT-401 Lead, options › Move up | menu item | changes what is shown |
-| AT-401 Lead, options › Move down | menu item | changes what is shown |
-| AT-401 Lead, options › Remove | menu item | says “Removed” |
-| Pinned tags, Show (one of 6) | switch | changes what is shown |
-| Number 1 (one of 4) | select | opens its options: Good output; Downtime; OEE; Rejects; Energy |
+| Lead, options (one of 6) | button | opens a menu |
+| Lead, options › Move up | menu item | changes what is shown |
+| Lead, options › Move down | menu item | changes what is shown |
+| Lead, options › Remove | menu item | says “Removed” |
+| This shift, Show (one of 2) | switch | changes what is shown |
+| Number 1 (one of 4) | select | opens its options: Downtime |
 
 ### Frappe Factory: Plant settings, Units, water
 
@@ -4306,6 +5715,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Checks and records | tab | changes what is shown |
 | People | tab | changes what is shown |
 | Shifts | tab | changes what is shown |
+| Reject reasons | tab | changes what is shown |
 | Downtime reasons | tab | changes what is shown |
 | Alarm definitions | tab | changes what is shown |
 | Notifications | tab | changes what is shown |
@@ -4344,44 +5754,6 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 
 ## Plant settings: the floor, alerts and system
 
-### Frappe Factory: Plant settings, Shifts
-
-`/plants/koyo-1/settings`, board `SettingsShifts`
-
-| Control | Kind | What it does |
-| --- | --- | --- |
-| Add shift | button | opens a window |
-| Close | button | works, and closes |
-| Morning, options (one of 3) | button | opens a menu |
-| Morning, options › Edit | menu item | opens a window |
-| Handover is required | switch | says “Saved” |
-| Overlap | select | opens its options: 15 min |
-| Overlap › 15 min › Plant page | tab | changes what is shown |
-| Overlap › 15 min › Units | tab | changes what is shown |
-| Overlap › 15 min › Reading units | tab | changes what is shown |
-| Overlap › 15 min › Positions | tab | changes what is shown |
-| Overlap › 15 min › Checks and records | tab | changes what is shown |
-| Overlap › 15 min › People | tab | changes what is shown |
-| Overlap › 15 min › Shifts | tab | changes what is shown |
-| Overlap › 15 min › Downtime reasons | tab | changes what is shown |
-| Overlap › 15 min › Alarm definitions | tab | changes what is shown |
-| Overlap › 15 min › Notifications | tab | changes what is shown |
-| Overlap › 15 min › WhatsApp | tab | changes what is shown |
-| Overlap › 15 min › Connector | tab | changes what is shown |
-| Overlap › 15 min › Data retention | tab | changes what is shown |
-| Overlap › 15 min › Handover is required | switch | says “Saved” |
-| Overlap › 15 min › Overlap | select | opens its options: 15 min; 0 min; 30 min |
-| Overlap › 15 min › Weekly rota | switch | says “Saved” |
-| Overlap › 15 min › Add shift | button | opens a window |
-| Overlap › 15 min › Add shift › Name | field | can be filled in |
-| Overlap › 15 min › Add shift › Starts | select | opens its options |
-| Overlap › 15 min › Add shift › Ends | select | opens its options |
-| Overlap › 15 min › Add shift › Supervisor this week | select | opens its options |
-| Overlap › 15 min › Add shift › Cancel | button | works, and closes |
-| Overlap › 15 min › Morning, options (one of 3) | button | opens a menu |
-| Overlap › 15 min › Morning, options › Edit | menu item | works, and closes |
-| Weekly rota | switch | says “Saved” |
-
 ### Frappe Factory: Plant settings, Downtime reasons
 
 `/plants/koyo-1/settings`, board `SettingsReasons`
@@ -4400,6 +5772,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Ask for a reason after › 2 min › Checks and records | tab | changes what is shown |
 | Ask for a reason after › 2 min › People | tab | changes what is shown |
 | Ask for a reason after › 2 min › Shifts | tab | changes what is shown |
+| Ask for a reason after › 2 min › Reject reasons | tab | changes what is shown |
 | Ask for a reason after › 2 min › Downtime reasons | tab | changes what is shown |
 | Ask for a reason after › 2 min › Alarm definitions | tab | changes what is shown |
 | Ask for a reason after › 2 min › Notifications | tab | changes what is shown |
@@ -4438,11 +5811,11 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Control | Kind | What it does |
 | --- | --- | --- |
 | Close | button | works, and closes |
-| P1 alarms, In app (one of 6) | switch | changes what is shown |
-| P1 alarms, WhatsApp (one of 6) | switch | changes what is shown |
-| P1 alarms, Email (one of 6) | switch | changes what is shown |
+| P1 alarms, In app (one of 5) | switch | changes what is shown |
+| P1 alarms, WhatsApp (one of 5) | switch | changes what is shown |
+| P1 alarms, Email (one of 5) | switch | changes what is shown |
 | Escalate when nobody answers | switch | says “Saved” |
-| Quiet hours | switch | says “Saved” |
+| Quiet hours | switch | changes what is shown |
 
 ### Frappe Factory: Plant settings, WhatsApp
 
@@ -4452,9 +5825,9 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | --- | --- | --- |
 | Close | button | works, and closes |
 | Koyo 1 floor group | switch | says “Saved” |
-| Maintenance group | switch | says “Saved” |
-| Supervisor on shift | switch | says “Saved” |
-| Acknowledge by reply | switch | says “Saved” |
+| Maintenance group | switch | changes what is shown |
+| Supervisor on shift | switch | changes what is shown |
+| Acknowledge by reply | switch | changes what is shown |
 
 ### Frappe Factory: Plant settings, Data retention
 
@@ -4471,6 +5844,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Alarms and trips › Always › Checks and records | tab | changes what is shown |
 | Alarms and trips › Always › People | tab | changes what is shown |
 | Alarms and trips › Always › Shifts | tab | changes what is shown |
+| Alarms and trips › Always › Reject reasons | tab | changes what is shown |
 | Alarms and trips › Always › Downtime reasons | tab | changes what is shown |
 | Alarms and trips › Always › Alarm definitions | tab | changes what is shown |
 | Alarms and trips › Always › Notifications | tab | changes what is shown |
@@ -4486,6 +5860,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Alarms and trips › 10 years › Checks and records | tab | changes what is shown |
 | Alarms and trips › 10 years › People | tab | changes what is shown |
 | Alarms and trips › 10 years › Shifts | tab | changes what is shown |
+| Alarms and trips › 10 years › Reject reasons | tab | changes what is shown |
 | Alarms and trips › 10 years › Downtime reasons | tab | changes what is shown |
 | Alarms and trips › 10 years › Alarm definitions | tab | changes what is shown |
 | Alarms and trips › 10 years › Notifications | tab | changes what is shown |
@@ -4502,6 +5877,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Kiosk sessions › 2 years › Checks and records | tab | changes what is shown |
 | Kiosk sessions › 2 years › People | tab | changes what is shown |
 | Kiosk sessions › 2 years › Shifts | tab | changes what is shown |
+| Kiosk sessions › 2 years › Reject reasons | tab | changes what is shown |
 | Kiosk sessions › 2 years › Downtime reasons | tab | changes what is shown |
 | Kiosk sessions › 2 years › Alarm definitions | tab | changes what is shown |
 | Kiosk sessions › 2 years › Notifications | tab | changes what is shown |
@@ -4517,6 +5893,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Kiosk sessions › 1 year › Checks and records | tab | changes what is shown |
 | Kiosk sessions › 1 year › People | tab | changes what is shown |
 | Kiosk sessions › 1 year › Shifts | tab | changes what is shown |
+| Kiosk sessions › 1 year › Reject reasons | tab | changes what is shown |
 | Kiosk sessions › 1 year › Downtime reasons | tab | changes what is shown |
 | Kiosk sessions › 1 year › Alarm definitions | tab | changes what is shown |
 | Kiosk sessions › 1 year › Notifications | tab | changes what is shown |
@@ -4532,6 +5909,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Kiosk sessions › 5 years › Checks and records | tab | changes what is shown |
 | Kiosk sessions › 5 years › People | tab | changes what is shown |
 | Kiosk sessions › 5 years › Shifts | tab | changes what is shown |
+| Kiosk sessions › 5 years › Reject reasons | tab | changes what is shown |
 | Kiosk sessions › 5 years › Downtime reasons | tab | changes what is shown |
 | Kiosk sessions › 5 years › Alarm definitions | tab | changes what is shown |
 | Kiosk sessions › 5 years › Notifications | tab | changes what is shown |
@@ -4549,7 +5927,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Test now | button | says “Testing” |
+| Test now | button | says “It answered in 0.4 s” |
 | Close | button | works, and closes |
 | OpsEdgeIts own app on a box at the plant. It rea | choice | is the one shown |
 | ThingsBoardA ThingsBoard server you already have | choice | changes what is shown |
@@ -4562,6 +5940,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Update open screens every › 2 s › Checks and records | tab | changes what is shown |
 | Update open screens every › 2 s › People | tab | changes what is shown |
 | Update open screens every › 2 s › Shifts | tab | changes what is shown |
+| Update open screens every › 2 s › Reject reasons | tab | changes what is shown |
 | Update open screens every › 2 s › Downtime reasons | tab | changes what is shown |
 | Update open screens every › 2 s › Alarm definitions | tab | changes what is shown |
 | Update open screens every › 2 s › Notifications | tab | changes what is shown |
@@ -4573,12 +5952,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Update open screens every › 2 s › Update open screens every | select | opens its options: 2 s; 1 s; 5 s; 10 s |
 | Update open screens every › 2 s › On the plant’s own boxEvery screen, alarm and ki | choice | is the one shown |
 | Update open screens every › 2 s › On the plant’s own box, with ERPNextFor very poo | choice | changes what is shown |
-| Update open screens every › 2 s › On the ERPNext siteThe OpsEdge box reads the mac | choice | gone after another change |
-| Update open screens every › 2 s › Open from outside the plant | switch | gone after another change |
 | Update open screens every › 2 s › Site | field | can be filled in |
-| Update open screens every › 2 s › Show this plant on the all-plants pages | switch | gone after another change |
-| Update open screens every › 2 s › Test now | button | gone after another change |
-| Update open screens every › 2 s › Open | button | gone after another change |
 | Update open screens every › 2 s › Replace key | button | opens a window |
 | Update open screens every › 2 s › Replace key › API key | field | can be filled in |
 | Update open screens every › 2 s › Replace key › API secret | field | can be filled in |
@@ -4592,6 +5966,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Update open screens every › 1 s › Checks and records | tab | changes what is shown |
 | Update open screens every › 1 s › People | tab | changes what is shown |
 | Update open screens every › 1 s › Shifts | tab | changes what is shown |
+| Update open screens every › 1 s › Reject reasons | tab | changes what is shown |
 | Update open screens every › 1 s › Downtime reasons | tab | changes what is shown |
 | Update open screens every › 1 s › Alarm definitions | tab | changes what is shown |
 | Update open screens every › 1 s › Notifications | tab | changes what is shown |
@@ -4605,11 +5980,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Update open screens every › 1 s › On the plant’s own boxEvery screen, alarm and ki | choice | changes what is shown |
 | Update open screens every › 1 s › On the plant’s own box, with ERPNextFor very poo | choice | changes what is shown |
 | Update open screens every › 1 s › On the ERPNext siteEvery screen and kiosk needs  | choice | changes what is shown |
-| Update open screens every › 1 s › Copy records to head office | switch | gone after another change |
-| Update open screens every › 1 s › Site | field | gone after another change |
 | Update open screens every › 1 s › Discard | button | changes what is shown |
-| Update open screens every › 1 s › Save | button | gone after another change |
-| Update open screens every › 1 s › Reset | button | gone after another change |
 | Update open screens every › 1 s › Replace key | button | works, and closes |
 | On the plant’s own boxEvery screen, alarm and ki | choice | is the one shown |
 | On the plant’s own box, with ERPNextFor very poo | choice | changes what is shown |
@@ -4623,13 +5994,12 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 
 ### Frappe Factory: Kiosk builder: filling hall, water
 
-`/plants/koyo-1/kiosks/koyo-1-t02/screen`, board `KioskEdit`
+`/kiosks/koyo-1-t02/screen`, board `KioskEdit`
 
 | Control | Kind | What it does |
 | --- | --- | --- |
-| Koyo 1 | link | goes to `/plants/koyo-1` |
-| Kiosks | link | goes to `/plants/koyo-1/kiosks/view` |
-| Filling hall T-02 | link | goes to `/plants/koyo-1/kiosks/koyo-1-t02` |
+| Kiosks | link | goes to `/kiosks/view` |
+| Filling hall T-02 | link | goes to `/kiosks/koyo-1-t02` |
 | Screen | button | is the one shown |
 | More | button | opens a menu |
 | More › View JSON | menu item | opens a window |
@@ -4647,11 +6017,12 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Add a block › JobsMaintenance and planned work | menu item | works, and closes |
 | Add a block › Stop reasonsAsks why a machine stopped, with the | menu item | works, and closes |
 | Add a block › Held productLots waiting for a decision | menu item | works, and closes |
-| Add a block › LayoutThe live drawing of the plant | menu item | works, and closes |
+| Add a block › AreaThe live drawing of the areas the person wor | menu item | works, and closes |
 | Add a block › CallCalls a person or sounds the siren | menu item | works, and closes |
 | Plant message | button | changes what is shown |
 | Fillers | button | changes what is shown |
 | Why it stopped | button | changes what is shown |
+| My areas | button | changes what is shown |
 | Log rejects | button | changes what is shown |
 | Record a sample | button | changes what is shown |
 | Report a fault | button | changes what is shown |
@@ -4699,8 +6070,11 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Log rejects › F3 | button | changes what is shown |
 | Log rejects › F4 | button | changes what is shown |
 | Log rejects › F5 | button | changes what is shown |
-| Log rejects › UV-301 | button | changes what is shown |
-| Log rejects › P-401 | button | changes what is shown |
+| Log rejects › F6 | button | changes what is shown |
+| Log rejects › F7 | button | changes what is shown |
+| Log rejects › F8 | button | changes what is shown |
+| Log rejects › F9 | button | changes what is shown |
+| Log rejects › F10 | button | changes what is shown |
 | Log rejects › Seal leak | button | changes what is shown |
 | Log rejects › Under-fill | button | changes what is shown |
 | Log rejects › Over-fill | button | changes what is shown |
@@ -4715,8 +6089,11 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Report a fault › F3 | button | changes what is shown |
 | Report a fault › F4 | button | changes what is shown |
 | Report a fault › F5 | button | changes what is shown |
-| Report a fault › UV-301 | button | changes what is shown |
-| Report a fault › P-401 | button | changes what is shown |
+| Report a fault › F6 | button | changes what is shown |
+| Report a fault › F7 | button | changes what is shown |
+| Report a fault › F8 | button | changes what is shown |
+| Report a fault › F9 | button | changes what is shown |
+| Report a fault › F10 | button | changes what is shown |
 | Report a fault › Leak | button | changes what is shown |
 | Report a fault › Noise or vibration | button | changes what is shown |
 | Report a fault › Overheating | button | changes what is shown |
@@ -4728,7 +6105,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Report a fault › Cancel | button | works, and closes |
 | Call supervisor | button | says “Shift supervisor called to this kiosk” |
 | Close | button | closes the window |
-| I’m here | button | is the one picked |
+| I’m here | button | closes the window |
 | Log out now | button | changes what is shown |
 
 ## OpsKiosk, the app on the tablets: operator and maintenance
@@ -4758,8 +6135,11 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Log rejects › F3 | button | changes what is shown |
 | Log rejects › F4 | button | changes what is shown |
 | Log rejects › F5 | button | changes what is shown |
-| Log rejects › UV-301 | button | changes what is shown |
-| Log rejects › P-401 | button | changes what is shown |
+| Log rejects › F6 | button | changes what is shown |
+| Log rejects › F7 | button | changes what is shown |
+| Log rejects › F8 | button | changes what is shown |
+| Log rejects › F9 | button | changes what is shown |
+| Log rejects › F10 | button | changes what is shown |
 | Log rejects › Seal leak | button | changes what is shown |
 | Log rejects › Under-fill | button | changes what is shown |
 | Log rejects › Over-fill | button | changes what is shown |
@@ -4774,8 +6154,11 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Report a fault › F3 | button | changes what is shown |
 | Report a fault › F4 | button | changes what is shown |
 | Report a fault › F5 | button | changes what is shown |
-| Report a fault › UV-301 | button | changes what is shown |
-| Report a fault › P-401 | button | changes what is shown |
+| Report a fault › F6 | button | changes what is shown |
+| Report a fault › F7 | button | changes what is shown |
+| Report a fault › F8 | button | changes what is shown |
+| Report a fault › F9 | button | changes what is shown |
+| Report a fault › F10 | button | changes what is shown |
 | Report a fault › Leak | button | changes what is shown |
 | Report a fault › Noise or vibration | button | changes what is shown |
 | Report a fault › Overheating | button | changes what is shown |
@@ -4813,6 +6196,9 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Finish job › Cancel | button | works, and closes |
 | Start job (one of 2) | button | says “Job started” |
 | Acknowledge | button | says “Alarm acknowledged” |
+| Process | choice | is the one shown |
+| Packing | choice | changes what is shown |
+| Power | choice | changes what is shown |
 | Report a fault | button | opens a window |
 | Report a fault › Note | field | can be filled in |
 | Report a fault › BH-1 | button | changes what is shown |
@@ -4823,6 +6209,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Report a fault › CF-201 | button | changes what is shown |
 | Report a fault › P-201 | button | changes what is shown |
 | Report a fault › RO-1 | button | changes what is shown |
+| Report a fault › RJ-1 | button | changes what is shown |
 | Report a fault › P-301 | button | changes what is shown |
 | Report a fault › DP-A | button | changes what is shown |
 | Report a fault › DP-B | button | changes what is shown |
@@ -4832,6 +6219,17 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Report a fault › P-401 | button | changes what is shown |
 | Report a fault › P-501 | button | changes what is shown |
 | Report a fault › IX-501 | button | changes what is shown |
+| Report a fault › LCP-1 | button | changes what is shown |
+| Report a fault › F1 | button | changes what is shown |
+| Report a fault › F2 | button | changes what is shown |
+| Report a fault › F3 | button | changes what is shown |
+| Report a fault › F4 | button | changes what is shown |
+| Report a fault › F5 | button | changes what is shown |
+| Report a fault › F6 | button | changes what is shown |
+| Report a fault › F7 | button | changes what is shown |
+| Report a fault › F8 | button | changes what is shown |
+| Report a fault › F9 | button | changes what is shown |
+| Report a fault › F10 | button | changes what is shown |
 | Report a fault › GRID | button | changes what is shown |
 | Report a fault › EM-1 | button | changes what is shown |
 | Report a fault › DT-1 | button | changes what is shown |
@@ -4851,52 +6249,47 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Request a spare part | button | opens a window |
 | Request a spare part › For job | select | opens its options: MNT-0088, F9 |
 | Request a spare part › For job › MNT-0088, F9 › For job | select | opens its options |
-| Request a spare part › For job › MNT-0088, F9 › Jaw heater 220 V 400 W, Quantity | field | can be filled in |
-| Request a spare part › For job › MNT-0088, F9 › PTFE tape 40 mm, roll, Quantity | field | can be filled in |
+| Request a spare part › For job › MNT-0088, F9 › Jaw heater 220 V 400 W, Quantity (one of 2) | field | can be filled in |
 | Request a spare part › For job › MNT-0088, F9 › Now | button | changes what is shown |
 | Request a spare part › For job › MNT-0088, F9 › Today | button | changes what is shown |
 | Request a spare part › For job › MNT-0088, F9 › Tomorrow | button | changes what is shown |
 | Request a spare part › For job › MNT-0088, F9 › Add part | button | changes what is shown |
 | Request a spare part › For job › MNT-0088, F9 › Cancel | button | works, and closes |
-| Request a spare part › For job › MNT-0088, F9 › Request | button | says “Request sent. The storekeeper is told” |
+| Request a spare part › For job › MNT-0088, F9 › Request | button | says “Material Request sent to ERPNext” |
 | Request a spare part › For job › MNT-0090, CF-102 | option | opens a window |
 | Request a spare part › For job › MNT-0090, CF-102 › For job | select | opens its options |
-| Request a spare part › For job › MNT-0090, CF-102 › Jaw heater 220 V 400 W, Quantity | field | can be filled in |
-| Request a spare part › For job › MNT-0090, CF-102 › PTFE tape 40 mm, roll, Quantity | field | can be filled in |
+| Request a spare part › For job › MNT-0090, CF-102 › Jaw heater 220 V 400 W, Quantity (one of 2) | field | can be filled in |
 | Request a spare part › For job › MNT-0090, CF-102 › Now | button | changes what is shown |
 | Request a spare part › For job › MNT-0090, CF-102 › Today | button | changes what is shown |
 | Request a spare part › For job › MNT-0090, CF-102 › Tomorrow | button | changes what is shown |
 | Request a spare part › For job › MNT-0090, CF-102 › Add part | button | changes what is shown |
 | Request a spare part › For job › MNT-0090, CF-102 › Cancel | button | works, and closes |
-| Request a spare part › For job › MNT-0090, CF-102 › Request | button | says “Request sent. The storekeeper is told” |
+| Request a spare part › For job › MNT-0090, CF-102 › Request | button | says “Material Request sent to ERPNext” |
 | Request a spare part › For job › MNT-0091, DP-1 | option | opens a window |
 | Request a spare part › For job › MNT-0091, DP-1 › For job | select | opens its options |
-| Request a spare part › For job › MNT-0091, DP-1 › Jaw heater 220 V 400 W, Quantity | field | can be filled in |
-| Request a spare part › For job › MNT-0091, DP-1 › PTFE tape 40 mm, roll, Quantity | field | can be filled in |
+| Request a spare part › For job › MNT-0091, DP-1 › Jaw heater 220 V 400 W, Quantity (one of 2) | field | can be filled in |
 | Request a spare part › For job › MNT-0091, DP-1 › Now | button | changes what is shown |
 | Request a spare part › For job › MNT-0091, DP-1 › Today | button | changes what is shown |
 | Request a spare part › For job › MNT-0091, DP-1 › Tomorrow | button | changes what is shown |
 | Request a spare part › For job › MNT-0091, DP-1 › Add part | button | changes what is shown |
 | Request a spare part › For job › MNT-0091, DP-1 › Cancel | button | works, and closes |
-| Request a spare part › For job › MNT-0091, DP-1 › Request | button | says “Request sent. The storekeeper is told” |
+| Request a spare part › For job › MNT-0091, DP-1 › Request | button | says “Material Request sent to ERPNext” |
 | Request a spare part › For job › No job | option | opens a window |
 | Request a spare part › For job › No job › For job | select | opens its options |
-| Request a spare part › For job › No job › Jaw heater 220 V 400 W, Quantity | field | can be filled in |
-| Request a spare part › For job › No job › PTFE tape 40 mm, roll, Quantity | field | can be filled in |
+| Request a spare part › For job › No job › Jaw heater 220 V 400 W, Quantity (one of 2) | field | can be filled in |
 | Request a spare part › For job › No job › Now | button | changes what is shown |
 | Request a spare part › For job › No job › Today | button | changes what is shown |
 | Request a spare part › For job › No job › Tomorrow | button | changes what is shown |
 | Request a spare part › For job › No job › Add part | button | changes what is shown |
 | Request a spare part › For job › No job › Cancel | button | works, and closes |
-| Request a spare part › For job › No job › Request | button | says “Request sent. The storekeeper is told” |
-| Request a spare part › Jaw heater 220 V 400 W, Quantity | field | can be filled in |
-| Request a spare part › PTFE tape 40 mm, roll, Quantity | field | can be filled in |
+| Request a spare part › For job › No job › Request | button | says “Material Request sent to ERPNext” |
+| Request a spare part › Jaw heater 220 V 400 W, Quantity (one of 2) | field | can be filled in |
 | Request a spare part › Now | button | changes what is shown |
 | Request a spare part › Today | button | changes what is shown |
 | Request a spare part › Tomorrow | button | changes what is shown |
 | Request a spare part › Add part | button | changes what is shown |
 | Request a spare part › Cancel | button | works, and closes |
-| Request a spare part › Request | button | works, and closes |
+| Request a spare part › Request | button | says “Material Request sent to ERPNext” |
 | Call supervisor | button | says “Shift supervisor called to this kiosk” |
 
 ### OpsKiosk: request a spare part
@@ -4925,6 +6318,9 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Finish job › Cancel | button | works, and closes |
 | Start job (one of 2) | button | says “Job started” |
 | Acknowledge | button | says “Alarm acknowledged” |
+| Process | choice | is the one shown |
+| Packing | choice | changes what is shown |
+| Power | choice | changes what is shown |
 | Report a fault | button | opens a window |
 | Report a fault › Note | field | can be filled in |
 | Report a fault › BH-1 | button | changes what is shown |
@@ -4935,6 +6331,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Report a fault › CF-201 | button | changes what is shown |
 | Report a fault › P-201 | button | changes what is shown |
 | Report a fault › RO-1 | button | changes what is shown |
+| Report a fault › RJ-1 | button | changes what is shown |
 | Report a fault › P-301 | button | changes what is shown |
 | Report a fault › DP-A | button | changes what is shown |
 | Report a fault › DP-B | button | changes what is shown |
@@ -4944,6 +6341,17 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Report a fault › P-401 | button | changes what is shown |
 | Report a fault › P-501 | button | changes what is shown |
 | Report a fault › IX-501 | button | changes what is shown |
+| Report a fault › LCP-1 | button | changes what is shown |
+| Report a fault › F1 | button | changes what is shown |
+| Report a fault › F2 | button | changes what is shown |
+| Report a fault › F3 | button | changes what is shown |
+| Report a fault › F4 | button | changes what is shown |
+| Report a fault › F5 | button | changes what is shown |
+| Report a fault › F6 | button | changes what is shown |
+| Report a fault › F7 | button | changes what is shown |
+| Report a fault › F8 | button | changes what is shown |
+| Report a fault › F9 | button | changes what is shown |
+| Report a fault › F10 | button | changes what is shown |
 | Report a fault › GRID | button | changes what is shown |
 | Report a fault › EM-1 | button | changes what is shown |
 | Report a fault › DT-1 | button | changes what is shown |
@@ -4963,46 +6371,41 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Request a spare part | button | opens a window |
 | Request a spare part › For job | select | opens its options: MNT-0088, F9 |
 | Request a spare part › For job › MNT-0088, F9 › For job | select | opens its options |
-| Request a spare part › For job › MNT-0088, F9 › Jaw heater 220 V 400 W, Quantity | field | can be filled in |
-| Request a spare part › For job › MNT-0088, F9 › PTFE tape 40 mm, roll, Quantity | field | can be filled in |
+| Request a spare part › For job › MNT-0088, F9 › Jaw heater 220 V 400 W, Quantity (one of 2) | field | can be filled in |
 | Request a spare part › For job › MNT-0088, F9 › Now | button | changes what is shown |
 | Request a spare part › For job › MNT-0088, F9 › Today | button | changes what is shown |
 | Request a spare part › For job › MNT-0088, F9 › Tomorrow | button | changes what is shown |
 | Request a spare part › For job › MNT-0088, F9 › Add part | button | changes what is shown |
 | Request a spare part › For job › MNT-0088, F9 › Cancel | button | works, and closes |
-| Request a spare part › For job › MNT-0088, F9 › Request | button | says “Request sent. The storekeeper is told” |
+| Request a spare part › For job › MNT-0088, F9 › Request | button | says “Material Request sent to ERPNext” |
 | Request a spare part › For job › MNT-0090, CF-102 | option | opens a window |
 | Request a spare part › For job › MNT-0090, CF-102 › For job | select | opens its options |
-| Request a spare part › For job › MNT-0090, CF-102 › Jaw heater 220 V 400 W, Quantity | field | can be filled in |
-| Request a spare part › For job › MNT-0090, CF-102 › PTFE tape 40 mm, roll, Quantity | field | can be filled in |
+| Request a spare part › For job › MNT-0090, CF-102 › Jaw heater 220 V 400 W, Quantity (one of 2) | field | can be filled in |
 | Request a spare part › For job › MNT-0090, CF-102 › Now | button | changes what is shown |
 | Request a spare part › For job › MNT-0090, CF-102 › Today | button | changes what is shown |
 | Request a spare part › For job › MNT-0090, CF-102 › Tomorrow | button | changes what is shown |
 | Request a spare part › For job › MNT-0090, CF-102 › Add part | button | changes what is shown |
 | Request a spare part › For job › MNT-0090, CF-102 › Cancel | button | works, and closes |
-| Request a spare part › For job › MNT-0090, CF-102 › Request | button | says “Request sent. The storekeeper is told” |
+| Request a spare part › For job › MNT-0090, CF-102 › Request | button | says “Material Request sent to ERPNext” |
 | Request a spare part › For job › MNT-0091, DP-1 | option | opens a window |
 | Request a spare part › For job › MNT-0091, DP-1 › For job | select | opens its options |
-| Request a spare part › For job › MNT-0091, DP-1 › Jaw heater 220 V 400 W, Quantity | field | can be filled in |
-| Request a spare part › For job › MNT-0091, DP-1 › PTFE tape 40 mm, roll, Quantity | field | can be filled in |
+| Request a spare part › For job › MNT-0091, DP-1 › Jaw heater 220 V 400 W, Quantity (one of 2) | field | can be filled in |
 | Request a spare part › For job › MNT-0091, DP-1 › Now | button | changes what is shown |
 | Request a spare part › For job › MNT-0091, DP-1 › Today | button | changes what is shown |
 | Request a spare part › For job › MNT-0091, DP-1 › Tomorrow | button | changes what is shown |
 | Request a spare part › For job › MNT-0091, DP-1 › Add part | button | changes what is shown |
 | Request a spare part › For job › MNT-0091, DP-1 › Cancel | button | works, and closes |
-| Request a spare part › For job › MNT-0091, DP-1 › Request | button | says “Request sent. The storekeeper is told” |
+| Request a spare part › For job › MNT-0091, DP-1 › Request | button | says “Material Request sent to ERPNext” |
 | Request a spare part › For job › No job | option | opens a window |
 | Request a spare part › For job › No job › For job | select | opens its options |
-| Request a spare part › For job › No job › Jaw heater 220 V 400 W, Quantity | field | can be filled in |
-| Request a spare part › For job › No job › PTFE tape 40 mm, roll, Quantity | field | can be filled in |
+| Request a spare part › For job › No job › Jaw heater 220 V 400 W, Quantity (one of 2) | field | can be filled in |
 | Request a spare part › For job › No job › Now | button | changes what is shown |
 | Request a spare part › For job › No job › Today | button | changes what is shown |
 | Request a spare part › For job › No job › Tomorrow | button | changes what is shown |
 | Request a spare part › For job › No job › Add part | button | changes what is shown |
 | Request a spare part › For job › No job › Cancel | button | works, and closes |
-| Request a spare part › For job › No job › Request | button | says “Request sent. The storekeeper is told” |
-| Request a spare part › Jaw heater 220 V 400 W, Quantity | field | can be filled in |
-| Request a spare part › PTFE tape 40 mm, roll, Quantity | field | can be filled in |
+| Request a spare part › For job › No job › Request | button | says “Material Request sent to ERPNext” |
+| Request a spare part › Jaw heater 220 V 400 W, Quantity (one of 2) | field | can be filled in |
 | Request a spare part › Now | button | changes what is shown |
 | Request a spare part › Today | button | changes what is shown |
 | Request a spare part › Tomorrow | button | changes what is shown |
@@ -5020,6 +6423,9 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Zubair B., Plant engineer | button | opens a menu |
 | Zubair B., Plant engineer › Close this kiosk | menu item | opens a window |
 | Zubair B., Plant engineer › Close this kiosk › Close kiosk | button | goes to `/kiosk` |
+| Pressing | choice | is the one shown |
+| Refining | choice | changes what is shown |
+| Bottling | choice | changes what is shown |
 | Finish job | button | opens a window |
 | Finish job › What was done | field | can be filled in |
 | Finish job › Parts used | select | opens its options: As planned |
@@ -5039,6 +6445,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Acknowledge (one of 2) | button | says “Alarm acknowledged” |
 | Report a fault | button | opens a window |
 | Report a fault › Note | field | can be filled in |
+| Report a fault › SS-1 | button | changes what is shown |
 | Report a fault › E-1 | button | changes what is shown |
 | Report a fault › CL-1 | button | changes what is shown |
 | Report a fault › CK-1 | button | changes what is shown |
@@ -5052,6 +6459,9 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Report a fault › HX-1 | button | changes what is shown |
 | Report a fault › DO-1 | button | changes what is shown |
 | Report a fault › BF-1 | button | changes what is shown |
+| Report a fault › CP-1 | button | changes what is shown |
+| Report a fault › LB-1 | button | changes what is shown |
+| Report a fault › CT-1 | button | changes what is shown |
 | Report a fault › Leak | button | changes what is shown |
 | Report a fault › Noise or vibration | button | changes what is shown |
 | Report a fault › Overheating | button | changes what is shown |
@@ -5064,47 +6474,40 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Request a spare part | button | opens a window |
 | Request a spare part › For job | select | opens its options: MNT-0087, EX-3 |
 | Request a spare part › For job › MNT-0087, EX-3 › For job | select | opens its options |
-| Request a spare part › For job › MNT-0087, EX-3 › V-belt B-52, Quantity | field | can be filled in |
-| Request a spare part › For job › MNT-0087, EX-3 › Grease EP2, 400 g, Quantity | field | can be filled in |
+| Request a spare part › For job › MNT-0087, EX-3 › V-belt B-52, Quantity (one of 2) | field | can be filled in |
 | Request a spare part › For job › MNT-0087, EX-3 › Now | button | changes what is shown |
 | Request a spare part › For job › MNT-0087, EX-3 › Today | button | changes what is shown |
 | Request a spare part › For job › MNT-0087, EX-3 › Tomorrow | button | changes what is shown |
 | Request a spare part › For job › MNT-0087, EX-3 › Add part | button | changes what is shown |
 | Request a spare part › For job › MNT-0087, EX-3 › Cancel | button | works, and closes |
-| Request a spare part › For job › MNT-0087, EX-3 › Request | button | says “Request sent. The storekeeper is told” |
+| Request a spare part › For job › MNT-0087, EX-3 › Request | button | says “Material Request sent to ERPNext” |
 | Request a spare part › For job › MNT-0095, Deodorizer | option | opens a window |
 | Request a spare part › For job › MNT-0095, Deodorizer › For job | select | opens its options |
-| Request a spare part › For job › MNT-0095, Deodorizer › V-belt B-52, Quantity | field | can be filled in |
-| Request a spare part › For job › MNT-0095, Deodorizer › Grease EP2, 400 g, Quantity | field | can be filled in |
+| Request a spare part › For job › MNT-0095, Deodorizer › V-belt B-52, Quantity (one of 2) | field | can be filled in |
 | Request a spare part › For job › MNT-0095, Deodorizer › Now | button | changes what is shown |
 | Request a spare part › For job › MNT-0095, Deodorizer › Today | button | changes what is shown |
 | Request a spare part › For job › MNT-0095, Deodorizer › Tomorrow | button | changes what is shown |
 | Request a spare part › For job › MNT-0095, Deodorizer › Add part | button | changes what is shown |
 | Request a spare part › For job › MNT-0095, Deodorizer › Cancel | button | works, and closes |
-| Request a spare part › For job › MNT-0095, Deodorizer › Request | button | says “Request sent. The storekeeper is told” |
+| Request a spare part › For job › MNT-0095, Deodorizer › Request | button | says “Material Request sent to ERPNext” |
 | Request a spare part › For job › No job | option | opens a window |
 | Request a spare part › For job › No job › For job | select | opens its options |
-| Request a spare part › For job › No job › V-belt B-52, Quantity | field | can be filled in |
-| Request a spare part › For job › No job › Grease EP2, 400 g, Quantity | field | can be filled in |
+| Request a spare part › For job › No job › V-belt B-52, Quantity (one of 2) | field | can be filled in |
 | Request a spare part › For job › No job › Now | button | changes what is shown |
 | Request a spare part › For job › No job › Today | button | changes what is shown |
 | Request a spare part › For job › No job › Tomorrow | button | changes what is shown |
 | Request a spare part › For job › No job › Add part | button | changes what is shown |
 | Request a spare part › For job › No job › Cancel | button | works, and closes |
-| Request a spare part › For job › No job › Request | button | says “Request sent. The storekeeper is told” |
-| Request a spare part › V-belt B-52, Quantity | field | can be filled in |
-| Request a spare part › Grease EP2, 400 g, Quantity | field | can be filled in |
+| Request a spare part › For job › No job › Request | button | says “Material Request sent to ERPNext” |
+| Request a spare part › V-belt B-52, Quantity (one of 2) | field | can be filled in |
 | Request a spare part › Now | button | changes what is shown |
 | Request a spare part › Today | button | changes what is shown |
 | Request a spare part › Tomorrow | button | changes what is shown |
 | Request a spare part › Add part | button | changes what is shown |
 | Request a spare part › Cancel | button | works, and closes |
-| Request a spare part › Request | button | works, and closes |
+| Request a spare part › Request | button | says “Material Request sent to ERPNext” |
 | Start a round | button | opens a window |
-| Start a round › Leaks at the presses, Fine | switch | changes what is shown |
-| Start a round › Gearbox oil level, Fine | switch | changes what is shown |
-| Start a round › Belt guards on, Fine | switch | changes what is shown |
-| Start a round › Steam traps, Fine | switch | changes what is shown |
+| Start a round › Leaks at the presses, Fine (one of 4) | switch | changes what is shown |
 | Start a round › Cancel | button | works, and closes |
 | Start a round › Finish round | button | says “Round saved. 4 points to look at” |
 | Call supervisor | button | says “Shift supervisor called to this kiosk” |
@@ -5169,10 +6572,11 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Decide › Scrap | button | changes what is shown |
 | Decide › Cancel | button | works, and closes |
 | Start (one of 3) | button | opens a window |
-| Start › Lightest of 10, ml | field | can be filled in |
-| Start › Heaviest of 10, ml | field | can be filled in |
+| Start › Lightest of 10, ml (one of 2) | field | can be filled in |
 | Start › Note | field | can be filled in |
 | Start › Cancel | button | works, and closes |
+| Process | choice | is the one shown |
+| Packing | choice | changes what is shown |
 | Record a sample | button | opens a window |
 | Record a sample › Test and method | select | opens its options: Lead, ASV meter |
 | Record a sample › Test and method › Lead, ASV meter › Test and method | select | opens its options |
@@ -5228,8 +6632,35 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Log a complaint › Cancel | button | works, and closes |
 | Report a fault | button | opens a window |
 | Report a fault › Note | field | can be filled in |
+| Report a fault › BH-1 | button | changes what is shown |
+| Report a fault › P-101 | button | changes what is shown |
+| Report a fault › MMF-101 | button | changes what is shown |
+| Report a fault › CF-102 | button | changes what is shown |
+| Report a fault › DS-1 | button | changes what is shown |
+| Report a fault › CF-201 | button | changes what is shown |
+| Report a fault › P-201 | button | changes what is shown |
+| Report a fault › RO-1 | button | changes what is shown |
+| Report a fault › RJ-1 | button | changes what is shown |
+| Report a fault › P-301 | button | changes what is shown |
+| Report a fault › DP-A | button | changes what is shown |
+| Report a fault › DP-B | button | changes what is shown |
+| Report a fault › DP-C | button | changes what is shown |
+| Report a fault › CF-301 | button | changes what is shown |
 | Report a fault › UV-301 | button | changes what is shown |
+| Report a fault › P-401 | button | changes what is shown |
+| Report a fault › P-501 | button | changes what is shown |
 | Report a fault › IX-501 | button | changes what is shown |
+| Report a fault › LCP-1 | button | changes what is shown |
+| Report a fault › F1 | button | changes what is shown |
+| Report a fault › F2 | button | changes what is shown |
+| Report a fault › F3 | button | changes what is shown |
+| Report a fault › F4 | button | changes what is shown |
+| Report a fault › F5 | button | changes what is shown |
+| Report a fault › F6 | button | changes what is shown |
+| Report a fault › F7 | button | changes what is shown |
+| Report a fault › F8 | button | changes what is shown |
+| Report a fault › F9 | button | changes what is shown |
+| Report a fault › F10 | button | changes what is shown |
 | Report a fault › Leak | button | changes what is shown |
 | Report a fault › Noise or vibration | button | changes what is shown |
 | Report a fault › Overheating | button | changes what is shown |
@@ -5251,15 +6682,9 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Bisi A., House attendant › Close this kiosk | menu item | opens a window |
 | Bisi A., House attendant › Close this kiosk › Close kiosk | button | goes to `/kiosk` |
 | Checked | button | changes what is shown |
-| H1, one less | button | changes what is shown |
-| H1, trays of 30 | field | can be filled in |
-| H1, one more | button | changes what is shown |
-| H2, one less | button | changes what is shown |
-| H2, trays of 30 | field | can be filled in |
-| H2, one more | button | changes what is shown |
-| H3, one less | button | changes what is shown |
-| H3, trays of 30 | field | can be filled in |
-| H3, one more | button | changes what is shown |
+| H1, one less (one of 3) | button | changes what is shown |
+| H1, trays of 30 (one of 3) | field | can be filled in |
+| H1, one more (one of 3) | button | changes what is shown |
 | Save round | button | says “Round saved” |
 | Drinkers flowing in every house | tick box | changes what is shown |
 | Feed lines full | tick box | changes what is shown |
@@ -5285,31 +6710,29 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Report a fault | button | opens a window |
 | Report a fault › Note | field | can be filled in |
 | Report a fault › H1 | button | changes what is shown |
+| Report a fault › H1-PAD | button | changes what is shown |
 | Report a fault › H1-FEED | button | changes what is shown |
 | Report a fault › H1-WATER | button | changes what is shown |
-| Report a fault › H2 | button | changes what is shown |
-| Report a fault › H2-FEED | button | changes what is shown |
-| Report a fault › H2-WATER | button | changes what is shown |
-| Report a fault › H3 | button | changes what is shown |
-| Report a fault › H3-FEED | button | changes what is shown |
-| Report a fault › H3-WATER | button | changes what is shown |
-| Report a fault › H4 | button | changes what is shown |
-| Report a fault › H4-FEED | button | changes what is shown |
-| Report a fault › H4-WATER | button | changes what is shown |
-| Report a fault › H1-PAD | button | changes what is shown |
 | Report a fault › H1-FAN1 | button | changes what is shown |
 | Report a fault › H1-FAN2 | button | changes what is shown |
+| Report a fault › H2 | button | changes what is shown |
 | Report a fault › H2-PAD | button | changes what is shown |
+| Report a fault › H2-FEED | button | changes what is shown |
+| Report a fault › H2-WATER | button | changes what is shown |
 | Report a fault › H2-FAN1 | button | changes what is shown |
 | Report a fault › H2-FAN2 | button | changes what is shown |
+| Report a fault › H3 | button | changes what is shown |
 | Report a fault › H3-PAD | button | changes what is shown |
+| Report a fault › H3-FEED | button | changes what is shown |
+| Report a fault › H3-WATER | button | changes what is shown |
 | Report a fault › H3-FAN1 | button | changes what is shown |
 | Report a fault › H3-FAN2 | button | changes what is shown |
+| Report a fault › H4 | button | changes what is shown |
 | Report a fault › H4-PAD | button | changes what is shown |
+| Report a fault › H4-FEED | button | changes what is shown |
+| Report a fault › H4-WATER | button | changes what is shown |
 | Report a fault › H4-FAN1 | button | changes what is shown |
 | Report a fault › H4-FAN2 | button | changes what is shown |
-| Report a fault › EG-1 | button | changes what is shown |
-| Report a fault › PK-1 | button | changes what is shown |
 | Report a fault › Leak | button | changes what is shown |
 | Report a fault › Noise or vibration | button | changes what is shown |
 | Report a fault › Overheating | button | changes what is shown |
@@ -5351,7 +6774,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Control | Kind | What it does |
 | --- | --- | --- |
 | Devices | button | is the one shown |
-| Test all | button | says “Asking every device” |
+| Test all | button | says “41 of 42 answered. No answer from EM-1” |
 | Scan | link | goes to `/edge/scan` |
 | Add device | button | opens a window |
 | Add device › Code | field | can be filled in |
@@ -5414,7 +6837,7 @@ How it was done: each page was opened from its board at 1440 pixels, in a simula
 | Scan again | button | says “Scanning 192.168.10.0/24” |
 | Network | select | opens its options: 192.168.10.0/24; 10.0.1.0/24; 10.0.2.0/24 |
 | Protocols | select | opens its options: Modbus TCP and MQTT; OPC UA; All of them |
-| Serial port | select | opens its options: COM2, 9600 8N1; COM1, 9600 8N1; None |
+| Serial port | select | opens its options: COM2, 9600 8N1; None |
 | Add (one of 2) | button | opens a window |
 | Add › Code | field | can be filled in |
 | Add › Name | field | can be filled in |

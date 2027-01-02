@@ -62,7 +62,7 @@ export const rejectPage = (id) => {
   const run = sampleLists.production.find((x) => x.name === r.run)
   return {
     id: r.name, title: `${number(r.quantity)} ${r.unit}, ${r.reason.toLowerCase()}`, subtitle: `${r.device}, ${r.site}`, icon: 'lucide-package-x', status: [r.reason, 'gray'], row: r,
-    same: sampleLists.rejects.filter((x) => x.run === r.run),
+    same: sampleLists.rejects.filter((x) => x.run === r.run && x.name !== id),
     sections: [
       { label: 'Details', fields: [F('Product', r.item), F('Reason', r.reason), F('Quantity', `${number(r.quantity)} ${r.unit}`), F('Logged by', r.by, { user: true }), F('Logged', fullDate(r.at)), ...(r.kiosk ? [F('Kiosk', kioskById(r.kiosk)?.title ?? r.kiosk)] : [])] },
       { label: 'In ERPNext', fields: [F('Work order', run?.order ?? '', { route: { name: 'WorkOrder', params: { order: run?.order } } }), F('Stock', run?.state === 'Completed' ? 'Posted as scrap with the run' : 'Posts as scrap when the run ends')] },

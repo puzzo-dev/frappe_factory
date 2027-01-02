@@ -8,7 +8,7 @@ import { lists } from '@/lists'
 // One reject: a device, a reason and a count, on the run that was on.
 const props = defineProps({ plant: { type: String, required: true }, reject: { type: String, required: true } })
 const record = useMasterPage('Reject', props.reject)
-const tabs = computed(() => [{ key: 'same', label: 'Rejects of this run', icon: 'lucide-package-x', count: record.data?.same.length }])
+const tabs = computed(() => [{ key: 'same', label: 'Other rejects of this run', icon: 'lucide-package-x', count: record.data?.same.length }])
 const columns = ['name', 'device', 'reason', 'quantity', 'by', 'at'].map((key) => ({ ...lists.rejects.columns.find((c) => c.key === key), phone: key === 'quantity' }))
 </script>
 
